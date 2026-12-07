@@ -1,0 +1,878 @@
+/* ============================================================
+   AID Mathematics Academy · Grade 7 — t7.js
+   Topic 7 · Probability
+   Lessons 7-1 → 7-7 (enVision Mathematics © 2024, Grade 7)
+   Likelihood, theoretical and experimental probability,
+   probability models, compound events and simulations.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function hook() {
+    if (!window.G7 || !G7.registerTopic) { setTimeout(hook, 100); return; }
+    G7.registerTopic(T7);
+  }
+
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function s(v) { return String(v).replace('-', '−'); }
+  function n1(v) { return Math.round(v * 100) / 100; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function frac(n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
+  function fill3(ok, ws, fallback) {
+    var seen = {}, out = [], i, tries = 0;
+    seen[String(ok)] = 1;
+    for (i = 0; i < ws.length && out.length < 3; i++) {
+      var t = String(ws[i].t);
+      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+    }
+    while (out.length < 3 && tries < 40) {
+      tries++;
+      var f = fallback();
+      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+    }
+    return out;
+  }
+
+  var T7 = {
+    id: 't7', num: 7, icon: '🎲', color: '#b39ddb',
+    title: 'Probability',
+    sub: 'Likelihood, theoretical and experimental probability, compound events',
+    lessons: []
+  };
+
+  /* ─────────── 7-1 Understand Likelihood and Probability ─────────── */
+  T7.lessons.push({
+    id: 't7l1', code: '7-1', video: 'o3_JcG_AQls', title: 'Understand Likelihood and Probability',
+    sub: 'Impossible → certain · the 0 to 1 scale · complements',
+    calc: false,
+    hintA: '🧭 Probability is a number from 0 to 1. 0 means impossible, 1 means certain, and 0.5 is an even chance.',
+    hintB: '👣 The probabilities of an event and its complement add to 1: P(not A) = 1 − P(A).',
+    hintC: '🗺️ The answer is a number between 0 and 1 — never negative and never more than 1.',
+    guide: {
+      key: 'The probability of an event is a number from 0 to 1 that measures how likely it is. An event and its complement (everything else that could happen) always add to 1.',
+      rules: [
+        { h: 'IMPOSSIBLE', b: 'P = 0' },
+        { h: 'CERTAIN', b: 'P = 1' },
+        { h: 'EVEN CHANCE', b: 'P = 0.5 = 1/2' },
+        { h: 'LIKELIHOOD WORDS', b: 'unlikely (below 0.5) · likely (above 0.5) · certain · impossible' },
+        { h: 'COMPLEMENT', b: 'P(not A) = 1 − P(A)' }
+      ],
+      steps: ['Decide where the event sits on the 0 to 1 scale', 'Use the words: impossible, unlikely, even chance, likely, certain', 'For a complement, subtract from 1'],
+      ex: [
+        { t: 'P(rain) = 0.35. Find P(no rain).', s: ['P(no rain) = 1 − 0.35', '= 0.65', 'Likely, since 0.65 > 0.5'] },
+        { t: 'A bag has 3 red and 7 blue. Describe P(red).', s: ['P(red) = 3/10 = 0.3', '0.3 is below 0.5', 'Unlikely'] }
+      ],
+      try: ['P(win) = 1/8. Find P(not win).', 'Which is more likely: P = 0.7 or P = 0.55?'],
+      tryAns: ['7/8', 'P = 0.7']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var v = pick([0.05, 0.1, 0.25, 0.35, 0.45]), word = 'Unlikely';
+          var v2 = pick([0.55, 0.6, 0.75, 0.9, 0.95]), word2 = 'Likely';
+          var use = Math.random() < 0.5 ? v : v2, ans = use === v ? word : word2;
+          return {
+            q: 'The probability of an event is <b>' + use + '</b>.<br><b>Which word best describes it?</b>',
+            ok: ans,
+            wrong: fill3(ans, [
+              { t: ans === 'Likely' ? 'Unlikely' : 'Likely', d: use + ' is ' + (use > 0.5 ? 'greater' : 'less') + ' than 0.5, so it is ' + (use > 0.5 ? 'more' : 'less') + ' likely than not.' },
+              { t: 'Impossible', d: 'That word means a probability of exactly 0, and ' + use + ' is not 0.' },
+              { t: 'Certain', d: 'That word means a probability of exactly 1, and ' + use + ' is not 1.' }
+            ], function () { return { t: 'Even chance', d: 'An even chance is exactly 0.5. ' + use + ' is not 0.5.' }; }),
+            steps: [use + ' is ' + (use > 0.5 ? 'greater than' : 'less than') + ' 0.5', 'Above 0.5 → likely · below 0.5 → unlikely', 'Answer: ' + ans],
+            fig: fig({ k: 'probScale', a: { marks: [{ v: use, label: '' + use }] } })
+          };
+        }
+        if (kind === 2) {
+          var r = ri(2, 6), b = ri(5, 12);
+          if (r >= b) r = b - 1;
+          var p = n1(r / (r + b));
+          return {
+            q: 'A bag holds ' + r + ' red and ' + b + ' blue marbles. One is picked at random.<br><b>What is P(red)?</b>',
+            ok: s(p),
+            wrong: fill3(s(p), [
+              { t: s(n1(b / (r + b))), d: 'That is P(blue). Red is ' + r + ' of the ' + (r + b) + ' marbles.' },
+              { t: s(r), d: 'That is how many red marbles there are, not the probability. Divide by the total.' },
+              { t: s(n1(r / b)), d: 'Divide by the TOTAL (' + (r + b) + '), not by the number of blue marbles.' }
+            ], function () { return { t: s(n1(p + 0.1)), d: 'P(red) = red ÷ total = ' + r + ' ÷ ' + (r + b) + '.' }; }),
+            steps: ['Total marbles: ' + r + ' + ' + b + ' = ' + (r + b), 'P(red) = ' + r + '/' + (r + b), '= ' + p],
+            fig: fig({ k: 'probScale', a: { marks: [{ v: p, label: p }] } })
+          };
+        }
+        var pr = pick([0.2, 0.35, 0.4, 0.65, 0.8]);
+        var comp = n1(1 - pr);
+        return {
+          q: 'The probability that it rains tomorrow is <b>' + pr + '</b>.<br><b>What is the probability that it does not rain?</b>',
+          ok: s(comp),
+          wrong: fill3(s(comp), [
+            { t: s(pr), d: 'That is P(rain). The complement is 1 − ' + pr + '.' },
+            { t: s(n1(1 + pr)), d: 'Probabilities never exceed 1. Subtract from 1 instead of adding.' },
+            { t: s(n1(pr / 2)), d: 'Halving is not the complement. P(not A) = 1 − P(A).' }
+          ], function () { return { t: s(n1(comp + 0.1)), d: '1 − ' + pr + ' = ' + comp + '.' }; }),
+          steps: ['An event and its complement add to 1', 'P(no rain) = 1 − ' + pr, '= ' + comp]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = ri(2, 6), b = ri(4, 9);
+          var p = Math.round(r / (r + b) * 20) / 20;
+          while (p === 0.5) { b += 1; p = Math.round(r / (r + b) * 20) / 20; }
+          return {
+            q: 'A bag holds ' + r + ' red and ' + b + ' blue marbles. One marble is picked at random.<br><b>Drag the marker to P(red).</b>',
+            ok: s(p),
+            wrong: [
+              { t: s(n1(b / (r + b))), d: 'That is P(blue). Red is ' + r + ' of ' + (r + b) + '.' },
+              { t: p === 0.5 ? '0.45' : '0.5', d: 'An even chance is 0.5. There are ' + r + ' red out of ' + (r + b) + ', so P(red) = ' + p + '.' },
+              { t: '1', d: 'Certain would mean every marble is red. Only ' + r + ' of ' + (r + b) + ' are red.' }
+            ],
+            steps: ['P(red) = ' + r + ' ÷ ' + (r + b), '= ' + n1(r / (r + b)), 'On the scale that is about ' + p],
+            inter: { kind: 'numberLine', min: 0, max: 1, step: 0.05, answer: p, help: 'Drag the marker to the probability, then press Check.', why: 'P(red) = red marbles ÷ all marbles.' },
+            fig: fig({ k: 'probScale', a: { ticks: [0, 0.25, 0.5, 0.75, 1] } })
+          };
+        }
+        if (kind === 2) {
+          var a = ri(2, 5), at = ri(6, 10), c = ri(2, 5), ct = ri(6, 10);
+          if (a >= at) a = at - 1;
+          if (c >= ct) c = ct - 1;
+          var pa = a / at, pc = c / ct;
+          var more = pa > pc ? 'Bag A' : 'Bag B';
+          if (pa === pc) pc = pc - 0.05;
+          more = pa > pc ? 'Bag A' : 'Bag B';
+          return {
+            q: 'Bag A: ' + a + ' red out of ' + at + ' marbles. Bag B: ' + c + ' red out of ' + ct + ' marbles.<br><b>From which bag is a red marble more likely?</b>',
+            ok: more,
+            wrong: fill3(more, [
+              { t: more === 'Bag A' ? 'Bag B' : 'Bag A', d: 'Compare the fractions: A = ' + a + '/' + at + ' ≈ ' + n1(pa) + ', B = ' + c + '/' + ct + ' ≈ ' + n1(pc) + '.' },
+              { t: 'The bag with more red marbles', d: 'Counting red marbles alone ignores the other marbles. Compare the probabilities.' },
+              { t: 'They are equally likely', d: 'The two probabilities are different: ' + n1(pa) + ' and ' + n1(pc) + '.' }
+            ], function () { return { t: 'You cannot tell from the information', d: 'You have both counts, so divide red by total in each bag.' }; }),
+            steps: ['Bag A: ' + a + ' ÷ ' + at + ' ≈ ' + n1(pa), 'Bag B: ' + c + ' ÷ ' + ct + ' ≈ ' + n1(pc), more + ' has the greater probability']
+          };
+        }
+        var d = pick([4, 5, 8, 10]), n = ri(1, d - 1);
+        var okTxt = (d - n) + '/' + d;
+        return {
+          q: 'A spinner has ' + d + ' equal sections and ' + n + ' of them are gold.<br><b>What is P(not gold)?</b>',
+          ok: okTxt,
+          wrong: fill3(okTxt, [
+            { t: n + '/' + d, d: 'That is P(gold). The complement is 1 − ' + n + '/' + d + '.' },
+            { t: (d - n) + '/' + (d - n), d: 'That would be certain. Count the sections that are NOT gold out of all ' + d + ' sections.' },
+            { t: n + '/' + (d - n), d: 'Put the number of non-gold sections over the TOTAL number of sections, ' + d + '.' }
+          ], function () { return { t: (d - n + 1) + '/' + d, d: 'Non-gold sections: ' + d + ' − ' + n + ' = ' + (d - n) + ', out of ' + d + '.' }; }),
+          steps: ['Non-gold sections: ' + d + ' − ' + n + ' = ' + (d - n), 'P(not gold) = ' + (d - n) + '/' + d, 'Check: ' + n + '/' + d + ' + ' + (d - n) + '/' + d + ' = 1'],
+          fig: fig({ k: 'spinner', a: { sections: (function () { var arr = [], i; for (i = 0; i < d; i++) arr.push({ label: i < n ? 'G' : 'W', weight: 1 }); return arr; })() } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-2 Understand Theoretical Probability ─────────── */
+  T7.lessons.push({
+    id: 't7l2', code: '7-2', video: 'p4LbywaWh2I', title: 'Understand Theoretical Probability',
+    sub: 'Favourable outcomes ÷ total outcomes · sample space',
+    calc: false,
+    hintA: '🧭 Theoretical probability = number of favourable outcomes ÷ number of ALL possible outcomes.',
+    hintB: '👣 Write the sample space first: every outcome that could happen. Then count the ones you want.',
+    hintC: '🗺️ The answer is a fraction — check whether it simplifies.',
+    guide: {
+      key: 'Theoretical probability compares what you want with everything that could happen: P(event) = favourable outcomes ÷ total outcomes, when every outcome is equally likely.',
+      rules: [
+        { h: 'FORMULA', b: 'P = favourable ÷ total' },
+        { h: 'NUMBER CUBE', b: 'Six outcomes: 1, 2, 3, 4, 5, 6 · P(even) = 3/6 = 1/2' },
+        { h: 'COIN', b: 'Two outcomes: heads, tails · P(heads) = 1/2' },
+        { h: 'EQUAL SECTIONS', b: 'A spinner with 8 equal sections: P(one section) = 1/8' },
+        { h: 'SIMPLIFY', b: '3/6 = 1/2 · 2/8 = 1/4' }
+      ],
+      steps: ['List the sample space (all outcomes)', 'Count the favourable outcomes', 'Write favourable ÷ total', 'Simplify the fraction'],
+      ex: [
+        { t: 'P(a number greater than 4) on a number cube', s: ['Sample space: 1, 2, 3, 4, 5, 6 → 6 outcomes', 'Favourable: 5, 6 → 2 outcomes', 'P = 2/6 = 1/3'] },
+        { t: 'P(blue) on a spinner with 4 blue and 4 gold equal sections', s: ['Total sections: 8', 'Blue: 4', 'P = 4/8 = 1/2'] }
+      ],
+      try: ['P(an odd number) on a number cube', 'A bag has 5 green and 3 yellow. P(yellow)?'],
+      tryAns: ['1/2', '3/8']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var n = pick([4, 6, 8]), g = ri(1, n - 1);
+          var okTxt = frac(g, n);
+          return {
+            q: 'A spinner has ' + n + ' equal sections and ' + g + ' of them are gold.<br><b>What is P(gold)?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: frac(n - g, n), d: 'That is P(not gold). Count the gold sections over the total.' },
+              { t: frac(1, n), d: 'That is the probability of ONE section. There are ' + g + ' gold sections.' },
+              { t: frac(g, n - g), d: 'Put the gold sections over ALL ' + n + ' sections, not over the non-gold ones.' }
+            ], function () { return { t: frac(g + 1, n), d: 'P = gold ÷ total = ' + g + '/' + n + '.' }; }),
+            steps: ['Favourable (gold): ' + g, 'Total sections: ' + n, 'P(gold) = ' + g + '/' + n + (okTxt !== g + '/' + n ? ' = ' + okTxt : '')],
+            fig: fig({ k: 'spinner', a: { sections: (function () { var arr = [], i; for (i = 0; i < n; i++) arr.push({ label: i < g ? 'G' : 'W', weight: 1 }); return arr; })() } })
+          };
+        }
+        if (kind === 2) {
+          var target = pick([2, 3, 4, 5, 6]);
+          return {
+            q: 'A fair number cube is rolled once.<br><b>What is P(rolling a ' + target + ')?</b>',
+            ok: '1/6',
+            wrong: [
+              { t: target === 6 ? '1/3' : '1/' + target, d: 'The total number of outcomes is always 6 on a number cube, whatever the target.' },
+              { t: '6/1', d: 'Probability is favourable ÷ total, so it is 1/6 — less than 1.' },
+              { t: target + '/6', d: 'Only ONE face shows ' + target + ', so the numerator is 1.' }
+            ],
+            steps: ['Sample space: 1, 2, 3, 4, 5, 6 → 6 outcomes', 'Favourable: only ' + target + ' → 1 outcome', 'P = 1/6']
+          };
+        }
+        var evens = ['even number', 'odd number', 'number greater than 4', 'number less than 3'];
+        var which = pick(evens), fav = which === 'even number' ? 3 : (which === 'odd number' ? 3 : (which === 'number greater than 4' ? 2 : 2));
+        var ok3 = frac(fav, 6);
+        return {
+          q: 'A fair number cube is rolled once.<br><b>What is P(' + which + ')?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: frac(fav + 1, 6), d: 'Count the faces that fit: ' + fav + ' of 6.' },
+            { t: frac(fav, 5), d: 'A cube has 6 faces, so the denominator is 6.' },
+            { t: frac(6, fav), d: 'Favourable goes on top: ' + fav + '/6.' }
+          ], function () { return { t: frac(1, 6), d: 'Count the faces that fit and put that over 6.' }; }),
+          steps: ['Sample space: 1, 2, 3, 4, 5, 6', 'Favourable outcomes: ' + fav, 'P = ' + fav + '/6' + (ok3 !== fav + '/6' ? ' = ' + ok3 : '')]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = ri(3, 7), g = ri(3, 7), b = ri(2, 5);
+          var okTxt = frac(r, r + g + b);
+          return {
+            q: 'A bag holds ' + r + ' red, ' + g + ' green and ' + b + ' blue marbles.<br><b>What is P(red)?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: frac(r, g + b), d: 'The denominator is ALL the marbles: ' + r + ' + ' + g + ' + ' + b + ' = ' + (r + g + b) + '.' },
+              { t: frac(g + b, r + g + b), d: 'That is P(not red). Count the red ones over the total.' },
+              { t: frac(r + g, r + g + b), d: 'That counts red and green. Only red is favourable.' }
+            ], function () { return { t: frac(r, r + g + b + 1), d: 'Red ÷ all marbles.' }; }),
+            steps: ['Total marbles: ' + (r + g + b), 'Favourable (red): ' + r, 'P(red) = ' + r + '/' + (r + g + b) + (okTxt !== r + '/' + (r + g + b) ? ' = ' + okTxt : '')],
+            fig: fig({ k: 'table', a: { head: ['Red', 'Green', 'Blue'], rows: [['' + r, '' + g, '' + b]] } })
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'A fair number cube is rolled once.<br><b>What is P(not a multiple of 3)?</b>',
+            ok: '2/3',
+            wrong: [
+              { t: '1/3', d: 'That is P(a multiple of 3): 3 and 6. The question asks for NOT a multiple.' },
+              { t: '5/6', d: 'Multiples of 3 on a cube are 3 and 6, so 4 faces are NOT multiples: 1, 2, 4, 5.' },
+              { t: '1/2', d: 'Four of the six faces are not multiples of 3, so P = 4/6 = 2/3, not 1/2.' }
+            ],
+            steps: ['Multiples of 3 on a cube: 3, 6 → 2 outcomes', 'Not multiples: 1, 2, 4, 5 → 4 outcomes', 'P = 4/6 = 2/3']
+          };
+        }
+        var n = pick([6, 8, 10, 12]), m = ri(2, n - 2);
+        var ok3 = frac(n - m, n);
+        return {
+          q: 'A spinner has ' + n + ' equal sections, numbered 1 to ' + n + '.<br><b>What is P(a number greater than ' + m + ')?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: frac(m, n), d: 'That counts the numbers up to ' + m + '. You want the numbers greater than ' + m + '.' },
+            { t: frac(n - m + 1, n), d: 'The number ' + m + ' itself is not greater than ' + m + ', so do not count it.' },
+            { t: frac(n - m, m), d: 'The denominator is all ' + n + ' sections.' }
+          ], function () { return { t: frac(n - m - 1, n), d: 'Numbers greater than ' + m + ' out of ' + n + '.' }; }),
+          steps: ['Numbers greater than ' + m + ': ' + (n - m) + ' of them', 'P = ' + (n - m) + '/' + n + (ok3 !== (n - m) + '/' + n ? ' = ' + ok3 : ''), 'Simplify the fraction']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-3 Understand Experimental Probability ─────────── */
+  T7.lessons.push({
+    id: 't7l3', code: '7-3', video: 'Yc6jRt7Syrs', title: 'Understand Experimental Probability',
+    sub: 'Relative frequency · comparing with theoretical probability',
+    calc: true,
+    hintA: '🧭 Experimental probability comes from what actually happened: count the successes ÷ total trials.',
+    hintB: '👣 More trials make the experimental probability closer to the theoretical one, but they are rarely exactly equal.',
+    hintC: '🗺️ The answer is a fraction or decimal from the data you were given, not the theoretical value.',
+    guide: {
+      key: 'Experimental probability (relative frequency) is what actually happened in an experiment: successes ÷ trials. Theoretical probability is what should happen. With many trials the experimental value gets close to the theoretical one.',
+      rules: [
+        { h: 'EXPERIMENTAL', b: 'P = successes ÷ trials' },
+        { h: 'THEORETICAL', b: 'P = favourable ÷ total possible' },
+        { h: 'MORE TRIALS', b: 'Experimental probability settles near the theoretical value' },
+        { h: 'PREDICT', b: 'experimental probability × number of trials' },
+        { h: 'NOT EXACT', b: 'They are rarely equal — that is not an error' }
+      ],
+      steps: ['Count the successes', 'Count the trials', 'Divide', 'Compare with the theoretical value and explain any gap'],
+      ex: [
+        { t: 'A coin lands heads 18 times in 30 flips.', s: ['Experimental P(heads) = 18/30', '= 0.6', 'Theoretical is 0.5 — close, and different because of chance'] },
+        { t: 'A spinner lands on red 12 times in 60 spins. Predict reds in 200 spins.', s: ['Experimental P(red) = 12/60 = 0.2', '0.2 × 200 = 40', 'About 40 reds'] }
+      ],
+      try: ['A cube lands on 4 in 9 of 50 rolls. Find the experimental probability.', 'P(red) is 0.2. Predict reds in 200 spins.'],
+      tryAns: ['9/50 = 0.18', '40']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var trials = pick([20, 25, 30, 40, 50]), hit = ri(Math.round(trials * 0.2), Math.round(trials * 0.7));
+          var p = n1(hit / trials);
+          return {
+            q: 'A coin is flipped ' + trials + ' times and lands on heads ' + hit + ' times.<br><b>What is the experimental probability of heads?</b>',
+            ok: s(p),
+            wrong: fill3(s(p), [
+              { t: '0.5', d: 'That is the theoretical probability. Experimental probability comes from what actually happened: ' + hit + ' ÷ ' + trials + '.' },
+              { t: s(hit), d: 'That is the count of heads, not the probability. Divide by the number of flips.' },
+              { t: s(n1((trials - hit) / trials)), d: 'That is the experimental probability of TAILS.' }
+            ], function () { return { t: s(n1(p + 0.1)), d: 'heads ÷ flips = ' + hit + ' ÷ ' + trials + '.' }; }),
+            steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Experimental P = ' + hit + '/' + trials + ' = ' + p],
+            fig: fig({ k: 'table', a: { head: ['Heads', 'Flips'], rows: [['' + hit, '' + trials]] } })
+          };
+        }
+        if (kind === 2) {
+          var n2 = pick([100, 200, 250, 400]), pp = pick([0.2, 0.25, 0.3, 0.4, 0.6]);
+          var pred = Math.round(pp * n2);
+          return {
+            q: 'In an experiment, a spinner landed on gold with experimental probability <b>' + pp + '</b>.<br><b>About how many golds in ' + n2 + ' spins?</b>',
+            ok: s(pred),
+            wrong: fill3(s(pred), [
+              { t: s(n2), d: 'That would be every spin. Multiply the probability by the number of spins.' },
+              { t: s(Math.round((1 - pp) * n2)), d: 'That predicts the NOT gold spins.' },
+              { t: s(Math.round(pp * 100)), d: 'Multiply by the number of spins (' + n2 + '), not by 100.' }
+            ], function () { return { t: s(pred + 10), d: 'Multiply the probability by the spins: ' + pp + ' × ' + n2 + ' = ' + pred + '.' }; }),
+            steps: ['Experimental P(gold) = ' + pp, 'Multiply by the spins: ' + pp + ' × ' + n2, '= ' + pred + ' golds']
+          };
+        }
+        var ok3 = 'The experimental probability gets closer to the theoretical probability';
+        return {
+          q: 'A student flips a coin 10 times and gets 7 heads. Then flips it 500 times and gets 253 heads.<br><b>What usually happens as the number of trials increases?</b>',
+          ok: ok3,
+          wrong: [
+            { t: 'The experimental probability becomes exactly the theoretical probability', d: 'It gets close, but it is rarely exactly equal.' },
+            { t: 'The experimental probability moves further from the theoretical probability', d: 'More trials make the result steadier, not wilder.' },
+            { t: 'The theoretical probability changes', d: 'Theoretical probability is fixed by the sample space. Only the experimental value moves.' }
+          ],
+          steps: ['10 flips: 7/10 = 0.7 (far from 0.5)', '500 flips: 253/500 ≈ 0.506 (very close to 0.5)', 'More trials → closer to the theoretical value']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var trials = pick([12, 16, 20]), secs = pick([4, 5, 6]);
+          return {
+            q: 'Spin the spinner ' + trials + ' times. The tally table records every result.<br><b>Fill the table, then check it.</b>',
+            ok: 'All ' + trials + ' spins recorded',
+            wrong: [
+              { t: 'Only some spins recorded', d: 'Every spin must be recorded or the experimental probability is wrong.' },
+              { t: 'More than ' + trials + ' spins recorded', d: 'Stop when the table reaches ' + trials + ' spins.' },
+              { t: 'Theoretical values instead of counts', d: 'The table records what actually happened, not what should happen.' }
+            ],
+            steps: ['Spin exactly ' + trials + ' times', 'Each spin adds one tally to its section', 'Experimental P = count ÷ ' + trials],
+            inter: {
+              kind: 'spinner', spins: trials,
+              sections: (function () { var arr = [], i; for (i = 0; i < secs; i++) arr.push({ label: String.fromCharCode(65 + i), weight: 1 }); return arr; })()
+            },
+            fig: fig({ k: 'spinner', a: { sections: (function () { var arr = [], i; for (i = 0; i < secs; i++) arr.push({ label: String.fromCharCode(65 + i), weight: 1 }); return arr; })() } })
+          };
+        }
+        if (kind === 2) {
+          var n = pick([40, 50, 60]), hit = ri(8, 20);
+          var exp = n1(hit / n), theo = pick([0.2, 0.25, 0.3]);
+          var th = Math.round(theo * n);
+          return {
+            q: 'A spinner should land on gold with theoretical probability <b>' + theo + '</b>. In ' + n + ' spins it landed on gold ' + hit + ' times.<br><b>Which statement is true?</b>',
+            ok: 'The experimental probability is ' + exp + ', which is different from ' + theo + ' — that is normal',
+            wrong: [
+              { t: 'The spinner must be unfair', d: 'One run of ' + n + ' spins differing from ' + theo + ' is normal variation, not proof of unfairness.' },
+              { t: 'The theoretical probability is wrong', d: 'Theoretical probability comes from the equal sections; it does not change because of one experiment.' },
+              { t: 'The experimental probability should be exactly ' + theo, d: 'It gets close with many trials, but it is rarely exactly equal.' }
+            ],
+            steps: ['Experimental P = ' + hit + '/' + n + ' = ' + exp, 'Theoretical P = ' + theo + ' (about ' + th + ' golds in ' + n + ' spins)', 'A gap this size is normal variation']
+          };
+        }
+        var ok3 = 'Repeat the experiment with many more trials';
+        return {
+          q: 'A student spins a spinner 10 times and says the experimental probability is 0.7.<br><b>What is the best way to get a more reliable experimental probability?</b>',
+          ok: ok3,
+          wrong: [
+            { t: 'Use the theoretical probability instead and stop', d: 'That does not test the spinner. More trials make the experimental value reliable.' },
+            { t: 'Spin 10 more times and add the results', d: '20 trials is still very few. Many more trials are needed.' },
+            { t: 'Change the number of sections on the spinner', d: 'Changing the spinner changes the experiment itself.' }
+          ],
+          steps: ['10 trials is a very small sample', 'More trials make the relative frequency settle', 'Repeat with many more spins']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-4 Use Probability Models ─────────── */
+  T7.lessons.push({
+    id: 't7l4', code: '7-4', video: 'idX0UcF8Rk4', title: 'Use Probability Models',
+    sub: 'Fair models · predicting counts · choosing a model',
+    calc: true,
+    hintA: '🧭 A probability model lists the outcomes and their probabilities. A fair model gives every outcome the same probability.',
+    hintB: '👣 Predict a count by multiplying the model\'s probability by the number of trials.',
+    hintC: '🗺️ The probabilities in a model must add to exactly 1.',
+    guide: {
+      key: 'A probability model gives each outcome its probability. A fair model gives every outcome the same probability, and the probabilities in any model add to 1. You can use a model to predict how many times an outcome appears.',
+      rules: [
+        { h: 'MODEL', b: 'Outcome → probability, and they add to 1' },
+        { h: 'FAIR', b: 'Every outcome has the same probability' },
+        { h: 'PREDICT', b: 'probability × trials' },
+        { h: 'CHECK A MODEL', b: 'Do the probabilities add to 1? Does the data match it?' },
+        { h: 'UNFAIR SPINNER', b: 'A bigger section has a bigger probability' }
+      ],
+      steps: ['Write the outcomes and their probabilities', 'Check they add to 1', 'Multiply by the number of trials to predict', 'Compare the prediction with real data'],
+      ex: [
+        { t: 'A model says P(red) = 0.3. Predict reds in 250 spins.', s: ['0.3 × 250 = 75', 'About 75 reds'] },
+        { t: 'Is a spinner with sections 1/4, 1/4, 1/2 fair?', s: ['A fair spinner needs equal sections', '1/2 ≠ 1/4', 'Not fair'] }
+      ],
+      try: ['A model has P(A) = 0.45 and P(B) = 0.3. What is P(C)?', 'P(gold) = 0.35. Predict golds in 200 spins.'],
+      tryAns: ['0.25', '70']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var n = pick([4, 5, 6, 8]);
+          var fair = Math.random() < 0.5;
+          var secs = [];
+          for (var i = 0; i < n; i++) secs.push({ label: String.fromCharCode(65 + i), weight: fair ? 1 : (i === 0 ? 2 : 1) });
+          var okTxt = fair ? 'Fair — every section has the same probability' : 'Not fair — one section is bigger than the others';
+          return {
+            q: 'Look at the spinner.<br><b>Is this a fair probability model?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: fair ? 'Not fair — one section is bigger than the others' : 'Fair — every section has the same probability', d: fair ? 'All ' + n + ' sections are equal here, so every outcome has probability 1/' + n + '.' : 'One section is bigger, so its probability is greater than the others.' },
+              { t: 'It cannot be decided from a spinner', d: 'Section sizes give the probabilities directly: equal sections → equal probabilities.' },
+              { t: 'Fair — because there are ' + n + ' outcomes', d: 'The number of outcomes alone does not make a model fair; the probabilities must be equal.' }
+            ], function () { return { t: 'Fair — because a spinner always is', d: 'A spinner is fair only when its sections are equal.' }; }),
+            steps: ['Count the sections: ' + n, fair ? 'All sections are equal → each has probability 1/' + n : 'One section is larger → its probability is larger', 'Answer: ' + (fair ? 'fair' : 'not fair')],
+            fig: fig({ k: 'spinner', a: { sections: secs } })
+          };
+        }
+        if (kind === 2) {
+          var p = pick([0.2, 0.25, 0.3, 0.4, 0.6]), trials = pick([50, 100, 200, 250]);
+          var pred = Math.round(p * trials);
+          return {
+            q: 'A probability model gives P(gold) = <b>' + p + '</b>.<br><b>How many golds do you predict in ' + trials + ' spins?</b>',
+            ok: s(pred),
+            wrong: fill3(s(pred), [
+              { t: s(trials), d: 'That predicts every spin is gold. Multiply by the probability.' },
+              { t: s(Math.round((1 - p) * trials)), d: 'That predicts the spins that are NOT gold.' },
+              { t: s(Math.round(p * 10)), d: 'Multiply by the number of spins (' + trials + ').' }
+            ], function () { return { t: s(pred + 5), d: p + ' × ' + trials + ' = ' + pred + '.' }; }),
+            steps: ['P(gold) = ' + p, 'Multiply by the spins: ' + p + ' × ' + trials, '= ' + pred]
+          };
+        }
+        var a = pick([0.3, 0.35, 0.4]), b = pick([0.25, 0.2, 0.15]);
+        var c = n1(1 - a - b);
+        return {
+          q: 'A model has three outcomes A, B and C. P(A) = ' + a + ' and P(B) = ' + b + '.<br><b>What is P(C)?</b>',
+          ok: s(c),
+          wrong: fill3(s(c), [
+            { t: s(n1(a + b)), d: 'That is P(A) + P(B). The three probabilities must add to 1, so subtract from 1.' },
+            { t: s(n1(1 - a)), d: 'That leaves out P(B). Subtract both A and B from 1.' },
+            { t: s(n1(1 + a + b)), d: 'Probabilities cannot exceed 1. Subtract from 1 instead of adding.' }
+          ], function () { return { t: s(n1(c + 0.05)), d: '1 − ' + a + ' − ' + b + ' = ' + c + '.' }; }),
+          steps: ['All three probabilities add to 1', 'P(C) = 1 − ' + a + ' − ' + b, '= ' + c]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = ri(3, 6), g = ri(2, 5);
+          var pr = n1(r / (r + g));
+          return {
+            q: 'A bag holds ' + r + ' red and ' + g + ' green marbles. A model says P(red) = ' + pr + '.<br><b>How many reds do you predict in 300 draws (replacing each marble)?</b>',
+            ok: s(Math.round(pr * 300)),
+            wrong: fill3(s(Math.round(pr * 300)), [
+              { t: s(r), d: 'That is the number of red marbles in the bag, not the prediction for 300 draws.' },
+              { t: s(Math.round((1 - pr) * 300)), d: 'That predicts the green draws.' },
+              { t: s(Math.round(pr * 100)), d: 'Multiply by 300 draws, not by 100.' }
+            ], function () { return { t: s(Math.round(pr * 300) + 15), d: 'Multiply P(red) by the draws: ' + pr + ' × 300 = ' + Math.round(pr * 300) + '.' }; }),
+            steps: ['P(red) = ' + pr, 'Prediction = ' + pr + ' × 300', '= ' + Math.round(pr * 300) + ' reds']
+          };
+        }
+        if (kind === 2) {
+          var okTxt = 'The model with the probabilities closest to the data';
+          return {
+            q: 'In 200 spins, a spinner landed on gold 50 times.<br><b>Which probability model fits this data best?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: 'A model with P(gold) = 0.5', d: '0.5 × 200 = 100 golds expected, but only 50 happened. Too high.' },
+              { t: 'A model with P(gold) = 0.1', d: '0.1 × 200 = 20 golds expected, but 50 happened. Too low.' },
+              { t: 'Any model, because probability is random', d: 'A model is judged by how well it predicts the data. 50/200 = 0.25 fits.' }
+            ],
+            steps: ['Experimental probability = 50/200 = 0.25', 'The best model has P(gold) near 0.25', 'Choose the model closest to the data']
+          };
+        }
+        var n = pick([4, 5, 6]), big = ri(2, 3);
+        var pb = n1(big / (n + big - 1));
+        return {
+          q: 'A spinner has ' + n + ' equal sections plus one extra large section, so one outcome is twice as likely as each of the others.<br><b>Is this model fair, and what is the probability of the large section?</b>',
+          ok: 'Not fair — the large section has probability ' + pb,
+          wrong: [
+            { t: 'Fair — the large section has probability ' + pb, d: 'A fair model needs equal probabilities. A bigger section is not fair.' },
+            { t: 'Not fair — the large section has probability 1/' + n, d: 'That is the probability of one equal section, not of the doubled one.' },
+            { t: 'Fair — every section has probability 1/' + (n + 1), d: 'The large section is twice as likely, so the probabilities are not equal.' }
+          ],
+          steps: ['The large section counts double', 'Total weight: ' + n + ' + 2 = ' + (n + 2), 'P(large) = 2/' + (n + 2) + ' = ' + pb, 'Not fair, because the probabilities are not equal']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-5 Determine Outcomes of Compound Events ─────────── */
+  T7.lessons.push({
+    id: 't7l5', code: '7-5', video: 'otfjau84aiU', title: 'Determine Outcomes of Compound Events',
+    sub: 'Sample spaces · tree diagrams · tables · counting principle',
+    calc: false,
+    hintA: '🧭 A compound event uses two or more things at once (a coin and a cube, two spinners, an outfit).',
+    hintB: '👣 Count the outcomes by multiplying: choices in the first event × choices in the second.',
+    hintC: '🗺️ A tree diagram or a table lists every outcome once — count the branches or the cells.',
+    guide: {
+      key: 'A compound event combines two or more events. The sample space is every possible combination. To count it, multiply the number of outcomes of each event, or list them in a table or tree diagram.',
+      rules: [
+        { h: 'COUNTING', b: 'outcomes = first × second' },
+        { h: 'COIN + CUBE', b: '2 × 6 = 12 outcomes' },
+        { h: 'TWO COINS', b: '2 × 2 = 4 outcomes: HH, HT, TH, TT' },
+        { h: 'OUTFITS', b: '3 shirts × 4 pairs of pants = 12 outfits' },
+        { h: 'TABLE', b: 'Rows = one event, columns = the other' }
+      ],
+      steps: ['Identify the two events', 'Count the outcomes of each', 'Multiply (or list them in a table or tree)', 'Check the list has no repeats'],
+      ex: [
+        { t: 'A coin is flipped and a cube is rolled.', s: ['Coin: 2 outcomes', 'Cube: 6 outcomes', '2 × 6 = 12 outcomes'] },
+        { t: 'Two coins are flipped. List the sample space.', s: ['HH, HT, TH, TT', '4 outcomes'] }
+      ],
+      try: ['3 shirts and 4 pairs of pants — how many outfits?', 'A spinner with 4 sections and a cube — how many outcomes?'],
+      tryAns: ['12', '24']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = pick([2, 3, 4]), b = pick([2, 3, 5, 6]);
+          var okTxt = String(a * b);
+          return {
+            q: 'A spinner has ' + a + ' equal sections and a number cube has ' + b + ' faces.<br><b>How many outcomes are in the sample space when you spin and roll once?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: String(a + b), d: 'Adding counts the events separately. Multiply to count the combinations.' },
+              { t: String(a * b + a), d: 'Multiply the two counts: ' + a + ' × ' + b + '.' },
+              { t: String(Math.max(a, b)), d: 'Every section can pair with every face, so the count is much bigger.' }
+            ], function () { return { t: String(a * b - 1), d: 'Every section pairs with every face: ' + a + ' × ' + b + ' = ' + (a * b) + '.' }; }),
+            steps: ['First event: ' + a + ' outcomes', 'Second event: ' + b + ' outcomes', 'Multiply: ' + a + ' × ' + b + ' = ' + (a * b) + ' outcomes'],
+            fig: fig({ k: 'table', a: { head: (function () { var h = ['Spin \\ Roll'], i; for (i = 1; i <= b; i++) h.push(String(i)); return h; })(), rows: (function () { var rows = [], i, j; for (i = 0; i < a; i++) { var row = [String.fromCharCode(65 + i)]; for (j = 1; j <= b; j++) row.push(String.fromCharCode(65 + i) + j); rows.push(row); } return rows; })() } })
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'Two coins are flipped.<br><b>How many outcomes are in the sample space?</b>',
+            ok: '4',
+            wrong: [
+              { t: '2', d: 'That is the outcomes of ONE coin. Two coins give 2 × 2 combinations.' },
+              { t: '3', d: 'HT and TH are different outcomes, so there are 4: HH, HT, TH, TT.' },
+              { t: '8', d: 'Each coin has 2 outcomes: 2 × 2 = 4.' }
+            ],
+            steps: ['Coin 1: H or T', 'Coin 2: H or T', 'List: HH, HT, TH, TT → 4 outcomes'],
+            fig: fig({ k: 'table', a: { head: ['Coin 2 →', 'H', 'T'], rows: [['H', 'HH', 'HT'], ['T', 'TH', 'TT']] } })
+          };
+        }
+        var sh = ri(2, 4), pa = ri(2, 5);
+        var ok3 = String(sh * pa);
+        return {
+          q: 'A student has ' + sh + ' shirts and ' + pa + ' pairs of pants.<br><b>How many different outfits can be made?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: String(sh + pa), d: 'Each shirt works with every pair of pants, so multiply.' },
+            { t: String(sh * pa + 1), d: 'Multiply the two counts exactly: ' + sh + ' × ' + pa + '.' },
+            { t: String(Math.max(sh, pa)), d: 'That is just the larger group. Every shirt pairs with every pant.' }
+          ], function () { return { t: String(sh * pa - 2), d: sh + ' × ' + pa + ' = ' + (sh * pa) + '.' }; }),
+          steps: ['Shirts: ' + sh, 'Pants: ' + pa, 'Outfits: ' + sh + ' × ' + pa + ' = ' + (sh * pa)]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var okTxt = '6';
+          return {
+            q: 'Two number cubes are rolled and their sums are recorded.<br><b>How many of the outcomes give a sum of 7?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: '1', d: 'Several pairs give 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1.' },
+              { t: '3', d: 'The order matters: 1+6 and 6+1 are different outcomes.' },
+              { t: '7', d: 'Count the pairs that give 7 — there are 6, not 7.' }
+            ],
+            steps: ['Pairs that give 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1', 'That is 6 outcomes', 'Out of 36 outcomes in total'],
+            fig: fig({ k: 'table', a: { head: ['+', '1', '2', '3', '4', '5', '6'], rows: (function () { var rows = [], i, j; for (i = 1; i <= 6; i++) { var row = [String(i)]; for (j = 1; j <= 6; j++) row.push(String(i + j)); rows.push(row); } return rows; })() } })
+          };
+        }
+        if (kind === 2) {
+          var n1v = pick([2, 3, 4]), n2v = pick([3, 4, 5]);
+          var ok3 = String(n1v * n2v);
+          return {
+            q: 'A deli offers ' + n1v + ' kinds of bread and ' + n2v + ' kinds of filling.<br><b>How many different sandwiches are possible with one bread and one filling?</b>',
+            ok: ok3,
+            wrong: fill3(ok3, [
+              { t: String(n1v + n2v), d: 'Each bread pairs with each filling, so multiply.' },
+              { t: String(n1v * n2v + n2v), d: 'Multiply the two counts exactly: ' + n1v + ' × ' + n2v + '.' },
+              { t: String(n2v), d: 'Every bread works with every filling.' }
+            ], function () { return { t: String(n1v * n2v - 1), d: n1v + ' × ' + n2v + ' = ' + (n1v * n2v) + '.' }; }),
+            steps: ['Breads: ' + n1v, 'Fillings: ' + n2v, 'Sandwiches: ' + n1v + ' × ' + n2v + ' = ' + (n1v * n2v)],
+fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2', '2'], ['3', '3']] } })
+          };
+        }
+        var okTxt2 = '12';
+        return {
+          q: 'A coin is flipped, then a spinner with 4 equal sections is spun, then a cube is rolled.<br><b>How many outcomes are in the sample space?</b>',
+          ok: '48',
+          wrong: [
+            { t: '12', d: 'That is only 2 × 6. The spinner adds another factor of 4.' },
+            { t: '10', d: 'Adding gives 2 + 4 + 6 = 12, but combinations multiply.' },
+            { t: '24', d: 'That is 4 × 6 and leaves out the coin. Include all three events.' }
+          ],
+          steps: ['Coin: 2', 'Spinner: 4', 'Cube: 6', '2 × 4 × 6 = 48 outcomes']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-6 Find Probabilities of Compound Events ─────────── */
+  T7.lessons.push({
+    id: 't7l6', code: '7-6', video: '1CgivbHJOWU', title: 'Find Probabilities of Compound Events',
+    sub: 'Independent events · multiply probabilities · sums of two cubes',
+    calc: false,
+    hintA: '🧭 For independent events, multiply: P(A and B) = P(A) × P(B).',
+    hintB: '👣 Count the favourable outcomes in the sample space, then divide by the total number of outcomes.',
+    hintC: '🗺️ "And" usually means multiply. Check the fraction simplifies.',
+    guide: {
+      key: 'Two events are independent when one does not change the other. For independent events, multiply the probabilities. You can also count the favourable outcomes in the whole sample space and divide.',
+      rules: [
+        { h: 'INDEPENDENT', b: 'P(A and B) = P(A) × P(B)' },
+        { h: 'COIN + CUBE', b: 'P(H and 3) = 1/2 × 1/6 = 1/12' },
+        { h: 'TWO COINS', b: 'P(two heads) = 1/2 × 1/2 = 1/4' },
+        { h: 'TWO CUBES', b: '36 outcomes · P(sum 7) = 6/36 = 1/6' },
+        { h: 'SAMPLE SPACE', b: 'favourable ÷ all outcomes also works' }
+      ],
+      steps: ['Decide whether the events are independent', 'Write each probability', 'Multiply', 'Simplify'],
+      ex: [
+        { t: 'P(heads and a 3)', s: ['P(H) = 1/2, P(3) = 1/6', '1/2 × 1/6 = 1/12'] },
+        { t: 'P(sum of 7) with two cubes', s: ['6 favourable outcomes out of 36', '6/36 = 1/6'] }
+      ],
+      try: ['P(two tails) with two coins', 'P(red then red) when P(red) = 1/4 each time'],
+      tryAns: ['1/4', '1/16']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var face = ri(1, 6), side = pick(['heads', 'tails']);
+          var okTxt = '1/12';
+          return {
+            q: 'A coin is flipped and a number cube is rolled.<br><b>What is P(' + side + ' and a ' + face + ')?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: '1/8', d: 'Multiply: 1/2 × 1/6. That is 1/12, not 1/8.' },
+              { t: '1/6', d: 'That ignores the coin. Multiply both probabilities.' },
+              { t: '1/2', d: 'That is only the coin. Include the cube as well.' }
+            ],
+            steps: ['P(' + side + ') = 1/2', 'P(' + face + ') = 1/6', '1/2 × 1/6 = 1/12']
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'Two coins are flipped.<br><b>What is P(two heads)?</b>',
+            ok: '1/4',
+            wrong: [
+              { t: '1/2', d: 'That is one coin. Two heads needs both: 1/2 × 1/2.' },
+              { t: '1/3', d: 'The outcomes are HH, HT, TH, TT — four, not three.' },
+              { t: '2/4', d: '2/4 simplifies to 1/2, which is too big. Only HH is favourable out of 4.' }
+            ],
+            steps: ['Sample space: HH, HT, TH, TT', 'Favourable: HH → 1 outcome', 'P = 1/4'],
+            fig: fig({ k: 'table', a: { head: ['Coin 2 →', 'H', 'T'], rows: [['H', 'HH', 'HT'], ['T', 'TH', 'TT']] } })
+          };
+        }
+        var p1 = pick([[1, 2], [1, 4], [1, 3]]), p2 = pick([[1, 2], [1, 5], [1, 6]]);
+        var ok3 = frac(p1[0] * p2[0], p1[1] * p2[1]);
+        var cand = [
+          { t: frac(p1[0] * p2[0], p1[1] + p2[1]), d: 'The denominators multiply too: ' + p1[1] + ' × ' + p2[1] + ' = ' + (p1[1] * p2[1]) + '.' },
+          { t: frac(p1[0] + p2[0], p1[1] + p2[1]), d: 'Do not add the fractions. For AND you multiply them.' },
+          { t: frac(p1[0] + p2[0], p1[1] * p2[1]), d: 'Adding the numerators is for OR. For AND, multiply the numerators.' },
+          { t: frac(p1[0], p1[1] * p2[1]), d: 'Multiply both numerators and both denominators: ' + p1[0] + '/' + p1[1] + ' × ' + p2[0] + '/' + p2[1] + '.' },
+          { t: frac(p1[0] * p2[0], p1[1] * p2[1] + 1), d: 'Multiply the denominators exactly: ' + p1[1] + ' × ' + p2[1] + ' = ' + (p1[1] * p2[1]) + '.' },
+          { t: frac(p1[0] * p2[0] + 1, p1[1] * p2[1]), d: 'Multiply the numerators exactly: ' + p1[0] + ' × ' + p2[0] + ' = ' + (p1[0] * p2[0]) + '.' }
+        ];
+        var used = {}; used[ok3] = 1;
+        var wrongs = [];
+        cand.forEach(function (c) { if (!used[c.t] && wrongs.length < 3) { used[c.t] = 1; wrongs.push(c); } });
+        return {
+          q: 'Two independent events: P(A) = ' + frac(p1[0], p1[1]) + ' and P(B) = ' + frac(p2[0], p2[1]) + '.<br><b>What is P(A and B)?</b>',
+          ok: ok3,
+          wrong: wrongs,
+          steps: ['Independent → multiply', frac(p1[0], p1[1]) + ' × ' + frac(p2[0], p2[1]), '= ' + ok3]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var sum = pick([5, 6, 7, 8]);
+          var counts = { 5: 4, 6: 5, 7: 6, 8: 5 };
+          var c = counts[sum], okTxt = frac(c, 36);
+          return {
+            q: 'Two number cubes are rolled. The table shows every sum.<br><b>What is P(a sum of ' + sum + ')?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: frac(c + 1, 36), d: 'Count the cells showing ' + sum + ': there are ' + c + '.' },
+              { t: frac(c, 12), d: 'Two cubes give 6 × 6 = 36 outcomes, so the denominator is 36.' },
+              { t: frac(1, 6), d: 'Only one sum out of the 11 possible sums is not how probability works here — count outcomes out of 36.' }
+            ], function () { return { t: frac(c - 1, 36), d: 'Count the cells with ' + sum + ' and divide by 36.' }; }),
+            steps: ['Total outcomes: 6 × 6 = 36', 'Cells showing ' + sum + ': ' + c, 'P = ' + c + '/36' + (okTxt !== c + '/36' ? ' = ' + okTxt : '')],
+            fig: fig({ k: 'table', a: { head: ['+', '1', '2', '3', '4', '5', '6'], rows: (function () { var rows = [], i, j; for (i = 1; i <= 6; i++) { var row = [String(i)]; for (j = 1; j <= 6; j++) row.push(String(i + j)); rows.push(row); } return rows; })() } })
+          };
+        }
+        if (kind === 2) {
+          var okTxt2 = '1/8';
+          return {
+            q: 'A coin is flipped three times.<br><b>What is P(three heads)?</b>',
+            ok: okTxt2,
+            wrong: [
+              { t: '1/6', d: 'Three flips give 2 × 2 × 2 = 8 outcomes, not 6.' },
+              { t: '1/3', d: 'Multiply: 1/2 × 1/2 × 1/2.' },
+              { t: '3/8', d: '3/8 counts three heads in three flips as three ways. Only HHH is favourable.' }
+            ],
+            steps: ['Each flip: P(H) = 1/2', '1/2 × 1/2 × 1/2', '= 1/8']
+          };
+        }
+        var g = pick([2, 3]), n = pick([5, 6]), r = pick([2, 3]);
+        var ok3 = frac(g * r, n * n);
+        return {
+          q: 'A bag holds ' + g + ' gold and ' + (n - g) + ' silver marbles. A marble is drawn, replaced, then another is drawn.<br><b>What is P(gold then gold)?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: frac(g, n * n), d: 'Multiply both probabilities: (' + g + '/' + n + ') × (' + g + '/' + n + ').' },
+            { t: frac(2 * g, n), d: 'That adds the probabilities. For AND, multiply.' },
+            { t: frac(g * g, n), d: 'The denominators multiply too: ' + n + ' × ' + n + '.' }
+          ], function () { return { t: frac(g, n), d: 'Multiply the two draws: (' + g + '/' + n + ') × (' + g + '/' + n + ') = ' + ok3 + '.' }; }),
+          steps: ['With replacement, the two draws are independent', 'P(gold) = ' + g + '/' + n + ' each time', '(' + g + '/' + n + ') × (' + g + '/' + n + ') = ' + ok3]
+        };
+      }
+    }
+  });
+
+  /* ─────────── 7-7 Simulate Compound Events ─────────── */
+  T7.lessons.push({
+    id: 't7l7', code: '7-7', video: 'DylAUIiDSgw', title: 'Simulate Compound Events',
+    sub: 'Designing simulations · random digits · estimating probability',
+    calc: false,
+    hintA: '🧭 A simulation uses something easy to repeat (coins, digits, a cube) to model a real situation.',
+    hintB: '👣 Match the model to the real probabilities: a 50% event → coin; a 1 in 6 event → cube; 30% → 3 of the 10 digits.',
+    hintC: '🗺️ Run many trials, then count the successes and divide by the number of trials.',
+    guide: {
+      key: 'A simulation models a real situation with something easy to repeat. Choose a model with the same probabilities, run many trials, then count the successes.',
+      rules: [
+        { h: 'COIN', b: 'models two equally likely outcomes' },
+        { h: 'NUMBER CUBE', b: 'models six equally likely outcomes' },
+        { h: 'RANDOM DIGITS 0-9', b: '10 digits · 3 digits model 30%' },
+        { h: 'MANY TRIALS', b: 'the estimate gets closer to the real probability' },
+        { h: 'ESTIMATE', b: 'successes ÷ trials' }
+      ],
+      steps: ['Match the model to the real probabilities', 'Decide what counts as a success', 'Run many trials', 'Divide successes by trials'],
+      ex: [
+        { t: 'Model a free throw with 60% success.', s: ['Digits 0-9: success = 0, 1, 2, 3, 4, 5', 'That is 6 of 10 digits = 60%'] },
+        { t: '12 successes in 40 trials.', s: ['12/40 = 0.3', 'Estimated probability 0.3'] }
+      ],
+      try: ['Model a 1-in-6 event with digits.', 'Estimate the probability from 15 successes in 50 trials.'],
+      tryAns: ['Success = one digit, e.g. 5 (1 of 10 is 10%, so use a cube instead)', '0.3']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var okTxt = 'Flip a coin';
+          return {
+            q: 'A basketball player makes about half of her free throws.<br><b>Which is the best simulation for whether she makes the next shot?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: 'Roll a number cube and call 6 a success', d: 'A cube gives 1 in 6, about 17%, not 50%.' },
+              { t: 'Draw a card from a deck', d: 'A deck has 52 cards with many different probabilities; a coin matches 50% exactly.' },
+              { t: 'Spin a spinner with 5 equal sections', d: 'Five equal sections give 20% each, not 50%.' }
+            ],
+            steps: ['About half → probability 0.5', 'A coin has two equally likely outcomes', 'Flip a coin: heads = makes the shot'],
+            fig: fig({ k: 'probScale', a: { marks: [{ v: 0.5, label: '0.5' }] } })
+          };
+        }
+        if (kind === 2) {
+          var pct = pick([30, 40, 60, 70]), digits = pct / 10;
+          var okTxt2 = 'Digits ' + (function () { var a = [], i; for (i = 0; i < digits; i++) a.push(i); return a.join(', '); })();
+          return {
+            q: 'A simulation uses random digits 0-9. The real probability of the event is <b>' + pct + '%</b>.<br><b>Which digits should count as a success?</b>',
+            ok: okTxt2,
+            wrong: fill3(okTxt2, [
+              { t: 'Digits 0, 1, 2', d: 'That is 3 of 10 digits = 30%, not ' + pct + '%.' },
+              { t: 'Digit 0 only', d: 'One digit is 10%.' },
+              { t: 'All ten digits', d: 'That would be 100% — the event would always happen.' }
+            ], function () { return { t: 'Digits 0 to ' + (digits - 2), d: pct + '% is ' + digits + ' of the 10 digits.' }; }),
+            steps: [pct + '% = ' + digits + '/10', 'Use ' + digits + ' of the ten digits', 'Digits 0 to ' + (digits - 1) + ' count as a success']
+          };
+        }
+        var trials = pick([20, 25, 40, 50]), hit = ri(5, Math.round(trials * 0.7));
+        var p = n1(hit / trials);
+        return {
+          q: 'A simulation runs ' + trials + ' trials and records ' + hit + ' successes.<br><b>What probability does the simulation estimate?</b>',
+          ok: s(p),
+          wrong: fill3(s(p), [
+            { t: s(hit), d: 'That is the number of successes. Divide by the trials.' },
+            { t: s(n1((trials - hit) / trials)), d: 'That estimates the FAILURES.' },
+            { t: s(n1(hit / 10)), d: 'Divide by the number of trials (' + trials + '), not by 10.' }
+          ], function () { return { t: s(n1(p + 0.1)), d: 'successes ÷ trials = ' + hit + ' ÷ ' + trials + '.' }; }),
+          steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Estimate = ' + hit + '/' + trials + ' = ' + p]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var okTxt = 'Roll a number cube and call one face a success';
+          return {
+            q: 'A bag has 1 gold marble and 5 silver marbles. A marble is drawn and replaced, 30 times.<br><b>Which simulation models one draw best?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: 'Flip a coin', d: 'A coin gives 50%. Gold is 1 of 6, about 17%.' },
+              { t: 'Use random digits and call 0 a success', d: 'One digit out of ten is 10%, not 1 out of 6.' },
+              { t: 'Spin a spinner with 4 equal sections', d: 'Four sections give 25% each, not 1/6.' }
+            ],
+            steps: ['P(gold) = 1/6', 'A cube has six equally likely outcomes', 'Roll a cube: one face = gold'],
+            fig: fig({ k: 'probScale', a: { ticks: [0, 1 / 6, 0.5, 1], marks: [{ v: 1 / 6, label: '1/6' }] } })
+          };
+        }
+        if (kind === 2) {
+          var okTxt2 = 'About 1/6, because the cube has six equally likely faces';
+          return {
+            q: 'A student simulates a 1-in-6 event by rolling a cube 60 times and gets 8 successes.<br><b>What should she conclude?</b>',
+            ok: okTxt2,
+            wrong: [
+              { t: 'The probability is 8/60, so the model is wrong', d: '8/60 ≈ 0.13 is close to 1/6 ≈ 0.17 for 60 trials. That is normal variation.' },
+              { t: 'The probability is 0.5', d: 'A cube has six faces, not two.' },
+              { t: 'She should stop after 8 successes', d: 'Stopping early biases the result. Run all the planned trials.' }
+            ],
+            steps: ['8/60 ≈ 0.13', 'Theoretical value: 1/6 ≈ 0.17', 'With 60 trials a small gap is normal — the model is fine']
+          };
+        }
+        var t2 = pick([100, 200]), dg = pick([[3, 30], [4, 40], [5, 50]]);
+        var expect = Math.round(dg[1] / 100 * t2);
+        return {
+          q: 'A simulation uses random digits 0-9 with digits 0-' + (dg[0] - 1) + ' counted as successes. It runs <b>' + t2 + '</b> trials.<br><b>About how many successes should it record?</b>',
+          ok: s(expect),
+          wrong: fill3(s(expect), [
+            { t: s(t2), d: 'That expects every trial to succeed.' },
+            { t: s(dg[0]), d: 'That is the number of winning digits, not the expected successes.' },
+            { t: s(Math.round((100 - dg[1]) / 100 * t2)), d: 'That predicts the failures.' }
+          ], function () { return { t: s(expect + 20), d: dg[1] + '% of ' + t2 + ' = ' + expect + '.' }; }),
+          steps: [dg[0] + ' of 10 digits = ' + dg[1] + '%', dg[1] + '% × ' + t2 + ' trials', '= ' + expect + ' successes']
+        };
+      }
+    }
+  });
+
+  hook();
+})();

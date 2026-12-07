@@ -51,6 +51,7 @@ var G7 = (function () {
   var TOPICS = [];
   function registerTopic(t) {
     if (!t || !t.id || !t.lessons || !t.lessons.length) return;
+    t.lessons.forEach(function (L) { L._tn = t.num; L._topic = t; });
     TOPICS.push(t);
     if ($('scr-home').classList.contains('active')) renderHome();
   }
@@ -151,14 +152,28 @@ var G7 = (function () {
     $('modal').classList.remove('hidden');
   }
 
-  /* ═══════════════ exams ═══════════════ */
-  /* course order: T1 (5) → T2 (5) → T3 (6) → T4 (8) → T5 (7) = 31 lessons */
-  var EXAMS = [
-    { id: 'cp1', ico: '🎯', title: 'Checkpoint 1', need: 10, from: 0,  len: 10, perLesson: 2, sub: 'Lessons 1–10 · Rational Numbers & Proportional Relationships' },
-    { id: 'cp2', ico: '🎯', title: 'Checkpoint 2', need: 20, from: 10, len: 10, perLesson: 2, sub: 'Lessons 11–20 · Percent Problems & Equivalent Expressions' },
-    { id: 'cp3', ico: '🎯', title: 'Checkpoint 3', need: 25, from: 20, len: 11, perLesson: 2, sub: 'Lessons 21–31 · Equations & Inequalities' },
-    { id: 'fin', ico: '🏆', title: 'Final Exam',    need: 31, from: 0,  len: 0,  perLesson: 2, sub: 'The whole course · 30 questions' }
+  /* ═══════════════ exams — cut on topic boundaries, never mid-topic ═══════════════ */
+  var CHECKS = [
+    { id: 'cp1', ico: '🎯', title: 'Checkpoint 1', topics: [1, 2], perLesson: 2, sub: 'Topic 1 + Topic 2 · Rational Numbers and Proportional Relationships' },
+    { id: 'cp2', ico: '🎯', title: 'Checkpoint 2', topics: [3, 4], perLesson: 2, sub: 'Topic 3 + Topic 4 · Percent Problems and Equivalent Expressions' },
+    { id: 'cp3', ico: '🎯', title: 'Checkpoint 3', topics: [5, 6], perLesson: 2, sub: 'Topic 5 + Topic 6 · Equations, Inequalities and Sampling' },
+    { id: 'cp4', ico: '🎯', title: 'Checkpoint 4', topics: [7, 8], perLesson: 2, sub: 'Topic 7 + Topic 8 · Probability and Geometry' },
+    { id: 'fin', ico: '🏆', title: 'Final Exam', topics: [], perLesson: 2, sub: 'The whole course · 30 questions' }
   ];
+  var EXAMS = [];
+  function buildExams() {
+    var all = allLessons();
+    EXAMS = CHECKS.map(function (c) {
+      var from = 0, len = 0, need = all.length;
+      if (c.topics.length) {
+        var idx = [];
+        all.forEach(function (L, i) { if (c.topics.indexOf(L._tn) >= 0) idx.push(i); });
+        if (idx.length) { from = idx[0]; len = idx[idx.length - 1] - idx[0] + 1; need = from + len; }
+        else { from = 0; len = 0; need = 0; }
+      }
+      return { id: c.id, ico: c.ico, title: c.title, sub: c.sub, from: from, len: len, need: need, perLesson: c.perLesson };
+    });
+  }
 
   /* ═══════════════ badges (a gift for every lesson) ═══════════════ */
   var BADGES = {
@@ -290,6 +305,7 @@ var G7 = (function () {
   function renderExams() {
     var box = $('exams-list'); box.innerHTML = '';
     var comp = lessonsCompleted();
+    buildExams();
     EXAMS.forEach(function (ex) {
       var unlocked = comp >= ex.need;
       var best = ST.exams[ex.id] ? ST.exams[ex.id].best : 0;
@@ -342,12 +358,15 @@ var G7 = (function () {
         '<div class="lr-btns">' +
           '<button class="btn ghost lvl easy">🌱 Easy</button>' +
           '<button class="btn ghost lvl med">🔥 Medium</button>' +
+          (L.video ? '<button class="btn gold lvl watch">▶ Watch</button>' : '') +
           '<button class="btn ghost lvl guide">📖 Guide</button>' +
         '</div>';
       var btns = row.querySelectorAll('button');
       btns[0].onclick = function () { startLesson(L, 'easy'); };
       btns[1].onclick = function () { startLesson(L, 'medium'); };
-      btns[2].onclick = function () {
+      var gi = 2;
+      if (L.video) { btns[2].onclick = function () { openVideo(L); }; gi = 3; }
+      btns[gi].onclick = function () {
         if (G7.printStudyGuide) G7.printStudyGuide(L.id);
         else toast('Print module did not load.');
       };
@@ -382,7 +401,8 @@ var G7 = (function () {
     var a = arr.indexOf(okTxt);
     var diag = {};
     (q.wrong || []).forEach(function (w) { diag[w.t] = w.d; });
-    return { q: q.q, choices: arr, a: a, diag: diag, steps: q.steps || [], ok: okTxt };
+    return { q: q.q, choices: arr, a: a, diag: diag, steps: q.steps || [], ok: okTxt,
+             fig: q.fig || '', inter: q.inter || null, help: q.help || '' };
   }
 
   /* ═══════════════ session ═══════════════ */
@@ -445,6 +465,11 @@ var G7 = (function () {
     if (SES && SES.kind === 'exam') lad.classList.add('hidden'); else lad.classList.remove('hidden');
     var ts = $('qz-timer'); ts.textContent = '0:00';
     var subEl = $('qz-count'); subEl.textContent = '1/' + (SES ? SES.qs.length : 20);
+    var vb = $('qz-video');
+    if (vb) {
+      if (L && L.video) { vb.classList.remove('hidden'); vb.onclick = function () { openVideo(L); }; }
+      else vb.classList.add('hidden');
+    }
   }
 
   /* timer */
@@ -469,17 +494,56 @@ var G7 = (function () {
     if (SES && SES.pausedAt) { SES.pausedMs += Date.now() - SES.pausedAt; SES.pausedAt = null; }
   }
 
+  /* ═══════════════ lesson video (embedded, never leaves the platform) ═══════════════ */
+  function openVideo(L) {
+    if (!L || !L.video) return;
+    var ov = $('vid-ov');
+    if (!ov) { toast('The video player did not load.'); return; }
+    $('vid-title').textContent = 'Lesson ' + L.code + ' · ' + L.title;
+    $('vid-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + L.video +
+      '?rel=0&modestbranding=1&playsinline=1" title="Lesson ' + esc(L.code) + '" ' +
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    ov.classList.remove('hidden');
+    if (SES && !SES.pausedAt) pauseTimer();
+  }
+  function closeVideo() {
+    var ov = $('vid-ov');
+    if (!ov) return;
+    ov.classList.add('hidden');
+    $('vid-frame').innerHTML = '';
+    if (SES && SES.pausedAt) resumeTimer();
+  }
+
   /* ═══════════════ render question ═══════════════ */
   function renderQ() {
     var q = SES.qs[SES.i];
-    SES.locked = false; SES.hintLv = 0;
+    SES.locked = false; SES.hintLv = 0; SES.inter = null; SES.interTries = 0;
 
     $('qz-count').textContent = (SES.i + 1) + '/' + SES.qs.length;
     $('qz-pfill').style.width = (SES.i / SES.qs.length * 100) + '%';
     $('qz-num').textContent = 'Question ' + (SES.i + 1);
     $('qz-q').innerHTML = q.q;
 
+    var fh = $('qz-fig');
+    if (fh) fh.innerHTML = q.fig ? '<div class="qfig">' + q.fig + '</div>' : '';
+
     var box = $('qz-choices'); box.innerHTML = '';
+    var ih = $('qz-inter'), chk = $('btn-check-inter'), ifb = $('inter-fb');
+    if (ih) { ih.innerHTML = ''; ih.classList.add('hidden'); }
+    if (chk) chk.classList.add('hidden');
+    if (ifb) { ifb.textContent = ''; ifb.classList.add('hidden'); }
+
+    if (q.inter && window.G7Inter) {
+      var ctl = G7Inter.mount(q.inter, ih);
+      if (ctl) {
+        SES.inter = ctl;
+        box.classList.add('hidden');
+        ih.classList.remove('hidden');
+        chk.classList.remove('hidden');
+        chk.textContent = 'Check my answer';
+      } else { box.classList.remove('hidden'); }
+    } else { box.classList.remove('hidden'); }
+
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     q.choices.forEach(function (txt, i) {
       var b = el('button', 'choice');
@@ -501,6 +565,7 @@ var G7 = (function () {
   function answer(idx, btn) {
     if (!SES || SES.locked) return;
     SES.locked = true;
+    SES.answered = (SES.answered || 0) + 1;
     var q = SES.qs[SES.i];
     var btns = qsAll('#qz-choices .choice');
     var okk = idx === q.a;
@@ -530,17 +595,46 @@ var G7 = (function () {
       sfx.bad();
     }
     updCoins();
+    showFeedback(okk, okk ? null : q.choices[idx], okk ? null : q.diag[q.choices[idx]], q);
+  }
 
-    /* feedback + diagnosis */
+  /* interactive question: two honest tries, then it is marked */
+  function checkInter() {
+    if (!SES || SES.locked || !SES.inter) return;
+    var q = SES.qs[SES.i];
+    var r = SES.inter.check() || { ok: false, msg: '' };
+    if (r.ok) {
+      SES.locked = true;
+      SES.answered = (SES.answered || 0) + 1;
+      SES.correct++; SES.streak++; SES.coins += 12;
+      sfx.ok(); updCoins();
+      showFeedback(true, null, null, q);
+      return;
+    }
+    SES.interTries = (SES.interTries || 0) + 1;
+    if (SES.interTries < 2) {
+      var ifb = $('inter-fb');
+      if (ifb) { ifb.innerHTML = '👣 ' + (r.msg || 'Not yet — look again and adjust your answer.'); ifb.classList.remove('hidden'); }
+      sfx.hint();
+      return;
+    }
+    SES.locked = true;
+    SES.answered = (SES.answered || 0) + 1;
+    SES.streak = 0; SES.mistakes++;
+    SES.wrongs.push({ q: q.q, picked: 'your drawing', right: q.ok, diag: r.msg || '', steps: q.steps });
+    sfx.bad(); updCoins();
+    showFeedback(false, 'your drawing', r.msg || '', q);
+  }
+
+  function showFeedback(okk, picked, diag, q) {
     var fb = $('fb-box');
+    var i;
     var html = '<div class="fb-head">' + (okk
       ? '✅ Correct' + (SES.streak >= 3 ? ' — streak of ' + SES.streak + '! 🔥' : '!')
       : '❌ Not this one — here is exactly where you slipped:') + '</div>';
 
     if (!okk) {
-      if (q.diag[q.choices[idx]]) {
-        html += '<div class="diag"><b>🎯 Exactly Where You Slipped:</b> ' + q.diag[q.choices[idx]] + '</div>';
-      }
+      if (diag) html += '<div class="diag"><b>🎯 Exactly Where You Slipped:</b> ' + diag + '</div>';
       html += '<div class="diag" style="border-left:3px solid var(--good); padding-left:.8rem; margin-top:.6rem"><b>✅ The right answer:</b> ' + q.ok + '</div>';
     }
     if (q.steps && q.steps.length) {
@@ -586,10 +680,10 @@ var G7 = (function () {
     SES.i++;
     if (SES.i >= SES.qs.length) { finish(); return; }
 
-    /* game break: after every 5 questions in lessons only (80%) — games are embedded, not a separate zone */
-    if (SES.kind === 'lesson' && SES.i % 5 === 0 && window.Breaks && Math.random() < 0.8) {
+    /* game break: after every 5 questions in lessons only — games are embedded, not a separate zone */
+    if (SES.kind === 'lesson' && SES.i % 5 === 0 && window.Breaks) {
       pauseTimer();
-      window.Breaks.go(function (earned) {
+      window.Breaks.go(SES.lesson, function (earned) {
         if (earned > 0) { SES.coins += earned; updCoins(); }
         resumeTimer();
         renderQ();
@@ -600,11 +694,12 @@ var G7 = (function () {
   }
 
   /* ═══════════════ session end ═══════════════ */
-  function finish() {
+  function finish(partial) {
     killTimer(SES);
     var secs = elapsed();
-    var total = SES.qs.length;
+    var total = partial ? Math.max(1, SES.answered || 0) : SES.qs.length;
     var pct = Math.round(SES.correct / total * 100);
+    SES.partial = !!partial;
     var stars = pct >= 90 ? 3 : (pct >= 70 ? 2 : (pct >= 50 ? 1 : 0));
 
     if (SES.kind === 'lesson') {
@@ -613,9 +708,9 @@ var G7 = (function () {
       rec.stars = Math.max(rec.stars || 0, stars);
       rec.plays = (rec.plays || 0) + 1;
 
-      /* 🎁 badge gift — earned on a real pass (70%+) */
+      /* 🎁 badge gift — earned on a real pass (70%+) over at least half a quiz */
       LASTBADGE = null;
-      if (pct >= 70) {
+      if (pct >= 70 && (!partial || total >= 10)) {
         var bd = ST.badges[SES.lesson.id];
         if (!bd) {
           LASTBADGE = badgeOf(SES.lesson);
@@ -628,7 +723,7 @@ var G7 = (function () {
       }
 
       emit('sendResult', {
-        student: ST.name, coach: 'Mr. Akram', mode: 'Lesson',
+        student: ST.name, coach: 'Mr. Akram', mode: (partial ? 'Lesson (ended early)' : 'Lesson'),
         item: SES.lesson.code + ' · ' + (SES.level === 'easy' ? 'Easy' : 'Medium'),
         score: SES.correct, total: total, percent: pct,
         hints: SES.hints, seconds: secs, mistakes: SES.mistakes
@@ -638,7 +733,7 @@ var G7 = (function () {
       er.best = Math.max(er.best || 0, pct);
       er.plays = (er.plays || 0) + 1;
       emit('sendResult', {
-        student: ST.name, coach: 'Mr. Akram', mode: SES.exam.title,
+        student: ST.name, coach: 'Mr. Akram', mode: SES.exam.title + (partial ? ' (ended early)' : ''),
         item: SES.exam.sub, score: SES.correct, total: total, percent: pct,
         hints: SES.hints, seconds: secs, mistakes: SES.mistakes
       });
@@ -648,7 +743,19 @@ var G7 = (function () {
     save();
     if (pct >= 70) sfx.win(); else sfx.ok();
     renderResult(pct, stars, secs, total);
+    if (partial) {
+      var rm = $('res-msg');
+      if (rm) rm.innerHTML = '<div class="ended-note">You ended early after <b>' + total + '</b> of ' + SES.qs.length +
+        ' questions. Everything you answered is kept, and the result goes to Mr. Akram.</div>' + rm.innerHTML;
+    }
     show('scr-result');
+  }
+
+  /* End Early keeps the run: partial score, the real mistakes, and a row to the sheet */
+  function endEarly() {
+    if (!SES) { goHome(); return; }
+    if (!(SES.answered > 0)) { goHome(); return; }
+    finish(true);
   }
 
   function renderResult(pct, stars, secs, total) {
@@ -884,8 +991,12 @@ var G7 = (function () {
     $('btn-home2').onclick = goHome;
 
     $('btn-quit').onclick = function () {
-      confirmBox('Leave this session? This run will <b>not</b> be saved.', goHome);
+      if (!SES) { goHome(); return; }
+      if (!(SES.answered > 0)) { goHome(); return; }
+      confirmBox('End the session here? Your <b>' + SES.answered + '</b> answered question(s) are kept, and the result is sent to Mr. Akram.', endEarly);
     };
+    if ($('vid-close')) $('vid-close').onclick = closeVideo;
+    if ($('btn-check-inter')) $('btn-check-inter').onclick = checkInter;
     $('btn-next').onclick = nextQ;
 
     qsAll('.lad-btn').forEach(function (b) {
@@ -904,10 +1015,9 @@ var G7 = (function () {
 
     initLogin();
 
-    /* coach preview mode (?coach=1) — lets Mr. Akram see the correct answers while testing */
-    if (location.search.indexOf('coach') >= 0) {
-      G7.peek = function () { return SES ? SES.qs[SES.i].a : -1; };
-    }
+    /* The correct answer is never exposed to the page.
+       (The old ?coach=1 switch that returned it has been removed.)
+       Mr. Akram can see every answer in the printed answer key. */
   }
 
   if (document.readyState === 'loading') {

@@ -62,7 +62,7 @@
     <div class="ms-head">
       <div class="eyebrow">Milestones</div>
       <h2 style="margin-bottom:.3rem">Checkpoints &amp; Final Exam</h2>
-      <p class="muted" style="font-size:.88rem">Three checkpoints cover the course in order (10 + 10 + 11 lessons) — no hints there, just like the real paper. The Final covers everything.</p>
+      <p class="muted" style="font-size:.88rem">Four checkpoints follow the book in order — no hints there, just like the real paper. The Final covers the whole course.</p>
     </div>
     <div id="exams-list"></div>
     <div class="hub-progress" id="topics-progress"></div>
@@ -95,12 +95,17 @@
       <span class="chip plain" id="qz-count">1/20</span>
       <span class="chip plain" id="qz-timer">00:00</span>
       <span class="chip plain" id="qz-coins">&#9679; 0</span>
+      <button class="chip plain hidden" id="qz-video" type="button">&#9654; Lesson video</button>
       <div class="q-progress"><div class="q-progress-fill" id="qz-pfill"></div></div>
     </div>
     <div class="q-card">
       <div class="qnum" id="qz-num">Question 1</div>
       <div class="qtext" id="qz-q"></div>
+      <div id="qz-fig"></div>
       <div id="qz-choices" class="choices"></div>
+      <div id="qz-inter" class="inter-host hidden"></div>
+      <div id="inter-fb" class="inter-fb hidden"></div>
+      <button id="btn-check-inter" class="btn primary big hidden" type="button">Check my answer</button>
       <div class="q-actions">
         <div id="hint-ladder" class="ladder">
           <button class="lad-btn" data-l="0" title="Strategy hint">&#129517; Strategy</button>
@@ -185,6 +190,17 @@
   </div>
 </div>
 
+<!-- ═══════════ LESSON VIDEO OVERLAY ═══════════ -->
+<div id="vid-ov" class="vid-ov hidden" role="dialog" aria-modal="true" aria-label="Lesson video">
+  <div class="vid-card">
+    <div class="vid-head">
+      <span id="vid-title">Lesson video</span>
+      <button class="btn ghost small" id="vid-close" type="button">&#10005; Close</button>
+    </div>
+    <div class="vid-frame" id="vid-frame"></div>
+  </div>
+</div>
+
 <!-- ═══════════ PRINT AREA (hidden on screen) ═══════════ -->
 <div id="print-area"></div>
 
@@ -205,7 +221,7 @@
     <h2>The platform did not start correctly</h2>
     <p>One of the JavaScript files is missing or was copied incompletely. Do this:</p>
     <ol>
-      <li>Make sure these files sit together in the same folder: <b>index.html · style.css · config.js · engine.js · print7.js · t1.js · t2.js · t3.js · t4.js · t5.js · breaks.js · sheet7.js</b></li>
+      <li>Make sure these files sit together in the same folder: <b>index.html · style.css · config.js · engine.js · fig.js · interact.js · print7.js · t1.js · t2.js · t3.js · t4.js · t5.js · t6.js · t7.js · t8.js · breaks.js · sheet7.js</b></li>
       <li>Open each file and press <b>Ctrl+End</b> — the last line must be <b>})();</b> or <b>);</b> or <b>&lt;/html&gt;</b></li>
       <li>If a line is missing or the code is cut, copy that file again from the start</li>
       <li>Save every file as <b>UTF-8</b> (Save As &#8592; Encoding)</li>
@@ -228,12 +244,17 @@ window.addEventListener('load', function(){
 
 <script src="config.js"></script>
 <script src="engine.js"></script>
+<script src="fig.js"></script>
+<script src="interact.js"></script>
 <script src="print7.js"></script>
 <script src="t1.js"></script>
 <script src="t2.js"></script>
 <script src="t3.js"></script>
 <script src="t4.js"></script>
 <script src="t5.js"></script>
+<script src="t6.js"></script>
+<script src="t7.js"></script>
+<script src="t8.js"></script>
 <script src="breaks.js"></script>
 <script src="sheet7.js"></script>
 

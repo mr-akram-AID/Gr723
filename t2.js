@@ -26,6 +26,8 @@
     return s + n + '/' + d;
   }
   function money(n) { return 'EGP ' + n; }
+  function n1(v) { return Math.round(v * 100) / 100; }
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
   /* 3 distinct wrong choices, never equal to ok */
   function fill3(ok, ws, fallback) {
@@ -58,7 +60,7 @@
 
   /* ═══════════ 2-1 Connect Ratios, Rates, and Unit Rates ═══════════ */
   T2.lessons.push({
-    id: 't2l1', code: '2-1', title: 'Connect Ratios, Rates, and Unit Rates',
+    id: 't2l1', code: '2-1', video: 'CRX8OESmrTE', title: 'Connect Ratios, Rates, and Unit Rates',
     sub: 'Ratios · Rates · Unit rates · Better buys',
     calc: true,
     hintA: '🧭 A unit rate tells you the value of ONE unit — divide the top by the bottom.',
@@ -168,7 +170,7 @@
 
   /* ═══════════ 2-2 Identify Unit Rates from Ratios of Fractions ═══════════ */
   T2.lessons.push({
-    id: 't2l2', code: '2-2', title: 'Identify Unit Rates from Ratios of Fractions',
+    id: 't2l2', code: '2-2', video: 'IIf4yyolimE', title: 'Identify Unit Rates from Ratios of Fractions',
     sub: 'Complex fractions · Keep–Change–Flip · Reciprocals',
     calc: false,
     hintA: '🧭 The fraction bar means DIVISION. A complex fraction stacked on a fraction is just top ÷ bottom.',
@@ -192,6 +194,40 @@
     },
     gen: {
       easy: function () {
+        /* shape 2: speed from a fraction distance and a fraction time */
+        var rr = Math.random();
+        if (rr < 0.35) {
+          var b1 = pick([2, 3, 4]), a1 = ri(1, b1 - 1), t1 = pick([2, 3, 4]);
+          if ((a1 * t1) % b1 !== 0) { a1 = 1; b1 = 2; t1 = 2; }
+          var sp = (a1 * t1) / b1;
+          var okSp = String(sp) + ' miles per hour';
+          return {
+            q: 'A runner covers <b>' + a1 + '/' + b1 + ' mile</b> in <b>1/' + t1 + ' hour</b>.<br><b>What is the speed in miles per hour?</b>',
+            ok: okSp,
+            wrong: fill3(okSp, [
+              { t: fstr(a1, b1 * t1) + ' miles per hour', d: 'You multiplied by 1/' + t1 + ' instead of dividing by it. Flip it and multiply by ' + t1 + '/1.' },
+              { t: fstr(a1 * t1, b1) + ' miles per ' + t1 + ' hours', d: 'A unit rate is the distance in ONE hour, not in ' + t1 + ' hours.' },
+              { t: fstr(b1, a1 * t1) + ' miles per hour', d: 'You flipped the wrong fraction. Keep the distance and flip the time.' }
+            ], function () { return { t: String(sp + 1) + ' miles per hour', d: 'Distance ÷ time: ' + a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1 = ' + sp + '.' }; }),
+            steps: ['Speed = distance ÷ time', a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1', 'Multiply: ' + (a1 * t1) + '/' + b1 + ' = ' + sp + ' miles per hour']
+          };
+        }
+        /* shape 3: how many fraction-sized servings fit */
+        if (rr < 0.7) {
+          var d0 = pick([2, 3, 4]), n0 = ri(2, 5);
+          var whole = n0 / d0;
+          var okS = String(n0) + ' servings';
+          return {
+            q: 'How many <b>1/' + d0 + '-cup</b> servings are in <b>' + n0 + '/' + d0 + ' cup</b>?',
+            ok: okS,
+            wrong: fill3(okS, [
+              { t: String(d0) + ' servings', d: 'Divide by the serving size: ' + n0 + '/' + d0 + ' ÷ 1/' + d0 + ' = ' + n0 + '.' },
+              { t: fstr(1, n0) + ' of a serving', d: 'You divided the other way round. The question asks how many servings fit inside.' },
+              { t: String(n0 + d0) + ' servings', d: 'Do not add the numbers — divide the amount by the size of one serving.' }
+            ], function () { return { t: String(n0 + 1) + ' servings', d: n0 + '/' + d0 + ' ÷ 1/' + d0 + ' = ' + n0 + '/' + d0 + ' × ' + d0 + '/1 = ' + n0 + '.' }; }),
+            steps: ['Servings = amount ÷ size of one serving', n0 + '/' + d0 + ' ÷ 1/' + d0 + ' = ' + n0 + '/' + d0 + ' × ' + d0 + '/1', '= ' + n0 + ' servings']
+          };
+        }
         /* (n1/d1) ÷ (n2/d2): construct so the quotient is a nice number */
         var d1 = ri(2, 9), n1 = ri(1, 7);
         var g0 = gcd(n1, d1);
@@ -275,7 +311,7 @@
 
   /* ═══════════ 2-3 Understand Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l3', code: '2-3', title: 'Understand Proportional Relationships',
+    id: 't2l3', code: '2-3', video: 'o6MXz-xB8jk', title: 'Understand Proportional Relationships',
     sub: 'Equivalent ratios · Proportions · Cross products',
     calc: true,
     hintA: '🧭 Equivalent ratios: multiply or divide BOTH quantities by the same number.',
@@ -425,7 +461,7 @@
 
   /* ═══════════ 2-4 Describe Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l4', code: '2-4', title: 'Describe Proportional Relationships',
+    id: 't2l4', code: '2-4', video: 'Yid-_Q8WBUM', title: 'Describe Proportional Relationships',
     sub: 'Constant of proportionality · The equation y = kx · Tables',
     calc: true,
     hintA: '🧭 In a proportional relationship y = kx — pick any row and divide y ÷ x to find k.',
@@ -511,7 +547,7 @@
                 { t: String(X2 + k2b), d: 'Multiply, do not add: ' + k2b + ' × ' + X2 + ' = ' + Y2 + '.' },
                 { t: String(X2 / k2b), d: 'y = k × x — multiply: ' + k2b + ' × ' + X2 + ' = ' + Y2 + '.' },
                 { t: String(Y2 + X2), d: 'Just multiply: ' + k2b + ' × ' + X2 + ' = ' + Y2 + '.' }
-              ], function () { return { t: String(Y2 + ri(5, 15)), d: 'y = ' + k2b + ' × ' + X2 + ' = ' + Y2 + '.' }; }),
+              ], function () { return { t: String(Y2 + ri(5, 15)), d: 'Multiply the constant by x: y = ' + k2b + ' × ' + X2 + ' = ' + Y2 + '.' }; }),
               steps: ['Substitute x = ' + X2, 'y = ' + k2b + ' × ' + X2, 'y = ' + Y2]
             };
           }
@@ -565,7 +601,7 @@
 
   /* ═══════════ 2-5 Graph Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l5', code: '2-5', title: 'Graph Proportional Relationships',
+    id: 't2l5', code: '2-5', video: 'oOmxOT1vDG8', title: 'Graph Proportional Relationships',
     sub: 'Straight lines through the origin · Slope · Comparing graphs',
     calc: true,
     hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the slope.',
@@ -601,7 +637,7 @@
               { t: String(k + X), d: 'Multiply, do not add: ' + k + ' × ' + X + ' = ' + Y + '.' },
               { t: String(X), d: 'That is x. Multiply by k: ' + k + ' × ' + X + ' = ' + Y + '.' },
               { t: String(Y + k), d: 'Check: ' + k + ' × ' + X + ' = ' + Y + ' exactly.' }
-            ], function () { return { t: String(Y + ri(3, 12)), d: 'y = ' + k + ' × ' + X + ' = ' + Y + '.' }; }),
+            ], function () { return { t: String(Y + ri(3, 12)), d: 'Use the equation of the line: y = ' + k + ' × ' + X + ' = ' + Y + '.' }; }),
             steps: ['Substitute x = ' + X, 'y = ' + k + ' × ' + X, 'y = ' + Y]
           };
         }
@@ -713,6 +749,133 @@
             { t: String(k4 * 2), d: 'That is the k of the DOUBLED point — the original k is ' + k4 + '.' }
           ], function () { return { t: String(k4 + ri(1, 5)), d: 'k = ' + Y4 + ' ÷ ' + X4 + ' = ' + k4 + '.' }; }),
           steps: ['k = ' + Y4 + ' ÷ ' + X4 + ' = ' + k4, 'Line: y = ' + k4 + 'x', 'Test (' + (X4 * 2) + ', ' + (Y4 * 2) + '): ' + k4 + ' × ' + (X4 * 2) + ' = ' + (Y4 * 2) + ' ✓ on the line']
+        };
+      }
+    }
+  });
+
+  /* ═══════════ 2-6 Apply Proportional Reasoning to Solve Problems ═══════════ */
+  T2.lessons.push({
+    id: 't2l6', code: '2-6', video: 'yhW26dJzgtI', title: 'Apply Proportional Reasoning to Solve Problems',
+    sub: 'Scale up and down · unit rate first · multi-step proportional problems',
+    calc: true,
+    hintA: '🧭 Find the multiplier first: how many times bigger is the new amount than the old one?',
+    hintB: '👣 Or find the unit rate (price of 1, distance in 1 hour) and multiply it by the new amount.',
+    hintC: '🗺️ Set up the proportion and cross-multiply: a/b = c/d means a × d = b × c.',
+    guide: {
+      key: 'Proportional reasoning means keeping the same ratio. You can scale up or down by the same factor, or find the unit rate and multiply. Every quantity changes by the same multiplier.',
+      rules: [
+        { h: 'SCALE FACTOR', b: 'new ÷ old · multiply every quantity by it' },
+        { h: 'UNIT RATE', b: 'the amount for 1 unit · then multiply' },
+        { h: 'PROPORTION', b: 'a/b = c/d → cross multiply' },
+        { h: 'SAME RATIO', b: 'if one quantity doubles, the other doubles' },
+        { h: 'CHECK', b: 'the ratio must stay the same' }
+      ],
+      steps: ['Write the ratio you know', 'Find the scale factor or the unit rate', 'Apply it to the new amount', 'Check the ratio is unchanged'],
+      ex: [
+        { t: '4 kg of rice costs EGP 60. Find the cost of 7 kg.', s: ['Unit rate: 60 ÷ 4 = 15 per kg', '7 × 15 = 105', 'EGP 105'] },
+        { t: 'A recipe for 6 people needs 3 cups. How many cups for 10 people?', s: ['Scale factor: 10 ÷ 6', '3 × 10/6 = 5', '5 cups'] }
+      ],
+      try: ['5 pens cost EGP 40. Cost of 12 pens?', 'A car goes 120 km in 2 hours. How far in 5 hours?'],
+      tryAns: ['EGP 96', '300 km']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var unit = ri(3, 9), n1v = ri(2, 6), n2v = ri(2, 9);
+          var total1 = unit * n1v, total2 = unit * n2v;
+          var ok = money(total2);
+          return {
+            q: n1v + ' pens cost <b>EGP ' + total1 + '</b>.<br><b>What do ' + n2v + ' pens cost?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: money(total1 + unit * (n2v - n1v) + unit), d: 'Find the price of one pen first: ' + total1 + ' ÷ ' + n1v + ' = ' + unit + ', then multiply by ' + n2v + '.' },
+              { t: money(total1), d: 'That is the price of ' + n1v + ' pens, not ' + n2v + '.' },
+              { t: money(n1v + n2v), d: 'Do not add the counts — the price must scale with the number of pens.' }
+            ], function () { return { t: money(total2 + unit), d: 'One pen costs ' + total1 + ' ÷ ' + n1v + ' = ' + unit + ', so ' + n2v + ' pens cost ' + n2v + ' × ' + unit + ' = ' + total2 + '.' }; }),
+            steps: ['Unit price: ' + total1 + ' ÷ ' + n1v + ' = EGP ' + unit, n2v + ' × ' + unit + ' = ' + total2, 'Answer: EGP ' + total2],
+            fig: fig({ k: 'table', a: { head: ['Pens', 'Cost (EGP)'], rows: [[String(n1v), String(total1)], [String(n2v), '?']] } })
+          };
+        }
+        if (kind === 2) {
+          var rate = ri(20, 60), h1 = ri(2, 4), h2 = ri(3, 6);
+          while (h2 === h1) h2 = ri(3, 6);
+          var d1 = rate * h1, d2 = rate * h2;
+          var ok2 = d2 + ' km';
+          return {
+            q: 'A car travels <b>' + d1 + ' km in ' + h1 + ' hours</b>.<br><b>How far does it go in ' + h2 + ' hours at the same speed?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: d1 + ' km', d: 'That is the distance for ' + h1 + ' hours. Scale to ' + h2 + ' hours.' },
+              { t: (d1 + rate * (h2 - h1)) + ' km', d: 'Find the speed first: ' + d1 + ' ÷ ' + h1 + ' = ' + rate + ' km/h, then multiply by ' + h2 + '.' },
+              { t: (d1 * h2) + ' km', d: 'Do not multiply the distance by the hours. Use the speed: ' + d1 + ' ÷ ' + h1 + '.' }
+            ], function () { return { t: (d2 + rate) + ' km', d: 'Speed = ' + d1 + ' ÷ ' + h1 + ' = ' + rate + ' km/h, so in ' + h2 + ' h: ' + rate + ' × ' + h2 + ' = ' + d2 + '.' }; }),
+            steps: ['Speed: ' + d1 + ' ÷ ' + h1 + ' = ' + rate + ' km/h', 'Distance: ' + rate + ' × ' + h2, '= ' + d2 + ' km'],
+            fig: fig({ k: 'table', a: { head: ['Hours', 'km'], rows: [[String(h1), String(d1)], [String(h2), '?']] } })
+          };
+        }
+        var serve1 = pick([4, 6, 8]), cups = pick([2, 3, 4]), serve2 = serve1 * pick([2, 3]);
+        var ok3 = (cups * serve2 / serve1) + ' cups';
+        return {
+          q: 'A recipe for <b>' + serve1 + ' servings</b> uses <b>' + cups + ' cups</b> of flour.<br><b>How much flour for ' + serve2 + ' servings?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: (cups + (serve2 - serve1)) + ' cups', d: 'Do not add the extra servings — the amount scales by the ratio ' + serve2 + ' ÷ ' + serve1 + '.' },
+            { t: cups + ' cups', d: 'That is for ' + serve1 + ' servings. More servings need more flour.' },
+            { t: (cups * serve1) + ' cups', d: 'Multiply by the scale factor ' + serve2 + ' ÷ ' + serve1 + ' = ' + (serve2 / serve1) + '.' }
+          ], function () { return { t: (cups * serve2 / serve1 + 1) + ' cups', d: 'Scale factor ' + serve2 + ' ÷ ' + serve1 + ' = ' + (serve2 / serve1) + ', so ' + cups + ' × ' + (serve2 / serve1) + ' = ' + (cups * serve2 / serve1) + ' cups.' }; }),
+          steps: ['Scale factor: ' + serve2 + ' ÷ ' + serve1 + ' = ' + (serve2 / serve1), cups + ' × ' + (serve2 / serve1) + ' = ' + (cups * serve2 / serve1), 'Answer: ' + (cups * serve2 / serve1) + ' cups']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = pick([3, 4, 5]), b = pick([2, 3, 4]), c = pick([9, 12, 15]);
+          var ok = (b * c / a);
+          var okTxt = ok + ' hours';
+          return {
+            q: '<b>' + a + ' workers</b> finish a job in <b>' + b + ' days</b>. The same job must be done in <b>' + c + ' days</b> by one team working at the same rate each day.<br><b>How many workers are needed?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: (a * c / b) + ' hours', d: 'More days means FEWER workers, so the answer must be smaller than ' + a + '.' },
+              { t: a + ' workers', d: 'The number of days changed from ' + b + ' to ' + c + ', so the workers must change too.' },
+              { t: (a + c - b) + ' workers', d: 'This is a proportional relationship, not a subtraction: ' + a + ' × ' + b + ' ÷ ' + c + '.' }
+            ], function () { return { t: (ok + 1) + ' workers', d: 'Work is constant: ' + a + ' × ' + b + ' = ' + (a * b) + ' worker-days, so ' + (a * b) + ' ÷ ' + c + ' = ' + ok + ' workers.' }; }),
+            steps: ['Total work: ' + a + ' × ' + b + ' = ' + (a * b) + ' worker-days', 'Workers needed: ' + (a * b) + ' ÷ ' + c, '= ' + ok + ' workers'],
+            fig: fig({ k: 'table', a: { head: ['Workers', 'Days'], rows: [[String(a), String(b)], ['?', String(c)]] } })
+          };
+        }
+        if (kind === 2) {
+          var q1 = ri(2, 5), p1 = q1 * ri(4, 9), q2 = ri(6, 10), p2 = q2 * ri(3, 8);
+          var u1 = p1 / q1, u2 = p2 / q2;
+          if (Math.abs(u1 - u2) < 0.4) u2 = u1 + 2;
+          var better = u1 < u2 ? 'Pack A' : 'Pack B';
+          return {
+            q: 'Pack A: <b>' + q1 + ' items for EGP ' + p1 + '</b>. Pack B: <b>' + q2 + ' items for EGP ' + p2 + '</b>.<br><b>Which pack is the better buy?</b>',
+            ok: better,
+            wrong: fill3(better, [
+              { t: better === 'Pack A' ? 'Pack B' : 'Pack A', d: 'Compare the price of ONE item: A = ' + p1 + ' ÷ ' + q1 + ' = EGP ' + n1(u1) + ', B = ' + p2 + ' ÷ ' + q2 + ' = EGP ' + n1(u2) + '.' },
+              { t: 'They cost the same per item', d: 'The unit prices are different: EGP ' + n1(u1) + ' and EGP ' + n1(u2) + '.' },
+              { t: 'The pack with more items', d: 'More items is not automatically better — compare the price of one item.' }
+            ], function () { return { t: 'The pack with the lower total price', d: 'Total price is not the unit price. Divide each by its number of items.' }; }),
+            steps: ['Pack A unit price: ' + p1 + ' ÷ ' + q1 + ' = EGP ' + n1(u1), 'Pack B unit price: ' + p2 + ' ÷ ' + q2 + ' = EGP ' + n1(u2), 'Better buy: ' + better],
+            fig: fig({ k: 'table', a: { head: ['Pack', 'Items', 'Price'], rows: [['A', String(q1), String(p1)], ['B', String(q2), String(p2)]] } })
+          };
+        }
+        var base = pick([8, 10, 12]), cups = pick([2.5, 3.5, 1.5]), target = base * pick([2, 3]) / 2;
+        var per = cups / base;
+        var ok3 = n1(per * target) + ' cups';
+        return {
+          q: 'A recipe for <b>' + base + ' servings</b> needs <b>' + cups + ' cups</b>.<br><b>How many cups for ' + target + ' servings?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: n1(cups * target / base * 2) + ' cups', d: 'Find the cups per serving first: ' + cups + ' ÷ ' + base + ' = ' + n1(per) + '.' },
+            { t: n1(cups + (target - base) / 2) + ' cups', d: 'This is proportional — multiply by the scale factor ' + target + ' ÷ ' + base + '.' },
+            { t: cups + ' cups', d: 'That is for ' + base + ' servings, not ' + target + '.' }
+          ], function () { return { t: n1(per * target + 0.5) + ' cups', d: 'Cups per serving = ' + cups + ' ÷ ' + base + ' = ' + n1(per) + ', times ' + target + ' = ' + n1(per * target) + '.' }; }),
+          steps: ['Cups per serving: ' + cups + ' ÷ ' + base + ' = ' + n1(per), n1(per) + ' × ' + target + ' = ' + n1(per * target), 'Answer: ' + n1(per * target) + ' cups'],
+          fig: fig({ k: 'table', a: { head: ['Servings', 'Cups'], rows: [[String(base), String(cups)], [String(target), '?']] } })
         };
       }
     }

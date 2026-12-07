@@ -55,7 +55,7 @@
 
   /* ═══════════ 3-1 Analyze Percents of Numbers ═══════════ */
   T3.lessons.push({
-    id: 't3l1', code: '3-1', title: 'Analyze Percents of Numbers',
+    id: 't3l1', code: '3-1', video: 'UEhnrSlIzdo', title: 'Analyze Percents of Numbers',
     sub: 'Benchmarks · Mental math moves · Percent of a whole',
     calc: true,
     hintA: '🧭 Percent means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole.',
@@ -79,6 +79,43 @@
     },
     gen: {
       easy: function () {
+        var r0 = Math.random();
+        if (r0 < 0.3) {
+          /* find the percent: part is what percent of the whole */
+          var p0, W0, part0, gd = 0;
+          do { p0 = pick([5, 10, 20, 25, 40, 50, 60, 75, 80]); W0 = ri(4, 40); gd++; } while ((p0 * W0) % 100 !== 0 && gd < 200);
+          if ((p0 * W0) % 100 !== 0) { p0 = 50; W0 = 20; }
+          part0 = (p0 * W0) / 100;
+          var ok0 = p0 + '%';
+          return {
+            q: '<b>' + part0 + '</b> is what percent of <b>' + W0 + '</b>?',
+            ok: ok0,
+            wrong: fill3(ok0, [
+              { t: String(part0) + '%', d: 'The part itself is not the percent. Divide the part by the whole: ' + part0 + ' ÷ ' + W0 + ' = ' + (p0 / 100) + '.' },
+              { t: (100 - p0) + '%', d: 'That is the percent that is NOT taken. The part given is ' + p0 + '%.' },
+              { t: String(W0) + '%', d: 'The whole is always 100%, not ' + W0 + '%.' }
+            ], function () { return { t: (p0 + 5) + '%', d: 'part ÷ whole = ' + part0 + ' ÷ ' + W0 + ' = ' + (p0 / 100) + ' = ' + p0 + '%.' }; }),
+            steps: ['Percent = part ÷ whole', part0 + ' ÷ ' + W0 + ' = ' + (p0 / 100), (p0 / 100) + ' = ' + p0 + '%']
+          };
+        }
+        if (r0 < 0.55) {
+          /* find the whole */
+          var p1, W1, gd1 = 0;
+          do { p1 = pick([10, 20, 25, 40, 50, 60, 75]); W1 = ri(4, 40); gd1++; } while ((p1 * W1) % 100 !== 0 && gd1 < 200);
+          if ((p1 * W1) % 100 !== 0) { p1 = 50; W1 = 20; }
+          var part1 = (p1 * W1) / 100;
+          var ok1 = String(W1);
+          return {
+            q: '<b>' + part1 + '</b> is <b>' + p1 + '%</b> of what number?',
+            ok: ok1,
+            wrong: fill3(ok1, [
+              { t: String(part1), d: 'That is the part, not the whole. Divide by the percent: ' + part1 + ' ÷ ' + (p1 / 100) + '.' },
+              { t: String(part1 + p1), d: 'Do not add the percent. Divide the part by the decimal form of the percent.' },
+              { t: String(W1 + part1), d: 'The whole is bigger than the part, but not by adding — divide ' + part1 + ' by ' + (p1 / 100) + '.' }
+            ], function () { return { t: String(W1 + 2), d: 'whole = part ÷ percent = ' + part1 + ' ÷ ' + (p1 / 100) + ' = ' + W1 + '.' }; }),
+            steps: ['whole = part ÷ percent', part1 + ' ÷ ' + (p1 / 100), '= ' + W1]
+          };
+        }
         /* Find p% of W — clean integers only */
         var p, W, part, guard = 0;
         do {
@@ -180,7 +217,7 @@
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
-    id: 't3l2', code: '3-2', title: 'Connect Percent and Proportion',
+    id: 't3l2', code: '3-2', video: 'hRLnz7QfmEU', title: 'Connect Percent and Proportion',
     sub: 'part/whole = n/100 · Cross products · Three question types',
     calc: true,
     hintA: '🧭 Every percent statement hides a proportion: part/whole = n/100 — the percent always sits over 100.',
@@ -336,7 +373,7 @@
 
   /* ═══════════ 3-3 Represent and Use the Percent Equation ═══════════ */
   T3.lessons.push({
-    id: 't3l3', code: '3-3', title: 'Represent and Use the Percent Equation',
+    id: 't3l3', code: '3-3', video: 'I_w0UFwNVR4', title: 'Represent and Use the Percent Equation',
     sub: 'Part = Percent × Whole · Finding any missing value',
     calc: true,
     hintA: '🧭 The proportion collapses into one equation: A = r × W — A is the part, r the percent as a decimal, W the whole.',
@@ -491,7 +528,7 @@
 
   /* ═══════════ 3-4 Solve Percent Change and Percent Error Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l4', code: '3-4', title: 'Solve Percent Change and Percent Error Problems',
+    id: 't3l4', code: '3-4', video: 'w1c7SNSLJoQ', title: 'Solve Percent Change and Percent Error Problems',
     sub: 'New − old · Divide by the base · Accuracy',
     calc: true,
     hintA: '🧭 Percent change = (change ÷ original) × 100. The change is new − old.',
@@ -515,6 +552,42 @@
     },
     gen: {
       easy: function () {
+        var rc = Math.random();
+        if (rc < 0.35) {
+          /* find the original amount from a percent decrease */
+          var p2 = pick([10, 20, 25, 50]), W2, gd2 = 0;
+          do { W2 = ri(4, 40); gd2++; } while ((p2 * W2) % 100 !== 0 && gd2 < 200);
+          if ((p2 * W2) % 100 !== 0) { p2 = 50; W2 = 20; }
+          var drop = (p2 * W2) / 100;
+          var after = W2 - drop;
+          var ok2 = String(W2);
+          return {
+            q: 'A price falls by <b>' + p2 + '%</b> to <b>EGP ' + after + '</b>.<br><b>What was the price before the fall?</b>',
+            ok: 'EGP ' + ok2,
+            wrong: fill3('EGP ' + ok2, [
+              { t: 'EGP ' + after, d: 'That is the price AFTER the fall. The original was larger.' },
+              { t: 'EGP ' + (after + drop), d: 'You added the drop amount instead of dividing by the remaining percent. The original is ' + W2 + '.' },
+              { t: 'EGP ' + (after - drop), d: 'The original must be larger than the new price, not smaller.' }
+            ], function () { return { t: 'EGP ' + (W2 + 5), d: 'The new price is ' + (100 - p2) + '% of the original: ' + after + ' ÷ ' + ((100 - p2) / 100) + ' = ' + W2 + '.' }; }),
+            steps: ['After a ' + p2 + '% fall the new price is ' + (100 - p2) + '% of the original', after + ' ÷ ' + ((100 - p2) / 100) + ' = ' + W2, 'Original price: EGP ' + W2]
+          };
+        }
+        if (rc < 0.65) {
+          /* percent error */
+          var actual = ri(20, 90), err = ri(2, 15);
+          var guess = actual + (Math.random() < 0.5 ? err : -err);
+          var ok3 = (Math.round(err / actual * 1000) / 10) + '%';
+          return {
+            q: 'A student estimated <b>' + guess + '</b>. The actual value is <b>' + actual + '</b>.<br><b>What is the percent error?</b>',
+            ok: ok3,
+            wrong: fill3(ok3, [
+              { t: (Math.round(err / guess * 1000) / 10) + '%', d: 'Divide by the ACTUAL value (' + actual + '), not by the estimate.' },
+              { t: err + '%', d: 'That is the size of the error, not the percent. Divide ' + err + ' by ' + actual + '.' },
+              { t: (Math.round((actual - err) / actual * 1000) / 10) + '%', d: 'Use the error (' + err + ') ÷ the actual value (' + actual + ').' }
+            ], function () { return { t: (Math.round(err / actual * 1000) / 10 + 2) + '%', d: 'Percent error = |error| ÷ actual = ' + err + ' ÷ ' + actual + ' ≈ ' + ok3 + '.' }; }),
+            steps: ['Error: |' + guess + ' − ' + actual + '| = ' + err, 'Percent error = ' + err + ' ÷ ' + actual, '≈ ' + ok3]
+          };
+        }
         /* clean percent change: O → N */
         var O, pct, N, guard = 0, inc;
         do {
@@ -631,7 +704,7 @@
 
   /* ═══════════ 3-5 Solve Markup and Markdown Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l5', code: '3-5', title: 'Solve Markup and Markdown Problems',
+    id: 't3l5', code: '3-5', video: 'I0acHRSxTcA', title: 'Solve Markup and Markdown Problems',
     sub: 'Cost → selling price · Regular → sale price · Profit',
     calc: true,
     hintA: '🧭 Markup percent acts on the COST. Discount percent acts on the REGULAR price. Always ask: percent OF WHAT?',
@@ -782,7 +855,7 @@
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l6', code: '3-6', title: 'Solve Simple Interest Problems',
+    id: 't3l6', code: '3-6', video: '-wjWYtb6sME', title: 'Solve Simple Interest Problems',
     sub: 'I = Prt · Principal, rate and time · Total amount',
     calc: true,
     hintA: '🧭 Simple interest pays the same amount every year: I = P × r × t — principal × rate (as a decimal) × time in years.',
@@ -806,6 +879,37 @@
     },
     gen: {
       easy: function () {
+        var ri6 = Math.random();
+        if (ri6 < 0.35) {
+          var P0 = pick([200, 400, 500, 600, 800]), r0 = pick([2, 3, 4, 5]), y0 = pick([2, 3, 4]);
+          var I0 = P0 * r0 * y0 / 100;
+          var ok6 = r0 + '%';
+          return {
+            q: 'EGP <b>' + P0 + '</b> earns <b>EGP ' + I0 + '</b> of simple interest in <b>' + y0 + ' years</b>.<br><b>What is the annual interest rate?</b>',
+            ok: ok6,
+            wrong: fill3(ok6, [
+              { t: (r0 * y0) + '%', d: 'That is the rate for the whole ' + y0 + ' years. Divide by the years to get one year.' },
+              { t: (Math.round(I0 / P0 * 1000) / 10) + '%', d: 'That is the total interest as a percent of the principal. Divide it by ' + y0 + ' years.' },
+              { t: (r0 + 1) + '%', d: 'Use I = P × r × t and solve for r: ' + I0 + ' ÷ (' + P0 + ' × ' + y0 + ').' }
+            ], function () { return { t: (r0 + 2) + '%', d: 'r = I ÷ (P × t) = ' + I0 + ' ÷ (' + P0 + ' × ' + y0 + ') = ' + (r0 / 100) + ' = ' + r0 + '%.' }; }),
+            steps: ['I = P × r × t', I0 + ' = ' + P0 + ' × r × ' + y0, 'r = ' + I0 + ' ÷ ' + (P0 * y0) + ' = ' + (r0 / 100) + ' → ' + r0 + '%']
+          };
+        }
+        if (ri6 < 0.7) {
+          var P1 = pick([300, 400, 500, 600]), r1 = pick([3, 4, 5, 6]), y1 = pick([2, 3, 4]);
+          var I1 = P1 * r1 * y1 / 100;
+          var ok7 = y1 + ' years';
+          return {
+            q: 'EGP <b>' + P1 + '</b> is invested at <b>' + r1 + '%</b> simple interest. It earns <b>EGP ' + I1 + '</b>.<br><b>How many years did it take?</b>',
+            ok: ok7,
+            wrong: fill3(ok7, [
+              { t: (y1 * r1) + ' years', d: 'Do not multiply the years by the rate. Solve I = P × r × t for t.' },
+              { t: (y1 + 1) + ' years', d: 'One year earns ' + (P1 * r1 / 100) + ', so divide ' + I1 + ' by that.' },
+              { t: (Math.round(I1 / P1 * 100)) + ' years', d: 'Divide by the interest for ONE year (' + (P1 * r1 / 100) + '), not by the principal.' }
+            ], function () { return { t: (y1 + 2) + ' years', d: 't = I ÷ (P × r) = ' + I1 + ' ÷ (' + P1 + ' × ' + (r1 / 100) + ') = ' + y1 + ' years.' }; }),
+            steps: ['One year of interest: ' + P1 + ' × ' + (r1 / 100) + ' = EGP ' + (P1 * r1 / 100), 'Years: ' + I1 + ' ÷ ' + (P1 * r1 / 100), '= ' + y1 + ' years']
+          };
+        }
         /* I = Prt — P is a multiple of 100, so I is always a clean integer */
         var P = 100 * ri(8, 60), r = ri(2, 9), t = ri(2, 5);
         var I = (P * r * t) / 100;
@@ -907,6 +1011,31 @@
         };
       }
     }
+  });
+
+  /* ─── quality pass: a wrong answer never explains itself with a bare calculation ─── */
+  var RULE3 = {
+    '3-1': 'Percent means per 100 — multiply the percent as a decimal by the whole.',
+    '3-2': 'Set up part/whole = p/100 and solve the proportion.',
+    '3-3': 'Use part = percent × whole, or whole = part ÷ percent.',
+    '3-4': 'Percent of change = (new − old) ÷ old × 100.',
+    '3-5': 'A discount is subtracted from the price; a markup is added to it.',
+    '3-6': 'I = P × r × t, with the rate as a decimal and the time in years.'
+  };
+  T3.lessons.forEach(function (L) {
+    ['easy', 'medium'].forEach(function (k) {
+      if (!L.gen || !L.gen[k]) return;
+      var orig = L.gen[k];
+      L.gen[k] = function () {
+        var q = orig();
+        (q.wrong || []).forEach(function (w) {
+          if (typeof w.d === 'string' && w.d.length < 26) {
+            w.d = (RULE3[L.code] || 'Re-read the question and follow the steps.') + ' Your working: ' + w.d;
+          }
+        });
+        return q;
+      };
+    });
   });
 
   hook();

@@ -1,0 +1,565 @@
+/* ============================================================
+   AID Mathematics Academy · Grade 7 — t6.js
+   Topic 6 · Use Sampling to Draw Inferences About Populations
+   Lessons 6-1 → 6-4 (enVision Mathematics © 2024, Grade 7)
+   Every question is generated: population and sample, inference
+   from a sample, and comparing two populations with dot plots,
+   box plots and mean absolute deviation.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function hook() {
+    if (!window.G7 || !G7.registerTopic) { setTimeout(hook, 100); return; }
+    G7.registerTopic(T6);
+  }
+
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function mean(a) { return sum(a) / a.length; }
+  function sortN(a) { return a.slice().sort(function (x, y) { return x - y; }); }
+  function median(a) {
+    var s = sortN(a), n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  }
+  function mode(a) {
+    var c = {}, best = a[0], bc = 0;
+    a.forEach(function (v) { c[v] = (c[v] || 0) + 1; if (c[v] > bc) { bc = c[v]; best = v; } });
+    return bc > 1 ? best : null;
+  }
+  function range(a) { var s = sortN(a); return s[s.length - 1] - s[0]; }
+  function mad(a) {
+    var m = mean(a);
+    return sum(a.map(function (v) { return Math.abs(v - m); })) / a.length;
+  }
+  function n1(v) { return Math.round(v * 10) / 10; }
+  function s(v) { return String(v).replace('-', '−'); }
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+  function two(a, b) { return '<div class="figrow">' + a + b + '</div>'; }
+
+  function fill3(ok, ws, fallback) {
+    var seen = {}, out = [], i, tries = 0;
+    seen[String(ok)] = 1;
+    for (i = 0; i < ws.length && out.length < 3; i++) {
+      var t = String(ws[i].t);
+      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+    }
+    while (out.length < 3 && tries < 40) {
+      tries++;
+      var f = fallback();
+      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+    }
+    return out;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     TOPIC 6
+     ══════════════════════════════════════════════════════════ */
+  var T6 = {
+    id: 't6', num: 6, icon: '📈', color: '#2dd4bf',
+    title: 'Use Sampling to Draw Inferences About Populations',
+    sub: 'Samples, dot plots, box plots and comparing two populations',
+    lessons: []
+  };
+
+  /* ─────────── 6-1 Populations and Samples ─────────── */
+  T6.lessons.push({
+    id: 't6l1', code: '6-1', video: 'hmOwIw9wL8U', title: 'Populations and Samples',
+    sub: 'Population · sample · random and biased samples',
+    calc: false,
+    hintA: '🧭 Ask yourself: who is the WHOLE group the question is about? That is the population. Who was actually asked? That is the sample.',
+    hintB: '👣 A random sample gives every member of the population the same chance of being picked. If one kind of person is more likely to be picked, the sample is biased.',
+    hintC: '🗺️ The answer is the size of the whole group, not the size of the sample.',
+    guide: {
+      key: 'A population is the entire group you want to know about. A sample is the part you actually measure. A random sample represents the population; a biased sample favours some members, so its results cannot be trusted for the whole group.',
+      rules: [
+        { h: 'POPULATION', b: 'The whole group: every student in the school, every fish in the lake' },
+        { h: 'SAMPLE', b: 'The part you measure: 40 students, 60 fish' },
+        { h: 'RANDOM = FAIR', b: 'Every member has the same chance: names from a hat, a random number table' },
+        { h: 'BIASED = UNFAIR', b: 'Picking from one class, one team or one club — that group is over-represented' },
+        { h: 'ESTIMATE FROM A SAMPLE', b: 'part ÷ sample × population' }
+      ],
+      steps: ['Name the population (the whole group)', 'Name the sample (the part measured)', 'Check how the sample was chosen: same chance for everyone → random', 'To estimate a count: (part ÷ sample) × population'],
+      ex: [
+        { t: 'A school has 900 students. 60 are asked about homework.', s: ['Population: all 900 students', 'Sample: the 60 students asked', 'The sample is 60 of 900'] },
+        { t: 'In a random sample of 50 students, 12 wear glasses. About how many of 800 wear glasses?', s: ['12 ÷ 50 = 0.24', '0.24 × 800 = 192', 'About 192 students'] }
+      ],
+      try: ['A lake has fish. 80 are caught, tagged and released. Later 100 are caught and 10 are tagged. Estimate the number of fish.', 'Is asking the members of the chess club about school sports a random sample?'],
+      tryAns: ['About 800 fish', 'No — biased']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var pop = pick([600, 800, 900, 1200]), samp = pick([40, 50, 60, 75]);
+          var okTxt = 'All ' + pop + ' students';
+          return {
+            q: 'A school has ' + pop + ' students. Mr. Akram asks ' + samp + ' of them how they get to school.<br><b>What is the population?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: 'The ' + samp + ' students he asked', d: 'That is the sample — the part measured. The population is the whole group he wants to describe.' },
+              { t: 'The teachers in the school', d: 'The question is about students, so the population is all the students.' },
+              { t: 'The students who walk to school', d: 'That is already the answer he is looking for, not the whole group.' }
+            ], function () { return { t: 'All ' + (pop + ri(1, 5) * 20) + ' students', d: 'The population is exactly the whole group in the question: all ' + pop + ' students.' }; }),
+            steps: ['The population is the WHOLE group the question is about', 'Every student in the school → ' + pop + ' students', 'The ' + samp + ' asked are only the sample']
+          };
+        }
+        if (kind === 2) {
+          var n = ri(20, 60), part = ri(6, 18);
+          var pop2 = pick([400, 500, 600, 800]);
+          var est = Math.round(part / n * pop2);
+          return {
+            q: 'In a random sample of ' + n + ' students, ' + part + ' walk to school.<br>About how many of the ' + pop2 + ' students in the school walk to school?',
+            ok: s(est) + ' students',
+            wrong: fill3(s(est) + ' students', [
+              { t: s(part) + ' students', d: 'That is how many walked in the SAMPLE. Scale it up: ' + part + ' ÷ ' + n + ' × ' + pop2 + '.' },
+              { t: s(pop2 - est) + ' students', d: 'You found the ones who do NOT walk. The question asks how many DO walk.' },
+              { t: s(Math.round(part / n * pop2) + n) + ' students', d: 'Multiply the fraction by the population, do not add the sample size.' }
+            ], function () { return { t: s(est + ri(2, 6) * 10) + ' students', d: 'Use the proportion: ' + part + '/' + n + ' of the school walks.' }; }),
+            steps: ['Fraction of the sample: ' + part + ' ÷ ' + n + ' ≈ ' + n1(part / n), 'Multiply by the population: ' + n1(part / n) + ' × ' + pop2 + ' ≈ ' + est, 'About ' + est + ' students'],
+            fig: fig({ k: 'table', a: { head: ['Sample', 'Walk'], rows: [['' + n, '' + part]] } })
+          };
+        }
+        var ok3 = 'Pick 30 names from a hat holding every student\'s name';
+        return {
+          q: 'Which of these is a <b>random</b> sample of the students in a school?',
+          ok: ok3,
+          wrong: [
+            { t: 'Ask the first 30 students who arrive on the early bus', d: 'Early-bus students are one kind of student, so they are more likely to be picked. That is biased.' },
+            { t: 'Ask 30 students from the football team', d: 'One team is one kind of student. Every student must have the same chance.' },
+            { t: 'Ask 30 students who volunteer', d: 'Volunteers choose themselves, so the sample is not random.' }
+          ],
+          steps: ['Random means every student has the same chance', 'Names from a hat of ALL students gives each one the same chance', 'The other samples pick one group or let students choose themselves']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var tagged = pick([40, 50, 60, 80]), caught = pick([100, 120, 150]), retagged = pick([5, 8, 10, 12]);
+          var est = Math.round(caught / retagged * tagged);
+          return {
+            q: 'Biologists tag ' + tagged + ' fish in a lake and release them. Later they catch ' + caught + ' fish and find that ' + retagged + ' of them are tagged.<br><b>Estimate the number of fish in the lake.</b>',
+            ok: 'About ' + est + ' fish',
+            wrong: fill3('About ' + est + ' fish', [
+              { t: 'About ' + (tagged + caught) + ' fish', d: 'Adding the two catches is not an estimate. Use the proportion of tagged fish in the second catch.' },
+              { t: 'About ' + Math.round(caught / retagged * tagged / 10) + ' fish', d: 'Set up tagged/total = ' + tagged + '/N, so N = ' + caught + ' ÷ ' + retagged + ' × ' + tagged + '.' },
+              { t: 'About ' + Math.round(retagged / caught * tagged) + ' fish', d: 'That multiplies by a fraction less than 1. The lake must hold more fish than were tagged.' }
+            ], function () { return { t: 'About ' + (est + ri(2, 5) * 50) + ' fish', d: 'The fraction tagged in the catch equals the fraction tagged in the lake.' }; }),
+            steps: ['Fraction tagged in the second catch: ' + retagged + '/' + caught, 'That equals ' + tagged + '/N for the whole lake', 'N = ' + tagged + ' ÷ (' + retagged + '/' + caught + ') ≈ ' + est],
+            fig: fig({ k: 'table', a: { head: ['Caught', 'Tagged'], rows: [['' + caught, '' + retagged]] } })
+          };
+        }
+        if (kind === 2) {
+          var ok2 = 'The sample taken from a list of every student in the school';
+          return {
+            q: 'A school wants to know how many hours students sleep.<br>Which sample gives the best estimate for the whole school?',
+            ok: ok2,
+            wrong: [
+              { t: 'A sample taken from the students in the sleep club', d: 'Students who join a sleep club care about sleep more than most. That group is not the whole school.' },
+              { t: 'A sample of students who stayed late for practice', d: 'Students who stay late are one group with a similar routine — biased.' },
+              { t: 'A sample of the teacher\'s own classes', d: 'One teacher\'s classes share a schedule and a level. Every student should have the same chance.' }
+            ],
+            steps: ['The best sample gives every student the same chance', 'A list of every student is the whole population, so a sample from it is random', 'Clubs, teams and one teacher\'s classes are single groups → biased']
+          };
+        }
+        var ok3 = 'No — people at a gym are more likely to exercise, so the sample is biased';
+        return {
+          q: 'A survey of 200 people at a gym finds that 70% exercise every day.<br>Can Mr. Akram conclude that 70% of the town exercises every day?',
+          ok: ok3,
+          wrong: [
+            { t: 'Yes — 200 people is a large enough sample', d: 'Size is not the problem; who was asked is. A gym is not the town.' },
+            { t: 'Yes — 70% is a reasonable number', d: 'A reasonable-looking number still comes from a biased sample, so it cannot be trusted for the town.' },
+            { t: 'No — because the sample is too small', d: '200 is a fine size. The sample is biased, not too small.' }
+          ],
+          steps: ['The population is the whole town', 'The sample is people at a gym — a group that already exercises', 'A biased sample cannot represent the population, however large it is']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 6-2 Draw Inferences from Data ─────────── */
+  function dataSet(n, lo, hi) {
+    var a = [], i;
+    for (i = 0; i < n; i++) a.push(ri(lo, hi));
+    return a;
+  }
+  T6.lessons.push({
+    id: 't6l2', code: '6-2', video: 'JL5Zq6AfDOU', title: 'Draw Inferences from Data',
+    sub: 'Dot plots · mean, median, mode, range · estimates from samples',
+    calc: true,
+    hintA: '🧭 Put the data in order first. Mean uses every value; median is the middle; mode is the most frequent; range is largest − smallest.',
+    hintB: '👣 Mean = total ÷ how many. Median = middle of the ordered list (average the two middle values if the count is even). Range = max − min.',
+    hintC: '🗺️ The answer is one number — check whether the question asks for mean, median, mode or range.',
+    guide: {
+      key: 'A sample gives numbers; statistics describe them. The mean balances the data, the median is the middle value, the mode is the most frequent value, and the range measures how spread out the data are.',
+      rules: [
+        { h: 'MEAN', b: 'Add every value, divide by how many values' },
+        { h: 'MEDIAN', b: 'Order the values, take the middle one (average the two middle ones if there is an even count)' },
+        { h: 'MODE', b: 'The value that appears most often' },
+        { h: 'RANGE', b: 'Largest − smallest' },
+        { h: 'ESTIMATE FROM A SAMPLE', b: 'sample mean × population size, or (part ÷ sample) × population' }
+      ],
+      steps: ['Order the data', 'Decide which statistic the question asks for', 'Compute it carefully', 'Say what it means for the population, not just for the sample'],
+      ex: [
+        { t: 'Data: 3, 5, 5, 7, 10', s: ['Mean: 30 ÷ 5 = 6', 'Median: the middle value is 5', 'Mode: 5 appears twice', 'Range: 10 − 3 = 7'] },
+        { t: 'A sample of 25 students reads a mean of 4 books. Estimate for 500 students.', s: ['4 × 500 = 2000 books', 'The estimate uses the sample mean for the whole population'] }
+      ],
+      try: ['Data: 2, 4, 4, 5, 9 — find the mean, median, mode and range.', 'A sample of 40 students has a mean of 6 hours of sleep. Predict the total for 800 students.'],
+      tryAns: ['Mean 4.8 · median 4 · mode 4 · range 7', '4800 hours']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        var d = dataSet(5, 1, 12);
+        if (kind === 1) {
+          var m = mean(d);
+          return {
+            q: 'The dot plot shows the number of books read by a sample of students.<br><b>What is the mean number of books?</b>',
+            ok: s(n1(m)),
+            wrong: fill3(s(n1(m)), [
+              { t: s(n1(median(d))), d: 'That is the median — the middle value. The mean adds every value and divides by how many there are.' },
+              { t: s(range(d)), d: 'That is the range (largest − smallest). The mean is the total ÷ how many.' },
+              { t: s(sum(d)), d: 'That is the total, before dividing by the number of values (' + d.length + ').' }
+            ], function () { return { t: s(n1(m + ri(1, 3))), d: 'Add the values, then divide by ' + d.length + '.' }; }),
+            steps: ['Total: ' + d.join(' + ') + ' = ' + sum(d), 'How many values: ' + d.length, 'Mean = ' + sum(d) + ' ÷ ' + d.length + ' = ' + n1(m)],
+            fig: fig({ k: 'dotPlot', a: { values: d, min: 0, max: 13 } })
+          };
+        }
+        if (kind === 2) {
+          var med = median(d), rg = range(d), mo = mode(d);
+          var okTxt = s(med);
+          return {
+            q: 'The dot plot shows the number of books read by a sample of students.<br><b>What is the median number of books?</b>',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: s(n1(mean(d))), d: 'That is the mean. The median is the middle value after you order the data.' },
+              { t: s(rg), d: 'That is the range. The median is the middle of the ordered list.' },
+              { t: s(mo == null ? sortN(d)[0] : mo), d: 'That is the mode (the most frequent value). The median is the middle value.' }
+            ], function () { return { t: s(med + ri(1, 3)), d: 'Order the ' + d.length + ' values and take the middle one.' }; }),
+            steps: ['Order: ' + sortN(d).join(', '), 'With ' + d.length + ' values the middle one is number ' + Math.ceil(d.length / 2), 'Median = ' + med],
+            fig: fig({ k: 'dotPlot', a: { values: d, min: 0, max: 13 } })
+          };
+        }
+        var n = pick([20, 25, 40, 50]), part = ri(4, 12), pop = pick([300, 400, 500, 600]);
+        var est = Math.round(part / n * pop);
+        return {
+          q: 'In a random sample of ' + n + ' students, ' + part + ' take the bus.<br>Predict how many of the ' + pop + ' students in the school take the bus.',
+          ok: s(est) + ' students',
+          wrong: fill3(s(est) + ' students', [
+            { t: s(part) + ' students', d: 'That is the count in the sample only. Scale it to the whole school.' },
+            { t: s(pop - est) + ' students', d: 'That is the ones who do not take the bus.' },
+            { t: s(est * 2) + ' students', d: 'Multiply by the proportion ' + part + '/' + n + ', not by 2.' }
+          ], function () { return { t: s(est + ri(1, 4) * 25) + ' students', d: 'Use ' + part + '/' + n + ' of the population.' }; }),
+          steps: ['Proportion: ' + part + ' ÷ ' + n + ' = ' + n1(part / n), 'Multiply by the population: ' + n1(part / n) + ' × ' + pop + ' = ' + est, 'About ' + est + ' students'],
+          fig: fig({ k: 'table', a: { head: ['Sample', 'Take the bus'], rows: [['' + n, '' + part]] } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 4);
+        var d = dataSet(7, 2, 15);
+        if (kind === 1) {
+          var q1 = sortN(d)[1], q3 = sortN(d)[5], iqr = q3 - q1;
+          return {
+            q: 'The box plot shows the daily minutes students spend reading.<br><b>What is the interquartile range (IQR)?</b>',
+            ok: s(iqr) + ' minutes',
+            wrong: fill3(s(iqr) + ' minutes', [
+              { t: s(range(d)) + ' minutes', d: 'That is the full range (max − min). The IQR is Q3 − Q1 — the middle half.' },
+              { t: s(q3) + ' minutes', d: 'That is Q3 alone. The IQR is Q3 − Q1.' },
+              { t: s(q1) + ' minutes', d: 'That is Q1 alone. Subtract it from Q3.' }
+            ], function () { return { t: s(iqr + ri(1, 3)) + ' minutes', d: 'IQR = Q3 − Q1 = ' + q3 + ' − ' + q1 + '.' }; }),
+            steps: ['Q1 = ' + q1 + ' and Q3 = ' + q3, 'IQR = Q3 − Q1 = ' + q3 + ' − ' + q1 + ' = ' + iqr, 'The middle half of the data is ' + iqr + ' minutes wide'],
+            fig: fig({ k: 'boxPlot', a: { min: sortN(d)[0], q1: q1, med: median(d), q3: q3, max: sortN(d)[6], lo: 0, hi: 16 } })
+          };
+        }
+        if (kind === 2) {
+          var base = dataSet(6, 6, 9), out = base.concat([ri(18, 22)]);
+          var okTxt = 'The median, because one very large value pulls the mean up';
+          return {
+            q: 'A sample of sleep hours is ' + out.join(', ') + '.<br><b>Which measure describes a typical student better, and why?</b>',
+            ok: okTxt,
+            wrong: [
+              { t: 'The mean, because it uses every value', d: 'Using every value is exactly the problem here: the one very large value pulls the mean up, above almost every student.' },
+              { t: 'The range, because it shows the spread', d: 'The range shows spread, not a typical value.' },
+              { t: 'The mode, because it is the most common value', d: 'With these data the mode is not a good summary either; the median resists the outlier.' }
+            ],
+            steps: ['Order the data: ' + sortN(out).join(', '), 'One value is far above the rest (an outlier)', 'The median stays in the middle; the mean is pulled toward the outlier']
+          };
+        }
+        if (kind === 3) {
+          var ok3 = 'The estimate is reasonable — the sample is random and large';
+          var sm = ri(4, 7);
+          return {
+            q: 'A random sample of 120 students has a mean of ' + sm + ' hours of screen time a day.<br>A student says: "So the mean for all 1500 students is about ' + sm + ' hours."<br><b>Is that inference supported?</b>',
+            ok: ok3,
+            wrong: [
+              { t: 'No — a sample can never say anything about a population', d: 'That is what a random sample is for: it supports an estimate of the population.' },
+              { t: 'No — the mean of the population is exactly ' + sm, d: 'An estimate is approximate. The inference is supported, but it is an estimate, not an exact value.' },
+              { t: 'Yes — and every single student has exactly ' + sm + ' hours', d: 'A mean describes the group, not each student.' }
+            ],
+            steps: ['The sample is random and large (120 students)', 'A random sample supports an estimate of the population mean', 'It is an estimate, not an exact value for every student']
+          };
+        }
+        var q1b = sortN(d)[1], q3b = sortN(d)[5];
+        return {
+          q: 'The box plot shows the daily minutes students spend reading.<br><b>About what percent of students read for more than Q3?</b>',
+          ok: 'About 25%',
+          wrong: [
+            { t: 'About 50%', d: 'Q3 is the 75th percentile: three quarters of the data are at or below it, so one quarter is above.' },
+            { t: 'About 75%', d: 'That is the percent at or below Q3. The question asks for more than Q3.' },
+            { t: 'About 10%', d: 'Each quartile holds about 25% of the data, so above Q3 is about 25%.' }
+          ],
+          steps: ['The box holds the middle 50%: Q1 to Q3', 'Q3 marks the 75th percentile', 'Above Q3 is the top 25%'],
+          fig: fig({ k: 'boxPlot', a: { min: sortN(d)[0], q1: q1b, med: median(d), q3: q3b, max: sortN(d)[6], lo: 0, hi: 16 } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 6-3 Make Comparative Inferences About Populations ─────────── */
+  function twoSets(n, lo, hi) {
+    var a = dataSet(n, lo, hi), b = dataSet(n, lo, hi);
+    if (mean(a) === mean(b)) b[b.length - 1] += 1;
+    return [a, b];
+  }
+  T6.lessons.push({
+    id: 't6l3', code: '6-3', video: '6Ouk06o3FTA', title: 'Make Comparative Inferences About Populations',
+    sub: 'Compare two populations with dot plots and box plots',
+    calc: true,
+    hintA: '🧭 Two data sets are compared by a statistic: mean, median, range or IQR. Find the same statistic for both, then compare.',
+    hintB: '👣 The set with the larger mean or median is generally higher. The set with the larger range or IQR is more spread out (less consistent).',
+    hintC: '🗺️ The answer names the class and the statistic — for example "Class A, because its median is higher".',
+    guide: {
+      key: 'To compare two populations, compare the same statistic in both samples. A larger median or mean means the values are generally higher; a larger range or IQR means they are more spread out, so less consistent.',
+      rules: [
+        { h: 'CENTER', b: 'Mean or median tells you which group is generally higher' },
+        { h: 'SPREAD', b: 'Range or IQR tells you which group is more consistent' },
+        { h: 'OVERLAP', b: 'If the two sets overlap a lot, a difference in one statistic is weak evidence' },
+        { h: 'SAY IT FULLY', b: '"Group A, because its median is greater" — name the group and the statistic' }
+      ],
+      steps: ['Find the same statistic in both samples', 'Compare the numbers', 'Say which group and why, using the statistic'],
+      ex: [
+        { t: 'Class A median 12, Class B median 9', s: ['Both medians are found the same way', '12 > 9', 'Class A is generally higher'] },
+        { t: 'Set A range 4, Set B range 12', s: ['Same statistic, both ranges', 'Set B is more spread out', 'Set A is more consistent'] }
+      ],
+      try: ['Sample A: 3, 4, 4, 5 · Sample B: 6, 7, 8, 9. Which has the greater mean?', 'Sample A: 5, 6, 6, 7 · Sample B: 1, 5, 9, 12. Which is more consistent?'],
+      tryAns: ['Sample B (7.5 against 4)', 'Sample A — its range is smaller']
+    },
+    gen: {
+      easy: function () {
+        var r63 = Math.random();
+        if (r63 < 0.35) {
+          var mA = ri(10, 20), mB = mA + ri(3, 9);
+          var okA = 'Population B likely has the greater mean';
+          return {
+            q: 'Two random samples are taken from two similar populations.<br>Sample A mean = <b>' + mA + '</b> · Sample B mean = <b>' + mB + '</b><br><b>What can you infer?</b>',
+            ok: okA,
+            wrong: fill3(okA, [
+              { t: 'Population A likely has the greater mean', d: 'The larger sample mean points to the larger population mean: ' + mB + ' > ' + mA + '.' },
+              { t: 'The two populations have exactly the same mean', d: 'The sample means differ by ' + (mB - mA) + ', so the populations probably differ too.' },
+              { t: 'Nothing at all can be inferred from samples', d: 'Random samples support inferences about the population — that is what they are for.' }
+            ], function () { return { t: 'Population A likely has the greater mean', d: 'Compare the sample means: ' + mB + ' is larger than ' + mA + '.' }; }),
+            steps: ['Sample means: A = ' + mA + ', B = ' + mB, 'The larger sample mean suggests the larger population mean', okA],
+            fig: fig({ k: 'bars', a: { labels: ['Sample A', 'Sample B'], values: [mA, mB] } })
+          };
+        }
+        if (r63 < 0.7) {
+          var cA = ri(60, 80), cB = cA + ri(4, 12);
+          var okB = 'Class B typically scored higher';
+          return {
+            q: 'Class A: median score <b>' + cA + '</b> · Class B: median score <b>' + cB + '</b><br>Both classes took the same test.<br><b>What can you infer?</b>',
+            ok: okB,
+            wrong: fill3(okB, [
+              { t: 'Class A typically scored higher', d: 'The median shows the typical score: ' + cB + ' is higher than ' + cA + '.' },
+              { t: 'Both classes have the same typical score', d: 'The medians differ by ' + (cB - cA) + ' points.' },
+              { t: 'Class A must have the higher maximum', d: 'The median tells you about the typical score, not the maximum.' }
+            ], function () { return { t: 'Class A typically scored higher', d: 'Compare the medians: ' + cB + ' > ' + cA + ', so Class B is higher.' }; }),
+            steps: ['Median = the typical score', 'Class A: ' + cA + ' · Class B: ' + cB, okB],
+            fig: fig({ k: 'bars', a: { labels: ['Class A', 'Class B'], values: [cA, cB] } })
+          };
+        }
+        var sets = twoSets(7, 2, 10), a = sets[0], b = sets[1];
+        var ma = mean(a), mb = mean(b);
+        var hi = ma > mb ? 'Class A' : 'Class B';
+        return {
+          q: 'The two dot plots show quiz scores for Class A and Class B.<br><b>Which class has the greater mean score?</b>',
+          ok: hi,
+          wrong: [
+            { t: hi === 'Class A' ? 'Class B' : 'Class A', d: 'Add the values in each set and divide by how many. The larger total wins: A totals ' + sum(a) + ', B totals ' + sum(b) + '.' },
+            { t: 'They are the same', d: 'Compare the totals: A = ' + sum(a) + ', B = ' + sum(b) + '. They are not equal.' },
+            { t: 'You cannot compare the two samples', d: 'Two samples of the same size can always be compared with the same statistic.' }
+          ],
+          steps: ['Class A total ' + sum(a) + ' ÷ ' + a.length + ' = ' + n1(ma), 'Class B total ' + sum(b) + ' ÷ ' + b.length + ' = ' + n1(mb), hi + ' has the greater mean'],
+          fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 11 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 11 } }))
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        var sets = twoSets(7, 2, 14), a = sets[0], b = sets[1];
+        if (kind === 1) {
+          var ra = range(a), rb = range(b);
+          var more = ra > rb ? 'Class A' : 'Class B';
+          return {
+            q: 'The two dot plots show the number of minutes two classes exercised.<br><b>Which class has the greater range?</b>',
+            ok: more,
+            wrong: [
+              { t: more === 'Class A' ? 'Class B' : 'Class A', d: 'Range = largest − smallest. Class A: ' + sortN(a)[6] + ' − ' + sortN(a)[0] + ' = ' + ra + '. Class B: ' + sortN(b)[6] + ' − ' + sortN(b)[0] + ' = ' + rb + '.' },
+              { t: 'They are the same', d: 'The ranges are ' + ra + ' and ' + rb + ' — not equal.' },
+              { t: 'The class with the greater mean', d: 'A greater mean is a different statistic. Range measures spread.' }
+            ],
+            steps: ['Class A: ' + sortN(a)[6] + ' − ' + sortN(a)[0] + ' = ' + ra, 'Class B: ' + sortN(b)[6] + ' − ' + sortN(b)[0] + ' = ' + rb, more + ' has the greater range'],
+            fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 15 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 15 } }))
+          };
+        }
+        if (kind === 2) {
+          var ia = sortN(a)[5] - sortN(a)[1], ib = sortN(b)[5] - sortN(b)[1];
+          var moreC = ia < ib ? 'Class A' : 'Class B';
+          return {
+            q: 'The two box plots show daily screen time for two classes.<br><b>Which class is more consistent?</b>',
+            ok: moreC,
+            wrong: [
+              { t: moreC === 'Class A' ? 'Class B' : 'Class A', d: 'Consistent means less spread. Compare the IQR: Class A = ' + ia + ', Class B = ' + ib + '. The smaller IQR is more consistent.' },
+              { t: 'The class with the higher median', d: 'A higher median says which is higher, not which is more consistent.' },
+              { t: 'Neither — box plots cannot be compared', d: 'Box plots are made to be compared: IQR compares spread.' }
+            ],
+            steps: ['IQR of Class A = ' + ia, 'IQR of Class B = ' + ib, 'The smaller IQR means more consistent: ' + moreC],
+            fig: two(fig({ k: 'boxPlot', a: { min: sortN(a)[0], q1: sortN(a)[1], med: median(a), q3: sortN(a)[5], max: sortN(a)[6], lo: 0, hi: 16 } }),
+                     fig({ k: 'boxPlot', a: { min: sortN(b)[0], q1: sortN(b)[1], med: median(b), q3: sortN(b)[5], max: sortN(b)[6], lo: 0, hi: 16 } }))
+          };
+        }
+        var medA = median(a), medB = median(b);
+        var okTxt = medA === medB ? 'The medians are equal' : (medA > medB ? 'Class A' : 'Class B');
+        return {
+          q: 'The two box plots show the heights of plants grown with two fertilisers.<br><b>Which group has the greater median height?</b>',
+          ok: okTxt,
+          wrong: fill3(okTxt, [
+            { t: 'The group with the taller box', d: 'A taller box means more spread (a bigger IQR), not a higher median. The median is the line inside the box.' },
+            { t: 'The group with the longer whiskers', d: 'Whiskers show the range. The median is the line inside the box.' },
+            { t: 'You cannot tell from a box plot', d: 'The median is drawn as the line inside the box — it can be read directly.' }
+          ], function () { return { t: okTxt === 'Class A' ? 'Class B' : 'Class A', d: 'Read the line inside each box: A = ' + medA + ', B = ' + medB + '.' }; }),
+          steps: ['Read the line inside each box', 'Group A median = ' + medA + ', group B median = ' + medB, 'Answer: ' + okTxt],
+          fig: two(fig({ k: 'boxPlot', a: { min: sortN(a)[0], q1: sortN(a)[1], med: medA, q3: sortN(a)[5], max: sortN(a)[6], lo: 0, hi: 16 } }),
+                   fig({ k: 'boxPlot', a: { min: sortN(b)[0], q1: sortN(b)[1], med: medB, q3: sortN(b)[5], max: sortN(b)[6], lo: 0, hi: 16 } }))
+        };
+      }
+    }
+  });
+
+  /* ─────────── 6-4 Make More Comparative Inferences ─────────── */
+  T6.lessons.push({
+    id: 't6l4', code: '6-4', video: 'Pcz43dNbfOc', title: 'Make More Comparative Inferences About Populations',
+    sub: 'Line plots · mean absolute deviation · judging an inference',
+    calc: true,
+    hintA: '🧭 Mean absolute deviation (MAD) measures spread: find the mean, then the distance of every value from the mean, then average those distances.',
+    hintB: '👣 MAD steps: mean → subtract the mean from each value → take the absolute value → add → divide by how many.',
+    hintC: '🗺️ The answer is a distance, so it is never negative.',
+    guide: {
+      key: 'The mean absolute deviation (MAD) is the average distance of the data from the mean. A larger MAD means the data are more spread out. Two samples can have the same mean and still differ in spread, so compare both centre and spread before believing an inference.',
+      rules: [
+        { h: 'MAD', b: 'mean of |value − mean|' },
+        { h: 'SMALL MAD', b: 'values cluster near the mean → consistent' },
+        { h: 'LARGE MAD', b: 'values are far from the mean → less predictable' },
+        { h: 'SAME MEAN, DIFFERENT SPREAD', b: 'Compare the MAD, not only the mean' },
+        { h: 'WEAK INFERENCE', b: 'If the two data sets overlap a lot, one sample is weak evidence' }
+      ],
+      steps: ['Find the mean of each set', 'Find each value\'s distance from its mean', 'Average those distances (MAD)', 'Compare centre AND spread before concluding'],
+      ex: [
+        { t: 'Data: 2, 4, 6', s: ['Mean = 4', 'Distances: 2, 0, 2', 'MAD = 4 ÷ 3 ≈ 1.33'] },
+        { t: 'Same mean, different spread', s: ['Set A: 5, 6, 7 → mean 6, MAD ≈ 0.67', 'Set B: 1, 6, 11 → mean 6, MAD ≈ 3.33', 'Set B is more spread out'] }
+      ],
+      try: ['Data: 3, 5, 7, 9 — find the MAD.', 'Two classes have the same mean score. One has MAD 1.2 and the other MAD 4.8. Which is more consistent?'],
+      tryAns: ['MAD = 2', 'The one with MAD 1.2']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var d = [ri(2, 6), ri(5, 9), ri(8, 12)];
+          var m = mean(d);
+          var mv = n1(mad(d));
+          return {
+            q: 'A sample of daily minutes spent on homework: ' + d.join(', ') + '.<br><b>What is the mean absolute deviation?</b>',
+            ok: s(mv),
+            wrong: fill3(s(mv), [
+              { t: s(n1(m)), d: 'That is the mean. The MAD is the average DISTANCE from the mean.' },
+              { t: s(range(d)), d: 'That is the range (max − min), not the average distance from the mean.' },
+              { t: s(n1(mv * 2)), d: 'Add the three distances and divide by 3 — do not double them.' }
+            ], function () { return { t: s(n1(mv + 1)), d: 'Mean = ' + n1(m) + '; average the distances from it.' }; }),
+            steps: ['Mean = (' + d.join(' + ') + ') ÷ 3 = ' + n1(m), 'Distances: ' + d.map(function (v) { return n1(Math.abs(v - m)); }).join(', '), 'MAD = ' + n1(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 3 = ' + mv]
+          };
+        }
+        if (kind === 2) {
+          var a = [5, 6, 7], b = [1, 6, 11];
+          var ma = n1(mad(a)), mb = n1(mad(b));
+          return {
+            q: 'Two data sets have the same mean of 6:<br>Set A: ' + a.join(', ') + '<br>Set B: ' + b.join(', '),
+            ok: 'Set B — its MAD is greater',
+            wrong: [
+              { t: 'Set A — its MAD is greater', d: 'Find the distances from 6. Set A: 1, 0, 1 → MAD ≈ 0.67. Set B: 5, 0, 5 → MAD ≈ 3.33.' },
+              { t: 'They are equally spread out, because the means are equal', d: 'Equal means do not mean equal spread. Compare the distances from the mean.' },
+              { t: 'You cannot compare them without the ranges', d: 'The MAD compares spread directly; the ranges would also show Set B is wider.' }
+            ],
+            steps: ['Set A distances from 6: 1, 0, 1 → MAD ≈ ' + ma, 'Set B distances from 6: 5, 0, 5 → MAD ≈ ' + mb, 'Set B is more spread out'],
+            fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 12 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 12 } }))
+          };
+        }
+        var ok3 = 'The samples overlap a lot, so the difference may not be real';
+        return {
+          q: 'A sample of 10 students from each of two schools gives mean sleep of 7.2 h and 7.5 h, and the two sets overlap a lot.<br><b>What is the safest conclusion?</b>',
+          ok: ok3,
+          wrong: [
+            { t: 'School B students definitely sleep more', d: 'A 0.3-hour difference in small, heavily overlapping samples is weak evidence.' },
+            { t: 'The two schools are exactly the same', d: 'You cannot claim they are identical either. The honest answer is that the evidence is weak.' },
+            { t: 'Sleep has nothing to do with school', d: 'That is not something the data say. The question is only whether this difference is real.' }
+          ],
+          steps: ['Compare the centres: 7.2 and 7.5 are close', 'Compare the spread: the sets overlap a lot', 'Heavy overlap means the difference could be chance → a weak inference']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var d = [ri(1, 4), ri(3, 6), ri(5, 8), ri(7, 10)];
+          var m = mean(d), mv = n1(mad(d));
+          return {
+            q: 'A sample of waiting times in minutes: ' + d.join(', ') + '.<br><b>What is the mean absolute deviation?</b>',
+            ok: s(mv),
+            wrong: fill3(s(mv), [
+              { t: s(n1(m)), d: 'That is the mean waiting time. The MAD averages the distances from the mean.' },
+              { t: s(range(d)), d: 'That is the range. The MAD is an average distance, so it is smaller than the range.' },
+              { t: s(n1(mv / 2)), d: 'Divide by the number of values (' + d.length + '), not by 2.' }
+            ], function () { return { t: s(n1(mv + 0.5)), d: 'Four distances, added and divided by 4.' }; }),
+            steps: ['Mean = ' + sum(d) + ' ÷ 4 = ' + n1(m), 'Distances: ' + d.map(function (v) { return n1(Math.abs(v - m)); }).join(', '), 'MAD = ' + n1(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 4 = ' + mv]
+          };
+        }
+        if (kind === 2) {
+          var a = [4, 5, 5, 6], b = [2, 4, 6, 8];
+          var ma = n1(mad(a)), mb = n1(mad(b));
+          return {
+            q: 'Two classes took the same quiz.<br>Class A: ' + a.join(', ') + '<br>Class B: ' + b.join(', '),
+            ok: 'Class A — smaller MAD, so it is more consistent',
+            wrong: [
+              { t: 'Class B — its scores are more spread out', d: 'Being more spread out is the opposite of consistent. A smaller MAD means more consistent.' },
+              { t: 'Both are equally consistent because their means are equal', d: 'Both means are 5, but the distances from 5 are smaller in Class A.' },
+              { t: 'Class A — because its mean is higher', d: 'The means are equal (5 and 5). The reason Class A is more consistent is its smaller MAD.' }
+            ],
+            steps: ['Both means are 5', 'Class A distances: 1, 0, 0, 1 → MAD = ' + ma, 'Class B distances: 3, 1, 1, 3 → MAD = ' + mb, 'Class A is more consistent'],
+            fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 9 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 9 } }))
+          };
+        }
+        var ok3 = 'Increase the sample size and take a random sample from the whole town';
+        return {
+          q: 'A student surveys 8 friends at the sports club and concludes that most people in the town play football.<br><b>What should the student change?</b>',
+          ok: ok3,
+          wrong: [
+            { t: 'Nothing — 8 people is enough', d: 'Eight friends from one club is small AND biased. Both must change.' },
+            { t: 'Only the sample size — ask 200 friends from the club', d: 'A bigger sample of the same biased group still describes the club, not the town.' },
+            { t: 'Only the sample — ask 8 random people', d: 'A random sample of 8 is too small to trust for a whole town. Both must change.' }
+          ],
+          steps: ['The sample is one club → biased', 'The sample is tiny (8) → too small to estimate a town', 'Fix both: random sample from the town, large enough to trust']
+        };
+      }
+    }
+  });
+
+  hook();
+})();

@@ -1,7 +1,7 @@
 /* ============================================================
    AID Mathematics Academy · Grade 7 — t1.js
    Topic 1 · Integer and Rational Number Operations
-   الدروس 1-6 → 1-10 (متطابقة مع كتاب الشغل المرفوع)
+   الدروس 1-1 → 1-10 (متطابقة مع enVision 2024)
    ============================================================ */
 (function () {
   'use strict';
@@ -48,16 +48,637 @@
     return out;
   }
 
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function n1(v) { return Math.round(v * 100) / 100; }
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
   var T1 = {
     id: 't1', num: 1, icon: '🧮', color: '#0d9488',
     title: 'Integer and Rational Number Operations',
-    sub: 'Multiplying and dividing integers and rational numbers',
+    sub: 'Integers, rational numbers, adding, subtracting, multiplying and dividing',
     lessons: []
   };
 
+
+  /* ═══════════ 1-1 Relate Integers and Their Opposites ═══════════ */
+  T1.lessons.push({
+    id: 't1la', code: '1-1', video: 'SY1YtSMU6GA', title: 'Relate Integers and Their Opposites',
+    sub: 'Opposites · absolute value · comparing and ordering integers',
+    calc: false,
+    hintA: '🧭 Two numbers are opposites when they are the same distance from 0 on different sides.',
+    hintB: '👣 Absolute value is the distance from 0, so it is never negative: |−7| = 7.',
+    hintC: '🗺️ On a number line the number further to the RIGHT is greater — for negatives, that is the one closer to 0.',
+    guide: {
+      key: 'Integers are the whole numbers and their opposites: … −3, −2, −1, 0, 1, 2, 3 … The opposite of a number is the same distance from 0 on the other side. The absolute value |n| is that distance, so it is never negative.',
+      rules: [
+        { h: 'OPPOSITE', b: 'the same distance from 0, other side · opposite of −5 is 5' },
+        { h: 'OPPOSITE OF 0', b: '0 (it is its own opposite)' },
+        { h: 'ABSOLUTE VALUE', b: '|n| = distance from 0 · always ≥ 0' },
+        { h: 'COMPARING', b: 'further right is greater · −2 > −7' },
+        { h: 'DOUBLE NEGATIVE', b: 'the opposite of −8 is 8, written −(−8) = 8' }
+      ],
+      steps: ['Find where the number sits on the number line', 'Opposite → same distance, other side of 0', 'Absolute value → distance only, drop the sign', 'To compare, the number further right is greater'],
+      ex: [
+        { t: 'Opposite and absolute value of −9', s: ['Opposite: 9', '|−9| = 9', 'Both are 9 — the distance is 9'] },
+        { t: 'Compare −4 and −11', s: ['−11 is further left', '−4 > −11'] }
+      ],
+      try: ['What is the opposite of 6?', 'What is |−15|?', 'Which is greater, −8 or −3?'],
+      tryAns: ['−6', '15', '−3']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var v = ri(2, 15), sg = sgn();
+          var ok = n2s(-sg * v);
+          return {
+            q: 'What is the <b>opposite</b> of ' + n2s(sg * v) + '?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(sg * v), d: 'That is the number itself. The opposite is on the other side of 0.' },
+              { t: String(v + 1), d: 'The opposite keeps the same distance from 0: ' + n2s(sg * v) + ' is ' + v + ' away, so the opposite is ' + n2s(-sg * v) + '.' },
+              { t: '0', d: 'Only 0 is its own opposite. ' + n2s(sg * v) + ' has an opposite on the other side of 0.' }
+            ], function () { return { t: n2s(-sg * (v + 2)), d: 'Same distance from 0, other side: ' + n2s(-sg * v) + '.' }; }),
+            steps: ['The number is ' + v + ' away from 0', 'The opposite is the same distance on the other side', 'Answer: ' + ok],
+            fig: fig({ k: 'numberLine', a: { min: -18, max: 18, marks: [{ v: sg * v, label: n2s(sg * v) }] } })
+          };
+        }
+        if (kind === 2) {
+          var v2 = ri(3, 20), sg2 = sgn();
+          var ok2 = String(v2);
+          return {
+            q: 'What is <b>|' + n2s(sg2 * v2) + '|</b> ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: n2s(sg2 * v2), d: 'Absolute value is a distance, so it is never negative.' },
+              { t: '0', d: '|n| is the distance from 0 — here that distance is ' + v2 + '.' },
+              { t: String(v2 + 1), d: 'Count how far ' + n2s(sg2 * v2) + ' is from 0: ' + v2 + '.' }
+            ], function () { return { t: String(v2 + 3), d: 'Distance from 0 is ' + v2 + ', so |' + n2s(sg2 * v2) + '| = ' + v2 + '.' }; }),
+            steps: ['Absolute value = distance from 0', n2s(sg2 * v2) + ' is ' + v2 + ' units from 0', '|' + n2s(sg2 * v2) + '| = ' + v2]
+          };
+        }
+        var a = -ri(2, 12), b = -ri(13, 20);
+        if (Math.random() < 0.5) { var t2 = a; a = b; b = t2; }
+        var ok3 = n2s(a > b ? a : b);
+        return {
+          q: 'Which is <b>greater</b>: ' + n2s(a) + ' or ' + n2s(b) + '?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: n2s(a > b ? b : a), d: 'On a number line the greater number is further RIGHT — for negatives that is the one closer to 0.' },
+            { t: 'They are equal', d: 'They are at different distances from 0, so one is greater.' },
+            { t: n2s(Math.abs(a > b ? b : a)), d: 'That is a positive number, but both numbers here are negative.' }
+          ], function () { return { t: n2s((a > b ? b : a) - 1), d: 'The number closer to 0 on the negative side is greater.' }; }),
+          steps: ['Plot both numbers', n2s(Math.max(a, b)) + ' is further right', 'So ' + ok3 + ' is greater'],
+          fig: fig({ k: 'numberLine', a: { min: -22, max: 2, marks: [{ v: a, label: n2s(a) }, { v: b, label: n2s(b) }] } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var x = -ri(2, 9), y = -ri(10, 16), z = ri(1, 9);
+          var arr = [x, y, z].sort(function (p, q) { return p - q; });
+          var ok = arr.map(n2s).join(', ');
+          return {
+            q: 'Order these integers from <b>least to greatest</b>: ' + n2s(x) + ', ' + n2s(y) + ', ' + n2s(z) + '.<br><b>Which order is correct?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: arr.slice().reverse().map(n2s).join(', '), d: 'That is greatest to least. Least means the furthest LEFT on the number line.' },
+              { t: [x, y, z].map(n2s).join(', '), d: 'Check the two negatives: the one further from 0 is smaller.' },
+              { t: arr.slice().sort(function (p, q) { return Math.abs(p) - Math.abs(q); }).map(n2s).join(', '), d: 'Do not order by absolute value — order by position on the number line.' }
+            ], function () { return { t: arr.slice().sort(function (p, q) { return Math.abs(q) - Math.abs(p); }).map(n2s).join(', '), d: 'Least to greatest: ' + ok }; }),
+            steps: ['Negatives come first, and the one furthest from 0 is the smallest', 'Then the positive number', 'Order: ' + ok],
+            fig: fig({ k: 'numberLine', a: { min: -20, max: 12, marks: [{ v: x, label: n2s(x) }, { v: y, label: n2s(y) }, { v: z, label: n2s(z) }] } })
+          };
+        }
+        if (kind === 2) {
+          var a = ri(2, 15), b = ri(2, 15);
+          var ok2 = String(a + b);
+          return {
+            q: 'What is <b>|−' + a + '| + |' + b + '|</b> ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: n2s(-a + b), d: 'The bars are absolute value: |−' + a + '| = ' + a + ', so the sum is positive.' },
+              { t: n2s(-(a + b)), d: 'Both absolute values are positive, so their sum is positive.' },
+              { t: String(Math.abs(a - b)), d: 'The bars do not mean subtract — find each distance from 0 and ADD.' }
+            ], function () { return { t: String(a + b + 2), d: '|−' + a + '| = ' + a + ' and |' + b + '| = ' + b + ', so the sum is ' + (a + b) + '.' }; }),
+            steps: ['|−' + a + '| = ' + a, '|' + b + '| = ' + b, a + ' + ' + b + ' = ' + (a + b)],
+            fig: fig({ k: 'numberLine', a: { min: -(a + 2), max: b + 2, spans: [{ from: -a, to: 0 }] } })
+          };
+        }
+        var v = ri(2, 12), sg = sgn();
+        return {
+          q: 'Drag the marker to <b>' + n2s(sg * v) + '</b> on the number line, then press Check.',
+          ok: n2s(sg * v),
+          wrong: [
+            { t: n2s(-sg * v), d: 'That is the opposite. You need ' + n2s(sg * v) + '.' },
+            { t: '0', d: '0 is the middle. Count ' + v + ' ticks to the ' + (sg < 0 ? 'left' : 'right') + '.' },
+            { t: n2s(sg * (v + 2)), d: 'Count carefully: ' + v + ' ticks from 0, not ' + (v + 2) + '.' }
+          ],
+          steps: ['Start at 0', 'Move ' + v + ' ticks to the ' + (sg < 0 ? 'left (negative)' : 'right (positive)'), 'Stop at ' + n2s(sg * v)],
+          inter: { kind: 'numberLine', min: -12, max: 12, step: 1, answer: sg * v, help: 'Drag the marker, then press Check.', why: 'Count from 0: ' + v + ' ticks to the ' + (sg < 0 ? 'left' : 'right') + '.' }
+        };
+      }
+    }
+  });
+
+  /* ═══════════ 1-2 Understand Rational Numbers ═══════════ */
+  T1.lessons.push({
+    id: 't1lb', code: '1-2', video: 'zbI0Y_M7wqE', title: 'Understand Rational Numbers',
+    sub: 'Fractions and decimals · terminating or repeating · ordering rational numbers',
+    calc: true,
+    hintA: '🧭 A rational number can be written as a fraction of two integers — including every terminating and every repeating decimal.',
+    hintB: '👣 Divide the numerator by the denominator to change a fraction to a decimal.',
+    hintC: '🗺️ To compare, write both in the same form — both as fractions or both as decimals.',
+    guide: {
+      key: 'A rational number is any number that can be written as a fraction a/b where a and b are integers and b ≠ 0. Fractions, terminating decimals and repeating decimals are all rational.',
+      rules: [
+        { h: 'RATIONAL', b: 'can be written as a fraction of integers' },
+        { h: 'TERMINATING', b: 'the decimal stops: 3/8 = 0.375' },
+        { h: 'REPEATING', b: 'the decimal repeats: 1/3 = 0.333…' },
+        { h: 'NEGATIVE FRACTIONS', b: '−3/4 = −0.75 · the sign stays in front' },
+        { h: 'COMPARE', b: 'same form first, then compare' }
+      ],
+      steps: ['Write the number as a fraction if it is not one', 'Divide to get a decimal if you need to compare', 'Keep the sign in front of the answer', 'Check the order on a number line'],
+      ex: [
+        { t: 'Write −3/4 as a decimal', s: ['3 ÷ 4 = 0.75', 'The sign stays negative', '−0.75'] },
+        { t: 'Is 0.6̅ rational?', s: ['It repeats, so it is a decimal that never stops', 'But it equals 2/3, a fraction of integers', 'Yes, rational'] }
+      ],
+      try: ['Write 5/8 as a decimal.', 'Is 0.25 rational?', 'Which is greater, 0.7 or 2/3?'],
+      tryAns: ['0.625', 'Yes, 1/4', '0.7']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var d = pick([2, 4, 5, 8, 10]), n = ri(1, d - 1), sg = sgn();
+          var val = n / d;
+          var ok = n2s(n1(sg * val));
+          return {
+            q: 'Write <b>' + n2s(sg * n) + '/' + d + '</b> as a decimal.',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(n1(-sg * val)), d: 'The fraction is ' + (sg < 0 ? 'negative' : 'positive') + ', so the decimal is too.' },
+              { t: (sg < 0 ? '−' : '') + d / n, d: 'Divide the numerator by the denominator: ' + n + ' ÷ ' + d + '.' },
+              { t: (sg < 0 ? '−' : '') + n + '.' + d, d: 'Do not just put the two numbers side by side — divide.' }
+            ], function () { return { t: n2s(n1(sg * (val + 0.1))), d: 'Divide the numerator by the denominator: ' + n + ' ÷ ' + d + ' = ' + val + '.' }; }),
+            steps: ['Divide the numerator by the denominator', n + ' ÷ ' + d + ' = ' + val, 'Keep the sign: ' + ok]
+          };
+        }
+        if (kind === 2) {
+          var ok2 = 'Yes — it can be written as a fraction of integers';
+          return {
+            q: 'Is <b>0.35</b> a rational number?',
+            ok: ok2,
+            wrong: [
+              { t: 'No — only fractions are rational', d: 'Every terminating decimal is rational: 0.35 = 35/100 = 7/20.' },
+              { t: 'No — it has a decimal point', d: 'A decimal point does not make a number irrational. Write it over a power of 10.' },
+              { t: 'Only if it repeats', d: 'Repeating decimals are rational too, and so are terminating ones.' }
+            ],
+            steps: ['0.35 means 35 hundredths', '35/100 = 7/20, a fraction of integers', 'So 0.35 is rational']
+          };
+        }
+        var f = pick([[1, 2], [3, 4], [2, 5], [7, 10]]);
+        var dec = f[0] / f[1];
+        var other = n1(dec + pick([0.05, 0.1, -0.05, -0.1]));
+        var ok3 = dec > other ? String(dec) : String(other);
+        return {
+          q: 'Which is <b>greater</b>: ' + f[0] + '/' + f[1] + ' or ' + other + '?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: ok3 === String(dec) ? String(other) : String(dec), d: 'Write the fraction as a decimal first: ' + f[0] + '/' + f[1] + ' = ' + dec + '.' },
+            { t: 'They are equal', d: 'One is bigger: ' + dec + ' compared with ' + other + '.' },
+            { t: f[0] + '/' + f[1], d: 'Compare values, not the way they look — ' + dec + ' vs ' + other + '.' }
+          ], function () { return { t: String(n1(Math.max(dec, other) + 0.2)), d: 'Write the fraction as a decimal first: ' + f[0] + ' ÷ ' + f[1] + ' = ' + dec + ', then compare ' + dec + ' with ' + other + '.' }; }),
+          steps: [f[0] + ' ÷ ' + f[1] + ' = ' + dec, 'Compare ' + dec + ' with ' + other, 'Greater: ' + ok3]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var rep = pick([[1, 3], [2, 3], [1, 6], [5, 9]]);
+          var term = pick([[3, 8], [7, 20], [5, 4]]);
+          var useRep = Math.random() < 0.5;
+          var fr = useRep ? rep : term;
+          var ok = useRep ? 'Repeating decimal' : 'Terminating decimal';
+          return {
+            q: 'When you write <b>' + fr[0] + '/' + fr[1] + '</b> as a decimal, what happens?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: useRep ? 'Terminating decimal' : 'Repeating decimal', d: fr[0] + ' ÷ ' + fr[1] + ' = ' + (fr[0] / fr[1]).toFixed(4) + '… — look at whether the division ever ends.' },
+              { t: 'It is not a rational number', d: 'Every fraction of integers is rational.' },
+              { t: 'It cannot be written as a decimal', d: 'Every fraction can be divided out into a decimal.' }
+            ], function () { return { t: 'It becomes an integer', d: fr[0] + ' ÷ ' + fr[1] + ' does not give a whole number.' }; }),
+            steps: ['Divide ' + fr[0] + ' by ' + fr[1], 'The decimal ' + (useRep ? 'never ends — a digit repeats' : 'stops after a few places'), 'So it is a ' + ok.toLowerCase()],
+            fig: fig({ k: 'table', a: { head: ['Fraction', 'Decimal'], rows: [[fr[0] + '/' + fr[1], (fr[0] / fr[1]).toFixed(4) + (useRep ? '…' : '')]] } })
+          };
+        }
+        if (kind === 2) {
+          var arr = [-0.4, -0.5, -0.75];
+          var ok2 = '−0.75, −0.5, −0.4';
+          return {
+            q: 'Order from <b>least to greatest</b>: −1/2, −0.4, −3/4.<br><b>Which order is correct?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: '−0.4, −0.5, −0.75', d: 'That is greatest to least. Least is furthest LEFT.' },
+              { t: '−0.5, −0.75, −0.4', d: 'Compare the two negatives: −0.75 is further from 0, so it is smaller.' },
+              { t: '−3/4, −1/2, −0.4 as written', d: 'That is the right order, but the answer must be written in one form.' }
+            ], function () { return { t: '−0.75, −0.4, −0.5', d: 'Write all three as decimals: −0.5, −0.4, −0.75.' }; }),
+            steps: ['−1/2 = −0.5 and −3/4 = −0.75', 'Negatives: the one furthest from 0 is smallest', 'Least to greatest: ' + ok2],
+            fig: fig({ k: 'numberLine', a: { min: -1, max: 0, marks: [{ v: -0.75, label: '−0.75' }, { v: -0.5, label: '−0.5' }, { v: -0.4, label: '−0.4' }] } })
+          };
+        }
+        var a = pick([[1, 4], [3, 5], [2, 3]]);
+        var b = pick([[0.3], [0.6], [0.75]]);
+        var av = a[0] / a[1], bv = b[0];
+        var ok3 = av > bv ? 'greater than' : (av < bv ? 'less than' : 'equal to');
+        return {
+          q: 'Is <b>' + a[0] + '/' + a[1] + '</b> greater than, less than, or equal to <b>' + bv + '</b>?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: ok3 === 'greater than' ? 'less than' : 'greater than', d: a[0] + ' ÷ ' + a[1] + ' = ' + n1(av) + ', and ' + n1(av) + (av > bv ? ' > ' : ' < ') + bv + '.' },
+            { t: 'equal to', d: n1(av) + ' and ' + bv + ' are different numbers.' },
+            { t: 'It cannot be compared', d: 'Write the fraction as a decimal, then compare.' }
+          ], function () { return { t: 'equal to', d: a[0] + '/' + a[1] + ' = ' + n1(av) + ', compare with ' + bv + '.' }; }),
+          steps: [a[0] + ' ÷ ' + a[1] + ' = ' + n1(av), 'Compare ' + n1(av) + ' with ' + bv, a[0] + '/' + a[1] + ' is ' + ok3 + ' ' + bv]
+        };
+      }
+    }
+  });
+
+  /* ═══════════ 1-3 Add Integers ═══════════ */
+  T1.lessons.push({
+    id: 't1lc', code: '1-3', video: 'R2mK7gmFpLU', title: 'Add Integers',
+    sub: 'Same and different signs · additive inverses · number-line model',
+    calc: false,
+    hintA: '🧭 Same signs: add the absolute values and keep the sign. Different signs: subtract the smaller absolute value from the larger and keep the sign of the larger.',
+    hintB: '👣 A number and its opposite add to 0: 7 + (−7) = 0.',
+    hintC: '🗺️ On a number line, adding a negative moves LEFT and adding a positive moves RIGHT.',
+    guide: {
+      key: 'To add integers with the same sign, add their absolute values and keep the sign. With different signs, subtract the smaller absolute value from the larger and keep the sign of the number with the larger absolute value.',
+      rules: [
+        { h: 'SAME SIGN', b: '(−4) + (−6) = −10 · 4 + 6 = 10' },
+        { h: 'DIFFERENT SIGNS', b: '(−9) + 4 = −5 · the sign follows the larger absolute value' },
+        { h: 'OPPOSITES', b: 'n + (−n) = 0' },
+        { h: 'ADDING 0', b: 'n + 0 = n' },
+        { h: 'NUMBER LINE', b: 'negative → move left · positive → move right' }
+      ],
+      steps: ['Look at the signs', 'Same → add and keep the sign', 'Different → subtract and keep the sign of the larger absolute value', 'Check with a number line'],
+      ex: [
+        { t: '(−7) + 3', s: ['Different signs: 7 − 3 = 4', '7 is larger and negative', 'Answer: −4'] },
+        { t: '(−5) + (−8)', s: ['Same signs: 5 + 8 = 13', 'Both negative', 'Answer: −13'] }
+      ],
+      try: ['(−6) + 2', '(−9) + (−4)', '12 + (−12)'],
+      tryAns: ['−4', '−13', '0']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 12), b = ri(2, 12), sa = sgn(), sb = sgn();
+          var sum = sa * a + sb * b;
+          var ok = n2s(sum);
+          return {
+            q: '(' + n2s(sa * a) + ') + ' + (sb < 0 ? '(' + n2s(sb * b) + ')' : b) + ' = ?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(sa * a + b), d: 'Watch the second sign: it is ' + n2s(sb * b) + '. ' + (sa * sb < 0 ? 'Different signs → subtract the absolute values.' : 'Same signs → add the absolute values.') },
+              { t: n2s(-sum), d: 'The sign follows the number with the larger absolute value: ' + (Math.abs(sa * a) > Math.abs(sb * b) ? n2s(sa * a) : n2s(sb * b)) + '.' },
+              { t: n2s(sa * a - b), d: 'Careful with the sign of ' + n2s(sb * b) + '.' }
+            ], function () { return { t: n2s(sum + 2), d: 'Add ' + n2s(sa * a) + ' and ' + n2s(sb * b) + ' with the sign rule — the answer is ' + ok + '. Check whether the signs are the same or different.' }; }),
+            steps: [
+              (sa * sb > 0 ? 'Same signs → add: ' + a + ' + ' + b + ' = ' + (a + b) : 'Different signs → subtract: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = ' + Math.abs(a - b)),
+              'The sign follows ' + (Math.abs(sa * a) > Math.abs(sb * b) ? n2s(sa * a) : (Math.abs(sa * a) === Math.abs(sb * b) ? '0 (opposites)' : n2s(sb * b))),
+              'Answer: ' + ok
+            ],
+            fig: fig({ k: 'numberLine', a: { min: -26, max: 14, marks: [{ v: sa * a, label: n2s(sa * a) }, { v: sum, label: ok }] } })
+          };
+        }
+        if (kind === 2) {
+          var v = ri(3, 18), sg = sgn();
+          var ok2 = '0';
+          return {
+            q: '(' + n2s(sg * v) + ') + ' + (sg < 0 ? '(' + n2s(v) + ')' : n2s(-v)) + ' = ?',
+            ok: ok2,
+            wrong: [
+              { t: n2s(sg * 2 * v), d: 'These are opposites, so they cancel: n + (−n) = 0.' },
+              { t: n2s(-sg * v), d: 'Opposites add to 0, not to the number itself.' },
+              { t: '1', d: 'There is no 1 here — the two numbers cancel completely.' }
+            ],
+            steps: [n2s(sg * v) + ' and ' + n2s(-sg * v) + ' are opposites', 'Opposites add to 0', 'Answer: 0'],
+            fig: fig({ k: 'numberLine', a: { min: -(v + 3), max: v + 3, marks: [{ v: sg * v, label: n2s(sg * v) }, { v: -sg * v, label: n2s(-sg * v) }] } })
+          };
+        }
+        var t0 = ri(-10, 10), rise = ri(2, 9);
+        var ok3 = n2s(t0 + rise);
+        return {
+          q: 'The temperature was <b>' + n2s(t0) + '°C</b> and rose by <b>' + rise + '°C</b>.<br><b>What is the new temperature?</b>',
+          ok: ok3 + '°C',
+          wrong: fill3(ok3 + '°C', [
+            { t: n2s(t0 - rise) + '°C', d: 'Rising means adding a positive number, so move right on the number line.' },
+            { t: n2s(-t0 - rise) + '°C', d: 'Start at ' + n2s(t0) + ' and add ' + rise + '.' },
+            { t: rise + '°C', d: 'The rise is added to the starting temperature, not used alone.' }
+          ], function () { return { t: n2s(t0 + rise + 2) + '°C', d: 'Rising means adding: ' + n2s(t0) + ' + ' + rise + ' = ' + ok3 + '°C.' }; }),
+          steps: ['Start at ' + n2s(t0), 'Add ' + rise + ' (move right)', 'New temperature: ' + ok3 + '°C'],
+          fig: fig({ k: 'numberLine', a: { min: Math.min(t0, t0 + rise) - 3, max: Math.max(t0, t0 + rise) + 3, marks: [{ v: t0, label: n2s(t0) }, { v: t0 + rise, label: ok3 }] } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 9), b = ri(2, 9), c = ri(2, 9);
+          var f = [sgn(), sgn(), sgn()];
+          var sum = f[0] * a + f[1] * b + f[2] * c;
+          var ok = n2s(sum);
+          return {
+            q: '(' + n2s(f[0] * a) + ') + ' + (f[1] < 0 ? '(' + n2s(f[1] * b) + ')' : b) + ' + ' + (f[2] < 0 ? '(' + n2s(f[2] * c) + ')' : c) + ' = ?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(-sum), d: 'Add step by step: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + '.' },
+              { t: n2s(sum + 2), d: 'Recheck the arithmetic: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c) + ', then apply the signs.' },
+              { t: n2s(f[0] * a + f[1] * b), d: 'That is only the first two numbers. Add the third as well.' }
+            ], function () { return { t: n2s(sum - 3), d: 'Work left to right: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + ' to get ' + ok + '.' }; }),
+            steps: ['First pair: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b), 'Then: ' + n2s(f[0] * a + f[1] * b) + ' + ' + n2s(f[2] * c) + ' = ' + ok, 'Answer: ' + ok]
+          };
+        }
+        if (kind === 2) {
+          var score = ri(3, 15), gain = ri(4, 12), loss = ri(3, 10);
+          var net = score + gain - loss;
+          var ok2 = n2s(net) + ' points';
+          return {
+            q: 'A game score starts at <b>' + score + '</b>. The player gains <b>' + gain + '</b> and then loses <b>' + loss + '</b>.<br><b>What is the final score?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: n2s(score + gain + loss) + ' points', d: 'A loss is a NEGATIVE change: add ' + n2s(-loss) + ', do not add +' + loss + '.' },
+              { t: n2s(score - gain + loss) + ' points', d: 'The gain is positive and the loss is negative — check which sign goes with which.' },
+              { t: n2s(gain - loss) + ' points', d: 'Start from the opening score of ' + score + '.' }
+            ], function () { return { t: n2s(net + 2) + ' points', d: 'Start from the opening score and apply both changes: ' + score + ' + ' + gain + ' + (−' + loss + ') = ' + net + '.' }; }),
+            steps: [score + ' + ' + gain + ' = ' + (score + gain), (score + gain) + ' + (−' + loss + ') = ' + net, 'Final score: ' + net]
+          };
+        }
+        var a = ri(4, 14), b = ri(2, 10), sg = sgn();
+        var ok3 = n2s(sg * a + b);
+        return {
+          q: 'A diver is at <b>' + n2s(sg * a) + ' m</b> (negative means below sea level) and rises <b>' + b + ' m</b>.<br><b>What is the new depth?</b>',
+          ok: ok3 + ' m',
+          wrong: fill3(ok3 + ' m', [
+            { t: n2s(sg * a - b) + ' m', d: 'Rising means adding: ' + n2s(sg * a) + ' + ' + b + '.' },
+            { t: n2s(-sg * a + b) + ' m', d: 'Keep the starting position ' + n2s(sg * a) + ' and add ' + b + '.' },
+            { t: b + ' m', d: 'The rise is added to the starting depth.' }
+          ], function () { return { t: n2s(sg * a + b + 2) + ' m', d: 'Rising means adding: ' + n2s(sg * a) + ' + ' + b + ' = ' + ok3 + ' m.' }; }),
+          steps: ['Start at ' + n2s(sg * a) + ' m', 'Rise ' + b + ' m → add ' + b, 'New depth: ' + ok3 + ' m'],
+          fig: fig({ k: 'numberLine', a: { min: Math.min(sg * a, sg * a + b) - 3, max: Math.max(sg * a, sg * a + b) + 3, marks: [{ v: sg * a, label: n2s(sg * a) }, { v: sg * a + b, label: ok3 }] } })
+        };
+      }
+    }
+  });
+
+  /* ═══════════ 1-4 Subtract Integers ═══════════ */
+  T1.lessons.push({
+    id: 't1ld', code: '1-4', video: 'CX2s52MhdbU', title: 'Subtract Integers',
+    sub: 'Subtracting is adding the opposite · distance on the number line',
+    calc: false,
+    hintA: '🧭 Subtracting an integer is the same as adding its opposite: a − b = a + (−b).',
+    hintB: '👣 Two minus signs next to each other become a plus: 5 − (−3) = 5 + 3.',
+    hintC: '🗺️ Rewrite every subtraction as an addition first, then use the addition rules.',
+    guide: {
+      key: 'Every subtraction can be rewritten as adding the opposite: a − b = a + (−b). That turns any subtraction of integers into an addition problem.',
+      rules: [
+        { h: 'REWRITE', b: 'a − b = a + (−b)' },
+        { h: 'MINUS A NEGATIVE', b: '5 − (−3) = 5 + 3 = 8' },
+        { h: 'MINUS A POSITIVE', b: '5 − 3 = 5 + (−3) = 2' },
+        { h: 'NEGATIVE MINUS NEGATIVE', b: '(−4) − (−9) = (−4) + 9 = 5' },
+        { h: 'CHECK', b: 'answer + the number subtracted = the first number' }
+      ],
+      steps: ['Rewrite the subtraction as adding the opposite', 'Use the addition rules', 'Check by adding back'],
+      ex: [
+        { t: '3 − 8', s: ['3 + (−8)', 'Different signs: 8 − 3 = 5, sign negative', '−5'] },
+        { t: '(−4) − (−9)', s: ['(−4) + 9', 'Different signs: 9 − 4 = 5', '5'] }
+      ],
+      try: ['6 − 9', '(−5) − 3', '(−2) − (−7)'],
+      tryAns: ['−3', '−8', '5']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 14), b = ri(2, 12), sa = sgn(), sb = sgn();
+          var diff = sa * a - sb * b;
+          var ok = n2s(diff);
+          return {
+            q: '(' + n2s(sa * a) + ') − ' + (sb < 0 ? '(' + n2s(sb * b) + ')' : b) + ' = ?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(sa * a + sb * b), d: 'Subtracting is adding the OPPOSITE: ' + n2s(sa * a) + ' + ' + n2s(-sb * b) + '.' },
+              { t: n2s(-diff), d: 'Check: ' + ok + ' + ' + n2s(sb * b) + ' should equal ' + n2s(sa * a) + '.' },
+              { t: n2s(sa * a + b), d: 'Two signs: you have ' + n2s(sa * a) + ' minus ' + n2s(sb * b) + '.' }
+            ], function () { return { t: n2s(diff + 3), d: 'Rewrite: ' + n2s(sa * a) + ' + ' + n2s(-sb * b) + ' = ' + ok + '.' }; }),
+            steps: ['Rewrite: ' + n2s(sa * a) + ' + ' + n2s(-sb * b), (sa * -sb > 0 ? 'Same signs → add: ' + (a + b) : 'Different signs → subtract: ' + Math.abs(a - b)), 'Answer: ' + ok],
+            fig: fig({ k: 'numberLine', a: { min: Math.min(sa * a, diff) - 3, max: Math.max(sa * a, diff) + 3, marks: [{ v: sa * a, label: n2s(sa * a) }, { v: diff, label: ok }] } })
+          };
+        }
+        if (kind === 2) {
+          var a2 = ri(3, 12), b2 = ri(2, 9);
+          var ok2 = n2s(a2 + b2);
+          return {
+            q: a2 + ' − (−' + b2 + ') = ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: n2s(a2 - b2), d: 'Minus a negative becomes plus: ' + a2 + ' + ' + b2 + '.' },
+              { t: n2s(-(a2 + b2)), d: 'Two negatives in a row make a positive: ' + a2 + ' − (−' + b2 + ') = ' + a2 + ' + ' + b2 + '.' },
+              { t: n2s(b2 - a2), d: 'Start at ' + a2 + ' and ADD ' + b2 + '.' }
+            ], function () { return { t: n2s(a2 + b2 + 2), d: a2 + ' − (−' + b2 + ') = ' + a2 + ' + ' + b2 + ' = ' + ok2 + '.' }; }),
+            steps: ['Minus a negative → plus', a2 + ' + ' + b2 + ' = ' + ok2, 'Answer: ' + ok2],
+            fig: fig({ k: 'numberLine', a: { min: -3, max: a2 + b2 + 3, marks: [{ v: a2, label: String(a2) }, { v: a2 + b2, label: ok2 }] } })
+          };
+        }
+        var lo = ri(2, 9), hi = ri(3, 12);
+        var ok3 = n2s(-lo - hi);
+        return {
+          q: '(−' + lo + ') − ' + hi + ' = ?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: n2s(hi - lo), d: 'Subtracting a positive moves LEFT from −' + lo + '.' },
+            { t: n2s(lo - hi), d: 'Both numbers push the result negative: −' + lo + ' − ' + hi + '.' },
+            { t: n2s(lo + hi), d: 'The answer is negative: you start below 0 and move further left.' }
+          ], function () { return { t: n2s(-lo - hi - 2), d: '(−' + lo + ') + (−' + hi + ') = ' + ok3 + '.' }; }),
+          steps: ['Rewrite: (−' + lo + ') + (−' + hi + ')', 'Same signs → add: ' + lo + ' + ' + hi + ' = ' + (lo + hi), 'Both negative → ' + ok3],
+          fig: fig({ k: 'numberLine', a: { min: -lo - hi - 3, max: 3, marks: [{ v: -lo, label: '−' + lo }, { v: -lo - hi, label: ok3 }] } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 9), b = ri(2, 9);
+          var ok = n2s(-a + b);
+          return {
+            q: '(−' + a + ') − (−' + b + ') = ?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: n2s(-a - b), d: 'Minus a negative becomes plus: (−' + a + ') + ' + b + '.' },
+              { t: n2s(a - b), d: 'Keep the first number negative: (−' + a + ') + ' + b + '.' },
+              { t: n2s(-(a + b)), d: 'The two negatives do not add here — one is being subtracted, which flips it.' }
+            ], function () { return { t: n2s(-a + b + 2), d: 'Minus a negative becomes plus: rewrite as (−' + a + ') + ' + b + ' = ' + ok + '.' }; }),
+            steps: ['Rewrite: (−' + a + ') + ' + b, 'Different signs → subtract: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = ' + Math.abs(a - b), 'Sign follows ' + (a > b ? '−' + a : b) + ' → ' + ok],
+            fig: fig({ k: 'numberLine', a: { min: -a - 3, max: Math.max(b, 0) + 3, marks: [{ v: -a, label: '−' + a }, { v: -a + b, label: ok }] } })
+          };
+        }
+        if (kind === 2) {
+          var high = ri(5, 20), low = -ri(2, 12);
+          var diff = high - low;
+          var ok2 = diff + '°';
+          return {
+            q: 'The high temperature was <b>' + high + '°C</b> and the low was <b>' + n2s(low) + '°C</b>.<br><b>What is the difference between them?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: (high + low) + '°', d: 'Difference means subtract: ' + high + ' − (' + n2s(low) + ').' },
+              { t: Math.abs(high + low) + '°', d: 'Minus a negative becomes plus: ' + high + ' + ' + Math.abs(low) + '.' },
+              { t: Math.abs(low) + '°', d: 'That is only the low temperature. Subtract to find the gap.' }
+            ], function () { return { t: (diff + 2) + '°', d: high + ' − (' + n2s(low) + ') = ' + high + ' + ' + Math.abs(low) + ' = ' + diff + '.' }; }),
+            steps: ['Difference = high − low', high + ' − (' + n2s(low) + ') = ' + high + ' + ' + Math.abs(low), '= ' + diff + '°'],
+            fig: fig({ k: 'numberLine', a: { min: low - 3, max: high + 3, marks: [{ v: low, label: n2s(low) }, { v: high, label: String(high) }] } })
+          };
+        }
+        var a3 = ri(3, 10), b3 = ri(3, 10), c3 = ri(2, 8);
+        var val = a3 - b3 - c3;
+        var ok3 = n2s(val);
+        return {
+          q: a3 + ' − ' + b3 + ' − ' + c3 + ' = ?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: n2s(a3 - b3 + c3), d: 'The last sign is minus: subtract ' + c3 + ' as well.' },
+            { t: n2s(a3 + b3 - c3), d: 'The middle sign is minus: ' + a3 + ' − ' + b3 + ' first.' },
+            { t: n2s(-val), d: 'Work left to right: ' + a3 + ' − ' + b3 + ' = ' + (a3 - b3) + ', then subtract ' + c3 + '.' }
+          ], function () { return { t: n2s(val + 2), d: a3 + ' − ' + b3 + ' = ' + (a3 - b3) + ', then ' + (a3 - b3) + ' − ' + c3 + ' = ' + ok3 + '.' }; }),
+          steps: [a3 + ' − ' + b3 + ' = ' + (a3 - b3), (a3 - b3) + ' − ' + c3 + ' = ' + ok3, 'Answer: ' + ok3]
+        };
+      }
+    }
+  });
+
+  /* ═══════════ 1-5 Add and Subtract Rational Numbers ═══════════ */
+  T1.lessons.push({
+    id: 't1le', code: '1-5', video: 'VVPVuGemY8k', title: 'Add and Subtract Rational Numbers',
+    sub: 'Fractions and decimals with signs · common denominators',
+    calc: true,
+    hintA: '🧭 Same signs add and keep the sign. Different signs subtract and keep the sign of the larger absolute value — this works for fractions too.',
+    hintB: '👣 Fractions need a common denominator before you add or subtract.',
+    hintC: '🗺️ For decimals, line up the decimal points, then use the integer sign rules.',
+    guide: {
+      key: 'Rational numbers are added and subtracted with the same sign rules as integers. For fractions, find a common denominator first; for decimals, line up the decimal points.',
+      rules: [
+        { h: 'SAME SIGN', b: '−1/4 + (−2/4) = −3/4' },
+        { h: 'DIFFERENT SIGNS', b: 'subtract and keep the sign of the larger absolute value' },
+        { h: 'COMMON DENOMINATOR', b: 'needed before adding or subtracting fractions' },
+        { h: 'DECIMALS', b: 'line up the points, then apply the sign rule' },
+        { h: 'SUBTRACT = ADD OPPOSITE', b: 'a − b = a + (−b) works for fractions too' }
+      ],
+      steps: ['Get a common denominator if the numbers are fractions', 'Apply the sign rules', 'Simplify the answer', 'Keep the sign in front'],
+      ex: [
+        { t: '−1/4 + 3/4', s: ['Same denominator: (−1 + 3)/4', '= 2/4', '= 1/2'] },
+        { t: '0.7 + (−1.2)', s: ['Different signs: 1.2 − 0.7 = 0.5', '1.2 is larger and negative', '−0.5'] }
+      ],
+      try: ['−3/5 − 1/5', '0.4 + (−0.9)', '−1/2 + 1/4'],
+      tryAns: ['−4/5', '−0.5', '−1/4']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var d = pick([4, 5, 6, 8]), a = ri(1, d - 1), b = ri(1, d - 1);
+          var num = -a + b;
+          var ok = frac(num, d);
+          return {
+            q: '(−' + a + '/' + d + ') + ' + b + '/' + d + ' = ?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: frac(-a - b, d), d: 'The second fraction is positive, so add it: −' + a + ' + ' + b + '.' },
+              { t: frac(a + b, d), d: 'The first fraction is negative — keep its sign.' },
+              { t: frac(num, d * 2), d: 'The denominators are already the same, so add only the numerators.' }
+            ], function () { return { t: frac(num + 1, d), d: 'Same denominator: (−' + a + ' + ' + b + ')/' + d + ' = ' + ok + '.' }; }),
+            steps: ['Denominators are the same: ' + d, 'Add the numerators: −' + a + ' + ' + b + ' = ' + num, 'Answer: ' + ok]
+          };
+        }
+        if (kind === 2) {
+          var a2 = ri(1, 9), b2 = ri(1, 9);
+          var val = a2 / 10 - b2 / 10;
+          var ok2 = n2s(n1(val));
+          return {
+            q: a2 / 10 + ' − ' + b2 / 10 + ' = ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: n2s(n1((a2 + b2) / 10)), d: 'Subtract the decimals: ' + (a2 / 10) + ' − ' + (b2 / 10) + '.' },
+              { t: n2s(n1(-(a2 - b2) / 10)), d: 'Check the sign: ' + (a2 / 10) + ' is larger than ' + (b2 / 10) + ', so the answer is positive.' },
+              { t: n2s(n1((b2 - a2) / 10)), d: 'Subtract in the right order: ' + (a2 / 10) + ' − ' + (b2 / 10) + '.' }
+            ], function () { return { t: n2s(n1(val + 0.1)), d: 'Line up the decimal points and subtract: ' + (a2 / 10) + ' − ' + (b2 / 10) + ' = ' + ok2 + '.' }; }),
+            steps: ['Line up the decimal points', (a2 / 10) + ' − ' + (b2 / 10) + ' = ' + ok2, 'Answer: ' + ok2]
+          };
+        }
+        var d3 = pick([3, 4, 5, 6]), n3 = ri(1, d3 - 1);
+        var ok3 = frac(-(d3 - n3), d3);
+        return {
+          q: '−' + n3 + '/' + d3 + ' − ' + (d3 - n3) + '/' + d3 + ' = ?',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: frac(n3 + (d3 - n3), d3), d: 'Both fractions are subtracted from a negative start, so the answer is negative.' },
+            { t: frac(-n3 + (d3 - n3), d3), d: 'Subtracting a positive fraction moves further negative.' },
+            { t: frac(-(n3 + (d3 - n3)), d3 * 2), d: 'The denominators are equal already — keep ' + d3 + '.' }
+          ], function () { return { t: frac(-(d3 - n3) + 1, d3), d: '(−' + n3 + ' − ' + (d3 - n3) + ')/' + d3 + ' = ' + ok3 + '.' }; }),
+          steps: ['Same denominator: ' + d3, 'Subtract the numerators: −' + n3 + ' − ' + (d3 - n3) + ' = −' + d3, 'Answer: ' + ok3]
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var ok = '−1/2';
+          return {
+            q: '(−2/3) + 1/6 = ?',
+            ok: ok,
+            wrong: [
+              { t: '−1/3', d: 'Common denominator 6: −4/6 + 1/6 = −3/6, which simplifies to −1/2.' },
+              { t: '−5/6', d: 'The second fraction is ADDED, so −4/6 + 1/6, not −4/6 − 1/6.' },
+              { t: '1/2', d: 'The negative fraction is larger in absolute value, so the answer stays negative.' }
+            ],
+            steps: ['Common denominator 6: −2/3 = −4/6', '−4/6 + 1/6 = −3/6', 'Simplify: −1/2']
+          };
+        }
+        if (kind === 2) {
+          var a = pick([1.25, 1.5, 2.25, 0.75]), b = pick([0.5, 0.25, 0.75]);
+          var val = a + b;
+          var ok2 = String(val);
+          return {
+            q: a + ' − (−' + b + ') = ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: String(n1(a - b)), d: 'Minus a negative becomes plus: ' + a + ' + ' + b + '.' },
+              { t: String(n1(-(a + b))), d: 'Both numbers are positive here, so the answer is positive.' },
+              { t: String(n1(b - a)), d: 'Start at ' + a + ' and add ' + b + '.' }
+            ], function () { return { t: String(n1(val + 0.25)), d: a + ' + ' + b + ' = ' + ok2 + '.' }; }),
+            steps: ['Rewrite: ' + a + ' + ' + b, 'Line up the decimal points', '= ' + ok2],
+            fig: fig({ k: 'numberLine', a: { min: 0, max: Math.ceil(val) + 1, marks: [{ v: a, label: String(a) }, { v: val, label: ok2 }] } })
+          };
+        }
+        var base = pick([2, 3, 4]), n = ri(1, 3), d = pick([5, 6, 8]);
+        var start = -n / d;
+        var val2 = start + base;
+        var ok3 = frac(base * d - n, d);
+        return {
+          q: 'A diver is at <b>−' + n + '/' + d + ' km</b> and rises <b>' + base + ' km</b>.<br><b>What is the new position?</b>',
+          ok: ok3 + ' km',
+          wrong: fill3(ok3 + ' km', [
+            { t: frac(-(base * d + n), d) + ' km', d: 'Rising means adding a positive: −' + n + '/' + d + ' + ' + base + '.' },
+            { t: frac(base * d - n, d * 2) + ' km', d: 'Use the common denominator ' + d + ', not ' + (d * 2) + '.' },
+            { t: frac(n, d) + ' km', d: 'Add the rise to the starting position.' }
+          ], function () { return { t: frac(base * d - n + 1, d) + ' km', d: '−' + n + '/' + d + ' + ' + base + ' = ' + ok3 + ' km.' }; }),
+            steps: ['Write ' + base + ' as ' + (base * d) + '/' + d, '−' + n + '/' + d + ' + ' + (base * d) + '/' + d, '= ' + ok3 + ' km'],
+          fig: fig({ k: 'numberLine', a: { min: Math.floor(start) - 1, max: base + 1, marks: [{ v: start, label: '−' + n + '/' + d }, { v: val2, label: ok3 }] } })
+        };
+      }
+    }
+  });
+
   /* ═══════════ 1-6 Multiply Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l1', code: '1-6', title: 'Multiply Integers',
+    id: 't1l1', code: '1-6', video: '6za1HR9t4Fw', title: 'Multiply Integers',
     sub: 'Sign rules · Multiplying positive and negative integers',
     calc: false,
     hintA: '🧭 Cover the signs with your finger and multiply the two numbers first.',
@@ -151,7 +772,7 @@
 
   /* ═══════════ 1-7 Multiply Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l2', code: '1-7', title: 'Multiply Rational Numbers',
+    id: 't1l2', code: '1-7', video: 'BRstoXadoAo', title: 'Multiply Rational Numbers',
     sub: 'Fractions, mixed numbers and decimals',
     calc: false,
     hintA: '🧭 Convert everything to fractions first, then multiply Top × Top and Bottom × Bottom.',
@@ -218,6 +839,38 @@
         };
       },
       medium: function () {
+        var r17 = Math.random();
+        if (r17 < 0.35) {
+          var d17 = pick([2, 3, 4]), n17 = ri(1, d17 - 1);
+          var b17 = pick([2, 3, 4]), c17 = ri(1, b17 - 1);
+          var num17 = n17 * c17, den17 = d17 * b17;
+          var ok17 = frac(num17, den17) + ' cup';
+          return {
+            q: 'A recipe uses <b>' + n17 + '/' + d17 + ' cup</b> of oil for one batch.<br><b>How much oil for ' + c17 + '/' + b17 + ' of a batch?</b>',
+            ok: ok17,
+            wrong: fill3(ok17, [
+              { t: frac(n17 * b17, d17 * c17) + ' cup', d: 'Multiply straight across: ' + n17 + '/' + d17 + ' × ' + c17 + '/' + b17 + ' — do not flip the second fraction.' },
+              { t: frac(n17 + c17, d17 + b17) + ' cup', d: 'Fractions are MULTIPLIED here, not added: numerators together, denominators together.' },
+              { t: frac(n17, d17) + ' cup', d: 'That is one full batch. ' + c17 + '/' + b17 + ' of a batch is less than a whole batch.' }
+            ], function () { return { t: frac(num17 + 1, den17) + ' cup', d: 'Multiply: ' + n17 + '/' + d17 + ' × ' + c17 + '/' + b17 + ' = ' + num17 + '/' + den17 + ' = ' + frac(num17, den17) + '.' }; }),
+            steps: ['Multiply numerators and denominators: ' + n17 + ' × ' + c17 + ' over ' + d17 + ' × ' + b17, '= ' + num17 + '/' + den17, 'Simplify: ' + frac(num17, den17) + ' cup']
+          };
+        }
+        if (r17 < 0.7) {
+          var k17 = pick([2, 3, 4, 5]), sg17 = sgn();
+          var val17 = sg17 * k17 / 2;
+          var okTxt = (Math.abs(val17) === Math.floor(Math.abs(val17))) ? n2s(val17) : n2s(sg17 * k17) + '/2';
+          return {
+            q: '(' + n2s(sg17) + '/2) × ' + k17 + ' = ?',
+            ok: okTxt,
+            wrong: fill3(okTxt, [
+              { t: n2s(-sg17 * k17) + '/' + 2, d: 'Check the sign: ' + n2s(sg17) + '/2 × ' + k17 + ' keeps the sign of the fraction.' },
+              { t: n2s(sg17 * k17) + '/' + (2 * k17), d: 'Multiplying by a whole number multiplies only the numerator: ' + n2s(sg17) + ' × ' + k17 + ' over 2.' },
+              { t: n2s(sg17) + '/' + (2 * k17), d: 'The whole number multiplies the top, not the bottom.' }
+            ], function () { return { t: n2s(sg17 * (k17 + 2)) + '/2', d: 'Multiply the numerator: ' + n2s(sg17) + ' × ' + k17 + ' = ' + n2s(sg17 * k17) + ', so the answer is ' + okTxt + '.' }; }),
+            steps: ['Write ' + k17 + ' as ' + k17 + '/1', 'Multiply: ' + n2s(sg17) + ' × ' + k17 + ' over 2 × 1', 'Answer: ' + okTxt]
+          };
+        }
         var w = ri(1, 3), n = ri(1, 3), dd = n + ri(1, 3);
         var p = ri(1, 5), q = p + ri(1, 5);
         var s = sgn();
@@ -244,7 +897,7 @@
 
   /* ═══════════ 1-8 Divide Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l3', code: '1-8', title: 'Divide Integers',
+    id: 't1l3', code: '1-8', video: '_CQL0ZKtlQo', title: 'Divide Integers',
     sub: 'Sign rules · Fact families · Division with zero',
     calc: false,
     hintA: '🧭 Division follows the SAME sign rules as multiplication.',
@@ -345,7 +998,7 @@
 
   /* ═══════════ 1-9 Divide Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l4', code: '1-9', title: 'Divide Rational Numbers',
+    id: 't1l4', code: '1-9', video: 'z4gQuxMoC1M', title: 'Divide Rational Numbers',
     sub: 'Keep – Change – Flip · Reciprocals',
     calc: false,
     hintA: '🧭 Dividing by a fraction = multiplying by its reciprocal. Keep – Change – Flip!',
@@ -450,7 +1103,7 @@
 
   /* ═══════════ 1-10 Solve Problems with Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l5', code: '1-10', title: 'Solve Problems Involving Rational Numbers',
+    id: 't1l5', code: '1-10', video: 'v5ccGuLEkYA', title: 'Solve Problems Involving Rational Numbers',
     sub: 'Real-life word problems · Read, Plan, Solve, Check',
     calc: true,
     hintA: '🧭 Read the story and decide: is it multiplication or division? Words like "each ... for ..." mean multiply, "shared equally" means divide.',

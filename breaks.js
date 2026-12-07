@@ -1,7 +1,7 @@
 /* ============================================================
    AID Mathematics Academy · Grade 7 — breaks.js
    Arcade brain-breaks, embedded inside the lesson:
-   after every 5 questions (80% chance) an overlay appears with
+   after every 5 questions an overlay appears with
    a random 30-second arcade game, then the student returns to
    the quiz automatically. No separate Games Zone.
    Games ported from the Grade 8 arcade engine, re-themed:
@@ -36,9 +36,15 @@
   ];
 
   /* ═══════════ launch a break ═══════════ */
-  function go(cb) {
+  function go(lesson, cb) {
+    /* accept both call styles: go(cb) and go(lesson, cb) */
+    if (typeof lesson === 'function') { cb = lesson; lesson = null; }
+    if (typeof cb !== 'function') cb = null;
     if (RUN) { if (cb) cb(0); return; }
     RUN = true;
+
+    /* a break that teaches: quick questions from THIS lesson's own generators */
+    if (lesson && lesson.gen) { mathRush(lesson, cb); return; }
 
     var g = pick(ARCADE);
 
@@ -411,5 +417,107 @@
   }
 
   /* export */
+  /* ═══════════ Math Rush — a break built from the lesson's own questions ═══════════ */
+  function mathRush(lesson, cb) {
+    var ov = document.createElement('div');
+    ov.id = 'br-ov';
+    ov.innerHTML =
+      '<div class="br-panel">' +
+        '<div class="br-head"><span class="br-title">🧠 Math Rush · ' + (lesson.code || '') + '</span>' +
+          '<span class="br-chip" id="br-score">★ 0</span></div>' +
+        '<div class="br-timer"><div id="br-bar"></div></div>' +
+        '<div class="br-stage br-stage-q">' +
+          '<div class="br-q" id="br-q"></div>' +
+          '<div class="br-choices" id="br-choices"></div>' +
+          '<div class="br-fb" id="br-fb"></div>' +
+        '</div>' +
+        '<div class="br-foot">Answer as many as you can in 30 seconds · every answer is explained · back to the questions automatically</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    var state = { score: 0, asked: 0, t: DUR, ended: false, locked: false };
+    var tick = setInterval(function () {
+      if (state.ended) return;
+      state.t -= 0.1;
+      if (state.t <= 0) { state.t = 0; endGame(); return; }
+      var bar = document.getElementById('br-bar');
+      if (bar) bar.style.width = (state.t / DUR * 100) + '%';
+    }, 100);
+
+    function shuffle(a) { var x = a.slice(), i, j, t; for (i = x.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
+
+    function nextQ() {
+      if (state.ended) return;
+      var q = null, tries = 0;
+      while (!q && tries < 20) { tries++; try { q = lesson.gen.easy(); } catch (e) { q = null; } }
+      if (!q || !q.ok) { endGame(); return; }
+      state.locked = false;
+      state.asked++;
+      var qEl = document.getElementById('br-q'), chEl = document.getElementById('br-choices'), fb = document.getElementById('br-fb');
+      qEl.innerHTML = q.q;
+      fb.textContent = '';
+      fb.className = 'br-fb';
+      chEl.innerHTML = '';
+      var texts = shuffle([String(q.ok)].concat((q.wrong || []).map(function (w) { return String(w.t); })).slice(0, 4));
+      var diag = {};
+      (q.wrong || []).forEach(function (w) { diag[String(w.t)] = w.d; });
+      texts.forEach(function (txt) {
+        var b = document.createElement('button');
+        b.className = 'br-choice';
+        b.type = 'button';
+        b.innerHTML = txt;
+        b.onclick = function () {
+          if (state.ended || state.locked) return;
+          state.locked = true;
+          var right = txt === String(q.ok);
+          if (right) {
+            state.score++;
+            b.className = 'br-choice ok';
+            fb.textContent = 'Correct! ' + (q.steps && q.steps.length ? q.steps[q.steps.length - 1] : '');
+            fb.className = 'br-fb good';
+            if (window.G7 && G7.sfx) G7.sfx.ok();
+          } else {
+            b.className = 'br-choice bad';
+            Array.prototype.forEach.call(chEl.children, function (c) {
+              if (c.innerHTML === String(q.ok)) c.className = 'br-choice ok';
+            });
+            fb.textContent = (diag[txt] || 'Not quite.') + (q.steps && q.steps.length ? ' · ' + q.steps[0] : '');
+            fb.className = 'br-fb bad';
+            if (window.G7 && G7.sfx) G7.sfx.bad();
+          }
+          var sc = document.getElementById('br-score');
+          if (sc) sc.textContent = '★ ' + state.score;
+          setTimeout(function () { if (!state.ended) nextQ(); }, right ? 550 : 1700);
+        };
+        chEl.appendChild(b);
+      });
+    }
+
+    function endGame() {
+      if (state.ended) return;
+      state.ended = true;
+      clearInterval(tick);
+      var coins = Math.min(15, state.score);
+      var qEl = document.getElementById('br-q');
+      var chEl = document.getElementById('br-choices');
+      var fb = document.getElementById('br-fb');
+      if (qEl) qEl.innerHTML = '⏱️ Time!';
+      if (chEl) chEl.innerHTML = '';
+      if (fb) {
+        fb.className = 'br-fb good';
+        fb.innerHTML = 'You answered <b>' + state.asked + '</b> questions and got <b>' + state.score + '</b> right' +
+          (coins > 0 ? ' · + ' + coins + ' 🪙' : '') + ' — back to the lesson…';
+      }
+      if (window.G7 && G7.sfx) G7.sfx.win();
+      setTimeout(function () {
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+        RUN = false;
+        if (cb) cb(coins);
+      }, 2100);
+    }
+
+    nextQ();
+  }
+
   window.Breaks = { go: go };
 })();

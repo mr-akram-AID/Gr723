@@ -8,6 +8,7 @@
 
   /* ─── أدوات ─── */
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(arr) {
     var a = arr.slice(), i, j, t;
     for (i = a.length - 1; i > 0; i--) {
@@ -55,7 +56,7 @@
 
   /* ═══════════ 4-1 Write and Evaluate Algebraic Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l1', code: '4-1', title: 'Write and Evaluate Algebraic Expressions',
+    id: 't4l1', code: '4-1', video: 'khQ0vTEOyPk', title: 'Write and Evaluate Algebraic Expressions',
     sub: 'Words to expressions · Substituting values',
     calc: false,
     hintA: '🧭 Translate the words into math symbols step by step, or substitute the value and follow the order of operations.',
@@ -195,7 +196,7 @@
 
   /* ═══════════ 4-2 Generate Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l2', code: '4-2', title: 'Generate Equivalent Expressions',
+    id: 't4l2', code: '4-2', video: 'LYdwwcBhNxI', title: 'Generate Equivalent Expressions',
     sub: 'Properties of operations · Testing equivalence',
     calc: false,
     hintA: '🧭 Two expressions are equivalent if they have the SAME value for EVERY value of the variable.',
@@ -339,7 +340,7 @@
 
   /* ═══════════ 4-3 Simplify Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l3', code: '4-3', title: 'Simplify Expressions',
+    id: 't4l3', code: '4-3', video: 'yi4CJl3st3g', title: 'Simplify Expressions',
     sub: 'Like terms · Combining coefficients',
     calc: false,
     hintA: '🧭 Only LIKE TERMS combine: same variable part with same variable, or both constants.',
@@ -362,6 +363,36 @@
     },
     gen: {
       easy: function () {
+        var r43 = Math.random();
+        if (r43 < 0.35) {
+          var a1 = ri(3, 9), b1 = ri(2, 8), c1 = ri(1, 4);
+          if (c1 >= a1 + b1) c1 = 1;
+          var ok1 = (a1 + b1 - c1) + 'x';
+          return {
+            q: 'Simplify: <b>' + a1 + 'x + ' + b1 + 'x − ' + c1 + 'x</b>',
+            ok: ok1,
+            wrong: fill3(ok1, [
+              { t: (a1 + b1 + c1) + 'x', d: 'The last term is SUBTRACTED: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1) + '.' },
+              { t: (a1 + b1) + 'x − ' + c1, d: 'The ' + c1 + ' is also an x-term, so it joins the x-terms: ' + a1 + ' + ' + b1 + ' − ' + c1 + '.' },
+              { t: (a1 + b1 - c1) + 'x<sup>2</sup>', d: 'Adding x-terms never changes x into x<sup>2</sup>.' }
+            ], function () { return { t: (a1 + b1 - c1 + 2) + 'x', d: 'Add the coefficients: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1) + ', so the answer is ' + ok1 + '.' }; }),
+            steps: ['All three terms are x-terms', 'Add the coefficients: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1), 'Answer: ' + ok1]
+          };
+        }
+        if (r43 < 0.7) {
+          var a2 = ri(3, 8), b2 = ri(2, 7), c2 = ri(2, 6), d2 = ri(2, 7);
+          var ok2 = (a2 - c2) + 'x + ' + (b2 + d2);
+          return {
+            q: 'Which expression is equivalent to <b>' + a2 + 'x + ' + b2 + ' + ' + c2 + ' + ' + d2 + ' − ' + c2 + 'x</b> ?',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: (a2 + c2) + 'x + ' + (b2 + d2), d: 'The ' + c2 + 'x is SUBTRACTED: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + '.' },
+              { t: (a2 - c2) + 'x + ' + (b2 + d2 + c2), d: 'The ' + c2 + 'x is an x-term, not a constant — it never joins the numbers.' },
+              { t: (a2 - c2) + 'x + ' + Math.abs(b2 - d2), d: 'Both ' + b2 + ' and ' + d2 + ' are added: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2) + '.' }
+            ], function () { return { t: (a2 - c2) + 'x + ' + (b2 + d2 + 1), d: 'x-terms: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + ' · constants: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2) + '.' }; }),
+            steps: ['x-terms: ' + a2 + 'x − ' + c2 + 'x = ' + (a2 - c2) + 'x', 'Constants: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2), 'Answer: ' + ok2]
+          };
+        }
         var a = ri(2, 9), b = ri(1, 9), c = ri(2, 9), d = ri(1, 9);
         var q = a + 'x + ' + b + ' + ' + c + 'x + ' + d;
         var ok = (a + c) + 'x + ' + (b + d);
@@ -443,7 +474,7 @@
 
   /* ═══════════ 4-4 Expand Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l4', code: '4-4', title: 'Expand Expressions',
+    id: 't4l4', code: '4-4', video: 'bQTYXq9v72Y', title: 'Expand Expressions',
     sub: 'The distributive property',
     calc: false,
     hintA: '🧭 Multiply the number outside by EVERY term inside the parentheses.',
@@ -526,7 +557,7 @@
 
   /* ═══════════ 4-5 Factor Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l5', code: '4-5', title: 'Factor Expressions',
+    id: 't4l5', code: '4-5', video: 'yOASXD5OOss', title: 'Factor Expressions',
     sub: 'Greatest common factor · Reverse of expanding',
     calc: false,
     hintA: '🧭 Factoring is expanding in reverse: find the GCF of all the terms and take it outside the parentheses.',
@@ -588,6 +619,38 @@
         };
       },
       medium: function () {
+        var r45 = Math.random();
+        if (r45 < 0.4) {
+          var g5 = pick([2, 3, 4, 5, 6]), m5 = ri(2, 6), n5 = ri(2, 6);
+          if (gcd(m5, n5) !== 1) { n5 = m5 + 1; }
+          var A5 = g5 * m5, B5 = g5 * n5;
+          var ok5 = g5 + '(' + m5 + 'x + ' + n5 + ')';
+          return {
+            q: 'Factor completely: <b>' + A5 + 'x + ' + B5 + '</b>',
+            ok: ok5,
+            wrong: fill3(ok5, [
+              { t: g5 + '(' + m5 + 'x + ' + B5 + ')', d: 'The GCF must come out of BOTH terms: ' + B5 + ' ÷ ' + g5 + ' = ' + n5 + '.' },
+              { t: '1(' + A5 + 'x + ' + B5 + ')', d: 'That is not factoring — 1 is not the greatest common factor.' },
+              { t: g5 + '(' + A5 + 'x + ' + n5 + ')', d: 'Divide BOTH terms by ' + g5 + ': ' + A5 + ' ÷ ' + g5 + ' = ' + m5 + '.' }
+            ], function () { return { t: (g5 + 1) + '(' + m5 + 'x + ' + n5 + ')', d: 'The GCF of ' + A5 + ' and ' + B5 + ' is ' + g5 + ', so ' + A5 + 'x + ' + B5 + ' = ' + ok5 + '.' }; }),
+            steps: ['GCF of ' + A5 + ' and ' + B5 + ' is ' + g5, 'Divide each term by ' + g5 + ': ' + m5 + 'x + ' + n5, 'Answer: ' + ok5]
+          };
+        }
+        if (r45 < 0.7) {
+          var g6 = pick([2, 3, 4]), m6 = ri(2, 5), n6 = ri(2, 5);
+          if (gcd(m6, n6) !== 1) { n6 = m6 + 1; }
+          var ok6 = g6 + ' and (' + m6 + 'x + ' + n6 + ')';
+          return {
+            q: 'A rectangle has an area of <b>' + (g6 * m6) + 'x + ' + (g6 * n6) + '</b> square units.<br><b>What could its side lengths be?</b>',
+            ok: ok6,
+            wrong: fill3(ok6, [
+              { t: g6 + ' and (' + m6 + 'x + ' + (g6 * n6) + ')', d: 'Multiply your two sides back: the constant must be ' + (g6 * n6) + ', so divide it by ' + g6 + ' first.' },
+              { t: (g6 * m6) + ' and (' + m6 + 'x + ' + n6 + ')', d: 'The x-side must multiply with the other side to give ' + (g6 * m6) + 'x, not ' + (g6 * m6 * m6) + 'x.' },
+              { t: '1 and (' + (g6 * m6) + 'x + ' + (g6 * n6) + ')', d: 'A side of 1 is not the greatest common factor — factor out ' + g6 + '.' }
+            ], function () { return { t: (g6 + 1) + ' and (' + m6 + 'x + ' + n6 + ')', d: 'Factor the area: ' + (g6 * m6) + 'x + ' + (g6 * n6) + ' = ' + g6 + '(' + m6 + 'x + ' + n6 + ').' }; }),
+            steps: ['Area = ' + (g6 * m6) + 'x + ' + (g6 * n6), 'Factor out ' + g6 + ': ' + g6 + '(' + m6 + 'x + ' + n6 + ')', 'Sides: ' + ok6]
+          };
+        }
         var g = ri(3, 7), a = ri(2, 7), b = ri(2, 8);
         var expr = (g * a) + 'm + ' + (g * b) + 'n';
         var ok = g + '(' + a + 'm + ' + b + 'n)';
@@ -611,7 +674,7 @@
 
   /* ═══════════ 4-6 Add Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l6', code: '4-6', title: 'Add Expressions',
+    id: 't4l6', code: '4-6', video: '53CaYyFatEI', title: 'Add Expressions',
     sub: 'Group like terms · Signs stay the same',
     calc: false,
     hintA: '🧭 Adding expressions: just drop the parentheses — no sign changes.',
@@ -634,6 +697,35 @@
     },
     gen: {
       easy: function () {
+        var r46 = Math.random();
+        if (r46 < 0.35) {
+          var a6 = ri(2, 7), b6 = ri(2, 7), c6 = ri(1, 5), d6 = ri(2, 7), e6 = ri(1, 5);
+          var ok6 = (a6 + b6 + c6) + 'x + ' + (d6 - e6);
+          return {
+            q: 'Add: <b>' + a6 + 'x + (' + b6 + 'x + ' + d6 + ') + (' + c6 + 'x − ' + e6 + ')</b>',
+            ok: ok6,
+            wrong: fill3(ok6, [
+              { t: (a6 + b6 + c6) + 'x + ' + (d6 + e6), d: 'The last constant is SUBTRACTED: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' },
+              { t: (a6 * b6 * c6) + 'x + ' + (d6 - e6), d: 'Add the x-coefficients: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + '.' },
+              { t: (a6 + b6 + c6) + 'x + ' + (d6 - e6) + 'x', d: 'The constants ' + d6 + ' and ' + e6 + ' have no x — keep them separate.' }
+            ], function () { return { t: (a6 + b6 + c6 + 1) + 'x + ' + (d6 - e6), d: 'x-terms: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + ' · constants: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' }; }),
+            steps: ['Drop the parentheses: ' + a6 + 'x + ' + b6 + 'x + ' + d6 + ' + ' + c6 + 'x − ' + e6, 'Group: ' + (a6 + b6 + c6) + 'x and ' + d6 + ' − ' + e6, 'Answer: ' + ok6]
+          };
+        }
+        if (r46 < 0.7) {
+          var a7 = ri(2, 6), b7 = ri(2, 6), c7 = ri(2, 6), d7 = ri(2, 6);
+          var ok7 = (a7 + c7) + 'x + ' + (b7 + d7);
+          return {
+            q: 'Which expression is equivalent to <b>(' + a7 + 'x + ' + b7 + ') + (' + c7 + 'x + ' + d7 + ')</b> ?',
+            ok: ok7,
+            wrong: fill3(ok7, [
+              { t: (a7 + c7) + 'x + ' + (b7 * d7), d: 'The constants are ADDED: ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7) + '.' },
+              { t: (a7 * c7) + 'x + ' + (b7 + d7), d: 'The x-coefficients are ADDED: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7) + '.' },
+              { t: (a7 + c7) + 'x + ' + Math.abs(b7 - d7), d: 'Both constants are positive here, so they add: ' + b7 + ' + ' + d7 + '.' }
+            ], function () { return { t: (a7 + c7) + 'x + ' + (b7 + d7 + 2), d: 'Add like terms: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7) + ' and ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7) + '.' }; }),
+            steps: ['Add the x-terms: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7), 'Add the constants: ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7), 'Answer: ' + ok7]
+          };
+        }
         var a = ri(2, 8), b = ri(2, 9), c = ri(2, 6), d = ri(2, 9);
         var q = '(' + a + 'x + ' + b + ') + (' + c + 'x + ' + d + ')';
         var ok = (a + c) + 'x + ' + (b + d);
@@ -698,7 +790,7 @@
 
   /* ═══════════ 4-7 Subtract Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l7', code: '4-7', title: 'Subtract Expressions',
+    id: 't4l7', code: '4-7', video: 'jlZ9Z_n53Dg', title: 'Subtract Expressions',
     sub: 'Add the opposite · Change every sign',
     calc: false,
     hintA: '🧭 Subtracting = adding the opposite: change the sign of EVERY term in the second expression.',
@@ -721,6 +813,36 @@
     },
     gen: {
       easy: function () {
+        var r47 = Math.random();
+        if (r47 < 0.35) {
+          var a8 = ri(5, 9), b8 = ri(3, 8), c8 = ri(2, 4), d8 = ri(2, 5);
+          if (a8 <= c8) a8 = c8 + 2;
+          var ok8 = (a8 - c8) + 'x + ' + (b8 - d8);
+          return {
+            q: 'Subtract <b>(' + c8 + 'x + ' + d8 + ')</b> from <b>(' + a8 + 'x + ' + b8 + ')</b>.',
+            ok: ok8,
+            wrong: fill3(ok8, [
+              { t: (c8 - a8) + 'x + ' + (d8 - b8), d: 'The order matters: "subtract A from B" means B − A, so start with (' + a8 + 'x + ' + b8 + ').' },
+              { t: (a8 - c8) + 'x + ' + (b8 + d8), d: 'Change BOTH signs in the second set: −(' + c8 + 'x + ' + d8 + ') = −' + c8 + 'x − ' + d8 + '.' },
+              { t: (a8 + c8) + 'x + ' + (b8 - d8), d: 'The second x-term is subtracted: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + '.' }
+            ], function () { return { t: (a8 - c8) + 'x + ' + (b8 - d8 - 1), d: 'x-terms: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + ' · constants: ' + b8 + ' − ' + d8 + ' = ' + (b8 - d8) + '.' }; }),
+            steps: ['B − A: (' + a8 + 'x + ' + b8 + ') − (' + c8 + 'x + ' + d8 + ')', 'Change signs: ' + a8 + 'x + ' + b8 + ' − ' + c8 + 'x − ' + d8, 'Answer: ' + ok8]
+          };
+        }
+        if (r47 < 0.7) {
+          var a9 = ri(4, 9), b9 = ri(2, 5), c9 = ri(1, 3);
+          var ok9 = (a9 - b9) + 'x − ' + c9;
+          return {
+            q: 'Subtract: <b>' + a9 + 'x − (' + b9 + 'x + ' + c9 + ')</b>',
+            ok: ok9,
+            wrong: fill3(ok9, [
+              { t: (a9 - b9) + 'x + ' + c9, d: 'The − before the parentheses changes BOTH signs: −(' + b9 + 'x + ' + c9 + ') = −' + b9 + 'x − ' + c9 + '.' },
+              { t: (a9 + b9) + 'x − ' + c9, d: 'Subtract the x-terms: ' + a9 + ' − ' + b9 + ' = ' + (a9 - b9) + '.' },
+              { t: (a9 - b9) + 'x', d: 'The constant −' + c9 + ' must stay in the answer.' }
+            ], function () { return { t: (a9 - b9) + 'x − ' + (c9 + 1), d: 'Change both signs: ' + a9 + 'x − ' + b9 + 'x − ' + c9 + ' = ' + ok9 + '.' }; }),
+            steps: ['Change the signs inside: ' + a9 + 'x − ' + b9 + 'x − ' + c9, 'x-terms: ' + a9 + ' − ' + b9 + ' = ' + (a9 - b9), 'Answer: ' + ok9]
+          };
+        }
         var a = ri(5, 9), c = ri(2, 4), b = ri(5, 9), d = ri(2, 4);
         var q = '(' + a + 'x + ' + b + ') − (' + c + 'x + ' + d + ')';
         var ok = (a - c) + 'x + ' + (b - d);
@@ -783,7 +905,7 @@
 
   /* ═══════════ 4-8 Analyze Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l8', code: '4-8', title: 'Analyze Equivalent Expressions',
+    id: 't4l8', code: '4-8', video: 'sqOtU2LTa2s', title: 'Analyze Equivalent Expressions',
     sub: 'Simplify · Test values · Compare forms',
     calc: false,
     hintA: '🧭 Same value for EVERY x → equivalent. Different for ANY x → not equivalent.',

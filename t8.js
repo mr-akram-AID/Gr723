@@ -1,0 +1,1173 @@
+/* ============================================================
+   AID Mathematics Academy · Grade 7 — t8.js
+   Topic 8 · Geometry: Solve Problems Involving Geometry
+   Lessons 8-1 → 8-9 (enVision Mathematics © 2024, Grade 7)
+   Scale drawings, drawing figures, angle relationships,
+   circles, cross sections, surface area and volume.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function hook() {
+    if (!window.G7 || !G7.registerTopic) { setTimeout(hook, 100); return; }
+    G7.registerTopic(T8);
+  }
+
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function s(v) { return String(v).replace('-', '−'); }
+  function n1(v) { return Math.round(v * 100) / 100; }
+  /* adapter: t8 lesson specs → the real G7Fig signatures */
+  function fig(o) {
+    if (!window.G7Fig) return '';
+    var a = o.a || {}, F = G7Fig;
+    if (o.k === 'angles') {
+      if (a.mode === 'complement') return F.anglePair({ mode: 'comp', a: (a.a != null ? a.a + '\u00b0' : 'a'), b: 'x' });
+      if (a.mode === 'supplement') return F.anglePair({ mode: 'supp', a: (a.a != null ? a.a + '\u00b0' : 'a'), b: 'x' });
+      if (a.mode === 'triangle') {
+        return F.angles({ kind: 'triangle', labels: [
+          { x: 52, y: 170, t: (a.a != null ? a.a + '\u00b0' : '?') },
+          { x: 258, y: 170, t: (a.b != null ? a.b + '\u00b0' : '?') },
+          { x: 150, y: 62, t: '?' }
+        ] });
+      }
+      return F.angles({ labels: [
+        { x: 232, y: 82, t: (a.a != null ? a.a + '\u00b0' : '?') },
+        { x: 88, y: 142, t: '?' }
+      ] });
+    }
+    if (o.k === 'shape2d') {
+      if (a.shape === 'triangle') {
+        var L = a.labels || [];
+        return F.shape2d({ kind: 'triangle', labels: { s1: L[0] || '', s2: L[1] || '', s3: L[2] || '' } });
+      }
+      var R = a.labels || [];
+      return F.shape2d({ kind: a.shape || 'rect', labels: { w: R[0] || '', h: R[1] || '' } });
+    }
+    if (o.k === 'circle') {
+      return F.circle({
+        radius: a.r != null ? String(a.r) : null,
+        diameter: a.d != null ? String(a.d) : null,
+        half: !!a.half
+      });
+    }
+    if (o.k === 'solid') {
+      return F.solid({ kind: a.shape || 'prism', l: a.l, w2: a.w, h2: a.h, r: a.r, h: a.hh });
+    }
+    if (o.k === 'net') {
+      if (a.shape === 'cube') return F.net({ w2: 78, h2: 78, d: 78, labels: { front: 'face' } });
+      var l = a.l || 4, w = a.w || 3, h = a.h || 2;
+      return F.net({ w2: Math.round(l * 13), h2: Math.round(h * 13), d: Math.round(w * 13),
+        labels: { front: l + '×' + h, top: l + '×' + w, bottom: w + '×' + h } });
+    }
+    if (o.k === 'scaleMap') return F.scaleMap({ len: a.label, scale: a.scale });
+    return F[o.k] ? F[o.k](a) : '';
+  }
+
+  function fill3(ok, ws, fallback) {
+    var seen = {}, out = [], i, tries = 0;
+    seen[String(ok)] = 1;
+    for (i = 0; i < ws.length && out.length < 3; i++) {
+      var t = String(ws[i].t);
+      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+    }
+    while (out.length < 3 && tries < 40) {
+      tries++;
+      var f = fallback();
+      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+    }
+    return out;
+  }
+
+  var T8 = {
+    id: 't8', num: 8, icon: '📐', color: '#80cbc4',
+    title: 'Geometry',
+    sub: 'Scale drawings, angles, circles, solids, surface area and volume',
+    lessons: []
+  };
+
+  /* ─────────── 8-1 Solve Problems Involving Scale Drawings ─────────── */
+  T8.lessons.push({
+    id: 't8l1', code: '8-1', video: '_8QhSM5hIDM', title: 'Solve Problems Involving Scale Drawings',
+    sub: 'Scale factor · finding actual lengths · choosing a scale',
+    calc: true,
+    hintA: '🧭 A scale drawing keeps every length in the same ratio. The scale tells you what 1 unit on the drawing stands for.',
+    hintB: '👣 Multiply the drawing length by the scale to get the real length. Divide to go the other way.',
+    hintC: '🗺️ Keep the units consistent — if the scale is in metres, convert the answer to metres.',
+    guide: {
+      key: 'A scale drawing is a smaller or larger copy of a real object. Every length is multiplied by the same scale factor, so drawing length ÷ actual length is constant.',
+      rules: [
+        { h: 'SCALE FACTOR', b: 'drawing length ÷ actual length' },
+        { h: 'TO FIND ACTUAL', b: 'drawing length × scale' },
+        { h: 'TO FIND DRAWING', b: 'actual length ÷ scale' },
+        { h: 'UNITS', b: '1 cm : 2 m means 1 cm on paper = 2 m in real life' },
+        { h: 'CHECK', b: 'every length changes by the same factor' }
+      ],
+      steps: ['Write the scale as a ratio', 'Multiply (or divide) by the scale factor', 'Keep the units consistent', 'Check the answer is sensible'],
+      ex: [
+        { t: 'A scale drawing uses 1 cm : 3 m. A wall is 7 cm on the drawing.', s: ['Actual = 7 × 3', '= 21 m'] },
+        { t: 'A 45 m field drawn at 1 cm : 5 m.', s: ['Drawing = 45 ÷ 5', '= 9 cm'] }
+      ],
+      try: ['Scale 1 cm : 4 m, drawing 6 cm. Actual length?', 'A 60 m building at 1 cm : 10 m. Drawing length?'],
+      tryAns: ['24 m', '6 cm']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var k = pick([2, 3, 4, 5]), d = ri(3, 9);
+          var ok = String(d * k);
+          return {
+            q: 'A scale drawing uses the scale <b>1 cm : ' + k + ' m</b>. A room measures <b>' + d + ' cm</b> on the drawing.<br><b>What is the real length?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: String(d + k), d: 'Adding is not scaling. Every 1 cm stands for ' + k + ' m, so multiply.' },
+              { t: String(d), d: 'That is the drawing length. The real room is bigger.' },
+              { t: String(Math.round(d / k * 100) / 100), d: 'Dividing goes the wrong way. To find the real length, multiply.' }
+            ], function () { return { t: String(d * k + k), d: d + ' × ' + k + ' = ' + (d * k) + ' m.' }; }),
+            steps: ['Scale: 1 cm = ' + k + ' m', 'Drawing: ' + d + ' cm', d + ' × ' + k + ' = ' + (d * k) + ' m'],
+            fig: fig({ k: 'scaleMap', a: { label: d + ' cm', scale: '1 cm : ' + k + ' m' } })
+          };
+        }
+        if (kind === 2) {
+          var k2 = pick([2, 5, 10]), real = pick([20, 30, 40, 50, 60]);
+          var ok2 = String(real / k2);
+          return {
+            q: 'A building is <b>' + real + ' m</b> long. A scale drawing uses <b>1 cm : ' + k2 + ' m</b>.<br><b>How long is the building on the drawing?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: String(real * k2), d: 'Multiplying makes the drawing bigger than the building. Divide by the scale.' },
+              { t: String(real), d: 'That is the real length. The drawing is smaller.' },
+              { t: String(real - k2), d: 'Subtracting is not scaling. Divide the real length by ' + k2 + '.' }
+            ], function () { return { t: String(real / k2 + 1), d: real + ' ÷ ' + k2 + ' = ' + (real / k2) + ' cm.' }; }),
+            steps: ['Scale: 1 cm = ' + k2 + ' m', 'Real length: ' + real + ' m', real + ' ÷ ' + k2 + ' = ' + (real / k2) + ' cm'],
+            fig: fig({ k: 'scaleMap', a: { label: '?', scale: '1 cm : ' + k2 + ' m' } })
+          };
+        }
+        var a = pick([3, 4, 6]), b = a * pick([2, 3]);
+        var f = b / a;
+        var ok3 = String(f);
+        return {
+          q: 'A rectangle is 3 cm by ' + (a) + ' cm on a drawing and 9 cm by ' + b + ' cm in real life.<br><b>What is the scale factor (real ÷ drawing)?</b>',
+          ok: '3',
+          wrong: [
+            { t: '2', d: 'Check: 9 ÷ 3 = 3 and ' + b + ' ÷ ' + a + ' = ' + f + '. The factor is the same for both sides.' },
+            { t: '6', d: 'That is the difference of the first sides. Scale factor is a ratio, not a difference.' },
+            { t: '1/3', d: 'That is drawing ÷ real. The question asks real ÷ drawing.' }
+          ],
+          steps: ['9 ÷ 3 = 3', b + ' ÷ ' + a + ' = ' + f, 'Scale factor = 3 (the drawing is 1/3 of real size)'],
+          fig: fig({ k: 'shape2d', a: { shape: 'rect', labels: ['3 cm', a + ' cm'] } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var k = pick([1.5, 2.5, 3.5]), d = ri(4, 9);
+          var real = n1(d * k);
+          return {
+            q: 'A map uses the scale <b>1 cm : ' + k + ' km</b>. Two towns are <b>' + d + ' cm</b> apart on the map.<br><b>How far apart are they in real life?</b>',
+            ok: s(real) + ' km',
+            wrong: fill3(s(real) + ' km', [
+              { t: s(d) + ' km', d: 'That is the map distance. Multiply by ' + k + '.' },
+              { t: s(n1(d / k)) + ' km', d: 'Dividing goes the wrong way. Each 1 cm is ' + k + ' km, so multiply.' },
+              { t: s(n1(d + k)) + ' km', d: 'Adding is not scaling. Multiply the map distance by ' + k + '.' }
+            ], function () { return { t: s(n1(real + k)) + ' km', d: d + ' × ' + k + ' = ' + real + ' km.' }; }),
+            steps: ['Scale: 1 cm = ' + k + ' km', 'Map distance: ' + d + ' cm', d + ' × ' + k + ' = ' + real + ' km']
+          };
+        }
+        if (kind === 2) {
+          var d1 = ri(3, 8), k1 = pick([4, 5, 6]);
+          var tot = d1 * k1;
+          return {
+            q: 'A garden is <b>' + tot + ' m</b> long. On a drawing it is <b>' + d1 + ' cm</b> long.<br><b>What scale is the drawing using?</b>',
+            ok: '1 cm : ' + k1 + ' m',
+            wrong: fill3('1 cm : ' + k1 + ' m', [
+              { t: '1 cm : ' + (tot) + ' m', d: 'The scale is per 1 cm, not for the whole drawing. Divide ' + tot + ' by ' + d1 + '.' },
+              { t: '1 cm : ' + (d1) + ' m', d: 'That is the drawing length, not what 1 cm stands for.' },
+              { t: '1 cm : ' + (tot - d1) + ' m', d: 'The scale is a ratio: ' + tot + ' ÷ ' + d1 + '.' }
+            ], function () { return { t: '1 cm : ' + (k1 + 1) + ' m', d: tot + ' m ÷ ' + d1 + ' cm = ' + k1 + ' m per cm.' }; }),
+            steps: ['Real length ÷ drawing length = ' + tot + ' ÷ ' + d1, '= ' + k1, 'Scale: 1 cm : ' + k1 + ' m']
+          };
+        }
+        var k3 = pick([2, 3, 4]), dw = ri(4, 8), dh = ri(3, 6);
+        return {
+          q: 'A rectangle is ' + dw + ' cm by ' + dh + ' cm on a drawing with scale <b>1 cm : ' + k3 + ' m</b>.<br><b>What is the real perimeter?</b>',
+          ok: s(2 * (dw + dh) * k3) + ' m',
+          wrong: fill3(s(2 * (dw + dh) * k3) + ' m', [
+            { t: s((dw + dh) * k3) + ' m', d: 'That is half the perimeter. A rectangle has two of each side.' },
+            { t: s(2 * (dw + dh)) + ' m', d: 'That is the perimeter on the drawing. Multiply by the scale.' },
+            { t: s(dw * dh * k3) + ' m', d: 'Multiplying two sides gives area, not perimeter.' }
+          ], function () { return { t: s(2 * (dw + dh) * k3 + k3) + ' m', d: 'Perimeter on drawing = 2(' + dw + ' + ' + dh + ') = ' + 2 * (dw + dh) + ' cm, then × ' + k3 + '.' }; }),
+          steps: ['Drawing perimeter = 2(' + dw + ' + ' + dh + ') = ' + 2 * (dw + dh) + ' cm', 'Real perimeter = ' + 2 * (dw + dh) + ' × ' + k3, '= ' + (2 * (dw + dh) * k3) + ' m'],
+          fig: fig({ k: 'shape2d', a: { shape: 'rect', labels: [dw + ' cm', dh + ' cm'] } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-2 Draw Geometric Figures ─────────── */
+  T8.lessons.push({
+    id: 't8l2', code: '8-2', video: '1CfT1aXKh10', title: 'Draw Geometric Figures',
+    sub: 'Triangles and quadrilaterals from given conditions',
+    calc: false,
+    hintA: '🧭 A figure is described by its sides and angles. Follow the conditions one at a time.',
+    hintB: '👣 If the given conditions fit more than one figure, the figure is not unique.',
+    hintC: '🗺️ Three angles of a triangle always add to 180°, and four angles of a quadrilateral add to 360°.',
+    guide: {
+      key: 'You can describe a figure by its side lengths and angle measures. Some sets of conditions give exactly one figure (unique); others allow several different figures.',
+      rules: [
+        { h: 'TRIANGLE ANGLES', b: 'add to 180°' },
+        { h: 'QUADRILATERAL ANGLES', b: 'add to 360°' },
+        { h: 'EQUILATERAL', b: '3 equal sides, 3 angles of 60°' },
+        { h: 'ISOSCELES', b: '2 equal sides, 2 equal angles' },
+        { h: 'NOT UNIQUE', b: 'several figures fit the same conditions' }
+      ],
+      steps: ['List the given conditions', 'Use the angle sums', 'Sketch the figure', 'Check every condition is met'],
+      ex: [
+        { t: 'A triangle has angles 40° and 65°. Find the third.', s: ['40 + 65 = 105', '180 − 105 = 75°'] },
+        { t: 'A quadrilateral has angles 90°, 90°, 120°. Find the fourth.', s: ['90 + 90 + 120 = 300', '360 − 300 = 60°'] }
+      ],
+      try: ['Triangle with angles 55° and 70° — third angle?', 'Quadrilateral with 100°, 80°, 95° — fourth angle?'],
+      tryAns: ['55°', '85°']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(30, 80), b = ri(30, 80);
+          if (a + b > 150) b = 150 - a;
+          var c = 180 - a - b;
+          var ok = c + '°';
+          return {
+            q: 'Two angles of a triangle measure <b>' + a + '°</b> and <b>' + b + '°</b>.<br><b>What is the third angle?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: (180 - a) + '°', d: 'That subtracts only the first angle. Subtract both known angles from 180.' },
+              { t: (a + b) + '°', d: 'That is the sum of the two known angles, not the third one.' },
+              { t: (360 - a - b) + '°', d: '360° is for a quadrilateral. A triangle adds to 180°.' }
+            ], function () { return { t: (c + 10) + '°', d: '180 − ' + a + ' − ' + b + ' = ' + c + '.' }; }),
+            steps: ['The three angles add to 180°', a + ' + ' + b + ' = ' + (a + b), '180 − ' + (a + b) + ' = ' + c + '°'],
+            fig: fig({ k: 'angles', a: { a: a, b: b, mode: 'triangle' } })
+          };
+        }
+        if (kind === 2) {
+          var ok2 = 'Yes — three angles of 60° make an equilateral triangle';
+          return {
+            q: 'A triangle is drawn with all three angles measuring 60°.<br><b>Is the figure unique?</b>',
+            ok: ok2,
+            wrong: [
+              { t: 'No — you can draw many different triangles with 60° angles', d: 'Equal angles force equal sides, so every such triangle is equilateral. Only the size changes.' },
+              { t: 'No — a triangle needs side lengths', d: 'Three equal angles determine the shape, so the figure is unique up to size.' },
+              { t: 'Yes — but the angles add to 90°', d: 'Three angles of 60° add to 180°, which is correct for a triangle.' }
+            ],
+            steps: ['Each angle is 60°', '60 + 60 + 60 = 180° ✓', 'Equal angles → equal sides → equilateral', 'The shape is unique'],
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: ['60°', '60°', '60°'] } })
+          };
+        }
+        var q1 = ri(70, 110), q2 = ri(60, 100), q3 = ri(70, 110);
+        if (q1 + q2 + q3 > 350) q3 = 350 - q1 - q2;
+        var q4 = 360 - q1 - q2 - q3;
+        var ok3 = q4 + '°';
+        return {
+          q: 'Three angles of a quadrilateral measure <b>' + q1 + '°, ' + q2 + '°</b> and <b>' + q3 + '°</b>.<br><b>What is the fourth angle?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: (180 - q1 - q2 - q3) + '°', d: 'A quadrilateral adds to 360°, not 180°.' },
+            { t: (q1 + q2 + q3) + '°', d: 'That is the sum of the known angles. Subtract it from 360.' },
+            { t: (360 - q1 - q2) + '°', d: 'All three known angles must be subtracted.' }
+          ], function () { return { t: (q4 + 5) + '°', d: '360 − ' + (q1 + q2 + q3) + ' = ' + q4 + '.' }; }),
+          steps: ['Four angles add to 360°', q1 + ' + ' + q2 + ' + ' + q3 + ' = ' + (q1 + q2 + q3), '360 − ' + (q1 + q2 + q3) + ' = ' + q4 + '°']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var n = pick([3, 4, 5, 6, 8]);
+          var ang = 360 / n;
+          var ok = ang + '°';
+          return {
+            q: 'A regular polygon has <b>' + n + ' equal sides</b>.<br><b>What is the measure of each interior angle?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: (180 - ang) + '°', d: 'That is the exterior angle, not the interior one.' },
+              { t: Math.round(180 / n) + '°', d: 'Divide 360 by the number of sides for a full turn around the shape.' },
+              { t: (360 / n * 2) + '°', d: 'Each exterior angle is 360 ÷ ' + n + ' = ' + ang + '°; the interior is 180° minus that.' }
+            ], function () { return { t: (ang + 10) + '°', d: '360 ÷ ' + n + ' gives the exterior angle; the interior is 180° − ' + ang + '°.' }; }),
+            steps: ['Exterior angle = 360 ÷ ' + n + ' = ' + ang + '°', 'Interior angle = 180 − ' + ang, '= ' + ang + '°'],
+            fig: fig({ k: 'shape2d', a: { shape: n === 3 ? 'triangle' : (n === 4 ? 'square' : 'poly'), sides: n } })
+          };
+        }
+        if (kind === 2) {
+          var ok2 = 'No — more than one triangle fits';
+          return {
+            q: 'A triangle is drawn with sides 4 cm, 5 cm and 6 cm.<br><b>Is exactly one triangle possible?</b>',
+            ok: 'Yes — three side lengths fix one triangle',
+            wrong: [
+              { t: 'No — more than one triangle fits', d: 'Three side lengths that satisfy the triangle inequality fix exactly one triangle (SSS).' },
+              { t: 'No — you need at least one angle', d: 'Three sides are enough: side-side-side determines the triangle.' },
+              { t: 'Yes — but only if the angles are given too', d: 'The sides alone are enough; the angles follow from them.' }
+            ],
+            steps: ['Check the triangle inequality: 4 + 5 > 6 ✓', 'Three side lengths (SSS) fix one triangle', 'Exactly one triangle'],
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: ['4 cm', '5 cm', '6 cm'] } })
+          };
+        }
+        var a2 = ri(30, 70), b2 = ri(30, 70);
+        if (a2 + b2 > 140) b2 = 140 - a2;
+        var c2 = 180 - a2 - b2;
+        return {
+          q: 'In an isosceles triangle the two equal angles are <b>' + a2 + '°</b> each.<br><b>What is the third angle?</b>',
+          ok: c2 + '°',
+          wrong: fill3(c2 + '°', [
+            { t: (180 - a2) + '°', d: 'Both equal angles must be subtracted, not just one.' },
+            { t: (a2 * 2) + '°', d: 'That is the sum of the two equal angles.' },
+            { t: (360 - a2 * 2) + '°', d: 'A triangle adds to 180°, not 360°.' }
+          ], function () { return { t: (c2 + 8) + '°', d: 'The two equal angles take ' + (a2 * 2) + '°, so the third is 180 − ' + (a2 * 2) + ' = ' + c2 + '°.' }; }),
+          steps: ['Two equal angles: ' + a2 + '° each', 'Sum: ' + (a2 * 2) + '°', 'Third angle: 180 − ' + (a2 * 2) + ' = ' + c2 + '°'],
+          fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: [a2 + '°', a2 + '°', '?'] } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-3 Draw Triangles with Given Conditions ─────────── */
+  T8.lessons.push({
+    id: 't8l3', code: '8-3', video: 'KwRRnZGRkf4', title: 'Draw Triangles with Given Conditions',
+    sub: 'SSS · SAS · ASA · the triangle inequality',
+    calc: false,
+    hintA: '🧭 Three sides must satisfy the triangle inequality: any two sides together must be longer than the third.',
+    hintB: '👣 SSS, SAS and ASA each give exactly one triangle. SSA can give two.',
+    hintC: '🗺️ If the two shorter sides do not add up to more than the longest side, no triangle exists.',
+    guide: {
+      key: 'Three conditions fix a triangle when they are SSS (three sides), SAS (two sides and the included angle) or ASA (two angles and the included side). Some sets of conditions make no triangle at all.',
+      rules: [
+        { h: 'TRIANGLE INEQUALITY', b: 'a + b > c for every pair' },
+        { h: 'SSS', b: 'one triangle' },
+        { h: 'SAS', b: 'one triangle' },
+        { h: 'ASA', b: 'one triangle' },
+        { h: 'NO TRIANGLE', b: 'when the two shorter sides do not reach across the longest' }
+      ],
+      steps: ['Order the sides from shortest to longest', 'Add the two shorter sides', 'Compare with the longest side', 'If the sum is greater, a triangle exists'],
+      ex: [
+        { t: 'Can 3 cm, 4 cm, 8 cm form a triangle?', s: ['3 + 4 = 7', '7 < 8', 'No triangle'] },
+        { t: 'Can 5 cm, 6 cm, 9 cm form a triangle?', s: ['5 + 6 = 11', '11 > 9', 'Yes, one triangle'] }
+      ],
+      try: ['Can 2 cm, 7 cm, 7 cm form a triangle?', 'Can 4 cm, 5 cm, 9 cm form a triangle?'],
+      tryAns: ['Yes (2 + 7 > 7)', 'No (4 + 5 = 9, not greater)']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 6), b = ri(3, 7), c = ri(a + b - 2, a + b + 4);
+          var works = (a + b) > c;
+          var ok = works ? 'Yes — a triangle is possible' : 'No — no triangle is possible';
+          return {
+            q: 'Can a triangle have sides <b>' + a + ' cm, ' + b + ' cm and ' + c + ' cm</b>?',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: works ? 'No — no triangle is possible' : 'Yes — a triangle is possible', d: works ? 'Check: ' + a + ' + ' + b + ' = ' + (a + b) + ', which is greater than ' + c + '. That is enough.' : 'Check: ' + a + ' + ' + b + ' = ' + (a + b) + ', which is not greater than ' + c + '. The short sides cannot reach.' },
+              { t: 'Only if the angles are given', d: 'The triangle inequality uses the sides only.' },
+              { t: 'Only if all three sides are equal', d: 'Sides may be different as long as the two shorter ones add to more than the longest.' }
+            ], function () { return { t: works ? 'No — one side is too long' : 'Yes — the sides fit', d: 'Add the two shorter sides and compare with the longest.' }; }),
+            steps: ['Two shorter sides: ' + Math.min(a, b) + ' + ' + Math.min(Math.max(a, b), c), 'Sum = ' + (a + b), 'Compare with ' + c + ': ' + (a + b) + (works ? ' > ' : ' ≤ ') + c, works ? 'Triangle possible' : 'No triangle'],
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: [a + ' cm', b + ' cm', c + ' cm'] } })
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'A triangle is drawn with two sides of <b>5 cm</b> and <b>7 cm</b> and the angle between them of <b>50°</b>.<br><b>How many different triangles fit?</b>',
+            ok: 'Exactly one',
+            wrong: [
+              { t: 'Two', d: 'Two sides and the INCLUDED angle (SAS) fix one triangle.' },
+              { t: 'None', d: '5 + 7 > the third side, so a triangle exists.' },
+              { t: 'Infinitely many', d: 'The included angle is fixed, so the third side is fixed too.' }
+            ],
+            steps: ['Two sides and the angle between them is SAS', 'SAS fixes exactly one triangle', 'Answer: exactly one'],
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: ['5 cm', '7 cm', '50°'] } })
+          };
+        }
+        var p = ri(3, 6), q = ri(4, 8);
+        var ok3 = 'Any length greater than ' + Math.abs(p - q) + ' and less than ' + (p + q);
+        return {
+          q: 'Two sides of a triangle are <b>' + p + ' cm</b> and <b>' + q + ' cm</b>.<br><b>What lengths can the third side have?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: 'Any length less than ' + (p + q), d: 'It must also be longer than the difference ' + Math.abs(p - q) + ', or the short sides cannot meet.' },
+            { t: 'Any length greater than ' + Math.abs(p - q), d: 'It must also be shorter than the sum ' + (p + q) + '.' },
+            { t: 'Exactly ' + (p + q) + ' cm', d: 'At exactly the sum the sides lie flat and make no triangle.' }
+          ], function () { return { t: 'Any length at all', d: 'Between the difference and the sum: ' + Math.abs(p - q) + ' < x < ' + (p + q) + '.' }; }),
+          steps: ['Sum: ' + p + ' + ' + q + ' = ' + (p + q), 'Difference: ' + Math.abs(p - q), 'The third side is between them']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(2, 5), b = ri(3, 6);
+          var c = a + b;
+          var ok = 'No — ' + a + ' + ' + b + ' = ' + c + ', which is not greater';
+          return {
+            q: 'A student tries to draw a triangle with sides <b>' + a + ' cm, ' + b + ' cm and ' + c + ' cm</b>.<br><b>What happens?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: 'Yes — one triangle', d: a + ' + ' + b + ' = ' + c + ' exactly. The sides lie flat, so no triangle forms.' },
+              { t: 'Yes — but only a right triangle', d: 'The sides do not even meet to make a triangle.' },
+              { t: 'No — because all sides must be equal', d: 'Unequal sides are fine; the problem is the sum.' }
+            ], function () { return { t: 'Yes — two triangles', d: 'The two shorter sides add to exactly ' + c + ', so no triangle can form.' }; }),
+            steps: ['Two shorter sides: ' + a + ' + ' + b + ' = ' + c, 'The longest side is ' + c, 'The sum must be GREATER than the longest side', 'No triangle'],
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: [a + ' cm', b + ' cm', c + ' cm'] } })
+          };
+        }
+        if (kind === 2) {
+          var ok2 = 'ASA — two angles and the side between them';
+          return {
+            q: 'A triangle has angles <b>40°</b> and <b>65°</b> with the <b>6 cm</b> side between them.<br><b>Which condition is given?</b>',
+            ok: ok2,
+            wrong: [
+              { t: 'SSS — three sides', d: 'Only one side is given.' },
+              { t: 'SAS — two sides and the included angle', d: 'Only one side is given, and the angles are at its ends.' },
+              { t: 'SSA — two sides and a non-included angle', d: 'There is only one side here.' }
+            ],
+            steps: ['Angle, side, angle in order', 'That is ASA', 'ASA fixes one triangle']
+          };
+        }
+        var x = ri(3, 8);
+        var ok3 = 'Greater than 0 cm and less than ' + (2 * x) + ' cm';
+        return {
+          q: 'Two sides of a triangle are both <b>' + x + ' cm</b>.<br><b>What lengths can the third side have?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: 'Less than ' + x + ' cm', d: 'The third side may be longer than ' + x + ' cm — up to ' + (2 * x) + ' cm.' },
+            { t: 'Exactly ' + x + ' cm', d: 'That makes an equilateral triangle, but other lengths also work.' },
+            { t: 'Any length greater than 0', d: 'It must also be less than ' + (2 * x) + ' cm, or the two equal sides cannot reach.' }
+          ], function () { return { t: 'Less than ' + (2 * x) + ' cm', d: 'The third side must be shorter than the sum ' + x + ' + ' + x + ' = ' + (2 * x) + ' cm, and longer than 0.' }; }),
+          steps: ['Two equal sides: ' + x + ' and ' + x, 'Sum: ' + x + ' + ' + x + ' = ' + (2 * x), 'Third side must be shorter than ' + (2 * x) + ' cm and longer than 0']
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-4 Solve Problems Using Angle Relationships ─────────── */
+  T8.lessons.push({
+    id: 't8l4', code: '8-4', video: 'YEpJE5DOMik', title: 'Solve Problems Using Angle Relationships',
+    sub: 'Complementary · supplementary · vertical · adjacent angles',
+    calc: false,
+    hintA: '🧭 Complementary angles add to 90°. Supplementary angles add to 180°.',
+    hintB: '👣 Vertical angles are opposite each other and always equal.',
+    hintC: '🗺️ Set up an equation: x + the given angle = 90 or 180.',
+    guide: {
+      key: 'Angle pairs have fixed sums. Complementary angles add to 90°, supplementary angles add to 180°, and vertical angles (opposite where two lines cross) are equal.',
+      rules: [
+        { h: 'COMPLEMENTARY', b: 'add to 90°' },
+        { h: 'SUPPLEMENTARY', b: 'add to 180°' },
+        { h: 'VERTICAL', b: 'equal angles, opposite each other' },
+        { h: 'ADJACENT', b: 'share a side and a vertex' },
+        { h: 'EQUATION', b: 'x + given = 90 (or 180)' }
+      ],
+      steps: ['Decide which pair it is', 'Write the equation', 'Solve for x', 'Check the angles add correctly'],
+      ex: [
+        { t: 'Two angles are complementary. One is 35°.', s: ['x + 35 = 90', 'x = 55°'] },
+        { t: 'Two lines cross. One angle is 120°.', s: ['Vertical angle is also 120°', 'The other two are 180 − 120 = 60°'] }
+      ],
+      try: ['Complement of 62°?', 'Supplement of 115°?'],
+      tryAns: ['28°', '65°']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(15, 75);
+          var ok = (90 - a) + '°';
+          return {
+            q: 'Two angles are <b>complementary</b>. One angle measures <b>' + a + '°</b>.<br><b>What is the other angle?</b>',
+            ok: ok,
+            wrong: fill3(ok, [
+              { t: (180 - a) + '°', d: 'That is for supplementary angles (180°). Complementary angles add to 90°.' },
+              { t: a + '°', d: 'That would make the sum ' + (2 * a) + '°, not 90°.' },
+              { t: (90 + a) + '°', d: 'The two angles ADD to 90°, so subtract from 90.' }
+            ], function () { return { t: (90 - a + 5) + '°', d: 'Complementary angles add to 90°, so the other angle is 90 − ' + a + ' = ' + (90 - a) + '°.' }; }),
+            steps: ['Complementary angles add to 90°', 'x = 90 − ' + a, 'x = ' + (90 - a) + '°'],
+            fig: fig({ k: 'angles', a: { a: a, b: 90 - a, mode: 'complement' } })
+          };
+        }
+        if (kind === 2) {
+          var b = ri(100, 170);
+          var ok2 = (180 - b) + '°';
+          return {
+            q: 'Two angles are <b>supplementary</b>. One angle measures <b>' + b + '°</b>.<br><b>What is the other angle?</b>',
+            ok: ok2,
+            wrong: fill3(ok2, [
+              { t: (90 - b) + '°', d: 'That would be negative. Supplementary angles add to 180°.' },
+              { t: b + '°', d: 'That would make the sum ' + (2 * b) + '°, not 180°.' },
+              { t: (b - 90) + '°', d: 'Subtract from 180: 180 − ' + b + '.' }
+            ], function () { return { t: (180 - b + 5) + '°', d: '180 − ' + b + ' = ' + (180 - b) + '.' }; }),
+            steps: ['Supplementary angles add to 180°', 'x = 180 − ' + b, 'x = ' + (180 - b) + '°'],
+            fig: fig({ k: 'angles', a: { a: b, b: 180 - b, mode: 'supplement' } })
+          };
+        }
+        var v = ri(30, 150);
+        var ok3 = v + '°';
+        return {
+          q: 'Two lines cross. One of the angles is <b>' + v + '°</b>.<br><b>What is the vertical angle?</b>',
+          ok: ok3,
+          wrong: fill3(ok3, [
+            { t: (180 - v) + '°', d: 'That is the angle NEXT to it. Vertical angles are equal.' },
+            { t: (90 - v) + '°', d: 'Vertical angles are equal to each other, so the answer is ' + v + '°.' },
+            { t: (360 - v) + '°', d: 'Angles around a point add to 360°, but vertical angles are simply equal.' }
+          ], function () { return { t: (v + 10) + '°', d: 'Vertical angles are equal: ' + v + '°.' }; }),
+          steps: ['Vertical angles are opposite each other', 'They are always equal', 'Answer: ' + v + '°'],
+          fig: fig({ k: 'angles', a: { a: v, mode: 'vertical' } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var a = ri(20, 70);
+          var x = 90 - a;
+          return {
+            q: 'Two angles are complementary. One is <b>' + a + '°</b>, the other is <b>x</b>.<br><b>Which equation finds x?</b>',
+            ok: 'x + ' + a + ' = 90',
+            wrong: fill3('x + ' + a + ' = 90', [
+              { t: 'x + ' + a + ' = 180', d: '180° is for supplementary angles. Complementary means 90°.' },
+              { t: 'x − ' + a + ' = 90', d: 'The angles add, they do not subtract.' },
+              { t: 'x = ' + a, d: 'That would mean both angles are equal, which is not given.' }
+            ], function () { return { t: 'x = 90', d: 'Write the sum: x + ' + a + ' = 90.' }; }),
+            steps: ['Complementary → sum is 90°', 'x + ' + a + ' = 90', 'So x = ' + x + '°'],
+            fig: fig({ k: 'angles', a: { a: a, b: x, mode: 'complement' } })
+          };
+        }
+        if (kind === 2) {
+          var m = ri(3, 9), base = ri(10, 40);
+          var val = base * 2;
+          var other = 90 - val;
+          if (other <= 0) { m = 2; val = base; other = 90 - val; }
+          return {
+            q: 'Two complementary angles measure <b>' + m + 'x</b> and <b>' + base + '°</b>.<br><b>What is x?</b>',
+            ok: s(Math.round(other / m * 100) / 100),
+            wrong: fill3(s(Math.round(other / m * 100) / 100), [
+              { t: s(Math.round((90 - base) / m * 100) / 100), d: 'The ' + m + 'x is an angle too, so it is part of the 90°. Divide the whole remainder by ' + m + '.' },
+              { t: s(90 - base), d: 'That is the size of the ' + m + 'x angle, not x.' },
+              { t: s(Math.round(other * m)), d: 'Divide by ' + m + ' instead of multiplying.' }
+            ], function () { return { t: s(Math.round(other / m * 100) / 100 + 5), d: m + 'x + ' + base + ' = 90, so x = ' + (other / m) + '.' }; }),
+            steps: [m + 'x + ' + base + ' = 90', m + 'x = ' + other, 'x = ' + Math.round(other / m * 100) / 100],
+            fig: fig({ k: 'angles', a: { a: val, b: base, mode: 'complement' } })
+          };
+        }
+        var v = ri(40, 140);
+        return {
+          q: 'Two lines cross. One angle is <b>' + v + '°</b>.<br><b>What is the sum of the two angles next to it?</b>',
+          ok: (2 * (180 - v)) + '°',
+          wrong: fill3((2 * (180 - v)) + '°', [
+            { t: (180 - v) + '°', d: 'That is ONE of the neighbouring angles. There are two of them.' },
+            { t: (360 - v) + '°', d: 'All four angles add to 360°, so the other three add to ' + (360 - v) + '°.' },
+            { t: v + '°', d: 'The neighbouring angles are supplementary to ' + v + '°, not equal to it.' }
+          ], function () { return { t: (2 * v) + '°', d: 'Each neighbour is 180 − ' + v + ' = ' + (180 - v) + '°, and there are two.' }; }),
+          steps: ['Each neighbour: 180 − ' + v + ' = ' + (180 - v) + '°', 'Two of them: ' + (180 - v) + ' × 2', '= ' + (2 * (180 - v)) + '°'],
+          fig: fig({ k: 'angles', a: { a: v, mode: 'vertical' } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-5 Solve Problems Involving Circumference ─────────── */
+  T8.lessons.push({
+    id: 't8l5', code: '8-5', video: 'nhjHHmbL1lE', title: 'Solve Problems Involving Circumference',
+    sub: 'C = πd = 2πr · using 3.14',
+    calc: true,
+    hintA: '🧭 Circumference = π × diameter, or 2 × π × radius.',
+    hintB: '👣 The diameter is twice the radius. If you are given the radius, double it first (or use 2πr).',
+    hintC: '🗺️ Use π ≈ 3.14 and keep the units.',
+    guide: {
+      key: 'The circumference is the distance around a circle. It is π times the diameter, which is the same as 2π times the radius.',
+      rules: [
+        { h: 'CIRCUMFERENCE', b: 'C = πd' },
+        { h: 'WITH RADIUS', b: 'C = 2πr' },
+        { h: 'DIAMETER', b: 'd = 2r' },
+        { h: 'π', b: 'about 3.14' },
+        { h: 'AREA (do not mix)', b: 'A = πr²' }
+      ],
+      steps: ['Find the radius or diameter', 'Choose C = πd or C = 2πr', 'Multiply', 'Round if asked'],
+      ex: [
+        { t: 'A circle has diameter 10 cm. Find the circumference.', s: ['C = 3.14 × 10', '= 31.4 cm'] },
+        { t: 'A circle has radius 4 m. Find the circumference.', s: ['C = 2 × 3.14 × 4', '= 25.12 m'] }
+      ],
+      try: ['Diameter 7 cm — circumference?', 'Radius 5 m — circumference?'],
+      tryAns: ['21.98 cm', '31.4 m']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var d = pick([4, 5, 6, 10, 12]);
+          var c = n1(3.14 * d);
+          return {
+            q: 'A circle has a <b>diameter of ' + d + ' cm</b>.<br><b>What is its circumference? Use π ≈ 3.14.</b>',
+            ok: c + ' cm',
+            wrong: fill3(c + ' cm', [
+              { t: n1(3.14 * d / 2) + ' cm', d: 'That uses the radius. With the diameter, C = π × d.' },
+              { t: n1(3.14 * d * d) + ' cm', d: 'Multiplying d × d gives area (πr²), not circumference.' },
+              { t: n1(3.14 + d) + ' cm', d: 'Circumference multiplies π by the diameter; it does not add them.' }
+            ], function () { return { t: n1(c + 3.14) + ' cm', d: 'C = 3.14 × ' + d + ' = ' + c + ' cm.' }; }),
+            steps: ['C = πd', 'C = 3.14 × ' + d, '= ' + c + ' cm'],
+            fig: fig({ k: 'circle', a: { d: d } })
+          };
+        }
+        if (kind === 2) {
+          var r = pick([2, 3, 4, 5, 6]);
+          var c2 = n1(2 * 3.14 * r);
+          return {
+            q: 'A circle has a <b>radius of ' + r + ' cm</b>.<br><b>What is its circumference? Use π ≈ 3.14.</b>',
+            ok: c2 + ' cm',
+            wrong: fill3(c2 + ' cm', [
+              { t: n1(3.14 * r) + ' cm', d: 'That uses the radius as if it were the diameter. The diameter is ' + (2 * r) + '.' },
+              { t: n1(3.14 * r * r) + ' cm', d: 'That is the area (πr²), not the circumference.' },
+              { t: n1(2 * r) + ' cm', d: 'That is the diameter, before multiplying by π.' }
+            ], function () { return { t: n1(c2 + 3.14) + ' cm', d: 'C = 2 × 3.14 × ' + r + ' = ' + c2 + ' cm.' }; }),
+            steps: ['C = 2πr', 'C = 2 × 3.14 × ' + r, '= ' + c2 + ' cm'],
+            fig: fig({ k: 'circle', a: { r: r } })
+          };
+        }
+        var c3 = pick([31.4, 62.8, 15.7, 25.12]);
+        var d3 = n1(c3 / 3.14);
+        return {
+          q: 'A circle has a circumference of <b>' + c3 + ' cm</b>.<br><b>What is its diameter? Use π ≈ 3.14.</b>',
+          ok: d3 + ' cm',
+          wrong: fill3(d3 + ' cm', [
+            { t: n1(c3 / (2 * 3.14)) + ' cm', d: 'That is the radius. The diameter is twice that.' },
+            { t: n1(c3 * 3.14) + ' cm', d: 'Divide by π to undo the multiplication.' },
+            { t: c3 + ' cm', d: 'The diameter is smaller than the circumference — divide by 3.14.' }
+          ], function () { return { t: n1(d3 + 2) + ' cm', d: 'd = C ÷ π = ' + c3 + ' ÷ 3.14.' }; }),
+          steps: ['C = πd, so d = C ÷ π', 'd = ' + c3 + ' ÷ 3.14', '= ' + d3 + ' cm'],
+          fig: fig({ k: 'circle', a: { d: '?' } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = pick([1.5, 2.5, 3.5, 4.5]);
+          var c = n1(2 * 3.14 * r);
+          return {
+            q: 'A circular table has a <b>radius of ' + r + ' m</b>.<br><b>How far is it around the table? Use π ≈ 3.14.</b>',
+            ok: c + ' m',
+            wrong: fill3(c + ' m', [
+              { t: n1(3.14 * r) + ' m', d: 'Use the diameter (' + (2 * r) + ' m), or C = 2πr.' },
+              { t: n1(3.14 * r * r) + ' m', d: 'That is the area of the table top, not the distance around it.' },
+              { t: n1(2 * r) + ' m', d: 'That is the diameter. Multiply by π for the distance around.' }
+            ], function () { return { t: n1(c + 3.14) + ' m', d: 'C = 2 × 3.14 × ' + r + ' = ' + c + ' m.' }; }),
+            steps: ['C = 2πr', 'C = 2 × 3.14 × ' + r, '= ' + c + ' m'],
+            fig: fig({ k: 'circle', a: { r: r } })
+          };
+        }
+        if (kind === 2) {
+          var d = pick([6, 8, 10, 14]);
+          var c2 = n1(3.14 * d);
+          var half = n1(c2 / 2);
+          return {
+            q: 'A circular garden has a <b>diameter of ' + d + ' m</b>. A fence covers <b>half</b> the distance around it.<br><b>How long is the fence? Use π ≈ 3.14.</b>',
+            ok: half + ' m',
+            wrong: fill3(half + ' m', [
+              { t: c2 + ' m', d: 'That is the whole circumference. Take half of it.' },
+              { t: n1(half / 2) + ' m', d: 'Half of the circumference is ' + half + ' m; that is a quarter.' },
+              { t: n1(3.14 * d * d / 2) + ' m', d: 'That uses area. The fence follows the edge, so use circumference.' }
+            ], function () { return { t: n1(half + 3.14) + ' m', d: 'C = 3.14 × ' + d + ' = ' + c2 + '; half is ' + half + ' m.' }; }),
+            steps: ['C = 3.14 × ' + d + ' = ' + c2 + ' m', 'Half: ' + c2 + ' ÷ 2', '= ' + half + ' m'],
+            fig: fig({ k: 'circle', a: { d: d, half: true } })
+          };
+        }
+        var c3 = pick([43.96, 37.68, 56.52]);
+        var d3 = n1(c3 / 3.14);
+        var r3 = n1(d3 / 2);
+        return {
+          q: 'A circular track is <b>' + c3 + ' m</b> around.<br><b>What is its radius? Use π ≈ 3.14.</b>',
+          ok: r3 + ' m',
+          wrong: fill3(r3 + ' m', [
+            { t: d3 + ' m', d: 'That is the diameter. The radius is half of it.' },
+            { t: n1(c3 * 2 / 3.14) + ' m', d: 'Divide by π first, then halve. Do not double.' },
+            { t: n1(c3 / 2) + ' m', d: 'Divide by π before halving: r = C ÷ (2π).' }
+          ], function () { return { t: n1(r3 + 2) + ' m', d: 'r = C ÷ (2 × 3.14) = ' + c3 + ' ÷ 6.28 = ' + r3 + '.' }; }),
+          steps: ['C = 2πr, so r = C ÷ (2π)', 'r = ' + c3 + ' ÷ 6.28', '= ' + r3 + ' m'],
+          fig: fig({ k: 'circle', a: { r: '?' } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-6 Solve Problems Involving Area of a Circle ─────────── */
+  T8.lessons.push({
+    id: 't8l6', code: '8-6', video: 'UikaiPaKCpU', title: 'Solve Problems Involving Area of a Circle',
+    sub: 'A = πr² · radius from diameter · half circles',
+    calc: true,
+    hintA: '🧭 Area of a circle = π × radius × radius, written A = πr².',
+    hintB: '👣 The radius is half the diameter. Square the radius FIRST, then multiply by π.',
+    hintC: '🗺️ Area is in square units (cm², m²), and π ≈ 3.14.',
+    guide: {
+      key: 'The area of a circle is π times the square of the radius. The radius is half the diameter, and the answer is always in square units.',
+      rules: [
+        { h: 'AREA', b: 'A = πr²' },
+        { h: 'RADIUS', b: 'r = d ÷ 2' },
+        { h: 'SQUARE FIRST', b: 'square the radius, then multiply by π' },
+        { h: 'UNITS', b: 'cm², m² — always squared' },
+        { h: 'HALF CIRCLE', b: 'half of πr²' }
+      ],
+      steps: ['Find the radius (halve the diameter if needed)', 'Square it', 'Multiply by 3.14', 'Write the square units'],
+      ex: [
+        { t: 'A circle has radius 5 cm. Find the area.', s: ['A = 3.14 × 5²', '= 3.14 × 25', '= 78.5 cm²'] },
+        { t: 'A circle has diameter 10 m. Find the area.', s: ['r = 10 ÷ 2 = 5 m', 'A = 3.14 × 25', '= 78.5 m²'] }
+      ],
+      try: ['Radius 4 cm — area?', 'Diameter 6 m — area?'],
+      tryAns: ['50.24 cm²', '28.26 m²']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = pick([2, 3, 4, 5, 6, 10]);
+          var a = n1(3.14 * r * r);
+          return {
+            q: 'A circle has a <b>radius of ' + r + ' cm</b>.<br><b>What is its area? Use π ≈ 3.14.</b>',
+            ok: a + ' cm²',
+            wrong: fill3(a + ' cm²', [
+              { t: n1(2 * 3.14 * r) + ' cm²', d: 'That is the circumference (2πr). Area uses r².' },
+              { t: n1(3.14 * r) + ' cm²', d: 'The radius must be squared first: r × r, then multiply by 3.14.' },
+              { t: n1(3.14 * 2 * r * r) + ' cm²', d: 'There is no 2 in the area formula. A = πr².' }
+            ], function () { return { t: n1(a + 3.14) + ' cm²', d: 'A = 3.14 × ' + r + '² = 3.14 × ' + (r * r) + ' = ' + a + ' cm².' }; }),
+            steps: ['A = πr²', 'A = 3.14 × ' + r + '²', '= 3.14 × ' + (r * r) + ' = ' + a + ' cm²'],
+            fig: fig({ k: 'circle', a: { r: r, filled: true } })
+          };
+        }
+        if (kind === 2) {
+          var d = pick([6, 8, 10, 12, 14]);
+          var rr = d / 2;
+          var a2 = n1(3.14 * rr * rr);
+          return {
+            q: 'A circle has a <b>diameter of ' + d + ' m</b>.<br><b>What is its area? Use π ≈ 3.14.</b>',
+            ok: a2 + ' m²',
+            wrong: fill3(a2 + ' m²', [
+              { t: n1(3.14 * d * d) + ' m²', d: 'The diameter is not the radius. Halve it first: r = ' + rr + ' m.' },
+              { t: n1(3.14 * d) + ' m²', d: 'That uses the diameter once. Area needs the radius squared.' },
+              { t: n1(2 * 3.14 * rr) + ' m²', d: 'That is the circumference, not the area.' }
+            ], function () { return { t: n1(a2 + 3.14) + ' m²', d: 'r = ' + d + ' ÷ 2 = ' + rr + ', A = 3.14 × ' + rr + '² = ' + a2 + ' m².' }; }),
+            steps: ['Radius: ' + d + ' ÷ 2 = ' + rr + ' m', 'A = 3.14 × ' + rr + '²', '= ' + a2 + ' m²'],
+            fig: fig({ k: 'circle', a: { d: d, filled: true } })
+          };
+        }
+        var a3 = pick([78.5, 50.24, 113.04, 28.26]);
+        var r3 = n1(Math.sqrt(a3 / 3.14));
+        return {
+          q: 'A circle has an area of <b>' + a3 + ' cm²</b>.<br><b>What is its radius? Use π ≈ 3.14.</b>',
+          ok: r3 + ' cm',
+          wrong: fill3(r3 + ' cm', [
+            { t: n1(a3 / 3.14) + ' cm', d: 'That is r², not r. Take the square root.' },
+            { t: n1(2 * r3) + ' cm', d: 'That is the diameter. The question asks for the radius.' },
+            { t: n1(a3 / (2 * 3.14)) + ' cm', d: 'Divide by π first, then take the square root.' }
+          ], function () { return { t: n1(r3 + 1) + ' cm', d: a3 + ' ÷ 3.14 = ' + (r3 * r3) + ', and √' + (r3 * r3) + ' = ' + r3 + '.' }; }),
+          steps: ['A = πr², so r² = A ÷ π', 'r² = ' + a3 + ' ÷ 3.14 = ' + (r3 * r3), 'r = ' + r3 + ' cm'],
+          fig: fig({ k: 'circle', a: { r: '?', filled: true } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var r = pick([4, 6, 8, 10]);
+          var full = n1(3.14 * r * r);
+          var half = n1(full / 2);
+          return {
+            q: 'A semicircle has a <b>radius of ' + r + ' cm</b>.<br><b>What is its area? Use π ≈ 3.14.</b>',
+            ok: half + ' cm²',
+            wrong: fill3(half + ' cm²', [
+              { t: full + ' cm²', d: 'That is the whole circle. A semicircle is half of it.' },
+              { t: n1(full / 4) + ' cm²', d: 'A quarter circle, not a half.' },
+              { t: n1(3.14 * r) + ' cm²', d: 'The radius must be squared before halving.' }
+            ], function () { return { t: n1(half + 3.14) + ' cm²', d: 'Whole circle = 3.14 × ' + r + '² = ' + full + ', half = ' + half + ' cm².' }; }),
+            steps: ['Whole circle: 3.14 × ' + r + '² = ' + full + ' cm²', 'Half: ' + full + ' ÷ 2', '= ' + half + ' cm²'],
+            fig: fig({ k: 'circle', a: { r: r, filled: true, half: true } })
+          };
+        }
+        if (kind === 2) {
+          var d = pick([10, 12, 20, 14]);
+          var rr = d / 2;
+          var a = n1(3.14 * rr * rr);
+          return {
+            q: 'A circular pool has a <b>diameter of ' + d + ' m</b>. One bag of sand covers <b>20 m²</b>.<br><b>How many bags are needed to cover the pool?</b>',
+            ok: Math.ceil(a / 20) + ' bags',
+            wrong: fill3(Math.ceil(a / 20) + ' bags', [
+              { t: Math.floor(a / 20) + ' bags', d: 'The area is ' + a + ' m², so a part bag is still needed. Round up.' },
+              { t: Math.ceil(a / 10) + ' bags', d: 'Divide the area by 20 m² per bag.' },
+              { t: Math.ceil(3.14 * d * d / 20) + ' bags', d: 'Halve the diameter first: r = ' + rr + ' m.' }
+            ], function () { return { t: (Math.ceil(a / 20) + 1) + ' bags', d: 'Area = 3.14 × ' + rr + '² = ' + a + ' m², so ' + Math.ceil(a / 20) + ' bags.' }; }),
+            steps: ['r = ' + d + ' ÷ 2 = ' + rr + ' m', 'Area = 3.14 × ' + rr + '² = ' + a + ' m²', a + ' ÷ 20 = ' + n1(a / 20), 'Round up: ' + Math.ceil(a / 20) + ' bags'],
+            fig: fig({ k: 'circle', a: { d: d, filled: true } })
+          };
+        }
+        var rr2 = pick([3, 5, 7]);
+        var area = n1(3.14 * rr2 * rr2);
+        var circ = n1(2 * 3.14 * rr2);
+        return {
+          q: 'A circle has a radius of <b>' + rr2 + ' cm</b>.<br><b>Which is greater, and by how much: the area or the circumference?</b>',
+          ok: 'The area is greater by ' + n1(area - circ) + ' (comparing ' + area + ' with ' + circ + ')',
+          wrong: [
+            { t: 'The circumference is greater by ' + n1(circ - area), d: 'Circumference is 2πr = ' + circ + ', area is πr² = ' + area + '.' },
+            { t: 'They are equal', d: 'They are different numbers and different units: ' + area + ' cm² vs ' + circ + ' cm.' },
+            { t: 'The area is greater by ' + n1(area), d: 'Compare them: ' + area + ' − ' + circ + ' = ' + n1(area - circ) + '.' }
+          ],
+          steps: ['Area = 3.14 × ' + rr2 + '² = ' + area + ' cm²', 'Circumference = 2 × 3.14 × ' + rr2 + ' = ' + circ + ' cm', 'Area is greater by ' + n1(area - circ)],
+          fig: fig({ k: 'circle', a: { r: rr2, filled: true } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-7 Describe Cross Sections ─────────── */
+  T8.lessons.push({
+    id: 't8l7', code: '8-7', video: 'HgI-aya3BTA', title: 'Describe Cross Sections',
+    sub: 'Slicing prisms, pyramids and cylinders',
+    calc: false,
+    hintA: '🧭 A cross section is the flat shape you see when a solid is sliced by a plane.',
+    hintB: '👣 A slice parallel to the base copies the base. A slice straight down through the top gives a rectangle.',
+    hintC: '🗺️ Picture the cut surface itself, not the whole solid.',
+    guide: {
+      key: 'A cross section is the face exposed by cutting a solid with a plane. Its shape depends on the direction of the cut and on the solid.',
+      rules: [
+        { h: 'PARALLEL TO BASE', b: 'same shape as the base' },
+        { h: 'RECTANGULAR PRISM', b: 'slices give rectangles (or squares)' },
+        { h: 'CYLINDER', b: 'parallel slice → circle · vertical slice → rectangle' },
+        { h: 'PYRAMID', b: 'parallel slice → smaller copy of the base' },
+        { h: 'CONE', b: 'parallel slice → circle' }
+      ],
+      steps: ['Name the solid', 'Decide the direction of the slice', 'Match it to the base or the sides', 'Name the shape of the cut'],
+      ex: [
+        { t: 'A cylinder is sliced parallel to its base.', s: ['The base is a circle', 'The slice is a circle'] },
+        { t: 'A rectangular prism is sliced straight down.', s: ['The cut face is a rectangle'] }
+      ],
+      try: ['A cube sliced parallel to a face — what shape?', 'A cone sliced parallel to its base — what shape?'],
+      tryAns: ['A square', 'A circle']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          return {
+            q: 'A <b>cylinder</b> is sliced by a plane parallel to its base.<br><b>What shape is the cross section?</b>',
+            ok: 'A circle',
+            wrong: [
+              { t: 'A rectangle', d: 'A rectangle comes from a slice straight down through the cylinder.' },
+              { t: 'A triangle', d: 'A cylinder has no flat sides that could make a triangle.' },
+              { t: 'An oval', d: 'A slice parallel to the base matches the base exactly, so it is a circle.' }
+            ],
+            steps: ['The base of a cylinder is a circle', 'A parallel slice copies the base', 'Cross section: a circle'],
+            fig: fig({ k: 'solid', a: { shape: 'cylinder', slice: 'parallel' } })
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'A <b>rectangular prism</b> is sliced straight down, perpendicular to its base.<br><b>What shape is the cross section?</b>',
+            ok: 'A rectangle',
+            wrong: [
+              { t: 'A circle', d: 'Prisms have flat faces; a straight cut gives a rectangle.' },
+              { t: 'A triangle', d: 'A cut straight down through a prism has four sides.' },
+              { t: 'A trapezoid', d: 'Only a slanted cut could give a trapezoid. Straight down gives a rectangle.' }
+            ],
+            steps: ['The cut goes straight down through the prism', 'The cut face has four right angles', 'Cross section: a rectangle'],
+            fig: fig({ k: 'solid', a: { shape: 'prism', slice: 'vertical' } })
+          };
+        }
+        return {
+          q: 'A <b>cone</b> is sliced by a plane parallel to its base.<br><b>What shape is the cross section?</b>',
+          ok: 'A circle',
+          wrong: [
+            { t: 'A triangle', d: 'A triangle comes from a slice straight down through the tip.' },
+            { t: 'A square', d: 'A cone has a circular base, so parallel slices are circles.' },
+            { t: 'A smaller cone', d: 'The cut face itself is flat — a circle. The piece left behind is a smaller cone.' }
+          ],
+          steps: ['The base of a cone is a circle', 'A parallel slice copies the base', 'Cross section: a circle'],
+          fig: fig({ k: 'solid', a: { shape: 'cone', slice: 'parallel' } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          return {
+            q: 'A <b>cube</b> is sliced by a plane that passes through three of its vertices, cutting off a corner.<br><b>What shape is the cross section?</b>',
+            ok: 'A triangle',
+            wrong: [
+              { t: 'A square', d: 'A square comes from a slice parallel to a face. This cut crosses three faces.' },
+              { t: 'A rectangle', d: 'The three cut edges meet at a point, giving three sides.' },
+              { t: 'A hexagon', d: 'A hexagon needs a cut through all six faces.' }
+            ],
+            steps: ['The plane crosses three faces', 'Each face gives one edge of the cut', 'Three edges → a triangle'],
+            fig: fig({ k: 'solid', a: { shape: 'cube', slice: 'corner' } })
+          };
+        }
+        if (kind === 2) {
+          return {
+            q: 'A <b>square pyramid</b> is sliced by a plane parallel to its base.<br><b>What shape is the cross section?</b>',
+            ok: 'A square, smaller than the base',
+            wrong: [
+              { t: 'A triangle', d: 'A triangle comes from a slice through the tip and the base.' },
+              { t: 'A rectangle that is not a square', d: 'A parallel slice is a scaled copy of the base, and the base is a square.' },
+              { t: 'A square the same size as the base', d: 'The slice is above the base, so it is smaller.' }
+            ],
+            steps: ['The base is a square', 'A parallel slice is a smaller copy of the base', 'Cross section: a smaller square'],
+            fig: fig({ k: 'solid', a: { shape: 'pyramid', slice: 'parallel' } })
+          };
+        }
+        return {
+          q: 'A <b>cylinder</b> is sliced straight down, perpendicular to its base.<br><b>What shape is the cross section?</b>',
+          ok: 'A rectangle',
+          wrong: [
+            { t: 'A circle', d: 'A circle comes from a slice parallel to the base.' },
+            { t: 'An oval', d: 'A straight vertical cut through a cylinder has straight sides and flat ends.' },
+            { t: 'A triangle', d: 'The cut has four sides: two straight sides and two curved ends flattened into straight edges.' }
+          ],
+          steps: ['The cut runs straight down through the cylinder', 'Two straight sides plus the top and bottom edges', 'Cross section: a rectangle'],
+          fig: fig({ k: 'solid', a: { shape: 'cylinder', slice: 'vertical' } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-8 Solve Problems Involving Surface Area ─────────── */
+  T8.lessons.push({
+    id: 't8l8', code: '8-8', video: 'lMcFm6rOmKE', title: 'Solve Problems Involving Surface Area',
+    sub: 'Nets · prisms · pyramids',
+    calc: true,
+    hintA: '🧭 Surface area is the total area of every face. Unfold the solid into a net and add the faces.',
+    hintB: '👣 A rectangular prism has 3 pairs of matching faces: 2(lw + lh + wh).',
+    hintC: '🗺️ Square units. Do not forget the faces you cannot see.',
+    guide: {
+      key: 'Surface area is the sum of the areas of all the faces of a solid. A net shows every face laid flat, so nothing is missed.',
+      rules: [
+        { h: 'RECTANGULAR PRISM', b: 'SA = 2(lw + lh + wh)' },
+        { h: 'CUBE', b: 'SA = 6s²' },
+        { h: 'PYRAMID', b: 'base area + the triangular faces' },
+        { h: 'UNITS', b: 'square units' },
+        { h: 'NET', b: 'every face exactly once' }
+      ],
+      steps: ['List every face', 'Find each area', 'Add them', 'Write square units'],
+      ex: [
+        { t: 'A cube with edges 4 cm.', s: ['One face: 4 × 4 = 16', 'Six faces: 16 × 6', '= 96 cm²'] },
+        { t: 'A prism 5 by 3 by 2 m.', s: ['2(5·3 + 5·2 + 3·2)', '2(15 + 10 + 6) = 2(31)', '= 62 m²'] }
+      ],
+      try: ['Cube with edges 3 cm — surface area?', 'Prism 4 by 3 by 2 cm — surface area?'],
+      tryAns: ['54 cm²', '52 cm²']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var e = ri(2, 8);
+          var sa = 6 * e * e;
+          return {
+            q: 'A cube has edges of <b>' + e + ' cm</b>.<br><b>What is its surface area?</b>',
+            ok: sa + ' cm²',
+            wrong: fill3(sa + ' cm²', [
+              { t: (e * e) + ' cm²', d: 'That is one face. A cube has six faces.' },
+              { t: (4 * e * e) + ' cm²', d: 'Four faces is not the whole cube. It has six.' },
+              { t: (e * e * e) + ' cm²', d: 'That is the volume. Surface area adds the faces.' }
+            ], function () { return { t: (sa + 6) + ' cm²', d: 'One face = ' + e + ' × ' + e + ' = ' + (e * e) + ', times 6 = ' + sa + ' cm².' }; }),
+            steps: ['One face: ' + e + ' × ' + e + ' = ' + (e * e) + ' cm²', 'Six faces: ' + (e * e) + ' × 6', '= ' + sa + ' cm²'],
+            fig: fig({ k: 'net', a: { shape: 'cube' } })
+          };
+        }
+        if (kind === 2) {
+          var l = ri(3, 8), w = ri(2, 6), h = ri(2, 5);
+          var sa2 = 2 * (l * w + l * h + w * h);
+          return {
+            q: 'A rectangular prism measures <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its surface area?</b>',
+            ok: sa2 + ' cm²',
+            wrong: fill3(sa2 + ' cm²', [
+              { t: (l * w + l * h + w * h) + ' cm²', d: 'That is only three faces. Each face has a matching opposite.' },
+              { t: (l * w * h) + ' cm²', d: 'That is the volume. Surface area adds the face areas.' },
+              { t: (2 * (l + w + h)) + ' cm²', d: 'That is a sum of lengths, not areas.' }
+            ], function () { return { t: (sa2 + 2) + ' cm²', d: '2(' + l + '·' + w + ' + ' + l + '·' + h + ' + ' + w + '·' + h + ') = ' + sa2 + ' cm².' }; }),
+            steps: ['Faces: ' + (l * w) + ', ' + (l * h) + ', ' + (w * h) + ' cm² (each twice)', '2(' + (l * w) + ' + ' + (l * h) + ' + ' + (w * h) + ')', '= ' + sa2 + ' cm²'],
+            fig: fig({ k: 'net', a: { shape: 'prism', l: l, w: w, h: h } })
+          };
+        }
+        var ok3 = 'Add the areas of all six faces';
+        return {
+          q: 'A student finds the surface area of a box.<br><b>What should the student do?</b>',
+          ok: ok3,
+          wrong: [
+            { t: 'Multiply the three dimensions', d: 'That gives volume, in cubic units.' },
+            { t: 'Add the three dimensions', d: 'Lengths cannot be added into an area.' },
+            { t: 'Find the area of the top face only', d: 'A box has six faces, and all of them count.' }
+          ],
+          steps: ['Surface area = the outside of the solid', 'Count every face', 'Add the face areas'],
+          fig: fig({ k: 'net', a: { shape: 'prism', l: 4, w: 3, h: 2 } })
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var l = ri(4, 9), w = ri(3, 7), h = ri(2, 6);
+          var sa = 2 * (l * w + l * h + w * h);
+          return {
+            q: 'A box is <b>' + l + ' cm long, ' + w + ' cm wide and ' + h + ' cm tall</b>.<br><b>How much cardboard makes the box (no lid overlap)?</b>',
+            ok: sa + ' cm²',
+            wrong: fill3(sa + ' cm²', [
+              { t: (l * w * h) + ' cm²', d: 'That is the volume of the box, not the cardboard around it.' },
+              { t: (2 * l * w + 2 * l * h) + ' cm²', d: 'That leaves out the top and bottom pair, 2wh.' },
+              { t: (l * w + l * h + w * h) + ' cm²', d: 'Each of the three face types appears twice.' }
+            ], function () { return { t: (sa - 2 * w * h) + ' cm²', d: '2(' + l + '·' + w + ' + ' + l + '·' + h + ' + ' + w + '·' + h + ') = ' + sa + ' cm².' }; }),
+            steps: ['Three different faces: ' + (l * w) + ', ' + (l * h) + ', ' + (w * h) + ' cm²', 'Each appears twice', 'Total = ' + sa + ' cm²'],
+            fig: fig({ k: 'net', a: { shape: 'prism', l: l, w: w, h: h } })
+          };
+        }
+        if (kind === 2) {
+          var b = ri(4, 9), ph = ri(3, 8);
+          var base = b * b, tri = 4 * (0.5 * b * ph);
+          var sa2 = base + tri;
+          return {
+            q: 'A square pyramid has a base edge of <b>' + b + ' cm</b> and each triangular face has height <b>' + ph + ' cm</b>.<br><b>What is its surface area?</b>',
+            ok: sa2 + ' cm²',
+            wrong: fill3(sa2 + ' cm²', [
+              { t: (b * ph) + ' cm²', d: 'That is one triangle. There are four, plus the square base.' },
+              { t: (4 * 0.5 * b * ph) + ' cm²', d: 'That counts only the four triangles. Add the base too.' },
+              { t: (base) + ' cm²', d: 'That is only the base. The four triangles count as well.' }
+            ], function () { return { t: (sa2 + b) + ' cm²', d: 'Base ' + base + ' + four triangles ' + tri + ' = ' + sa2 + ' cm².' }; }),
+            steps: ['Base: ' + b + ' × ' + b + ' = ' + base + ' cm²', 'One triangle: ½ × ' + b + ' × ' + ph + ' = ' + (0.5 * b * ph) + ' cm²', 'Four triangles: ' + tri + ' cm²', 'Total: ' + sa2 + ' cm²'],
+            fig: fig({ k: 'solid', a: { shape: 'pyramid', slice: 'none' } })
+          };
+        }
+        var e = ri(3, 7);
+        var one = e * e;
+        var sa3 = 6 * one;
+        return {
+          q: 'A cube has a surface area of <b>' + sa3 + ' cm²</b>.<br><b>What is the length of one edge?</b>',
+          ok: e + ' cm',
+          wrong: fill3(e + ' cm', [
+            { t: (sa3 / 12) + ' cm', d: 'There are six faces, not twelve. Divide by 6 first.' },
+            { t: (sa3) + ' cm', d: 'That is the total surface area, not one edge.' },
+            { t: (2 * e) + ' cm', d: 'That is twice the edge. Divide the total by 6 and take the square root.' }
+          ], function () { return { t: (e + 1) + ' cm', d: sa3 + ' ÷ 6 = ' + one + ', and √' + one + ' = ' + e + '.' }; }),
+          steps: ['Six equal faces: ' + sa3 + ' ÷ 6 = ' + one + ' cm²', 'Each face is a square, so edge² = ' + one, 'edge = ' + e + ' cm'],
+          fig: fig({ k: 'net', a: { shape: 'cube' } })
+        };
+      }
+    }
+  });
+
+  /* ─────────── 8-9 Solve Problems Involving Volume ─────────── */
+  T8.lessons.push({
+    id: 't8l9', code: '8-9', video: 'gculGHoJzaQ', title: 'Solve Problems Involving Volume',
+    sub: 'V = Bh · prisms and pyramids',
+    calc: true,
+    hintA: '🧭 Volume of a prism = area of the base × height: V = Bh.',
+    hintB: '👣 A pyramid is one third of the prism with the same base and height: V = ⅓Bh.',
+    hintC: '🗺️ Volume is in cubic units (cm³, m³).',
+    guide: {
+      key: 'Volume measures the space inside a solid. For any prism or cylinder, multiply the area of the base by the height. A pyramid or cone with the same base and height holds one third as much.',
+      rules: [
+        { h: 'PRISM', b: 'V = Bh' },
+        { h: 'PYRAMID', b: 'V = ⅓Bh' },
+        { h: 'CUBE', b: 'V = s³' },
+        { h: 'CYLINDER', b: 'V = πr²h' },
+        { h: 'UNITS', b: 'cubic units' }
+      ],
+      steps: ['Find the area of the base', 'Multiply by the height', 'For a pyramid, divide by 3', 'Write cubic units'],
+      ex: [
+        { t: 'A prism with base area 12 cm² and height 5 cm.', s: ['V = 12 × 5', '= 60 cm³'] },
+        { t: 'A pyramid with base area 18 m² and height 6 m.', s: ['V = ⅓ × 18 × 6', '= 36 m³'] }
+      ],
+      try: ['Prism base area 9 cm², height 4 cm — volume?', 'Pyramid base area 27 m², height 3 m — volume?'],
+      tryAns: ['36 cm³', '27 m³']
+    },
+    gen: {
+      easy: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var l = ri(2, 8), w = ri(2, 6), h = ri(2, 5);
+          var v = l * w * h;
+          return {
+            q: 'A rectangular prism measures <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its volume?</b>',
+            ok: v + ' cm³',
+            wrong: fill3(v + ' cm³', [
+              { t: (2 * (l * w + l * h + w * h)) + ' cm³', d: 'That is the surface area. Volume multiplies the three dimensions.' },
+              { t: (l + w + h) + ' cm³', d: 'Adding lengths does not give a volume. Multiply them.' },
+              { t: (l * w) + ' cm³', d: 'That is the base area only. Multiply by the height too.' }
+            ], function () { return { t: (v + l) + ' cm³', d: l + ' × ' + w + ' × ' + h + ' = ' + v + ' cm³.' }; }),
+            steps: ['V = length × width × height', 'V = ' + l + ' × ' + w + ' × ' + h, '= ' + v + ' cm³'],
+            fig: fig({ k: 'solid', a: { shape: 'prism', slice: 'none' } })
+          };
+        }
+        if (kind === 2) {
+          var e = ri(2, 7);
+          var v2 = e * e * e;
+          return {
+            q: 'A cube has edges of <b>' + e + ' cm</b>.<br><b>What is its volume?</b>',
+            ok: v2 + ' cm³',
+            wrong: fill3(v2 + ' cm³', [
+              { t: (6 * e * e) + ' cm³', d: 'That is the surface area. Volume is edge × edge × edge.' },
+              { t: (e * e) + ' cm³', d: 'That is one face. Multiply by the third edge.' },
+              { t: (3 * e) + ' cm³', d: 'Multiply the edge three times, do not multiply by 3.' }
+            ], function () { return { t: (v2 + e) + ' cm³', d: e + ' × ' + e + ' × ' + e + ' = ' + v2 + ' cm³.' }; }),
+            steps: ['V = s³', 'V = ' + e + ' × ' + e + ' × ' + e, '= ' + v2 + ' cm³'],
+            fig: fig({ k: 'solid', a: { shape: 'cube', slice: 'none' } })
+          };
+        }
+        var b = ri(6, 20), h = ri(3, 9);
+        var v3 = b * h;
+        return {
+          q: 'A prism has a <b>base area of ' + b + ' cm²</b> and a <b>height of ' + h + ' cm</b>.<br><b>What is its volume?</b>',
+          ok: v3 + ' cm³',
+          wrong: fill3(v3 + ' cm³', [
+            { t: (b + h) + ' cm³', d: 'Add the base and the height? Volume multiplies base area by height.' },
+            { t: (b * h / 3) + ' cm³', d: 'Dividing by 3 is for a pyramid. A prism uses V = Bh.' },
+            { t: b + ' cm³', d: 'That is the base area. Multiply by the height.' }
+          ], function () { return { t: (v3 + h) + ' cm³', d: 'V = Bh = ' + b + ' × ' + h + ' = ' + v3 + ' cm³.' }; }),
+          steps: ['V = Bh', 'V = ' + b + ' × ' + h, '= ' + v3 + ' cm³']
+        };
+      },
+      medium: function () {
+        var kind = ri(1, 3);
+        if (kind === 1) {
+          var b = ri(3, 9), h = ri(4, 12);
+          var base = b * b;
+          var v = base * h;
+          return {
+            q: 'A square prism has a base edge of <b>' + b + ' cm</b> and a height of <b>' + h + ' cm</b>.<br><b>What is its volume?</b>',
+            ok: v + ' cm³',
+            wrong: fill3(v + ' cm³', [
+              { t: (base + h) + ' cm³', d: 'Multiply the base area by the height, do not add.' },
+              { t: (v / 3) + ' cm³', d: 'Dividing by 3 is for a pyramid with the same base and height.' },
+              { t: (b * h) + ' cm³', d: 'The base is a square, so its area is ' + b + ' × ' + b + ' = ' + base + '.' }
+            ], function () { return { t: (v + base) + ' cm³', d: 'Base area = ' + base + ', V = ' + base + ' × ' + h + ' = ' + v + ' cm³.' }; }),
+            steps: ['Base area: ' + b + ' × ' + b + ' = ' + base + ' cm²', 'V = Bh = ' + base + ' × ' + h, '= ' + v + ' cm³'],
+            fig: fig({ k: 'solid', a: { shape: 'prism', slice: 'none' } })
+          };
+        }
+        if (kind === 2) {
+          var b2 = pick([6, 9, 12]), h2 = pick([6, 9, 12]);
+          var base2 = b2;
+          var v2 = base2 * h2 / 3;
+          return {
+            q: 'A pyramid has a <b>base area of ' + b2 + ' cm²</b> and a <b>height of ' + h2 + ' cm</b>.<br><b>What is its volume?</b>',
+            ok: n1(v2) + ' cm³',
+            wrong: fill3(n1(v2) + ' cm³', [
+              { t: (base2 * h2) + ' cm³', d: 'That is the prism with the same base and height. A pyramid is one third of it.' },
+              { t: (base2 * h2 / 2) + ' cm³', d: 'Halving is for a triangle\'s area. A pyramid takes one third.' },
+              { t: (base2 + h2) + ' cm³', d: 'Multiply the base area by the height, then divide by 3.' }
+            ], function () { return { t: n1(v2 + 3) + ' cm³', d: 'V = ⅓ × ' + b2 + ' × ' + h2 + ' = ' + n1(v2) + ' cm³.' }; }),
+            steps: ['V = ⅓Bh', 'V = ⅓ × ' + b2 + ' × ' + h2, '= ' + n1(v2) + ' cm³'],
+            fig: fig({ k: 'solid', a: { shape: 'pyramid', slice: 'none' } })
+          };
+        }
+        var r = pick([2, 3, 4]), hh = pick([5, 10]);
+        var vol = n1(3.14 * r * r * hh);
+        return {
+          q: 'A cylinder has a <b>radius of ' + r + ' cm</b> and a <b>height of ' + hh + ' cm</b>.<br><b>What is its volume? Use π ≈ 3.14.</b>',
+          ok: vol + ' cm³',
+          wrong: fill3(vol + ' cm³', [
+            { t: n1(2 * 3.14 * r * hh) + ' cm³', d: 'That uses 2πr (circumference) × height, which is the surface of the side, not the volume.' },
+            { t: n1(3.14 * r * hh) + ' cm³', d: 'The radius must be squared: V = πr²h.' },
+            { t: n1(3.14 * r * r) + ' cm³', d: 'That is the base area. Multiply by the height.' }
+          ], function () { return { t: n1(vol + 10) + ' cm³', d: 'V = 3.14 × ' + r + '² × ' + hh + ' = ' + vol + ' cm³.' }; }),
+          steps: ['Base area: 3.14 × ' + r + '² = ' + n1(3.14 * r * r) + ' cm²', 'V = Bh = ' + n1(3.14 * r * r) + ' × ' + hh, '= ' + vol + ' cm³'],
+          fig: fig({ k: 'solid', a: { shape: 'cylinder', r: r + ' cm', hh: hh + ' cm' } })
+        };
+      }
+    }
+  });
+
+  hook();
+})();
