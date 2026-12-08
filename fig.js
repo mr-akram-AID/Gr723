@@ -398,6 +398,8 @@
   function solid(o) {
     o = o || {};
     var W = o.w || 300, H = (typeof o.h === 'number' ? o.h : 230), s = '', k = o.kind || o.shape || 'prism';
+    /* the height label arrives as hh, or as h when h is text like '10 cm' */
+    var hLab = o.hh || (typeof o.h === 'string' ? o.h : null);
     if (k === 'prism') {
       var x = 60, y = 80, w = 130, h = 90, d = 46;
       s += '<polygon points="' + x + ',' + y + ' ' + (x + w) + ',' + y + ' ' + (x + w + d) + ',' + (y - d) + ' ' + (x + d) + ',' + (y - d) + '" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
@@ -410,12 +412,12 @@
       s += '<ellipse cx="150" cy="60" rx="62" ry="18" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<path d="M88,60 L88,168 A62,18 0 0 0 212,168 L212,60" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
       if (o.r) s += '<line x1="150" y1="60" x2="212" y2="60" stroke="' + TEAL + '" stroke-width="2"/>' + txt(182, 52, o.r, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
-      if (o.hh) s += txt(226, 120, o.hh, { size: 13, fill: GOLDHI, weight: '600' });
+      if (hLab) s += txt(226, 120, hLab, { size: 13, fill: GOLDHI, weight: '600' });
     } else if (k === 'cone') {
       s += '<ellipse cx="150" cy="170" rx="62" ry="18" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<path d="M88,170 L150,44 L212,170" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
       if (o.r) s += '<line x1="150" y1="170" x2="212" y2="170" stroke="' + TEAL + '" stroke-width="2"/>' + txt(182, 190, o.r, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
-      if (o.hh) s += '<line x1="150" y1="44" x2="150" y2="170" stroke="' + GOLDHI + '" stroke-dasharray="5 4"/>' + txt(140, 110, o.hh, { size: 13, fill: GOLDHI, anchor: 'end', weight: '600' });
+      if (hLab) s += '<line x1="150" y1="44" x2="150" y2="170" stroke="' + GOLDHI + '" stroke-dasharray="5 4"/>' + txt(140, 110, hLab, { size: 13, fill: GOLDHI, anchor: 'end', weight: '600' });
     } else if (k === 'pyramid') {
       s += '<polygon points="60,180 240,180 210,140 90,140" fill="rgba(210,164,77,.10)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<polygon points="60,180 240,180 150,40" fill="rgba(210,164,77,.06)" stroke="' + GOLD + '" stroke-width="2"/>';
