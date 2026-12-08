@@ -17,6 +17,12 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function n2s(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
   function sgn() { return Math.random() < 0.5 ? -1 : 1; }
+  /* مجموع مُعلَّم: كل عدد سالب بين قوسين، مثل 9 + (−9) */
+  function addn() {
+    var p = [], i;
+    for (i = 0; i < arguments.length; i++) { var v = arguments[i]; p.push(v < 0 ? '(' + n2s(v) + ')' : n2s(v)); }
+    return p.join(' + ');
+  }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
   function frac(n, d) {
     var s = n < 0 ? '−' : '';
@@ -354,7 +360,8 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
           q: 'Is <b>' + a[0] + '/' + a[1] + '</b> greater than, less than, or equal to <b>' + bv + '</b>?',
           ok: ok3,
           wrong: fill3(ok3, [
-            { t: ok3 === 'greater than' ? 'less than' : 'greater than', d: a[0] + ' ÷ ' + a[1] + ' = ' + n1(av) + ', and ' + n1(av) + (av > bv ? ' > ' : ' < ') + bv + '.' },
+            { t: 'greater than', d: a[0] + ' ÷ ' + a[1] + ' = ' + n1(av) + ', and ' + n1(av) + (av > bv ? ' > ' : ' < ') + bv + '.' },
+            { t: 'less than', d: a[0] + ' ÷ ' + a[1] + ' = ' + n1(av) + ', and ' + n1(av) + (av > bv ? ' > ' : ' < ') + bv + '.' },
             { t: 'equal to', d: n1(av) + ' and ' + bv + ' are different numbers.' },
             { t: 'It cannot be compared', d: 'Write the fraction as a decimal, then compare.' }
           ], function () { return { t: 'equal to', d: a[0] + '/' + a[1] + ' = ' + n1(av) + ', compare with ' + bv + '.' }; }),
@@ -468,7 +475,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
           var v = ri(3, 18), sg = sgn();
           var ok2 = '0';
           return {
-            q: '(' + n2s(sg * v) + ') + ' + (sg < 0 ? '(' + n2s(v) + ')' : n2s(-v)) + ' = ?',
+            q: '(' + n2s(sg * v) + ') + (' + n2s(-sg * v) + ') = ?',
             ok: ok2,
             wrong: [
               { t: n2s(sg * 2 * v), d: 'These are opposites, so they cancel: n + (−n) = 0.' },
@@ -504,11 +511,11 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
             q: '(' + n2s(f[0] * a) + ') + ' + (f[1] < 0 ? '(' + n2s(f[1] * b) + ')' : b) + ' + ' + (f[2] < 0 ? '(' + n2s(f[2] * c) + ')' : c) + ' = ?',
             ok: ok,
             wrong: fill3(ok, [
-              { t: n2s(-sum), d: 'Add step by step: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + '.' },
+              { t: n2s(-sum), d: 'Add step by step: ' + addn(f[0] * a, f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + '.' },
               { t: n2s(sum + 2), d: 'Recheck the arithmetic: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c) + ', then apply the signs.' },
               { t: n2s(f[0] * a + f[1] * b), d: 'That is only the first two numbers. Add the third as well.' }
-            ], function () { return { t: n2s(sum - 3), d: 'Work left to right: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + ' to get ' + ok + '.' }; }),
-            steps: ['First pair: ' + n2s(f[0] * a) + ' + ' + n2s(f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b), 'Then: ' + n2s(f[0] * a + f[1] * b) + ' + ' + n2s(f[2] * c) + ' = ' + ok, 'Answer: ' + ok]
+            ], function () { return { t: n2s(sum - 3), d: 'Work left to right: ' + addn(f[0] * a, f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b) + ', then add ' + n2s(f[2] * c) + ' to get ' + ok + '.' }; }),
+            steps: ['First pair: ' + addn(f[0] * a, f[1] * b) + ' = ' + n2s(f[0] * a + f[1] * b), 'Then: ' + addn(f[0] * a + f[1] * b, f[2] * c) + ' = ' + ok, 'Answer: ' + ok]
           };
         }
         if (kind === 2) {
@@ -555,9 +562,9 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       wrong: fill3(ok, [
         { t: n2s(a), d: 'Adding a number to itself doubles it. You need the opposite sign: ' + n2s(-a) + '.' },
         { t: '0', d: 'Adding 0 keeps ' + n2s(a) + '. The additive inverse is ' + n2s(-a) + '.' },
-        { t: n2s(-a - 1), d: n2s(a) + ' + ' + n2s(-a) + ' = 0 exactly — that is the additive inverse.' }
+        { t: n2s(-a - 1), d: addn(a, -a) + ' = 0 exactly — that is the additive inverse.' }
       ], function () { return { t: n2s(-a + 2), d: n2s(a) + ' and ' + n2s(-a) + ' are opposites, so their sum is 0.' }; }),
-      steps: ['The additive inverse has the opposite sign', 'Opposite of ' + n2s(a) + ' is ' + n2s(-a), n2s(a) + ' + ' + n2s(-a) + ' = 0']
+      steps: ['The additive inverse has the opposite sign', 'Opposite of ' + n2s(a) + ' is ' + n2s(-a), addn(a, -a) + ' = 0']
     };
   }
   function t1l3B(hard) {
@@ -570,7 +577,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       ok: ok,
       wrong: fill3(ok, [
         { t: n2s(r + a), d: 'You added instead of subtracting. The blank = ' + n2s(r) + ' − (' + n2s(a) + ') = ' + n2s(miss) + '.' },
-        { t: n2s(-miss), d: 'Check the sign: ' + n2s(a) + ' + ' + n2s(miss) + ' = ' + n2s(r) + '.' },
+        { t: n2s(-miss), d: 'Check the sign: ' + addn(a, miss) + ' = ' + n2s(r) + '.' },
         { t: n2s(r), d: 'That is the answer, not the missing number. Subtract the starting number.' }
       ], function () { return { t: n2s(miss + 1), d: 'Blank = ' + n2s(r) + ' − (' + n2s(a) + ') = ' + n2s(miss) + '.' }; }),
       steps: ['Blank = total − starting number', '= ' + n2s(r) + ' − (' + n2s(a) + ')', '= ' + n2s(miss)]
@@ -634,8 +641,8 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
               { t: n2s(sa * a + sb * b), d: 'Subtracting is adding the OPPOSITE: ' + n2s(sa * a) + ' + ' + n2s(-sb * b) + '.' },
               { t: n2s(-diff), d: 'Check: ' + ok + ' + ' + n2s(sb * b) + ' should equal ' + n2s(sa * a) + '.' },
               { t: n2s(sa * a + b), d: 'Two signs: you have ' + n2s(sa * a) + ' minus ' + n2s(sb * b) + '.' }
-            ], function () { return { t: n2s(diff + 3), d: 'Rewrite: ' + n2s(sa * a) + ' + ' + n2s(-sb * b) + ' = ' + ok + '.' }; }),
-            steps: ['Rewrite: ' + n2s(sa * a) + ' + ' + n2s(-sb * b), (sa * -sb > 0 ? 'Same signs → add: ' + (a + b) : 'Different signs → subtract: ' + Math.abs(a - b)), 'Answer: ' + ok],
+            ], function () { return { t: n2s(diff + 3), d: 'Rewrite: ' + addn(sa * a, -sb * b) + ' = ' + ok + '.' }; }),
+            steps: ['Rewrite: ' + addn(sa * a, -sb * b), (sa * -sb > 0 ? 'Same signs → add: ' + (a + b) : 'Different signs → subtract: ' + Math.abs(a - b)), 'Answer: ' + ok],
             fig: fig({ k: 'numberLine', a: { min: Math.min(sa * a, diff) - 3, max: Math.max(sa * a, diff) + 3, marks: [{ v: sa * a, label: n2s(sa * a) }, { v: diff, label: ok }] } })
           };
         }
@@ -827,14 +834,14 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
           };
         }
         var d3 = pick([3, 4, 5, 6]), n3 = ri(1, d3 - 1);
-        var ok3 = frac(-(d3 - n3), d3);
+        var ok3 = frac(-(n3 + (d3 - n3)), d3);
         return {
           q: '−' + n3 + '/' + d3 + ' − ' + (d3 - n3) + '/' + d3 + ' = ?',
           ok: ok3,
           wrong: fill3(ok3, [
             { t: frac(n3 + (d3 - n3), d3), d: 'Both fractions are subtracted from a negative start, so the answer is negative.' },
             { t: frac(-n3 + (d3 - n3), d3), d: 'Subtracting a positive fraction moves further negative.' },
-            { t: frac(-(n3 + (d3 - n3)), d3 * 2), d: 'The denominators are equal already — keep ' + d3 + '.' }
+            { t: frac(-(d3 - n3), d3), d: 'Subtract the second numerator too: −' + n3 + ' − ' + (d3 - n3) + ' = −' + d3 + '.' }
           ], function () { return { t: frac(-(d3 - n3) + 1, d3), d: '(−' + n3 + ' − ' + (d3 - n3) + ')/' + d3 + ' = ' + ok3 + '.' }; }),
           steps: ['Same denominator: ' + d3, 'Subtract the numerators: −' + n3 + ' − ' + (d3 - n3) + ' = −' + d3, 'Answer: ' + ok3]
         };
@@ -1072,11 +1079,12 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l6C(hard) {
-    var cand = [], i, a, b;
-    for (i = 0; i < 3; i++) { a = ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1); b = ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1); cand.push([a, b]); }
-    cand.sort(function (x, y) { return Math.abs(y[0] * y[1]) - Math.abs(x[0] * x[1]); });
+    var cand = [], guard = 0;
+    function rollPair() { return [ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1), ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1)]; }
+    function allDifferent(list) { var seen = {}, j, v; for (j = 0; j < list.length; j++) { v = list[j][0] * list[j][1]; if (seen[v]) { return false; } seen[v] = 1; } return true; }
+    do { cand = [rollPair(), rollPair(), rollPair()]; guard++; } while (!allDifferent(cand) && guard < 80);
+    cand.sort(function (x, y) { return (y[0] * y[1]) - (x[0] * x[1]); });
     var best = cand[0], vals = cand.map(function (c) { return c[0] * c[1]; });
-    if (vals.filter(function (v) { return v === vals[0]; }).length > 1) { cand[0][0] = cand[0][0] + 1; best = cand[0]; }
     var ok = '(' + n2s(best[0]) + ')(' + n2s(best[1]) + ') = ' + n2s(best[0] * best[1]);
     var others = cand.slice(1).map(function (c) { return { t: '(' + n2s(c[0]) + ')(' + n2s(c[1]) + ') = ' + n2s(c[0] * c[1]), d: 'Multiply each pair: ' + c[0] + ' × ' + c[1] + ' = ' + (c[0] * c[1]) + ', which is less than ' + (best[0] * best[1]) + '.' }; });
     return {
@@ -1235,7 +1243,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     var w = ri(1, 2), n = ri(1, 2), d = n + ri(1, 2);
     var m = pick([[2, 3], [1, 2], [3, 4], [2, 5]]);
     var val = (w * d + n) / d * m[0] / m[1];
-    var ok = frac(Math.round(val * 100), 100);
+    var ok = frac((w * d + n) * m[0], d * m[1]);
     return {
       idea: 't1l7-mixed',
       q: 'Compute <b>(' + w + ' ' + n + '/' + d + ') × (' + m[0] + '/' + m[1] + ')</b>',
@@ -1244,7 +1252,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { t: frac(w * n * m[0], d * m[1]), d: 'Convert the mixed number first: ' + w + ' ' + n + '/' + d + ' = ' + (w * d + n) + '/' + d + '.' },
         { t: frac(w * d + n, d + m[0] * m[1]), d: 'Multiply the fractions — do not add the denominators.' },
         { t: frac((w * d + n) * m[1], d * m[0]), d: 'You flipped the second fraction. Multiplication keeps it as it is.' }
-      ], function () { return { t: frac(Math.round(val * 100) + 25, 100), d: 'Change ' + w + ' ' + n + '/' + d + ' to ' + (w * d + n) + '/' + d + ', then multiply.' }; }),
+      ], function () { return { t: frac((w * d + n) * m[0] + 1, d * m[1]), d: 'Change ' + w + ' ' + n + '/' + d + ' to ' + (w * d + n) + '/' + d + ', then multiply.' }; }),
       steps: ['Mixed → fraction: ' + w + ' ' + n + '/' + d + ' = ' + (w * d + n) + '/' + d, 'Multiply: ' + (w * d + n) + '/' + d + ' × ' + m[0] + '/' + m[1], '= ' + ok]
     };
   }
@@ -1267,7 +1275,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function t1l7D(hard) {
     var n = pick([1, 2, 3]), d = n + pick([2, 3]), w = pick([2, 3]);
     var val = n / d * w;
-    var ok = frac(Math.round(val * 100), 100) + ' cup';
+    var ok = frac(n * w, d) + ' cup';
     return {
       idea: 't1l7-recipe',
       q: 'A recipe uses <b>' + n + '/' + d + ' cup</b> of oil for one batch.<br><b>How much oil is needed for ' + w + ' batches?</b>',
@@ -1276,7 +1284,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { t: frac(n + w, d) + ' cup', d: 'Adding is wrong — each batch uses ' + n + '/' + d + ', so multiply by ' + w + '.' },
         { t: frac(n, d * w) + ' cup', d: 'More batches means MORE oil. Multiply: ' + n + '/' + d + ' × ' + w + '.' },
         { t: frac(n * w, d * w) + ' cup', d: 'Multiply by the number of batches only: ' + n + '/' + d + ' × ' + w + ' = ' + ok + '.' }
-      ], function () { return { t: frac(Math.round(val * 100) + 25, 100) + ' cup', d: n + '/' + d + ' × ' + w + ' = ' + ok + '.' }; }),
+      ], function () { return { t: frac(n * w + 1, d) + ' cup', d: n + '/' + d + ' × ' + w + ' = ' + ok + '.' }; }),
       steps: [n + '/' + d + ' × ' + w + ' = ' + (n * w) + '/' + d, 'Simplify: ' + ok, 'Check: ' + w + ' batches × ' + n + '/' + d + ' cup']
     };
   }
@@ -1576,13 +1584,13 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   }
   function t1l9C(hard) {
     var d = pick(hard ? [3, 4, 6, 8] : [2, 3, 4]), whole = d * ri(2, hard ? 8 : 5);
-    var ok = String(whole / d) + ' servings';
+    var ok = String(whole * d) + ' servings';
     return {
       idea: 't1l9-servings',
       q: 'How many <b>1/' + d + '-cup</b> servings are in <b>' + whole + ' cups</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: String(whole * d) + ' servings', d: 'You multiplied. Ask "how many 1/' + d + ' fit in ' + whole + '?" → divide: ' + whole + ' ÷ 1/' + d + '.' },
+        { t: String(whole / d) + ' servings', d: 'You divided the cups by ' + d + '. Each serving is 1/' + d + ' of a cup, so one cup holds ' + d + ' servings: multiply.' },
         { t: String(whole - d) + ' servings', d: 'Subtracting does not count the servings. Divide: ' + whole + ' × ' + d + '.' },
         { t: '1/' + d + ' of a serving', d: 'Each serving is smaller than a cup, so there are MORE than ' + whole + ' servings.' }
       ], function () { return { t: String(whole / d + 1) + ' servings', d: whole + ' ÷ 1/' + d + ' = ' + whole + ' × ' + d + ' = ' + (whole * d) + '.' }; }),
@@ -1756,7 +1764,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { t: n2s(sum) + '°C', d: 'That is the total for 3 days. Divide by 3 for the average.' },
         { t: frac(sum, 2) + '°C', d: 'There are 3 days, so divide by 3.' }
       ], function () { return { t: frac(sum + 1, 3) + '°C', d: 'Sum = ' + n2s(sum) + ', average = ' + n2s(sum) + ' ÷ 3.' }; }),
-      steps: ['Sum: ' + n2s(a) + ' + ' + n2s(b) + ' + ' + n2s(c) + ' = ' + n2s(sum), 'Average = sum ÷ 3', '= ' + ok]
+      steps: ['Sum: ' + addn(a, b, c) + ' = ' + n2s(sum), 'Average = sum ÷ 3', '= ' + ok]
     };
   }
   function t1l10C(hard) {

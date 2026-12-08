@@ -145,15 +145,15 @@
           var tagged = pick([40, 50, 60, 80]), caught = pick([100, 120, 150]), retagged = pick([5, 8, 10, 12]);
           var est = Math.round(caught / retagged * tagged);
           return {
-            q: 'Biologists tag ' + tagged + ' fish in a lake and release them. Later they catch ' + caught + ' fish and find that ' + retagged + ' of them are tagged.<br><b>Estimate the number of fish in the lake.</b>',
+            q: 'Biologists tag ' + tagged + ' fish in a lake and release them. A random sample of ' + caught + ' fish from the lake contains ' + retagged + ' tagged fish.<br><b>About how many fish are in the lake?</b>',
             ok: 'About ' + est + ' fish',
             wrong: fill3('About ' + est + ' fish', [
               { t: 'About ' + (tagged + caught) + ' fish', d: 'Adding the two catches is not an estimate. Use the proportion of tagged fish in the second catch.' },
               { t: 'About ' + Math.round(caught / retagged * tagged / 10) + ' fish', d: 'Set up tagged/total = ' + tagged + '/N, so N = ' + caught + ' ÷ ' + retagged + ' × ' + tagged + '.' },
               { t: 'About ' + Math.round(retagged / caught * tagged) + ' fish', d: 'That multiplies by a fraction less than 1. The lake must hold more fish than were tagged.' }
             ], function () { return { t: 'About ' + (est + ri(2, 5) * 50) + ' fish', d: 'The fraction tagged in the catch equals the fraction tagged in the lake.' }; }),
-            steps: ['Fraction tagged in the second catch: ' + retagged + '/' + caught, 'That equals ' + tagged + '/N for the whole lake', 'N = ' + tagged + ' ÷ (' + retagged + '/' + caught + ') ≈ ' + est],
-            fig: fig({ k: 'table', a: { head: ['Caught', 'Tagged'], rows: [['' + caught, '' + retagged]] } })
+            steps: ['Tagged fraction in the sample: ' + retagged + ' ÷ ' + caught, 'That same fraction of the whole lake is tagged: ' + tagged + ' ÷ N', 'N = ' + tagged + ' ÷ (' + retagged + ' ÷ ' + caught + ') ≈ ' + est],
+            fig: fig({ k: 'table', a: { head: ['Sample', 'Tagged'], rows: [['' + caught, '' + retagged]] } })
           };
         }
         if (kind === 2) {
@@ -378,12 +378,13 @@
   }
   /* ─── 6-2 أفكار إضافية ─── */
   function t6l2A(hard) {
-    var base = ri(3, hard ? 9 : 6), n = 5, vals = [], i;
-    for (i = 0; i < n; i++) vals.push(base + ri(0, 4));
-    vals[2] = base + ri(0, 4);
-    var counts = {}, best = vals[0], bestC = 0;
-    vals.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; if (counts[v] > bestC) { bestC = counts[v]; best = v; } });
-    if (bestC === 1) { vals[4] = vals[0]; best = vals[0]; }
+    var base = ri(3, hard ? 9 : 6), vals = [], i, pool = [];
+    var modeVal = base + ri(1, 3);
+    vals = [modeVal, modeVal];
+    for (i = 0; i < 5; i++) { if (base + i !== modeVal) { pool.push(base + i); } }
+    while (vals.length < 5 && pool.length) { vals.push(pool.splice(ri(0, pool.length - 1), 1)[0]); }
+    while (vals.length < 5) { vals.push(modeVal); }
+    var best = modeVal;
     var ok = String(best);
     return {
       idea: 't6l2-mode',

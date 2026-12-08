@@ -79,6 +79,13 @@
       var f = fallback();
       if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
     }
+    /* آخر حل: نفس أرقام الإجابة مزاحة — عشان السؤال يفضل بأربع اختيارات */
+    var bump = 2;
+    while (out.length < 3 && bump < 12) {
+      var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      bump++;
+    }
     return out;
   }
 
@@ -289,14 +296,14 @@
           var ang = 360 / n;
           var ok = ang + '°';
           return {
-            q: 'A regular polygon has <b>' + n + ' equal sides</b>.<br><b>What is the measure of each exterior angle?</b>',
+            q: 'A regular polygon has <b>' + n + ' equal sides</b>.<br><b>It is drawn by joining the centre to each vertex, which makes ' + n + ' equal triangles. What is the angle at the centre of each triangle?</b>',
             ok: ok,
             wrong: fill3(ok, [
-              { t: (180 - ang) + '°', d: 'That is the interior angle: 180 − ' + ang + ' = ' + (180 - ang) + '°.' },
+              { t: (180 - ang) + '°', d: 'That is an interior angle of the polygon: 180 − ' + ang + ' = ' + (180 - ang) + '°.' },
               { t: Math.round(180 / n) + '°', d: 'A full turn is 360°: divide 360 by ' + n + ', not 180.' },
               { t: (360 / n * 2) + '°', d: 'One full turn is 360°, so each exterior angle is 360 ÷ ' + n + ' = ' + ang + '°.' }
             ], function () { return { t: (ang + 10) + '°', d: '360 ÷ ' + n + ' = ' + ang + '°.' }; }),
-            steps: ['The exterior angles of any polygon add to 360°', 'Each one is 360 ÷ ' + n + ' = ' + ang + '°', 'The interior angle is 180 − ' + ang + ' = ' + (180 - ang) + '°'],
+            steps: ['The ' + n + ' triangles meet at the centre', 'The angles there make one full turn: 360°', 'Each one is 360 ÷ ' + n + ' = ' + ang + '°'],
             fig: fig({ k: 'shape2d', a: { shape: n === 3 ? 'triangle' : (n === 4 ? 'square' : 'poly'), sides: n } })
           };
         }
@@ -540,9 +547,8 @@
         }
         if (kind === 2) {
           var m = ri(3, 9), base = ri(10, 40);
-          var val = base * 2;
-          var other = 90 - val;
-          if (other <= 0) { m = 2; val = base; other = 90 - val; }
+          var other = 90 - base;
+          var val = other;
           return {
             q: 'Two complementary angles measure <b>' + m + 'x</b> and <b>' + base + '°</b>.<br><b>What is x?</b>',
             ok: s(Math.round(other / m * 100) / 100),

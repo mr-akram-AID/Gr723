@@ -30,6 +30,8 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   }
   function money(n) { return 'EGP ' + n; }
   function n1(v) { return Math.round(v * 100) / 100; }
+  /* معامل 1 يُكتب x، ومعامل −1 يُكتب −x */
+  function co(c, v) { return c === 1 ? v : (c === -1 ? '-' + v : c + v); }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
   /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
@@ -499,7 +501,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
               { t: String(x + m2), d: 'Check by substituting: ' + (x + m2) + '/' + D + ' does not simplify to ' + a2 + '/' + b2 + '.' },
               { t: String(a2 + D), d: 'Use cross products: ' + b2 + ' × x = ' + a2 + ' × ' + D + ' = ' + (a2 * D) + '.' }
             ], function () { return { t: String(x + ri(3, 12)), d: 'Cross products: ' + b2 + 'x = ' + (a2 * D) + ' → x = ' + x + '.' }; }),
-            steps: ['Cross products: ' + b2 + ' × x = ' + a2 + ' × ' + D, 'So ' + b2 + 'x = ' + (a2 * D), 'x = ' + (a2 * D) + ' ÷ ' + b2 + ' = ' + x]
+            steps: ['Cross products: ' + b2 + ' × x = ' + a2 + ' × ' + D, 'So ' + co(b2, 'x') + ' = ' + (a2 * D), 'x = ' + (a2 * D) + ' ÷ ' + b2 + ' = ' + x]
           };
         }
         /* are they equivalent? */
@@ -585,7 +587,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             { t: String(x6 + 1), d: 'So close — recompute ' + (a6 * D6) + ' ÷ ' + b6 + '.' },
             { t: String(D6), d: 'x is not the denominator. Solve ' + b6 + 'x = ' + (a6 * D6) + '.' }
           ], function () { return { t: String(x6 + ri(2, 9)), d: 'Cross products: ' + b6 + 'x = ' + (a6 * D6) + ' → x = ' + x6 + '.' }; }),
-          steps: ['Cross products: ' + b6 + ' × x = ' + a6 + ' × ' + D6, b6 + 'x = ' + (a6 * D6), 'x = ' + (a6 * D6) + ' ÷ ' + b6 + ' = ' + x6]
+          steps: ['Cross products: ' + b6 + ' × x = ' + a6 + ' × ' + D6, co(b6, 'x') + ' = ' + (a6 * D6), 'x = ' + (a6 * D6) + ' ÷ ' + b6 + ' = ' + x6]
         };
       }
     }
@@ -835,7 +837,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     var ok = 'Relationship ' + big + ' — k = ' + bigK;
     return {
       idea: 't2l4-compare',
-      q: 'Relationship A: y = ' + kA + 'x.<br>Relationship B: y = ' + yb + ' when x = ' + xb + '.<br><b>Which relationship has the greater constant of proportionality?</b>',
+      q: 'Relationship A: y = ' + co(kA, 'x') + '.<br>Relationship B: y = ' + yb + ' when x = ' + xb + '.<br><b>Which relationship has the greater constant of proportionality?</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: 'Relationship ' + (big === 'A' ? 'B' : 'A') + ' — k = ' + Math.min(kA, kB), d: 'Find both: A has k = ' + kA + ', B has k = ' + yb + ' ÷ ' + xb + ' = ' + kB + '.' },
@@ -850,17 +852,17 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   /* ═══════════ 2-5 Graph Proportional Relationships ═══════════ */
   T2.lessons.push({
     id: 't2l5', code: '2-5', video: 'oOmxOT1vDG8', title: 'Graph Proportional Relationships',
-    sub: 'Straight lines through the origin · Slope · Comparing graphs',
+    sub: 'Straight lines through the origin · Constant of proportionality · Comparing graphs',
     calc: true,
-    hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the slope.',
+    hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the constant of proportionality.',
     hintB: '👣 From (0, 0) to (x, y): k = y ÷ x. A bigger k makes a steeper line.',
     guide: {
-      key: 'The graph of y = kx is a straight line through the origin (0, 0). The constant of proportionality k is the slope of the line — how far y climbs for each 1 step of x. A bigger k makes a steeper line.',
+      key: 'The graph of y = kx is a straight line through the origin (0, 0). The constant of proportionality k tells how far y climbs for each 1 step of x. A bigger k makes a steeper line.',
       fig: fig({k:'grid', a:{xmin:0, xmax:8, ymin:0, ymax:24, step:2, w:360, h:300, lines:[{m:3, b:0, label:'y = 3x'}], points:[{x:2, y:6, label:'(2, 6)'}], light:true}}),
       rules: [
         { h: 'STRAIGHT LINE', b: 'Every point (x, kx) lines up perfectly — draw it with a ruler: y = 2x → (0,0), (1,2), (2,4), (3,6)' },
         { h: 'THROUGH THE ORIGIN', b: '(0, 0) is always on the line, because k × 0 = 0' },
-        { h: 'SLOPE = k', b: 'From (0, 0) to (1, k) the line climbs k units in 1 step across: k = 3 → up 3 for each 1 across' },
+        { h: 'k = y ÷ x', b: 'From (0, 0) to (1, k) the line climbs k units in 1 step across: k = 3 → up 3 for each 1 across' },
         { h: 'NOT PROPORTIONAL', b: 'A straight line NOT passing through (0, 0) is y = kx + b with b ≠ 0' }
       ],
       steps: ['Make a table: x = 0, 1, 2, 3 and compute y = kx', 'Plot the points starting with the origin (0, 0)', 'Connect with a ruler — the line must pass through (0, 0)'],
@@ -911,14 +913,14 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         var X3 = pick([1, 2, 4, 5, 8, 10]), k3 = ri(2, 9), Y3 = k3 * X3;
         var ok3 = String(k3);
         return {
-          q: 'A line passes through (0, 0) and (' + X3 + ', ' + Y3 + '). Find the slope k.',
+          q: 'A line passes through (0, 0) and (' + X3 + ', ' + Y3 + '). Find the constant of proportionality k.',
           ok: ok3,
           wrong: fill3(ok3, [
             { t: String(X3), d: 'k = y ÷ x = ' + Y3 + ' ÷ ' + X3 + ' = ' + k3 + '.' },
             { t: String(Y3), d: 'That is the y-coordinate. Divide: ' + Y3 + ' ÷ ' + X3 + ' = ' + k3 + '.' },
-            { t: String(Y3 - X3), d: 'Slope = rise ÷ run = ' + Y3 + ' ÷ ' + X3 + ' = ' + k3 + '.' }
+            { t: String(Y3 - X3), d: 'k = y ÷ x = ' + Y3 + ' ÷ ' + X3 + ' = ' + k3 + '.' }
           ], function () { return { t: String(k3 + ri(1, 4)), d: 'Check: ' + (k3 + 1) + ' × ' + X3 + ' = ' + ((k3 + 1) * X3) + ' ≠ ' + Y3 + '.' }; }),
-          steps: ['Slope from the origin: k = y ÷ x', 'k = ' + Y3 + ' ÷ ' + X3 + ' = ' + k3, 'The line is y = ' + k3 + 'x']
+          steps: ['k from the origin: k = y ÷ x', 'k = ' + Y3 + ' ÷ ' + X3 + ' = ' + k3, 'The line is y = ' + k3 + 'x']
         };
       },
       medium: function () {
@@ -932,7 +934,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             q: 'A proportional line passes through (0, 0) and (' + X + ', ' + Y + '). Find k and write the equation.',
             ok: ok,
             wrong: fill3(ok, [
-              { t: 'y = ' + Y + 'x', d: 'That uses the y-value. k = ' + Y + ' ÷ ' + X + ' = ' + k + '.' },
+              { t: 'y = ' + co(Y, 'x'), d: 'That uses the y-value. k = ' + Y + ' ÷ ' + X + ' = ' + k + '.' },
               { t: 'y = x + ' + k, d: 'A proportional line multiplies: y = ' + k + ' × x.' },
               { t: 'y = ' + fstr(X, Y) + 'x', d: 'k = y ÷ x = ' + k + ' — divide, do not flip.' }
             ], function () { return { t: 'y = ' + (k + 1) + 'x', d: (k + 1) + ' × ' + X + ' = ' + ((k + 1) * X) + ' ≠ ' + Y + '.' }; }),
@@ -950,9 +952,9 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             wrong: fill3(okS, [
               { t: 'y = ' + lo + 'x — smaller k is steeper', d: 'Smaller k climbs LESS for each step across — the bigger k wins.' },
               { t: 'They are equally steep', d: 'At x = 1 the lines are at y = ' + k1 + ' and y = ' + k2 + ' — different heights.' },
-              { t: 'Cannot tell without a graph', d: 'You can: k IS the slope. ' + hi + ' > ' + lo + '.' }
+              { t: 'Cannot tell without a graph', d: 'You can: a bigger k climbs faster. ' + hi + ' > ' + lo + '.' }
             ], function () { return { t: 'y = ' + (hi + 1) + 'x — bigger k climbs faster', d: 'Compare the two k values: ' + k1 + ' vs ' + k2 + '.' }; }),
-            steps: ['Both lines pass through (0, 0)', 'Slopes: k = ' + k1 + ' and k = ' + k2, 'Bigger k = ' + hi + ' → steeper line']
+            steps: ['Both lines pass through (0, 0)', 'k = ' + k1 + ' and k = ' + k2, 'Bigger k = ' + hi + ' → steeper line']
           };
         }
         if (r < 0.8) {
@@ -1027,16 +1029,16 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     if (hard && Math.random() < 0.5) { var t = kA; kA = kB; kB = t; }
     var xb = ri(2, 6), yb = kB * xb;
     var who = kA > kB ? 'Line A' : 'Line B', big = Math.max(kA, kB);
-    var ok = who + ' — slope ' + big;
+    var ok = who + ' — k = ' + big;
     return {
       idea: 't2l5-steep',
       q: 'Line A passes through <b>(0, 0)</b> and <b>(2, ' + (2 * kA) + ')</b>.<br>Line B passes through <b>(0, 0)</b> and <b>(' + xb + ', ' + yb + ')</b>.<br><b>Which line is steeper?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (kA > kB ? 'Line B' : 'Line A') + ' — slope ' + Math.min(kA, kB), d: 'Slope = y ÷ x: A = ' + (2 * kA) + ' ÷ 2 = ' + kA + ', B = ' + yb + ' ÷ ' + xb + ' = ' + kB + '.' },
+        { t: (kA > kB ? 'Line B' : 'Line A') + ' — k = ' + Math.min(kA, kB), d: 'k = y ÷ x: A = ' + (2 * kA) + ' ÷ 2 = ' + kA + ', B = ' + yb + ' ÷ ' + xb + ' = ' + kB + '.' },
         { t: 'They are equally steep', d: kA + ' is not ' + kB + ' — compare y ÷ x for each line.' },
-        { t: who + ' — slope ' + (big + 1), d: 'A = ' + kA + ', B = ' + kB + '.' }
-      ], function () { return { t: 'Line A — slope ' + kA + ' and Line B — slope ' + kB, d: 'The greater slope is the steeper line: ' + big + '.' }; }),
+        { t: who + ' — k = ' + (big + 1), d: 'A = ' + kA + ', B = ' + kB + '.' }
+      ], function () { return { t: 'Line A — k = ' + kA + ' and Line B — k = ' + kB, d: 'The greater k is the steeper line: ' + big + '.' }; }),
       steps: ['A: k = ' + (2 * kA) + ' ÷ 2 = ' + kA, 'B: k = ' + yb + ' ÷ ' + xb + ' = ' + kB, 'The bigger k is ' + big + ' → ' + who]
     };
   }
@@ -1136,9 +1138,12 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
       medium: function () {
         var kind = ri(1, 3);
         if (kind === 1) {
-          var a = pick([3, 4, 5]), b = pick([2, 3, 4]), c = pick([9, 12, 15]);
-          var ok = (b * c / a);
-          var okTxt = ok + ' hours';
+          var T = pick([12, 18, 24, 36]), divs = [], dv;
+          for (dv = 2; dv <= 12; dv++) { if (T % dv === 0) { divs.push(dv); } }
+          var b = pick(divs), c = pick(divs);
+          while (c === b) { c = pick(divs); }
+          var a = T / b, ok = T / c;
+          var okTxt = ok + ' workers';
           return {
             q: '<b>' + a + ' workers</b> finish a job in <b>' + b + ' days</b>. The same job must be done in <b>' + c + ' days</b> by one team working at the same rate each day.<br><b>How many workers are needed?</b>',
             ok: okTxt,
@@ -1169,7 +1174,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             fig: fig({ k: 'table', a: { head: ['Pack', 'Items', 'Price'], rows: [['A', String(q1), String(p1)], ['B', String(q2), String(p2)]] } })
           };
         }
-        var base = pick([8, 10, 12]), cups = pick([2.5, 3.5, 1.5]), target = base * pick([2, 3]) / 2;
+        var base = pick([8, 10, 12]), cups = pick([2.5, 3.5, 1.5]), target = base * pick([1.5, 2]);
         var per = cups / base;
         var ok3 = n1(per * target) + ' cups';
         return {

@@ -56,6 +56,27 @@
     return { t: ok.replace(/([0-9]+)(?=[^0-9]*$)/, function (n) { return String(parseInt(n, 10) + 1); }), d: d };
   }
 
+  /* معامل 1 يُكتب x، ومعامل −1 يُكتب −x */
+  function co(c, v) { return c === 1 ? v : (c === -1 ? '−' + v : (c < 0 ? '−' + Math.abs(c) + v : c + v)); }
+  /* c·v + k مع حذف الحد الصفري */
+  function lin(c, v, k) {
+    var s = c === 0 ? '' : co(c, v);
+    if (k === 0) return s || '0';
+    if (!s) return (k < 0 ? '−' + Math.abs(k) : String(k));
+    return s + (k < 0 ? ' − ' + Math.abs(k) : ' + ' + k);
+  }
+  /* c1·v1 + c2·v2 + k */
+  function lin2(c1, v1, c2, v2, k) {
+    var p = [], i, t, out;
+    if (c1) p.push(co(c1, v1));
+    if (c2) p.push(co(c2, v2));
+    if (k) p.push(String(k));
+    if (!p.length) return '0';
+    out = p[0];
+    for (i = 1; i < p.length; i++) { t = p[i]; out += (t.charAt(0) === '−') ? ' − ' + t.slice(1) : ' + ' + t; }
+    return out;
+  }
+
   var T4 = {
     id: 't4', num: 4, icon: '🧩', color: '#7c3aed',
     title: 'Generate Equivalent Expressions',
@@ -492,45 +513,46 @@
         if (r43 < 0.35) {
           var a1 = ri(3, 9), b1 = ri(2, 8), c1 = ri(1, 4);
           if (c1 >= a1 + b1) c1 = 1;
-          var ok1 = (a1 + b1 - c1) + 'x';
+          var ok1 = co(a1 + b1 - c1, 'x');
           return {
-            q: 'Simplify: <b>' + a1 + 'x + ' + b1 + 'x − ' + c1 + 'x</b>',
-            fig: fig({ k: 'table', a: { head: ['like terms', 'coefficients'], rows: [[a1 + 'x + ' + b1 + 'x − ' + c1 + 'x', a1 + ' + ' + b1 + ' − ' + c1]], hi: ['0,0'] } }),
+            q: 'Simplify: <b>' + a1 + 'x + ' + b1 + 'x − ' + co(c1, 'x') + '</b>',
+            fig: fig({ k: 'table', a: { head: ['like terms', 'coefficients'], rows: [[a1 + 'x + ' + b1 + 'x − ' + co(c1, 'x'), a1 + ' + ' + b1 + ' − ' + c1]], hi: ['0,0'] } }),
             ok: ok1,
             wrong: fill3(ok1, [
               { t: (a1 + b1 + c1) + 'x', d: 'The last term is SUBTRACTED: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1) + '.' },
               { t: (a1 + b1) + 'x − ' + c1, d: 'The ' + c1 + ' is also an x-term, so it joins the x-terms: ' + a1 + ' + ' + b1 + ' − ' + c1 + '.' },
-              { t: (a1 + b1 - c1) + 'x<sup>2</sup>', d: 'Adding x-terms never changes x into x<sup>2</sup>.' }
+              { t: co(a1 + b1 - c1, 'x') + '<sup>2</sup>', d: 'Adding x-terms never changes x into x<sup>2</sup>.' }
             ], function () { return { t: (a1 + b1 - c1 + 2) + 'x', d: 'Add the coefficients: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1) + ', so the answer is ' + ok1 + '.' }; }),
             steps: ['All three terms are x-terms', 'Add the coefficients: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1), 'Answer: ' + ok1]
           };
         }
         if (r43 < 0.7) {
           var a2 = ri(3, 8), b2 = ri(2, 7), c2 = ri(2, 6), d2 = ri(2, 7);
-          var ok2 = (a2 - c2) + 'x + ' + (b2 + d2);
+          var const2 = b2 + c2 + d2;
+          var ok2 = lin(a2 - c2, 'x', const2);
           return {
             q: 'Which expression is equivalent to <b>' + a2 + 'x + ' + b2 + ' + ' + c2 + ' + ' + d2 + ' − ' + c2 + 'x</b> ?',
-            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − ' + c2 + 'x', b2 + ' + ' + d2]] } }),
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − ' + c2 + 'x', b2 + ' + ' + c2 + ' + ' + d2]] } }),
             ok: ok2,
             wrong: fill3(ok2, [
-              { t: (a2 + c2) + 'x + ' + (b2 + d2), d: 'The ' + c2 + 'x is SUBTRACTED: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + '.' },
-              { t: (a2 - c2) + 'x + ' + (b2 + d2 + c2), d: 'The ' + c2 + 'x is an x-term, not a constant — it never joins the numbers.' },
-              { t: (a2 - c2) + 'x + ' + Math.abs(b2 - d2), d: 'Both ' + b2 + ' and ' + d2 + ' are added: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2) + '.' }
-            ], function () { return { t: (a2 - c2) + 'x + ' + (b2 + d2 + 1), d: 'x-terms: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + ' · constants: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2) + '.' }; }),
-            steps: ['x-terms: ' + a2 + 'x − ' + c2 + 'x = ' + (a2 - c2) + 'x', 'Constants: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2), 'Answer: ' + ok2]
+              { t: lin(a2 + c2, 'x', const2), d: 'The ' + c2 + 'x is SUBTRACTED: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + '.' },
+              { t: lin(a2 - c2, 'x', b2 + d2), d: 'Do not drop the ' + c2 + ': all three numbers are added, ' + b2 + ' + ' + c2 + ' + ' + d2 + ' = ' + const2 + '.' },
+              { t: lin(a2 - c2, 'x', Math.abs(b2 - d2)), d: 'Both ' + b2 + ' and ' + d2 + ' are added: ' + b2 + ' + ' + d2 + ' = ' + (b2 + d2) + '.' }
+            ], function () { return { t: lin(a2 - c2, 'x', const2 + 1), d: 'x-terms: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + ' · constants: ' + b2 + ' + ' + c2 + ' + ' + d2 + ' = ' + const2 + '.' }; }),
+            steps: ['x-terms: ' + a2 + 'x − ' + c2 + 'x = ' + lin(a2 - c2, 'x', 0), 'Constants: ' + b2 + ' + ' + c2 + ' + ' + d2 + ' = ' + const2, 'Answer: ' + ok2]
           };
         }
         var a = ri(2, 9), b = ri(1, 9), c = ri(2, 9), d = ri(1, 9);
         var q = a + 'x + ' + b + ' + ' + c + 'x + ' + d;
-        var ok = (a + c) + 'x + ' + (b + d);
+        var ok = lin(a + c, 'x', b + d);
         return {
           q: 'Simplify: ' + q,
           ok: ok,
           fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x + ' + c + 'x', b + ' + ' + d]] } }),
           wrong: fill3(ok, [
-            { t: (a + c) + 'x + ' + (b + d + 2), d: 'The constants: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+            { t: lin(a + c, 'x', b + d + 2), d: 'The constants: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
             { t: (a + c + b + d) + 'x', d: 'The numbers ' + b + ' and ' + d + ' are CONSTANTS — they cannot join the x-terms. Combine separately: ' + (a + c) + 'x + ' + (b + d) + '.' },
-            { t: (a + c) + 'x + ' + Math.abs(b - d), d: 'The constants are ADDED: ' + b + ' + ' + d + ' = ' + (b + d) + ' (all terms are positive here).' }
+            { t: lin(a + c, 'x', Math.abs(b - d)), d: 'The constants are ADDED: ' + b + ' + ' + d + ' = ' + (b + d) + ' (all terms are positive here).' }
           ], function () { return near(ok, 'Combine x-terms: ' + a + ' + ' + c + ' = ' + (a + c) + ' and constants: ' + b + ' + ' + d + ' = ' + (b + d) + '.'); }),
           steps: [
             'Group like terms: (' + a + 'x + ' + c + 'x) + (' + b + ' + ' + d + ')',
@@ -544,17 +566,17 @@
         if (mode === 1) {
           var a = ri(5, 12), b = ri(2, 8), c = ri(2, 5), d = ri(2, 9);
           var constV = d - b;   /* −b + d */
-          var ok = (a - c) + 'x ' + (constV < 0 ? '− ' + Math.abs(constV) : '+ ' + constV);
-          var cTxt = (constV < 0 ? '−' + Math.abs(constV) : '+' + constV);
+          var ok = lin(a - c, 'x', constV);
+          var cTxt = constV === 0 ? '0' : (constV < 0 ? '−' + Math.abs(constV) : '+' + constV);
           return {
             q: 'Simplify: ' + a + 'x − ' + b + ' − ' + c + 'x + ' + d,
             fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x − ' + c + 'x', '−' + b + ' + ' + d]] } }),
             ok: ok,
             wrong: fill3(ok, [
-              { t: (a - c) + 'x ' + (b - d < 0 ? '− ' + Math.abs(b - d) : '+ ' + (b - d)), d: 'Watch the minus in front of ' + b + ': −' + b + ' + ' + d + ' = ' + cTxt + '.' },
-              { t: (a + c) + 'x ' + (constV < 0 ? '− ' + Math.abs(constV) : '+ ' + constV), d: 'The x-terms: ' + a + 'x − ' + c + 'x = ' + (a - c) + 'x — you ADDED the coefficients.' },
-              { t: (a - c) + 'x − ' + Math.abs(b + d), d: '−' + b + ' + ' + d + ' = ' + cTxt + ' — the +' + d + ' lifts it up.' }
-            ], function () { return near(ok, 'Group: (' + a + 'x − ' + c + 'x) + (−' + b + ' + ' + d + ').'); }),
+              { t: lin(a - c, 'x', b - d), d: 'Watch the minus in front of ' + b + ': −' + b + ' + ' + d + ' = ' + cTxt + '.' },
+              { t: lin(a + c, 'x', constV), d: 'The x-terms: ' + a + 'x − ' + c + 'x = ' + (a - c) + 'x — you ADDED the coefficients.' },
+              { t: lin(a - c, 'x', -(b + d)), d: '−' + b + ' + ' + d + ' = ' + cTxt + ' — the +' + d + ' lifts it up.' }
+            ], function () { return { t: lin(a - c, 'x', constV === 0 ? 1 : (constV < 0 ? constV - 1 : constV + 1)), d: 'Group: (' + a + 'x − ' + c + 'x) + (−' + b + ' + ' + d + ').' }; }),
             steps: [
               'Group: (' + a + 'x − ' + c + 'x) + (−' + b + ' + ' + d + ')',
               'x-terms: ' + a + ' − ' + c + ' = ' + (a - c),
@@ -583,14 +605,14 @@
         }
         var a3 = ri(4, 9), b3 = ri(2, 6), c3 = ri(2, a3 - 1), d3 = ri(1, 4);
         var okA = a3 - c3, okB = b3 + d3;
-        var oks = okA + 'a + ' + okB + 'b';
+        var oks = lin2(okA, 'a', okB, 'b', 0);
         return {
           q: 'Simplify: ' + a3 + 'a + ' + b3 + 'b − ' + c3 + 'a + ' + d3 + 'b',
             fig: fig({ k: 'table', a: { head: ['a terms', 'b terms'], rows: [[a3 + 'a − ' + c3 + 'a', b3 + 'b + ' + d3 + 'b']] } }),
           ok: oks,
           wrong: fill3(oks, [
-            { t: (a3 + c3) + 'a + ' + (b3 + d3) + 'b', d: 'The a-terms are SUBTRACTED: ' + a3 + 'a − ' + c3 + 'a = ' + okA + 'a.' },
-            { t: okA + 'a + ' + Math.abs(b3 - d3) + 'b', d: 'The b-terms are added: ' + b3 + 'b + ' + d3 + 'b = ' + okB + 'b.' },
+            { t: lin2(a3 + c3, 'a', b3 + d3, 'b', 0), d: 'The a-terms are SUBTRACTED: ' + a3 + 'a − ' + c3 + 'a = ' + okA + 'a.' },
+            { t: lin2(okA, 'a', Math.abs(b3 - d3), 'b', 0), d: 'The b-terms are added: ' + b3 + 'b + ' + d3 + 'b = ' + okB + 'b.' },
             { t: (okA + okB) + 'ab', d: 'a-terms and b-terms are UNLIKE — they combine separately: ' + okA + 'a + ' + okB + 'b.' }
           ], function () { return near(oks, 'a-terms: ' + a3 + ' − ' + c3 + ' · b-terms: ' + b3 + ' + ' + d3 + '.'); }),
           steps: [
@@ -632,7 +654,7 @@
         { t: String(a - c + b), d: 'The ' + b + ' is a constant — it cannot join the x-terms.' },
         { t: String(b), d: 'That is the constant term. The x-coefficient is ' + a + ' − ' + c + ' = ' + (a - c) + '.' }
       ], function () { return { t: String(a - c + 1), d: a + 'x − ' + c + 'x = ' + (a - c) + 'x.' }; }),
-      steps: ['Collect the x-terms: ' + a + 'x − ' + c + 'x', '= (' + a + ' − ' + c + ')x = ' + coef + 'x', 'Coefficient = ' + coef]
+      steps: ['Collect the x-terms: ' + a + 'x − ' + c + 'x', '= (' + a + ' − ' + c + ')x = ' + co(coef, 'x'), 'Coefficient = ' + coef]
     };
   }
   function t4l3C(hard) {
@@ -1001,17 +1023,16 @@
         var r46 = Math.random();
         if (r46 < 0.35) {
           var a6 = ri(2, 7), b6 = ri(2, 7), c6 = ri(1, 5), d6 = ri(2, 7), e6 = ri(1, 5);
-          var ok6 = (a6 + b6 + c6) + 'x + ' + (d6 - e6);
+          var ok6 = lin(a6 + b6 + c6, 'x', d6 - e6);
           return {
-            q: 'Add: <b>' + a6 + 'x + (' + b6 + 'x + ' + d6 + ') + (' + c6 + 'x − ' + e6 + ')</b>',
-            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a6 + 'x + ' + b6 + 'x + ' + c6 + 'x', d6 + ' − ' + e6]] } }),
+            q: 'Add: <b>' + a6 + 'x + (' + b6 + 'x + ' + d6 + ') + (' + co(c6, 'x') + ' − ' + e6 + ')</b>',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a6 + 'x + ' + b6 + 'x + ' + co(c6, 'x'), d6 + ' − ' + e6]] } }),
             ok: ok6,
             wrong: fill3(ok6, [
-              { t: (a6 + b6 + c6) + 'x + ' + (d6 + e6), d: 'The last constant is SUBTRACTED: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' },
-              { t: (a6 * b6 * c6) + 'x + ' + (d6 - e6), d: 'Add the x-coefficients: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + '.' },
-              { t: (a6 + b6 + c6) + 'x + ' + (d6 - e6) + 'x', d: 'The constants ' + d6 + ' and ' + e6 + ' have no x — keep them separate.' }
-            ], function () { return { t: (a6 + b6 + c6 + 1) + 'x + ' + (d6 - e6), d: 'x-terms: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + ' · constants: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' }; }),
-            steps: ['Drop the parentheses: ' + a6 + 'x + ' + b6 + 'x + ' + d6 + ' + ' + c6 + 'x − ' + e6, 'Group: ' + (a6 + b6 + c6) + 'x and ' + d6 + ' − ' + e6, 'Answer: ' + ok6]
+              { t: lin(a6 + b6 + c6, 'x', d6 + e6), d: 'The last constant is SUBTRACTED: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' },
+              { t: lin(a6 * b6 * c6, 'x', d6 - e6), d: 'Add the x-coefficients: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + '.' }
+            ].concat(d6 === e6 ? [] : [{ t: lin2(a6 + b6 + c6, 'x', d6 - e6, 'x', 0), d: 'The constants ' + d6 + ' and ' + e6 + ' have no x — keep them separate.' }]), function () { return { t: lin(a6 + b6 + c6 + 1, 'x', d6 - e6), d: 'x-terms: ' + a6 + ' + ' + b6 + ' + ' + c6 + ' = ' + (a6 + b6 + c6) + ' · constants: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' }; }),
+            steps: ['Drop the parentheses: ' + a6 + 'x + ' + b6 + 'x + ' + d6 + ' + ' + co(c6, 'x') + ' − ' + e6, 'Group: ' + (a6 + b6 + c6) + 'x and ' + d6 + ' − ' + e6, 'Answer: ' + ok6]
           };
         }
         if (r46 < 0.7) {
@@ -1024,7 +1045,7 @@
             wrong: fill3(ok7, [
               { t: (a7 + c7) + 'x + ' + (b7 * d7), d: 'The constants are ADDED: ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7) + '.' },
               { t: (a7 * c7) + 'x + ' + (b7 + d7), d: 'The x-coefficients are ADDED: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7) + '.' },
-              { t: (a7 + c7) + 'x + ' + Math.abs(b7 - d7), d: 'Both constants are positive here, so they add: ' + b7 + ' + ' + d7 + '.' }
+              { t: lin(a7 + c7, 'x', Math.abs(b7 - d7)), d: 'Both constants are positive here, so they add: ' + b7 + ' + ' + d7 + '.' }
             ], function () { return { t: (a7 + c7) + 'x + ' + (b7 + d7 + 2), d: 'Add like terms: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7) + ' and ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7) + '.' }; }),
             steps: ['Add the x-terms: ' + a7 + ' + ' + c7 + ' = ' + (a7 + c7), 'Add the constants: ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7), 'Answer: ' + ok7]
           };
@@ -1037,7 +1058,7 @@
           ok: ok,
           fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x + ' + c + 'x', b + ' + ' + d]] } }),
           wrong: fill3(ok, [
-            { t: (a + c) + 'x + ' + Math.abs(b - d), d: 'Adding keeps every sign: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+            { t: lin(a + c, 'x', Math.abs(b - d)), d: 'Adding keeps every sign: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
             { t: (a * c) + 'x + ' + (b + d), d: 'ADD the coefficients: ' + a + ' + ' + c + ' = ' + (a + c) + '.' },
             { t: (a + c) + 'x<sup>2</sup> + ' + (b + d), d: 'The variable stays x, never x<sup>2</sup>: ' + a + 'x + ' + c + 'x = ' + (a + c) + 'x.' }
           ], function () { return near(ok, 'x-terms: ' + a + ' + ' + c + ' = ' + (a + c) + ' · constants: ' + b + ' + ' + d + ' = ' + (b + d) + '.'); }),
@@ -1054,14 +1075,14 @@
           var a = ri(3, 9), b = ri(2, 9), c = ri(2, 6), d = ri(2, 9);
           var q = '(' + a + 'y − ' + b + ') + (' + c + 'y + ' + d + ')';
           var constSum = d - b;
-          var ok = (a + c) + 'y ' + (constSum < 0 ? '− ' + Math.abs(constSum) : '+ ' + constSum);
+          var ok = lin(a + c, 'y', constSum);
           return {
             q: 'Add: ' + q,
             ok: ok,
             fig: fig({ k: 'table', a: { head: ['y terms', 'numbers'], rows: [[a + 'y + ' + c + 'y', '−' + b + ' + ' + d]] } }),
             wrong: fill3(ok, [
               { t: (a + c) + 'y + ' + (b + d), d: 'The −' + b + ' keeps its sign: −' + b + ' + ' + d + ' = ' + (constSum < 0 ? '−' + Math.abs(constSum) : constSum) + '.' },
-              { t: (a - c) + 'y ' + (constSum < 0 ? '− ' + Math.abs(constSum) : '+ ' + constSum), d: 'Adding: ' + a + 'y + ' + c + 'y = ' + (a + c) + 'y.' },
+              { t: lin(a - c, 'y', constSum), d: 'Adding: ' + a + 'y + ' + c + 'y = ' + (a + c) + 'y.' },
               { t: (a + c) + 'y − ' + Math.abs(b + d), d: '−' + b + ' + ' + d + ' = ' + (constSum < 0 ? '−' + Math.abs(constSum) : '+' + constSum) + ' — the +' + d + ' lifts it.' }
             ], function () { return near(ok, 'Group: (' + a + 'y + ' + c + 'y) + (−' + b + ' + ' + d + ').'); }),
             steps: [
@@ -1074,15 +1095,15 @@
         var a2 = ri(4, 9), b2 = ri(2, 6), c2 = ri(3, 8), d2 = ri(2, 6), c3 = ri(1, 9);
         var q2 = '(' + a2 + 'a + ' + b2 + 'b + ' + c3 + ') + (−' + c2 + 'a + ' + d2 + 'b)';
         var okA = a2 - c2, okB = b2 + d2;
-        var ok = okA + 'a + ' + okB + 'b + ' + c3;
+        var ok = lin2(okA, 'a', okB, 'b', c3);
         return {
           q: 'Add: ' + q2,
             fig: fig({ k: 'table', a: { head: ['a terms', 'b terms'], rows: [[a2 + 'a − ' + c2 + 'a', b2 + 'b + ' + d2 + 'b']] } }),
           ok: ok,
           wrong: fill3(ok, [
-            { t: (a2 + c2) + 'a + ' + okB + 'b + ' + c3, d: 'The −' + c2 + 'a is added as a NEGATIVE: ' + a2 + 'a − ' + c2 + 'a = ' + okA + 'a.' },
-            { t: okA + 'a + ' + Math.abs(b2 - d2) + 'b + ' + c3, d: 'The b-terms: ' + b2 + 'b + ' + d2 + 'b = ' + okB + 'b.' },
-            { t: okA + 'a + ' + okB + 'b + ' + (c3 + 1), d: 'The constant ' + c3 + ' has no partner — it stays ' + c3 + '.' }
+            { t: lin2(a2 + c2, 'a', okB, 'b', c3), d: 'The −' + c2 + 'a is added as a NEGATIVE: ' + a2 + 'a − ' + c2 + 'a = ' + okA + 'a.' },
+            { t: lin2(okA, 'a', Math.abs(b2 - d2), 'b', c3), d: 'The b-terms: ' + b2 + 'b + ' + d2 + 'b = ' + okB + 'b.' },
+            { t: lin2(okA, 'a', okB, 'b', c3 + 1), d: 'The constant ' + c3 + ' has no partner — it stays ' + c3 + '.' }
           ], function () { return near(ok, 'a-terms: ' + a2 + ' − ' + c2 + ' · b-terms: ' + b2 + ' + ' + d2 + '.'); }),
           steps: [
             'Drop the parentheses: ' + a2 + 'a + ' + b2 + 'b + ' + c3 + ' − ' + c2 + 'a + ' + d2 + 'b',
@@ -1130,12 +1151,12 @@
     var ok = (a + b + c) + 'x + ' + (2 + 3 - 1);
     return {
       idea: 't4l6-three',
-      q: 'Add: <b>(' + a + 'x + 2) + (' + b + 'x + 3) + (' + c + 'x − 1)</b>',
+      q: 'Add: <b>(' + co(a, 'x') + ' + 2) + (' + co(b, 'x') + ' + 3) + (' + co(c, 'x') + ' − 1)</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: (a + b + c) + 'x + ' + (2 + 3 + 1), d: 'The last constant is −1, so the sum is 2 + 3 − 1.' },
         { t: (a + b + c) + 'x + 6', d: 'Add the constants with their signs: 2 + 3 − 1 = 4.' },
-        { t: (a * b * c) + 'x + 4', d: 'Add the x-coefficients, do not multiply them.' }
+        { t: co(a * b * c, 'x') + ' + 4', d: 'Add the x-coefficients, do not multiply them.' }
       ], function () { return { t: (a + b + c) + 'x + 5', d: 'x-terms: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c) + '; constants: 2 + 3 − 1 = 4.' }; }),
       steps: ['x-terms: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c), 'Constants: 2 + 3 − 1 = 4', 'Answer: ' + ok]
     };
@@ -1172,45 +1193,45 @@
         if (r47 < 0.35) {
           var a8 = ri(5, 9), b8 = ri(3, 8), c8 = ri(2, 4), d8 = ri(2, 5);
           if (a8 <= c8) a8 = c8 + 2;
-          var ok8 = (a8 - c8) + 'x + ' + (b8 - d8);
+          var ok8 = lin(a8 - c8, 'x', b8 - d8);
           return {
             q: 'Subtract <b>(' + c8 + 'x + ' + d8 + ')</b> from <b>(' + a8 + 'x + ' + b8 + ')</b>.',
             fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', a8 + 'x', String(b8)], ['second', c8 + 'x', String(d8)]] } }),
             ok: ok8,
             wrong: fill3(ok8, [
-              { t: (c8 - a8) + 'x + ' + (d8 - b8), d: 'The order matters: "subtract A from B" means B − A, so start with (' + a8 + 'x + ' + b8 + ').' },
-              { t: (a8 - c8) + 'x + ' + (b8 + d8), d: 'Change BOTH signs in the second set: −(' + c8 + 'x + ' + d8 + ') = −' + c8 + 'x − ' + d8 + '.' },
-              { t: (a8 + c8) + 'x + ' + (b8 - d8), d: 'The second x-term is subtracted: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + '.' }
-            ], function () { return { t: (a8 - c8) + 'x + ' + (b8 - d8 - 1), d: 'x-terms: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + ' · constants: ' + b8 + ' − ' + d8 + ' = ' + (b8 - d8) + '.' }; }),
+              { t: lin(c8 - a8, 'x', d8 - b8), d: 'The order matters: "subtract A from B" means B − A, so start with (' + a8 + 'x + ' + b8 + ').' },
+              { t: lin(a8 - c8, 'x', b8 + d8), d: 'Change BOTH signs in the second set: −(' + c8 + 'x + ' + d8 + ') = −' + c8 + 'x − ' + d8 + '.' },
+              { t: lin(a8 + c8, 'x', b8 - d8), d: 'The second x-term is subtracted: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + '.' }
+            ], function () { return { t: lin(a8 - c8, 'x', b8 - d8 - 1), d: 'x-terms: ' + a8 + ' − ' + c8 + ' = ' + (a8 - c8) + ' · constants: ' + b8 + ' − ' + d8 + ' = ' + (b8 - d8) + '.' }; }),
             steps: ['B − A: (' + a8 + 'x + ' + b8 + ') − (' + c8 + 'x + ' + d8 + ')', 'Change signs: ' + a8 + 'x + ' + b8 + ' − ' + c8 + 'x − ' + d8, 'Answer: ' + ok8]
           };
         }
         if (r47 < 0.7) {
           var a9 = ri(4, 9), b9 = ri(2, 5), c9 = ri(1, 3);
-          var ok9 = (a9 - b9) + 'x − ' + c9;
+          var ok9 = lin(a9 - b9, 'x', -c9);
           return {
             q: 'Subtract: <b>' + a9 + 'x − (' + b9 + 'x + ' + c9 + ')</b>',
             fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a9 + 'x − ' + b9 + 'x', '−' + c9]] } }),
             ok: ok9,
             wrong: fill3(ok9, [
-              { t: (a9 - b9) + 'x + ' + c9, d: 'The − before the parentheses changes BOTH signs: −(' + b9 + 'x + ' + c9 + ') = −' + b9 + 'x − ' + c9 + '.' },
-              { t: (a9 + b9) + 'x − ' + c9, d: 'Subtract the x-terms: ' + a9 + ' − ' + b9 + ' = ' + (a9 - b9) + '.' },
-              { t: (a9 - b9) + 'x', d: 'The constant −' + c9 + ' must stay in the answer.' }
-            ], function () { return { t: (a9 - b9) + 'x − ' + (c9 + 1), d: 'Change both signs: ' + a9 + 'x − ' + b9 + 'x − ' + c9 + ' = ' + ok9 + '.' }; }),
+              { t: lin(a9 - b9, 'x', c9), d: 'The − before the parentheses changes BOTH signs: −(' + b9 + 'x + ' + c9 + ') = −' + b9 + 'x − ' + c9 + '.' },
+              { t: lin(a9 + b9, 'x', -c9), d: 'Subtract the x-terms: ' + a9 + ' − ' + b9 + ' = ' + (a9 - b9) + '.' },
+              { t: lin(a9 - b9, 'x', 0), d: 'The constant −' + c9 + ' must stay in the answer.' }
+            ], function () { return { t: lin(a9 - b9, 'x', -(c9 + 1)), d: 'Change both signs: ' + a9 + 'x − ' + b9 + 'x − ' + c9 + ' = ' + ok9 + '.' }; }),
             steps: ['Change the signs inside: ' + a9 + 'x − ' + b9 + 'x − ' + c9, 'x-terms: ' + a9 + ' − ' + b9 + ' = ' + (a9 - b9), 'Answer: ' + ok9]
           };
         }
         var a = ri(5, 9), c = ri(2, 4), b = ri(5, 9), d = ri(2, 4);
         var q = '(' + a + 'x + ' + b + ') − (' + c + 'x + ' + d + ')';
-        var ok = (a - c) + 'x + ' + (b - d);
+        var ok = lin(a - c, 'x', b - d);
         return {
           q: 'Subtract: ' + q,
           ok: ok,
           fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', a + 'x', String(b)], ['second', c + 'x', String(d)]] } }),
           wrong: fill3(ok, [
-            { t: (a - c) + 'x + ' + (b + d), d: 'Change EVERY sign: −(' + c + 'x + ' + d + ') = −' + c + 'x − ' + d + ', so ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
-            { t: (a + c) + 'x + ' + (b - d), d: 'Subtract the x-terms: ' + a + 'x − ' + c + 'x = ' + (a - c) + 'x.' },
-            { t: (a - c) + 'x − ' + (b - d), d: 'The constants: ' + b + ' − ' + d + ' = +' + (b - d) + '.' }
+            { t: lin(a - c, 'x', b + d), d: 'Change EVERY sign: −(' + c + 'x + ' + d + ') = −' + c + 'x − ' + d + ', so ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+            { t: lin(a + c, 'x', b - d), d: 'Subtract the x-terms: ' + a + 'x − ' + c + 'x = ' + (a - c) + 'x.' },
+            { t: lin(a - c, 'x', -(b - d)), d: 'The constants: ' + b + ' − ' + d + ' = +' + (b - d) + '.' }
           ], function () { return near(ok, 'Change every sign of the 2nd parentheses, then combine.'); }),
           steps: [
             'Change every sign: ' + a + 'x + ' + b + ' − ' + c + 'x − ' + d,
@@ -1224,15 +1245,15 @@
         if (mode === 1) {
           var a = ri(6, 12), c = ri(2, 5), b = ri(2, 8), d = ri(2, 9);
           var q = '(' + a + 'y + ' + b + ') − (' + c + 'y − ' + d + ')';
-          var ok = (a - c) + 'y + ' + (b + d);
+          var ok = lin(a - c, 'y', b + d);
           return {
             q: 'Subtract: ' + q,
             ok: ok,
             fig: fig({ k: 'table', a: { head: ['', 'y terms', 'numbers'], colw: 116, rows: [['first', a + 'y', String(b)], ['second', c + 'y', '−' + d]] } }),
             wrong: fill3(ok, [
-              { t: (a - c) + 'y + ' + (b - d), d: '−(−' + d + ') = +' + d + '! Then ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
-              { t: (a - c) + 'y − ' + (b + d), d: 'Change every sign: −(' + c + 'y − ' + d + ') = −' + c + 'y + ' + d + '.' },
-              { t: (a + c) + 'y + ' + (b + d), d: 'You ADDED the y-terms — subtract: ' + a + 'y − ' + c + 'y = ' + (a - c) + 'y.' }
+              { t: lin(a - c, 'y', b - d), d: '−(−' + d + ') = +' + d + '! Then ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+              { t: lin(a - c, 'y', -(b + d)), d: 'Change every sign: −(' + c + 'y − ' + d + ') = −' + c + 'y + ' + d + '.' },
+              { t: lin(a + c, 'y', b + d), d: 'You ADDED the y-terms — subtract: ' + a + 'y − ' + c + 'y = ' + (a - c) + 'y.' }
             ], function () { return near(ok, 'Distribute the minus to BOTH terms.'); }),
             steps: [
               'Change every sign: ' + a + 'y + ' + b + ' − ' + c + 'y + ' + d,
@@ -1243,13 +1264,13 @@
         }
         var b2 = ri(6, 12), c2 = ri(2, 4), d2 = ri(2, 4);
         var q2 = b2 + ' − (' + c2 + 'x + ' + d2 + ')';
-        var ok2 = '−' + c2 + 'x + ' + (b2 - d2);
+        var ok2 = lin(-c2, 'x', b2 - d2);
         return {
           q: 'Subtract: ' + q2,
             fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', '—', String(b2)], ['second', c2 + 'x', '+ ' + d2]] } }),
           ok: ok2,
           wrong: fill3(ok2, [
-            { t: c2 + 'x + ' + (b2 - d2), d: 'The ' + c2 + 'x flips sign: ' + b2 + ' − ' + c2 + 'x − ' + d2 + ' = −' + c2 + 'x + ' + (b2 - d2) + '.' },
+            { t: lin(c2, 'x', b2 - d2), d: 'The ' + c2 + 'x flips sign: ' + b2 + ' − ' + c2 + 'x − ' + d2 + ' = −' + c2 + 'x + ' + (b2 - d2) + '.' },
             { t: '−' + c2 + 'x + ' + (b2 + d2), d: b2 + ' − ' + d2 + ' = ' + (b2 - d2) + ' — subtract, don\'t add.' },
             { t: c2 + 'x + ' + (b2 + d2), d: 'Change every sign: −(' + c2 + 'x + ' + d2 + ') = −' + c2 + 'x − ' + d2 + ', so ' + b2 + ' − ' + d2 + ' = ' + (b2 - d2) + '.' }
           ], function () { return near(ok2, 'Distribute the minus to both terms inside.'); }),
@@ -1281,17 +1302,17 @@
   }
   function t4l7B(hard) {
     var a = ri(3, 9), b = ri(2, 9), c = ri(1, 5), d = ri(1, 6);
-    var ok = (a - c) + 'x + ' + (b - d);
+    var ok = lin(a - c, 'x', b - d);
     return {
       idea: 't4l7-mistake',
-      q: 'FIND THE MISTAKE — Ali did <b>(' + a + 'x + ' + b + ') − (' + c + 'x + ' + d + ')</b> and got <b>' + (a - c) + 'x + ' + (b + d) + '</b>.<br><b>What is the correct difference?</b>',
+      q: 'FIND THE MISTAKE — Ali did <b>(' + a + 'x + ' + b + ') − (' + co(c, 'x') + ' + ' + d + ')</b> and got <b>' + lin(a - c, 'x', b + d) + '</b>.<br><b>What is the correct difference?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (a - c) + 'x + ' + (b + d), d: 'That is Ali\'s answer — he did not change the sign of ' + d + '.' },
-        { t: (a + c) + 'x + ' + (b - d), d: 'Subtract the x-coefficients: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
-        { t: (a - c) + 'x + ' + (b - d + c), d: 'The constant: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
-      ], function () { return { t: (a - c) + 'x + ' + (b - d + 1), d: 'Subtract both terms: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
-      steps: ['Change both signs: −' + c + 'x − ' + d, 'x-terms: ' + a + ' − ' + c + ' = ' + (a - c), 'Constants: ' + b + ' − ' + d + ' = ' + (b - d)]
+        { t: lin(a - c, 'x', b + d), d: 'That is Ali\'s answer — he did not change the sign of ' + d + '.' },
+        { t: lin(a + c, 'x', b - d), d: 'Subtract the x-coefficients: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: lin(a - c, 'x', b - d + c), d: 'The constant: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
+      ], function () { return { t: lin(a - c, 'x', b - d + 1), d: 'Subtract both terms: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['Change both signs: ' + co(-c, 'x') + ' − ' + d, 'x-terms: ' + a + ' − ' + c + ' = ' + (a - c), 'Constants: ' + b + ' − ' + d + ' = ' + (b - d)]
     };
   }
   function t4l7C(hard) {

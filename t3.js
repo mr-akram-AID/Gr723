@@ -253,18 +253,19 @@
   }
   function t3l1B(hard) {
     var w = pick(hard ? [400, 800, 600] : [200, 400]), p = pick(hard ? [51, 49, 26] : [49, 51]);
-    var near = p > 50 ? 50 : 50;
+    var benches = [10, 25, 50, 75], near = 50, bd = 999, bi;
+    for (bi = 0; bi < benches.length; bi++) { var bdiff = Math.abs(p - benches[bi]); if (bdiff < bd) { bd = bdiff; near = benches[bi]; } }
     var ok = 'About ' + (near * w / 100);
     return {
       idea: 't3l1-estimate',
       q: 'Estimate <b>' + p + '% of ' + w + '</b> using a benchmark percent.',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'About ' + (p * w / 100), d: 'That is the exact answer. The benchmark 50% gives about ' + (near * w / 100) + '.' },
-        { t: 'About ' + (w / 100), d: '1% of ' + w + ' is ' + (w / 100) + '. Use 50% as the benchmark.' },
-        { t: 'About ' + (2 * w), d: 'That is 200% of ' + w + '. ' + p + '% is near 50%, which is half.' }
-      ], function () { return { t: 'About ' + (w / 2 + 10), d: p + '% is very close to 50%, and 50% of ' + w + ' = ' + (w / 2) + '.' }; }),
-      steps: [p + '% is close to 50%', '50% of ' + w + ' = ' + w + ' ÷ 2 = ' + (w / 2), 'So ' + p + '% of ' + w + ' is about ' + (w / 2)]
+        { t: 'About ' + (p * w / 100), d: 'That is the exact answer. The benchmark ' + near + '% gives about ' + (near * w / 100) + '.' },
+        { t: 'About ' + (w / 100), d: '1% of ' + w + ' is ' + (w / 100) + '. Use ' + near + '% as the benchmark.' },
+        { t: 'About ' + (2 * w), d: 'That is 200% of ' + w + '. ' + p + '% is near ' + near + '%, which is about ' + (near / 100) + ' of ' + w + '.' }
+      ], function () { return { t: 'About ' + (near * w / 100 + 10), d: p + '% is close to ' + near + '%, and ' + near + '% of ' + w + ' = ' + (near * w / 100) + '.' }; }),
+      steps: [p + '% is close to ' + near + '%', near + '% of ' + w + ' = ' + w + ' × ' + near + '/100 = ' + (near * w / 100), 'So ' + p + '% of ' + w + ' is about ' + (near * w / 100)]
     };
   }
   function t3l1C(hard) {
@@ -420,7 +421,7 @@
             fig: fig({ k: 'doubleLine', a: { whole: W3, value: part3 } }),
             ok: ok3,
             wrong: fill3(ok3, [
-              { t: realPct + '% — ' + W3 + '/' + part3 + ' = n/100', d: 'The part goes on top and the whole on the bottom: ' + part3 + '/' + W3 + ' = n/100.' },
+              { t: (Math.round(W3 * 10000 / part3) / 100) + '% — ' + W3 + '/' + part3 + ' = n/100', d: 'The part goes on top and the whole on the bottom: ' + part3 + '/' + W3 + ' = n/100.' },
               { t: (realPct + 10) + '% — ' + part3 + '/' + W3 + ' = n/100', d: 'The setup is right, the division is not: ' + part3 + ' × 100 ÷ ' + W3 + ' = ' + realPct + '.' },
               { t: Math.round(part3 * 100 / W3) / 10 + '% — ' + part3 + '/' + W3 + ' = n/100', d: 'Check the value: ' + part3 + '/' + W3 + ' = n/100 → n = ' + realPct + '.' }
             ], function () { return { t: (realPct + ri(5, 15)) + '% — ' + part3 + '/' + W3 + ' = n/100', d: part3 + '/' + W3 + ' = n/100 → n = ' + realPct + '.' }; }),

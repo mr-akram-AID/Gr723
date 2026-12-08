@@ -33,6 +33,13 @@
       var f = fallback();
       if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
     }
+    /* آخر حل: نفس أرقام الإجابة مزاحة — عشان السؤال يفضل بأربع اختيارات */
+    var bump = 2;
+    while (out.length < 3 && bump < 12) {
+      var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      bump++;
+    }
     return out;
   }
 
@@ -508,8 +515,8 @@
             steps: ['Experimental probability = 50/200 = 0.25', 'The best model has P(gold) near 0.25', 'Choose the model closest to the data']
           };
         }
-        var n = pick([4, 5, 6]), big = ri(2, 3);
-        var pb = n1(big / (n + big - 1));
+        var n = pick([4, 5, 6]);
+        var pb = n1(2 / (n + 2));
         return {
           q: 'A spinner: ' + n + ' equal sections plus one twice as likely.<br><b>Is it fair, and what is P(large)?</b>',
           ok: 'Not fair — the large section has probability ' + pb,
@@ -707,6 +714,13 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         var used = {}; used[ok3] = 1;
         var wrongs = [];
         cand.forEach(function (c) { if (!used[c.t] && wrongs.length < 3) { used[c.t] = 1; wrongs.push(c); } });
+        /* لو الاختيارات اتكررت: نكمّل باختيار مختلف بدل ما السؤال يبقى بثلاثة */
+        var extra = 1;
+        while (wrongs.length < 3 && extra < 10) {
+          var t2 = frac(p1[0] * p2[0] + extra, p1[1] * p2[1]);
+          if (!used[t2]) { used[t2] = 1; wrongs.push({ t: t2, d: 'Multiply both numerators and both denominators: ' + p1[0] + '/' + p1[1] + ' × ' + p2[0] + '/' + p2[1] + '.' }); }
+          extra++;
+        }
         return {
           q: 'Two independent events: P(A) = ' + frac(p1[0], p1[1]) + ' and P(B) = ' + frac(p2[0], p2[1]) + '.<br><b>What is P(A and B)?</b>',
           ok: ok3,
@@ -745,8 +759,8 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
             steps: ['Each flip: P(H) = 1/2', '1/2 × 1/2 × 1/2', '= 1/8']
           };
         }
-        var g = pick([2, 3]), n = pick([5, 6]), r = pick([2, 3]);
-        var ok3 = frac(g * r, n * n);
+        var g = pick([2, 3]), n = pick([5, 6]);
+        var ok3 = frac(g * g, n * n);
         return {
           q: 'Bag: ' + g + ' gold, ' + (n - g) + ' silver. Draw, replace, draw again.<br><b>What is P(gold then gold)?</b>',
           ok: ok3,
@@ -888,7 +902,8 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
   function t7l1A(hard) {
     var ev = pick(['rolling a 6 on a number cube', 'picking a red card from a standard deck',
       'a coin landing on heads', 'rolling a number greater than 4 on a number cube']);
-    var ok = 'Possible but not certain';
+    var half = (ev === 'a coin landing on heads' || ev === 'picking a red card from a standard deck');
+    var ok = half ? 'Equally likely as not' : 'Possible but not certain';
     return {
       idea: 't7l1-likelyword',
       q: 'Describe the likelihood of <b>' + ev + '</b>.',
@@ -896,9 +911,12 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
       wrong: fill3(ok, [
         { t: 'Certain', d: 'Certain means it must happen every time. Other results are possible here.' },
         { t: 'Impossible', d: 'Impossible means it can never happen. This result can happen.' },
-        { t: 'Equally likely as not', d: 'Equally likely as not means a probability of 1/2. This event has a different chance.' }
+        { t: 'Equally likely as not', d: 'Equally likely as not means a probability of 1/2. This event has a different chance.' },
+        { t: 'Possible but not certain', d: 'This event is exactly as likely to happen as not, so it has its own name: equally likely as not.' }
       ], function () { return { t: 'Likely', d: 'There is more than one possible result, so this event is possible but not certain.' }; }),
-      steps: ['The event can happen, so it is not impossible', 'Other results can happen, so it is not certain', 'So it is possible but not certain']
+      steps: half
+        ? ['Half of the results fit: a coin has 2 sides, a deck has 26 red of 52', 'So it is as likely to happen as not', 'Answer: equally likely as not']
+        : ['The event can happen, so it is not impossible', 'Other results can happen, so it is not certain', 'So it is possible but not certain']
     };
   }
   function t7l1B(hard) {
@@ -935,7 +953,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* 7-2 theoretical probability */
   function t7l2A(hard) {
-    var f = pick([[1, 6], [2, 6], [3, 6], [1, 8], [3, 8]]);
+    var f = pick([[1, 6], [2, 6], [3, 6]]);
     var ok = frac(f[0], f[1]);
     return {
       idea: 't7l2-simple',
@@ -1030,7 +1048,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* 7-4 probability models */
   function t7l4A(hard) {
-    var n = pick([10, 20, 25]), k = pick([3, 4, 5]);
+    var n = pick([20, 30, 40]), k = pick([3, 4, 5]);
     var expect = Math.round(n * k / 10);
     return {
       idea: 't7l4-expected',
@@ -1148,7 +1166,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     };
   }
   function t7l6C(hard) {
-    var ok = '1/6';
+    var ok = '1/4';
     return {
       idea: 't7l6-cubeEven',
       q: 'A number cube is rolled twice.<br><b>What is the probability of an even number both times?</b>',

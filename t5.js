@@ -44,6 +44,14 @@
     }
     return out;
   }
+  /* معامل 1 يُكتب x، ومعامل −1 يُكتب −x، والحد الثابت صفر يُحذف */
+  function co(c, v) { return c === 1 ? v : (c === -1 ? '-' + v : c + v); }
+  function lin(c, v, k) {
+    var s = c === 0 ? '' : co(c, v);
+    if (k === 0) return s || '0';
+    if (!s) return (k < 0 ? '−' + Math.abs(k) : String(k));
+    return s + (k < 0 ? ' − ' + Math.abs(k) : ' + ' + k);
+  }
   function near(ok, d) {
     ok = String(ok);
     var m = ok.match(/^(.*?)([0-9]+)(\s*)$/);
@@ -689,8 +697,7 @@
     };
   }
   function t5l3C(hard) {
-    var b = ri(2, 8), k = ri(2, hard ? 9 : 5), x = k * 2 - b;
-    if (x < 1) x = x + 2;
+    var k = ri(2, hard ? 9 : 5), b = ri(2, 2 * k - 1), x = k * 2 - b;
     var ok = 'x = ' + x;
     return {
       idea: 't5l3-half',
@@ -1501,8 +1508,8 @@
             ], function () { return { t: 'x ' + S + ' ' + (x + 1), d: 'Check x = ' + (x + 1) + ': ' + a + '(' + (x + 1) + ' + ' + b + ') − ' + c + ' = ' + (a * (x + 1 + b) - c) + ' ' + S + ' ' + d + '?' }; }),
             steps: [
               'Distribute: ' + a + 'x + ' + (a * b) + ' − ' + c + ' ' + S + ' ' + d,
-              'Combine: ' + a + 'x + ' + (a * b - c) + ' ' + S + ' ' + d,
-              'Subtract ' + (a * b - c) + ' → ' + a + 'x ' + S + ' ' + (a * x) + ' → divide by ' + a + ': x ' + S + ' ' + x
+              'Combine: ' + lin(a, 'x', a * b - c) + ' ' + S + ' ' + d,
+              (a * b - c === 0 ? 'Divide by ' + a + ': x ' + S + ' ' + x : (a * b - c > 0 ? 'Subtract ' + (a * b - c) : 'Add ' + (c - a * b)) + ' → ' + a + 'x ' + S + ' ' + (a * x) + ' → divide by ' + a + ': x ' + S + ' ' + x)
             ]
           };
         }
