@@ -589,15 +589,15 @@
           var ok2 = (a2 - 1) + 'x + 2';
           return {
             q: 'Simplify: ' + a2 + 'x − x + 2',
-            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − 1x', '+2']] } }),
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − x', '+2']] } }),
             ok: ok2,
             wrong: [
-              { t: a2 + 'x + 2', d: 'x means 1x — so ' + a2 + 'x − 1x = ' + (a2 - 1) + 'x.' },
+              { t: a2 + 'x + 2', d: 'x means one x — so ' + a2 + 'x − x = ' + (a2 - 1) + 'x.' },
               { t: (a2 - 1) + 'x − 2', d: 'The +2 stays +2: ' + (a2 - 1) + 'x + 2.' },
-              { t: (a2 + 1) + 'x + 2', d: 'Subtract the x: ' + a2 + 'x − 1x = ' + (a2 - 1) + 'x.' }
+              { t: (a2 + 1) + 'x + 2', d: 'Subtract the x: ' + a2 + 'x − x = ' + (a2 - 1) + 'x.' }
             ],
             steps: [
-              'x = 1x, so ' + a2 + 'x − 1x',
+              'x is one x, so ' + a2 + 'x − x',
               (a2 + ' − 1 = ' + (a2 - 1)),
               '= ' + ok2
             ]

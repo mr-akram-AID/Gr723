@@ -510,7 +510,15 @@ var G7 = (function () {
     var a = arr.indexOf(okTxt);
     var diag = {};
     (q.wrong || []).forEach(function (w) { diag[w.t] = w.d; });
-    return { q: q.q, choices: arr, a: a, diag: diag, steps: q.steps || [], ok: okTxt,
+    var steps = (q.steps || []).slice();
+    /* every worked solution must end by stating the answer */
+    var flat = function (x) { return String(x).toLowerCase().replace(/\s+/g, ''); };
+    if (!steps.length) {
+      steps.push('Answer: ' + okTxt);
+    } else if (steps.join(' ').toLowerCase().replace(/\s+/g, '').indexOf(flat(okTxt)) < 0) {
+      steps.push('Answer: ' + okTxt);
+    }
+    return { q: q.q, choices: arr, a: a, diag: diag, steps: steps, ok: okTxt,
              fig: q.fig || '', inter: q.inter || null, help: q.help || '' };
   }
 

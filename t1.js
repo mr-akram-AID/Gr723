@@ -595,9 +595,11 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       wrong: fill3(ok, [
         { t: n2s(wrongSum), d: 'That is Ali\'s answer — he subtracted. Add with the signs: ' + n2s(a) + ' + ' + b + '.' },
         { t: n2s(-(a + b)), d: 'The signs differ, so the answer takes the sign of the bigger absolute value: ' + Math.abs(b) + ' > ' + Math.abs(a) + '.' },
-        { t: n2s(a - b - 1), d: 'Different signs means subtract the absolute values: ' + Math.abs(b) + ' − ' + Math.abs(a) + ' = ' + Math.abs(sum) + '.' }
+        { t: n2s(a - b - 1), d: 'Different signs means subtract the smaller absolute value from the bigger: ' + Math.max(Math.abs(a), b) + ' − ' + Math.min(Math.abs(a), b) + ' = ' + Math.abs(sum) + '.' }
       ], function () { return { t: n2s(sum - 1), d: '|' + b + '| − |' + n2s(a) + '| = ' + Math.abs(sum) + ', and ' + b + ' is bigger, so the sum is positive.' }; }),
-      steps: ['The signs are different → subtract the absolute values', Math.abs(b) + ' − ' + Math.abs(a) + ' = ' + Math.abs(sum), 'Keep the sign of ' + b + ' → ' + n2s(sum)]
+      steps: ['The signs are different → subtract the smaller absolute value from the bigger one',
+        Math.max(Math.abs(a), b) + ' − ' + Math.min(Math.abs(a), b) + ' = ' + Math.abs(sum),
+        'Keep the sign of the number with the bigger absolute value (' + n2s(Math.abs(a) > b ? a : b) + ') → ' + n2s(sum)]
     };
   }
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l3A, t1l3B, t1l3C]);
@@ -638,8 +640,8 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
             q: '(' + n2s(sa * a) + ') − ' + (sb < 0 ? '(' + n2s(sb * b) + ')' : b) + ' = ?',
             ok: ok,
             wrong: fill3(ok, [
-              { t: n2s(sa * a + sb * b), d: 'Subtracting is adding the OPPOSITE: ' + n2s(sa * a) + ' + ' + n2s(-sb * b) + '.' },
-              { t: n2s(-diff), d: 'Check: ' + ok + ' + ' + n2s(sb * b) + ' should equal ' + n2s(sa * a) + '.' },
+              { t: n2s(sa * a + sb * b), d: 'Subtracting is adding the OPPOSITE: ' + addn(sa * a, -sb * b) + '.' },
+              { t: n2s(-diff), d: 'Check: ' + addn(diff, sb * b) + ' should equal ' + n2s(sa * a) + '.' },
               { t: n2s(sa * a + b), d: 'Two signs: you have ' + n2s(sa * a) + ' minus ' + n2s(sb * b) + '.' }
             ], function () { return { t: n2s(diff + 3), d: 'Rewrite: ' + addn(sa * a, -sb * b) + ' = ' + ok + '.' }; }),
             steps: ['Rewrite: ' + addn(sa * a, -sb * b), (sa * -sb > 0 ? 'Same signs → add: ' + (a + b) : 'Different signs → subtract: ' + Math.abs(a - b)), 'Answer: ' + ok],
@@ -1760,7 +1762,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       q: 'Daily temperature changes were <b>' + n2s(a) + '°C</b>, <b>' + n2s(b) + '°C</b> and <b>' + n2s(c) + '°C</b>.<br><b>What is the average change per day?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: frac(Math.abs(sum), 3) + '°C', d: 'Add with the signs first: ' + n2s(a) + ' + ' + n2s(b) + ' + ' + n2s(c) + ' = ' + n2s(sum) + '.' },
+        { t: frac(Math.abs(sum), 3) + '°C', d: 'Add with the signs first: ' + addn(a, b, c) + ' = ' + n2s(sum) + '.' },
         { t: n2s(sum) + '°C', d: 'That is the total for 3 days. Divide by 3 for the average.' },
         { t: frac(sum, 2) + '°C', d: 'There are 3 days, so divide by 3.' }
       ], function () { return { t: frac(sum + 1, 3) + '°C', d: 'Sum = ' + n2s(sum) + ', average = ' + n2s(sum) + ' ÷ 3.' }; }),

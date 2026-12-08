@@ -500,7 +500,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
               { t: String(D), d: 'x is not the bottom. Cross products: x = ' + a2 + ' × ' + D + ' ÷ ' + b2 + '.' },
               { t: String(x + m2), d: 'Check by substituting: ' + (x + m2) + '/' + D + ' does not simplify to ' + a2 + '/' + b2 + '.' },
               { t: String(a2 + D), d: 'Use cross products: ' + b2 + ' × x = ' + a2 + ' × ' + D + ' = ' + (a2 * D) + '.' }
-            ], function () { return { t: String(x + ri(3, 12)), d: 'Cross products: ' + b2 + 'x = ' + (a2 * D) + ' → x = ' + x + '.' }; }),
+            ], function () { return { t: String(x + ri(3, 12)), d: 'Cross products: ' + co(b2, 'x') + ' = ' + (a2 * D) + ' → x = ' + x + '.' }; }),
             steps: ['Cross products: ' + b2 + ' × x = ' + a2 + ' × ' + D, 'So ' + co(b2, 'x') + ' = ' + (a2 * D), 'x = ' + (a2 * D) + ' ÷ ' + b2 + ' = ' + x]
           };
         }
@@ -585,8 +585,8 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
           wrong: fill3(ok6, [
             { t: String(wrongX), d: 'She divided the denominators. Cross products give ' + b6 + ' × x = ' + a6 + ' × ' + D6 + '.' },
             { t: String(x6 + 1), d: 'So close — recompute ' + (a6 * D6) + ' ÷ ' + b6 + '.' },
-            { t: String(D6), d: 'x is not the denominator. Solve ' + b6 + 'x = ' + (a6 * D6) + '.' }
-          ], function () { return { t: String(x6 + ri(2, 9)), d: 'Cross products: ' + b6 + 'x = ' + (a6 * D6) + ' → x = ' + x6 + '.' }; }),
+            { t: String(D6), d: 'x is not the denominator. Solve ' + co(b6, 'x') + ' = ' + (a6 * D6) + '.' }
+          ], function () { return { t: String(x6 + ri(2, 9)), d: 'Cross products: ' + co(b6, 'x') + ' = ' + (a6 * D6) + ' → x = ' + x6 + '.' }; }),
           steps: ['Cross products: ' + b6 + ' × x = ' + a6 + ' × ' + D6, co(b6, 'x') + ' = ' + (a6 * D6), 'x = ' + (a6 * D6) + ' ÷ ' + b6 + ' = ' + x6]
         };
       }
@@ -1185,7 +1185,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             { t: n1(cups + (target - base) / 2) + ' cups', d: 'This is proportional — multiply by the scale factor ' + target + ' ÷ ' + base + '.' },
             { t: cups + ' cups', d: 'That is for ' + base + ' servings, not ' + target + '.' }
           ], function () { return { t: n1(per * target + 0.5) + ' cups', d: 'Cups per serving = ' + cups + ' ÷ ' + base + ' = ' + n1(per) + ', times ' + target + ' = ' + n1(per * target) + '.' }; }),
-          steps: ['Cups per serving: ' + cups + ' ÷ ' + base + ' = ' + n1(per), n1(per) + ' × ' + target + ' = ' + n1(per * target), 'Answer: ' + n1(per * target) + ' cups'],
+          steps: ['Scale factor: ' + target + ' ÷ ' + base + ' = ' + n1(target / base), 'Multiply: ' + cups + ' × ' + n1(target / base) + ' = ' + n1(per * target), 'Answer: ' + n1(per * target) + ' cups'],
           fig: fig({ k: 'table', a: { head: ['Servings', 'Cups'], rows: [[String(base), String(cups)], [String(target), '?']] } })
         };
       }
