@@ -40,6 +40,9 @@
     }
     return out;
   }
+  /* ─── drawn figures: every table and diagram is real SVG from fig.js ─── */
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
   function near(ok, d) {
     ok = String(ok);
     var m = ok.match(/^(.*?)([0-9]+)(\s*)$/);
@@ -63,6 +66,7 @@
     hintB: '👣 Multiply before you add or subtract: first × and ÷, then + and −. And remember x means 1x.',
     guide: {
       key: 'An algebraic expression is a mix of numbers, variables and operations. To write one, translate the words. To evaluate one, substitute the value and follow the order of operations.',
+      fig: fig({k:'table', a:{head:['words','expression'], rows:[['5 more than n','n + 5'],['3 times a number','3n']], colw:150, light:true}}),
       rules: [
         { h: 'COEFFICIENT', b: '3x + 5 → the number multiplying the variable' },
         { h: 'VARIABLE', b: '3x + 5 → the letter for an unknown number' },
@@ -84,6 +88,7 @@
           var ans = b * x + c;
           return {
             q: 'Evaluate ' + b + 'x + ' + c + ' when x = ' + x + '.',
+            fig: fig({ k: 'table', a: { head: ['x', b + 'x + ' + c], rows: [[String(x), '?']], hi: ['0,1'] } }),
             ok: String(ans),
             wrong: fill3(String(ans), [
               { t: String(b * (x + c)), d: 'You multiplied ' + b + ' by (' + x + ' + ' + c + ') — the ' + c + ' is NOT inside parentheses. Multiply ' + b + ' × ' + x + ' first, then add ' + c + '.' },
@@ -103,6 +108,7 @@
         if (mode === 1) {
           return {
             q: 'Write an expression for: "' + a + ' more than ' + b + ' times n".',
+            fig: fig({ k: 'tiles', a: { x: b, unit: a, xlabel: 'n', caption: b + 'n + ' + a } }),
             ok: b + 'n + ' + a,
             wrong: [
               { t: a + 'n + ' + b, d: '"' + b + ' times n" = ' + b + 'n and then "' + a + ' MORE THAN" adds ' + a + ' → ' + b + 'n + ' + a + '.' },
@@ -115,6 +121,7 @@
         if (mode === 2) {
           return {
             q: 'Write an expression for: "' + a + ' less than ' + b + ' times n".',
+            fig: fig({ k: 'tiles', a: { x: b, nu: a, xlabel: 'n', caption: b + 'n − ' + a } }),
             ok: b + 'n − ' + a,
             wrong: [
               { t: a + ' − ' + b + 'n', d: '"' + a + ' less than..." comes FROM the other amount: ' + b + 'n − ' + a + ', not ' + a + ' − ' + b + 'n.' },
@@ -126,6 +133,7 @@
         }
         return {
           q: 'Write an expression for: "' + a + ' times the sum of n and ' + b + '".',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'n' }, { label: String(b) }], totalLabel: a + ' × this sum' } }),
           ok: a + '(n + ' + b + ')',
           wrong: [
             { t: a + 'n + ' + b, d: '"the SUM of n and ' + b + '" is grouped: the ' + a + ' multiplies BOTH → ' + a + '(n + ' + b + ').' },
@@ -142,6 +150,7 @@
           var ans = a * x + b * y;
           return {
             q: 'Evaluate ' + a + 'a + ' + b + 'b when a = ' + x + ' and b = ' + y + '.',
+            fig: fig({ k: 'table', a: { head: ['a', 'b', a + 'a + ' + b + 'b'], rows: [[String(x), String(y), '?']], hi: ['0,2'] } }),
             ok: String(ans),
             wrong: fill3(String(ans), [
               { t: String(a * x + b + y), d: b + 'b means ' + b + ' × b = ' + b + ' × ' + y + ' = ' + (b * y) + ' — not ' + b + ' + ' + y + '.' },
@@ -161,6 +170,7 @@
           var c2 = ans2 - x2 * x2;
           return {
             q: 'Evaluate x<sup>2</sup> + ' + c2 + ' when x = ' + x2 + '.',
+            fig: fig({ k: 'table', a: { head: ['x', 'x² + ' + c2], rows: [[String(x2), '?']], hi: ['0,1'] } }),
             ok: String(ans2),
             wrong: [
               { t: String(2 * x2 + c2), d: 'x<sup>2</sup> is not 2x: ' + x2 + '<sup>2</sup> = ' + x2 + ' × ' + x2 + ' = ' + (x2 * x2) + '.' },
@@ -178,6 +188,7 @@
         var ans3 = b3 * (x3 + c3) + inn;
         return {
           q: 'Evaluate ' + b3 + '(x + ' + c3 + ') + ' + inn + ' when x = ' + x3 + '.',
+            fig: fig({ k: 'table', a: { head: ['x', b3 + '(x + ' + c3 + ') + ' + inn], rows: [[String(x3), '?']], hi: ['0,1'] } }),
           ok: String(ans3),
           wrong: fill3(String(ans3), [
             { t: String(b3 * x3 + c3 + inn), d: 'The ' + b3 + ' multiplies BOTH numbers inside: ' + b3 + ' × ' + c3 + ' = ' + (b3 * c3) + ', then add ' + inn + '.' },
@@ -203,6 +214,7 @@
     hintB: '👣 Commutative = swap order · Associative = move parentheses · Identity = +0 or ×1 · Distributive = multiply every term inside.',
     guide: {
       key: 'Equivalent expressions have the same value for every value of the variable. We can generate them with the properties of operations.',
+      fig: fig({k:'areaModel', a:{cols:['x','2'], rows:[{label:'3', cells:['3x','6']}], caption:'3(x + 2) = 3x + 6', light:true}}),
       rules: [
         { h: 'COMMUTATIVE', b: 'a + b = b + a · a × b = b × a (order)' },
         { h: 'ASSOCIATIVE', b: '(a + b) + c = a + (b + c) (grouping)' },
@@ -224,6 +236,7 @@
           var n = ri(2, 12);
           return {
             q: 'Use the COMMUTATIVE property to rewrite: x + ' + n,
+            fig: fig({ k: 'table', a: { head: ['a + b', 'b + a'], rows: [['x + ' + n, '?']], hi: ['0,1'] } }),
             ok: n + ' + x',
             wrong: [
               { t: 'x + ' + n, d: 'That is the SAME expression — swap the ORDER: ' + n + ' + x.' },
@@ -237,6 +250,7 @@
           var a = ri(2, 9), b = ri(2, 9);
           return {
             q: 'Use the DISTRIBUTIVE property to rewrite: ' + a + '(x + ' + b + ')',
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
             ok: a + 'x + ' + (a * b),
             wrong: fill3(a + 'x + ' + (a * b), [
               { t: a + 'x + ' + b, d: 'Multiply EVERY term inside: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
@@ -255,6 +269,7 @@
           while (innr === g) { innr = ri(2, 9); }
           return {
             q: 'Complete: ' + g + '(x + ___) = ' + g + 'x + ' + (g * innr),
+            fig: fig({ k: 'areaModel', a: { cols: ['x', '?'], rows: [{ label: String(g), cells: [g + 'x', String(g * innr)] }], unknown: ['0,1'] } }),
             ok: String(innr),
             wrong: [
               { t: String(g * innr), d: 'Divide: ' + (g * innr) + ' ÷ ' + g + ' = ' + innr + ' — the inside number gives the product when multiplied by ' + g + '.' },
@@ -298,6 +313,7 @@
           var ok = (a * b) + 'x + ' + (a * c);
           return {
             q: 'Use the DISTRIBUTIVE property to rewrite: ' + a + '(' + b + 'x + ' + c + ')',
+            fig: fig({ k: 'areaModel', a: { cols: [b + 'x', String(c)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: (a * b) + 'x + ' + c, d: 'Multiply the second term too: ' + a + ' × ' + c + ' = ' + (a * c) + '.' },
@@ -314,17 +330,19 @@
         var t = shuffle([
           {
             q: 'Are 4x + 8 and 4(x + 2) equivalent? Test x = 2.',
+            fg: fig({ k: 'table', a: { head: ['x', '4x + 8', '4(x + 2)'], rows: [['1', '?', '?'], ['2', '?', '?']] } }),
             ok: 'Yes — 4(2) + 8 = 16 and 4(2 + 2) = 16',
             ws: [
-              { t: 'No — 4(x + 2) = 4x + 2', d: 'Distribute fully: 4 × 2 = 8, so 4(x + 2) = 4x + 8 ✓' },
-              { t: 'No — you cannot distribute 4', d: 'You can always distribute: 4(x + 2) = 4x + 8 ✓' },
-              { t: 'Only when x = 2', d: 'Expand: 4(x + 2) = 4x + 8 — same form, so they match for EVERY x.' }
+              { t: 'No — 4(2) + 8 = 12 and 4(2 + 2) = 16', d: '4 × 2 = 8, and 8 + 8 = 16. Both sides give 16 at x = 2, so they match.' },
+              { t: 'No — 4(2) + 8 = 16 and 4(2 + 2) = 12', d: 'Brackets first: 2 + 2 = 4, then 4 × 4 = 16 — not 12.' },
+              { t: 'No — 4(2) + 8 = 14 and 4(2 + 2) = 18', d: 'Recheck both sides: 4(2) + 8 = 16 and 4(2 + 2) = 4 × 4 = 16.' }
             ],
             steps: ['Test x = 2: 4(2) + 8 = 16', '4(2 + 2) = 4 × 4 = 16', 'Same values ✓ (and expanding gives 4x + 8) — equivalent']
           },
           {
             q: 'Are 3x + 6 and 9x equivalent? Test x = 1 AND x = 2.',
-            ok: 'No — at x = 2: 3(2) + 6 = 12 but 9(2) = 18',
+            fg: fig({ k: 'table', a: { head: ['x', '3x + 6', '9x'], rows: [['1', '?', '?'], ['2', '?', '?']] } }),
+            ok: 'No — 12 is not 18',
             ws: [
               { t: 'Yes — they match at x = 1', d: 'Matching at ONE value proves nothing! Test x = 2: 12 vs 18 → NOT equivalent.' },
               { t: 'Yes — 3 + 6 = 9', d: 'You cannot add the constant to the coefficient: 3x + 6 = 3x + 6, not 9x.' },
@@ -333,7 +351,7 @@
             steps: ['x = 1: 3(1) + 6 = 9 and 9(1) = 9 — match', 'x = 2: 3(2) + 6 = 12 but 9(2) = 18 — differ', 'Different at x = 2 → NOT equivalent']
           }
         ])[0];
-        return { q: t.q, ok: t.ok, wrong: t.ws, steps: t.steps };
+        return { q: t.q, ok: t.ok, wrong: t.ws, steps: t.steps, fig: t.fg };
       }
     }
   });
@@ -347,6 +365,7 @@
     hintB: '👣 Group the x-terms together and the constants together, then add/subtract the coefficients only. The variable stays the same!',
     guide: {
       key: 'To simplify an expression, combine like terms: terms with the same variable part. Constants are also like terms. Add or subtract only the coefficients.',
+      fig: fig({k:'tiles', a:{x:3, unit:2, caption:'3x + 2 — count the x-tiles, then the 1-tiles', light:true}}),
       rules: [
         { h: 'LIKE TERMS', b: '4x and 9x · 6 and 15' },
         { h: 'UNLIKE TERMS', b: '4x and 4y · 3x and 3 — cannot combine' },
@@ -370,6 +389,7 @@
           var ok1 = (a1 + b1 - c1) + 'x';
           return {
             q: 'Simplify: <b>' + a1 + 'x + ' + b1 + 'x − ' + c1 + 'x</b>',
+            fig: fig({ k: 'table', a: { head: ['like terms', 'coefficients'], rows: [[a1 + 'x + ' + b1 + 'x − ' + c1 + 'x', a1 + ' + ' + b1 + ' − ' + c1]], hi: ['0,0'] } }),
             ok: ok1,
             wrong: fill3(ok1, [
               { t: (a1 + b1 + c1) + 'x', d: 'The last term is SUBTRACTED: ' + a1 + ' + ' + b1 + ' − ' + c1 + ' = ' + (a1 + b1 - c1) + '.' },
@@ -384,6 +404,7 @@
           var ok2 = (a2 - c2) + 'x + ' + (b2 + d2);
           return {
             q: 'Which expression is equivalent to <b>' + a2 + 'x + ' + b2 + ' + ' + c2 + ' + ' + d2 + ' − ' + c2 + 'x</b> ?',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − ' + c2 + 'x', b2 + ' + ' + d2]] } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: (a2 + c2) + 'x + ' + (b2 + d2), d: 'The ' + c2 + 'x is SUBTRACTED: ' + a2 + ' − ' + c2 + ' = ' + (a2 - c2) + '.' },
@@ -399,6 +420,7 @@
         return {
           q: 'Simplify: ' + q,
           ok: ok,
+          fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x + ' + c + 'x', b + ' + ' + d]] } }),
           wrong: fill3(ok, [
             { t: (a + c) + 'x + ' + (b + d + 2), d: 'The constants: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
             { t: (a + c + b + d) + 'x', d: 'The numbers ' + b + ' and ' + d + ' are CONSTANTS — they cannot join the x-terms. Combine separately: ' + (a + c) + 'x + ' + (b + d) + '.' },
@@ -420,6 +442,7 @@
           var cTxt = (constV < 0 ? '−' + Math.abs(constV) : '+' + constV);
           return {
             q: 'Simplify: ' + a + 'x − ' + b + ' − ' + c + 'x + ' + d,
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x − ' + c + 'x', '−' + b + ' + ' + d]] } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: (a - c) + 'x ' + (b - d < 0 ? '− ' + Math.abs(b - d) : '+ ' + (b - d)), d: 'Watch the minus in front of ' + b + ': −' + b + ' + ' + d + ' = ' + cTxt + '.' },
@@ -438,6 +461,7 @@
           var ok2 = (a2 - 1) + 'x + 2';
           return {
             q: 'Simplify: ' + a2 + 'x − x + 2',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a2 + 'x − 1x', '+2']] } }),
             ok: ok2,
             wrong: [
               { t: a2 + 'x + 2', d: 'x means 1x — so ' + a2 + 'x − 1x = ' + (a2 - 1) + 'x.' },
@@ -456,6 +480,7 @@
         var oks = okA + 'a + ' + okB + 'b';
         return {
           q: 'Simplify: ' + a3 + 'a + ' + b3 + 'b − ' + c3 + 'a + ' + d3 + 'b',
+            fig: fig({ k: 'table', a: { head: ['a terms', 'b terms'], rows: [[a3 + 'a − ' + c3 + 'a', b3 + 'b + ' + d3 + 'b']] } }),
           ok: oks,
           wrong: fill3(oks, [
             { t: (a3 + c3) + 'a + ' + (b3 + d3) + 'b', d: 'The a-terms are SUBTRACTED: ' + a3 + 'a − ' + c3 + 'a = ' + okA + 'a.' },
@@ -481,6 +506,7 @@
     hintB: '👣 Outside × first term, then outside × second term. Keep each sign — a negative outside flips both terms!',
     guide: {
       key: 'To expand an expression, use the distributive property to remove the parentheses: multiply the number outside by every term inside.',
+      fig: fig({k:'areaModel', a:{cols:['x','4'], rows:[{label:'2', cells:['2x','8']}], caption:'2(x + 4) = 2x + 8 — multiply every term inside', light:true}}),
       rules: [
         { h: 'DISTRIBUTE', b: 'a(b + c) = ab + ac' },
         { h: 'WITH SUBTRACTION', b: '3(x − 2) = 3x − 6' },
@@ -502,6 +528,7 @@
         var ok = a + 'x ' + (sub ? '− ' : '+ ') + (a * b);
         return {
           q: 'Expand: ' + q,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', (sub ? '− ' : '+ ') + b], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: a + 'x ' + (sub ? '− ' : '+ ') + b, d: 'Multiply the second term too: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
@@ -522,6 +549,7 @@
           var ok = (a * b) + 'y − ' + (a * c);
           return {
             q: 'Expand: ' + a + '(' + b + 'y − ' + c + ')',
+            fig: fig({ k: 'areaModel', a: { cols: [b + 'y', '−' + c], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: (a * b) + 'y − ' + c, d: 'Multiply the second term: ' + a + ' × ' + c + ' = ' + (a * c) + '.' },
@@ -539,6 +567,7 @@
         var ok2 = '−' + a2 + 'x − ' + (a2 * b2);
         return {
           q: 'Expand: −' + a2 + '(x + ' + b2 + ')',
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b2)], rows: [{ label: '−' + a2, cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
           ok: ok2,
           wrong: [
             { t: '−' + a2 + 'x + ' + (a2 * b2), d: 'A negative outside flips BOTH signs: (−' + a2 + ') × ' + b2 + ' = −' + (a2 * b2) + '.' },
@@ -564,6 +593,7 @@
     hintB: '👣 Find the GCF, divide EACH term by it, write GCF(outside)(results inside). Check by expanding back!',
     guide: {
       key: 'Factoring rewrites a sum as a product. Find the greatest common factor (GCF) of all the terms, then write it outside the parentheses.',
+      fig: fig({k:'areaModel', a:{cols:['x','3'], rows:[{label:'4', cells:['4x','12']}], unknown:['0,0','0,1'], caption:'4x + 12 = 4(x + 3) — the GCF 4 comes out', light:true}}),
       rules: [
         { h: 'FIND THE GCF', b: 'GCF of 12 and 18 = 6' },
         { h: 'FACTOR RULE', b: 'ab + ac = a(b + c)' },
@@ -606,6 +636,7 @@
         return {
           q: 'Factor completely: ' + expr,
           ok: ok,
+          fig: fig({ k: 'areaModel', a: { cols: ['?x', '?'], rows: [{ label: '?', cells: [(g * a) + 'x', String(g * b)] }], unknown: ['0,0', '0,1'], caption: 'area = ' + expr } }),
           wrong: [
             { t: g + '(' + a + 'x + ' + (g * b) + ')', d: 'Divide BOTH terms by ' + g + ': ' + (g * b) + ' ÷ ' + g + ' = ' + b + '.' },
             { t: g + '(' + (a + 1) + 'x + ' + b + ')', d: 'Check by expanding: ' + g + ' × ' + (a + 1) + 'x = ' + (g * (a + 1)) + 'x, not ' + (g * a) + 'x.' },
@@ -627,6 +658,7 @@
           var ok5 = g5 + '(' + m5 + 'x + ' + n5 + ')';
           return {
             q: 'Factor completely: <b>' + A5 + 'x + ' + B5 + '</b>',
+            fig: fig({ k: 'areaModel', a: { cols: ['?x', '?'], rows: [{ label: '?', cells: [A5 + 'x', String(B5)] }], unknown: ['0,0', '0,1'], caption: 'area = ' + A5 + 'x + ' + B5 } }),
             ok: ok5,
             wrong: fill3(ok5, [
               { t: g5 + '(' + m5 + 'x + ' + B5 + ')', d: 'The GCF must come out of BOTH terms: ' + B5 + ' ÷ ' + g5 + ' = ' + n5 + '.' },
@@ -642,6 +674,7 @@
           var ok6 = g6 + ' and (' + m6 + 'x + ' + n6 + ')';
           return {
             q: 'A rectangle has an area of <b>' + (g6 * m6) + 'x + ' + (g6 * n6) + '</b> square units.<br><b>What could its side lengths be?</b>',
+            fig: fig({ k: 'areaModel', a: { cols: ['?x', '?'], rows: [{ label: '?', cells: [(g6 * m6) + 'x', String(g6 * n6)] }], unknown: ['0,0', '0,1'], caption: 'the sides are the factors' } }),
             ok: ok6,
             wrong: fill3(ok6, [
               { t: g6 + ' and (' + m6 + 'x + ' + (g6 * n6) + ')', d: 'Multiply your two sides back: the constant must be ' + (g6 * n6) + ', so divide it by ' + g6 + ' first.' },
@@ -657,6 +690,7 @@
         return {
           q: 'Factor completely: ' + expr,
           ok: ok,
+          fig: fig({ k: 'areaModel', a: { cols: ['?m', '?n'], rows: [{ label: '?', cells: [(g * a) + 'm', (g * b) + 'n'] }], unknown: ['0,0', '0,1'], caption: 'area = ' + expr } }),
           wrong: fill3(ok, [
             { t: g + '(' + a + 'm + ' + (g * b) + 'n)', d: 'Divide the second term too: ' + (g * b) + 'n ÷ ' + g + ' = ' + b + 'n.' },
             { t: g + '(' + (a + 1) + 'm + ' + b + 'n)', d: 'Check by expanding: ' + g + ' × ' + (a + 1) + 'm = ' + (g * (a + 1)) + 'm, not ' + (g * a) + 'm.' },
@@ -681,6 +715,7 @@
     hintB: '👣 Drop the parentheses, group the x-terms and the numbers, then combine. Adding never flips a sign!',
     guide: {
       key: 'To add expressions, combine their like terms. Because you are adding, the signs do not change when you remove the parentheses.',
+      fig: fig({k:'table', a:{head:['step','result'], rows:[['(2x + 3) + (3x − 1)','x-terms: 2x + 3x'],['constants: 3 + (−1)','2'],['answer','5x + 2']], colw:180, hi:['2,1'], light:true}}),
       rules: [
         { h: 'DROP ( )', b: '(3x + 5) + (2x + 4) = 3x + 5 + 2x + 4' },
         { h: 'SIGNS STAY', b: 'adding changes nothing' },
@@ -703,6 +738,7 @@
           var ok6 = (a6 + b6 + c6) + 'x + ' + (d6 - e6);
           return {
             q: 'Add: <b>' + a6 + 'x + (' + b6 + 'x + ' + d6 + ') + (' + c6 + 'x − ' + e6 + ')</b>',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a6 + 'x + ' + b6 + 'x + ' + c6 + 'x', d6 + ' − ' + e6]] } }),
             ok: ok6,
             wrong: fill3(ok6, [
               { t: (a6 + b6 + c6) + 'x + ' + (d6 + e6), d: 'The last constant is SUBTRACTED: ' + d6 + ' − ' + e6 + ' = ' + (d6 - e6) + '.' },
@@ -717,6 +753,7 @@
           var ok7 = (a7 + c7) + 'x + ' + (b7 + d7);
           return {
             q: 'Which expression is equivalent to <b>(' + a7 + 'x + ' + b7 + ') + (' + c7 + 'x + ' + d7 + ')</b> ?',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a7 + 'x + ' + c7 + 'x', b7 + ' + ' + d7]] } }),
             ok: ok7,
             wrong: fill3(ok7, [
               { t: (a7 + c7) + 'x + ' + (b7 * d7), d: 'The constants are ADDED: ' + b7 + ' + ' + d7 + ' = ' + (b7 + d7) + '.' },
@@ -732,6 +769,7 @@
         return {
           q: 'Add: ' + q,
           ok: ok,
+          fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a + 'x + ' + c + 'x', b + ' + ' + d]] } }),
           wrong: fill3(ok, [
             { t: (a + c) + 'x + ' + Math.abs(b - d), d: 'Adding keeps every sign: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
             { t: (a * c) + 'x + ' + (b + d), d: 'ADD the coefficients: ' + a + ' + ' + c + ' = ' + (a + c) + '.' },
@@ -754,6 +792,7 @@
           return {
             q: 'Add: ' + q,
             ok: ok,
+            fig: fig({ k: 'table', a: { head: ['y terms', 'numbers'], rows: [[a + 'y + ' + c + 'y', '−' + b + ' + ' + d]] } }),
             wrong: fill3(ok, [
               { t: (a + c) + 'y + ' + (b + d), d: 'The −' + b + ' keeps its sign: −' + b + ' + ' + d + ' = ' + (constSum < 0 ? '−' + Math.abs(constSum) : constSum) + '.' },
               { t: (a - c) + 'y ' + (constSum < 0 ? '− ' + Math.abs(constSum) : '+ ' + constSum), d: 'Adding: ' + a + 'y + ' + c + 'y = ' + (a + c) + 'y.' },
@@ -772,6 +811,7 @@
         var ok = okA + 'a + ' + okB + 'b + ' + c3;
         return {
           q: 'Add: ' + q2,
+            fig: fig({ k: 'table', a: { head: ['a terms', 'b terms'], rows: [[a2 + 'a − ' + c2 + 'a', b2 + 'b + ' + d2 + 'b']] } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: (a2 + c2) + 'a + ' + okB + 'b + ' + c3, d: 'The −' + c2 + 'a is added as a NEGATIVE: ' + a2 + 'a − ' + c2 + 'a = ' + okA + 'a.' },
@@ -797,6 +837,7 @@
     hintB: '👣 Distribute the minus: −(x + 3) = −x − 3 and −(x − 3) = −x + 3. Then combine like terms.',
     guide: {
       key: 'To subtract expressions, add the opposite: change the sign of every term in the second expression, then combine like terms.',
+      fig: fig({k:'table', a:{head:['step','result'], rows:[['(4x + 5) − (2x − 3)','add the opposite'],['(4x + 5) + (−2x + 3)','signs of the 2nd change'],['answer','2x + 8']], colw:180, hi:['2,1'], light:true}}),
       rules: [
         { h: 'A − B = A + (−B)', b: 'subtracting is adding the opposite' },
         { h: 'CHANGE EVERY SIGN', b: '−(x + 3) = −x − 3 · −(x − 3) = −x + 3' },
@@ -820,6 +861,7 @@
           var ok8 = (a8 - c8) + 'x + ' + (b8 - d8);
           return {
             q: 'Subtract <b>(' + c8 + 'x + ' + d8 + ')</b> from <b>(' + a8 + 'x + ' + b8 + ')</b>.',
+            fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', a8 + 'x', String(b8)], ['second', c8 + 'x', String(d8)]] } }),
             ok: ok8,
             wrong: fill3(ok8, [
               { t: (c8 - a8) + 'x + ' + (d8 - b8), d: 'The order matters: "subtract A from B" means B − A, so start with (' + a8 + 'x + ' + b8 + ').' },
@@ -834,6 +876,7 @@
           var ok9 = (a9 - b9) + 'x − ' + c9;
           return {
             q: 'Subtract: <b>' + a9 + 'x − (' + b9 + 'x + ' + c9 + ')</b>',
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[a9 + 'x − ' + b9 + 'x', '−' + c9]] } }),
             ok: ok9,
             wrong: fill3(ok9, [
               { t: (a9 - b9) + 'x + ' + c9, d: 'The − before the parentheses changes BOTH signs: −(' + b9 + 'x + ' + c9 + ') = −' + b9 + 'x − ' + c9 + '.' },
@@ -849,6 +892,7 @@
         return {
           q: 'Subtract: ' + q,
           ok: ok,
+          fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', a + 'x', String(b)], ['second', c + 'x', String(d)]] } }),
           wrong: fill3(ok, [
             { t: (a - c) + 'x + ' + (b + d), d: 'Change EVERY sign: −(' + c + 'x + ' + d + ') = −' + c + 'x − ' + d + ', so ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
             { t: (a + c) + 'x + ' + (b - d), d: 'Subtract the x-terms: ' + a + 'x − ' + c + 'x = ' + (a - c) + 'x.' },
@@ -870,6 +914,7 @@
           return {
             q: 'Subtract: ' + q,
             ok: ok,
+            fig: fig({ k: 'table', a: { head: ['', 'y terms', 'numbers'], colw: 116, rows: [['first', a + 'y', String(b)], ['second', c + 'y', '−' + d]] } }),
             wrong: fill3(ok, [
               { t: (a - c) + 'y + ' + (b - d), d: '−(−' + d + ') = +' + d + '! Then ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
               { t: (a - c) + 'y − ' + (b + d), d: 'Change every sign: −(' + c + 'y − ' + d + ') = −' + c + 'y + ' + d + '.' },
@@ -887,6 +932,7 @@
         var ok2 = '−' + c2 + 'x + ' + (b2 - d2);
         return {
           q: 'Subtract: ' + q2,
+            fig: fig({ k: 'table', a: { head: ['', 'x terms', 'numbers'], colw: 116, rows: [['first', '—', String(b2)], ['second', c2 + 'x', '+ ' + d2]] } }),
           ok: ok2,
           wrong: fill3(ok2, [
             { t: c2 + 'x + ' + (b2 - d2), d: 'The ' + c2 + 'x flips sign: ' + b2 + ' − ' + c2 + 'x − ' + d2 + ' = −' + c2 + 'x + ' + (b2 - d2) + '.' },
@@ -912,6 +958,7 @@
     hintB: '👣 Method 1: simplify both. Method 2: test x = 1 AND x = 2. One mismatch kills it!',
     guide: {
       key: 'Two expressions are equivalent if they have the same value for every value of the variable. Rewrite them in the same form or test values.',
+      fig: fig({k:'table', a:{head:['x','2x + 3','2(x + 1) + 1'], rows:[['1','5','5'],['2','7','7'],['5','13','13']], colw:110, hi:['2,1','2,2'], light:true}}),
       rules: [
         { h: 'Simplify', b: 'expand and combine, then compare' },
         { h: 'TEST VALUES', b: 'one mismatch → NOT equivalent' },
@@ -934,6 +981,7 @@
           var ok = g + '(' + a + 'x + ' + c + ')';
           return {
             q: 'Which expression is equivalent to ' + expr + ' ?',
+            fig: fig({ k: 'areaModel', a: { cols: ['?x', '?'], rows: [{ label: '?', cells: [(g * a) + 'x', String(g * c)] }], unknown: ['0,0', '0,1'], caption: 'area = ' + expr } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: g + '(' + a + 'x + ' + (g * c) + ')', d: 'Divide each term by ' + g + ': ' + (g * c) + ' ÷ ' + g + ' = ' + c + '.' },
@@ -951,6 +999,7 @@
         var ok = (a + c) + 'x + ' + (a * b);
         return {
           q: 'Which expression is equivalent to ' + a + '(x + ' + b + ') + ' + c + 'x ?',
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'then add ' + c + 'x' } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: (a + c) + 'x + ' + b, d: 'Distribute ' + a + ' to both terms: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
@@ -968,7 +1017,8 @@
         var t = shuffle([
           {
             q: 'Are 4x + 8 and 4(x + 8) equivalent? Test x = 1.',
-            ok: 'No — 4(1) + 8 = 12 but 4(1 + 8) = 36',
+            fg: fig({ k: 'table', a: { head: ['x', '4x + 8', '4(x + 8)'], rows: [['1', '?', '?']] } }),
+            ok: 'No — 4(1) + 8 = 12, not 36',
             ws: [
               { t: 'Yes — 4(x + 8) = 4x + 8', d: '4(x + 8) = 4x + 32 — multiply BOTH terms inside.' },
               { t: 'Yes — they match at x = 0', d: 'At x = 0: 8 vs 32 — they do NOT match. They never match.' },
@@ -978,7 +1028,8 @@
           },
           {
             q: 'Are 3x + 2x and 6x equivalent? Test x = 2.',
-            ok: 'No — 3x + 2x = 5x, and 5(2) = 10 ≠ 12',
+            fg: fig({ k: 'table', a: { head: ['x', '3x + 2x', '6x'], rows: [['2', '?', '?']] } }),
+            ok: 'No — 3x + 2x = 5x, not 12',
             ws: [
               { t: 'Yes — 3 + 3 = 6', d: 'Add the real coefficients: 3 + 2 = 5, so 3x + 2x = 5x.' },
               { t: 'Yes — they match at x = 1', d: 'At x = 1: 5 and 6 — they do NOT even match at x = 1.' },
@@ -988,16 +1039,17 @@
           },
           {
             q: 'Are 2(x + 4) − 3 and 2x + 5 equivalent? Test x = 3.',
+            fg: fig({ k: 'table', a: { head: ['x', '2(x + 4) − 3', '2x + 5'], rows: [['3', '?', '?']] } }),
             ok: 'Yes — 2(7) − 3 = 11 and 2(3) + 5 = 11',
             ws: [
-              { t: 'No — 2(x + 4) − 3 = 2x + 1', d: 'Distribute: 2x + 8 − 3 = 2x + 5 — the 8 and 3 combine.' },
-              { t: 'Yes — but only when x = 3', d: 'Simplify: 2x + 8 − 3 = 2x + 5 — the SAME form, so equivalent for EVERY x.' },
-              { t: 'No — you cannot subtract 3', d: 'You can: 2x + 8 − 3 = 2x + 5 ✓' }
+              { t: 'No — 2(7) − 3 = 9 and 2(3) + 5 = 11', d: '2(7) = 14, and 14 − 3 = 11 — both sides give 11 at x = 3.' },
+              { t: 'No — 2(7) − 3 = 11 and 2(3) + 5 = 9', d: '2(3) = 6, and 6 + 5 = 11 — both sides give 11 at x = 3.' },
+              { t: 'No — 2(7) − 3 = 13 and 2(3) + 5 = 13', d: 'Recheck: 14 − 3 = 11 and 6 + 5 = 11, so the two sides do match.' }
             ],
             steps: ['Expand: 2(x + 4) = 2x + 8', '2x + 8 − 3 = 2x + 5', 'Same form → equivalent (check x = 3: both 11 ✓)']
           }
         ])[0];
-        return { q: t.q, ok: t.ok, wrong: t.ws, steps: t.steps };
+        return { q: t.q, ok: t.ok, wrong: t.ws, steps: t.steps, fig: t.fg };
       }
     }
   });

@@ -93,6 +93,7 @@
         '<div class="ws-title">STUDY GUIDE · Lesson ' + L.code + '</div>' +
         '<div class="ws-sub">' + L.title + ' — ' + L.sub + '</div>' +
         '<div class="sg-key"><b>KEY IDEA</b> — ' + g.key + '</div>' +
+        (g.fig ? '<div class="sg-fig">' + g.fig + '</div>' : '') +
         (rules ? '<div class="sg-rules">' + rules + '</div>' : '') +
         (steps ? '<div class="sg-steps">' + steps + '</div>' : '') +
       '</div>' +

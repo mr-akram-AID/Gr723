@@ -1,3 +1,6 @@
+/* shared wording helpers for units: singular when the amount is 1 or a fraction below 1 */
+function g7cup(n, d) { return (n / d) <= 1 ? ' cup of ' : ' cups of '; }
+function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour'; }
 /* ============================================================
    AID Mathematics Academy · Grade 7 — t2.js
    Topic 2 · Analyze & Use Proportional Relationships
@@ -67,6 +70,7 @@
     hintB: '👣 Write the rate matching the order of the question, then divide. "per" means "for each one".',
     guide: {
       key: 'A ratio compares two quantities. A rate is a ratio with different units. A unit rate is a rate with a denominator of 1 — it lets you compare prices, speeds and offers fairly.',
+      fig: fig({k:'table', a:{head:['Rate','Divide','Unit rate'], rows:[['EGP 96','÷ 6','EGP 16'],['150 km','÷ 3','50 km/h'],['EGP 130','÷ 5','EGP 26']], hi:['0,2','1,2','2,2'], colw:104, light:true}}),
       rules: [
         { h: 'RATIO', b: 'Compares two quantities: 3 boys to 2 girls → 3 : 2 = 3/2' },
         { h: 'RATE', b: 'Different units: 150 km in 3 h → 150 km / 3 h' },
@@ -94,7 +98,7 @@
             q: money(total) + ' for ' + n + ' ' + items[1] + '. What is the price of ONE ' + items[0] + '?',
             ok: ok,
             wrong: fill3(ok, [
-              { t: 'EGP ' + n + ' per ' + items[0], d: 'That is the count, not the price. Divide: ' + total + ' ÷ ' + n + ' = ' + u + '.' },
+              { t: money(total * n) + ' per ' + items[0], d: 'You multiplied the price by the count. A unit rate divides: ' + total + ' ÷ ' + n + ' = ' + u + '.' },
               { t: 'EGP ' + (total - n) + ' per ' + items[0], d: 'Subtracting does not make a unit rate — divide: ' + total + ' ÷ ' + n + ' = ' + u + '.' },
               { t: 'EGP ' + (u + ri(1, 4)) + ' per ' + items[0], d: 'Check backwards: ' + u + ' × ' + n + ' = ' + total + ' exactly.' }
             ], function () { return { t: 'EGP ' + (u + ri(5, 12)) + ' per ' + items[0], d: 'Check backwards: ' + u + ' × ' + n + ' = ' + total + ' exactly.' }; }),
@@ -108,7 +112,7 @@
           q: 'A car travels ' + d + ' km in ' + h + ' hours. What is its speed?',
           ok: okS,
           wrong: fill3(okS, [
-            { t: h + ' km per hour', d: 'You wrote the time. Divide distance by time: ' + d + ' ÷ ' + h + ' = ' + s + '.' },
+            { t: (d * h) + ' km per hour', d: 'You multiplied distance by time. A unit rate divides: ' + d + ' ÷ ' + h + ' = ' + s + '.' },
             { t: (d - h) + ' km per hour', d: 'Subtracting does not make a unit rate — divide: ' + d + ' ÷ ' + h + ' = ' + s + '.' },
             { t: (s + ri(1, 5)) + ' km per hour', d: 'Check backwards: ' + s + ' × ' + h + ' = ' + d + ' exactly.' }
           ], function () { return { t: (s + ri(6, 15)) + ' km per hour', d: 'Check backwards: ' + s + ' × ' + h + ' = ' + d + ' exactly.' }; }),
@@ -177,6 +181,7 @@
     hintB: '👣 Keep the first fraction, change ÷ to ×, flip the SECOND fraction — then cancel before multiplying.',
     guide: {
       key: 'When both quantities are fractions the rate becomes a complex fraction — a fraction stacked on a fraction. The middle bar means division, so finding the unit rate means dividing fractions: Keep – Change – Flip.',
+      fig: fig({k:'tape', a:{parts:[{label:'1/4 h'},{label:'1/4 h'}], totalLabel:'1/2 ÷ 1/4 = 2', caption:'keep – change – flip: 1/2 × 4/1 = 2 miles per hour', light:true}}),
       rules: [
         { h: 'COMPLEX FRACTION', b: '(1/2)/(1/4) means 1/2 ÷ 1/4 — the middle bar is a division sign' },
         { h: 'KEEP–CHANGE–FLIP', b: '1/2 ÷ 1/4 = 1/2 × 4/1 = 2' },
@@ -200,15 +205,15 @@
           var b1 = pick([2, 3, 4]), a1 = ri(1, b1 - 1), t1 = pick([2, 3, 4]);
           if ((a1 * t1) % b1 !== 0) { a1 = 1; b1 = 2; t1 = 2; }
           var sp = (a1 * t1) / b1;
-          var okSp = String(sp) + ' miles per hour';
+          var okSp = String(sp) + g7mi(sp);
           return {
             q: 'A runner covers <b>' + a1 + '/' + b1 + ' mile</b> in <b>1/' + t1 + ' hour</b>.<br><b>What is the speed in miles per hour?</b>',
             ok: okSp,
             wrong: fill3(okSp, [
-              { t: fstr(a1, b1 * t1) + ' miles per hour', d: 'You multiplied by 1/' + t1 + ' instead of dividing by it. Flip it and multiply by ' + t1 + '/1.' },
-              { t: fstr(a1 * t1, b1) + ' miles per ' + t1 + ' hours', d: 'A unit rate is the distance in ONE hour, not in ' + t1 + ' hours.' },
-              { t: fstr(b1, a1 * t1) + ' miles per hour', d: 'You flipped the wrong fraction. Keep the distance and flip the time.' }
-            ], function () { return { t: String(sp + 1) + ' miles per hour', d: 'Distance ÷ time: ' + a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1 = ' + sp + '.' }; }),
+              { t: fstr(a1, b1 * t1) + g7mi(a1 / (b1 * t1)), d: 'You multiplied by 1/' + t1 + ' instead of dividing by it. Flip it and multiply by ' + t1 + '/1.' },
+              { t: fstr(a1 * t1, b1) + ((a1 * t1) <= b1 ? ' mile per ' : ' miles per ') + t1 + (t1 === 1 ? ' hour' : ' hours'), d: 'A unit rate is the distance in ONE hour, not in ' + t1 + ' hours.' },
+              { t: fstr(b1, a1 * t1) + g7mi(b1 / (a1 * t1)), d: 'You flipped the wrong fraction. Keep the distance and flip the time.' }
+            ], function () { return { t: String(sp + 1) + g7mi(sp + 1), d: 'Distance ÷ time: ' + a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1 = ' + sp + '.' }; }),
             steps: ['Speed = distance ÷ time', a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1', 'Multiply: ' + (a1 * t1) + '/' + b1 + ' = ' + sp + ' miles per hour']
           };
         }
@@ -278,16 +283,16 @@
           var vinUnit = pick(['vinegar', 'milk', 'lemon juice']);
           var on = Rn * vn, od = Rd * vd;
           var gq = gcd(on, od); on /= gq; od /= gq;
-          var okR = fstr(Rn, Rd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit;
+          var okR = fstr(Rn, Rd) + g7cup(Rn, Rd) + oilUnit + ' per cup of ' + vinUnit;
           return {
-            q: 'A recipe uses ' + fstr(on, od) + ' cup of ' + oilUnit + ' for every ' + fstr(vn, vd) + ' cup of ' + vinUnit + '. How much ' + oilUnit + ' per 1 cup of ' + vinUnit + '?',
+            q: 'A recipe uses ' + fstr(on, od) + g7cup(on, od) + oilUnit + ' for every ' + fstr(vn, vd) + ' cup of ' + vinUnit + '. How much ' + oilUnit + ' per 1 cup of ' + vinUnit + '?',
             ok: okR,
             wrong: fill3(okR, [
-              { t: fstr(Rd, Rn) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'You flipped the answer. Check: ' + fstr(Rn, Rd) + ' × ' + fstr(vn, vd) + ' = ' + fstr(on, od) + '.' },
+              { t: fstr(Rd, Rn) + g7cup(Rd, Rn) + oilUnit + ' per cup of ' + vinUnit, d: 'You flipped the answer. Check: ' + fstr(Rn, Rd) + ' × ' + fstr(vn, vd) + ' = ' + fstr(on, od) + '.' },
               { t: fstr(Rn * vn * vn, Rd * vd * vd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'You multiplied by the second fraction. Keep–Change–Flip means divide by it: × ' + fstr(vd, vn) + '.' },
               { t: fstr(Rn * vd, Rd * vn) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'You flipped the FIRST fraction. Keep the ' + oilUnit + ', flip the ' + vinUnit + '.' }
             ], function () { return { t: fstr(Rn + 1, Rd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'Keep – Change – Flip: ' + fstr(on, od) + ' × ' + fstr(vd, vn) + ' = ' + fstr(Rn, Rd) + '.' }; }),
-            steps: ['Write the rate: (' + fstr(on, od) + ') ÷ (' + fstr(vn, vd) + ')', 'Keep – Change – Flip: ' + fstr(on, od) + ' × ' + fstr(vd, vn), 'Multiply and simplify: ' + fstr(Rn, Rd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit]
+            steps: ['Write the rate: (' + fstr(on, od) + ') ÷ (' + fstr(vn, vd) + ')', 'Keep – Change – Flip: ' + fstr(on, od) + ' × ' + fstr(vd, vn), 'Multiply and simplify: ' + fstr(Rn, Rd) + g7cup(Rn, Rd) + oilUnit + ' per cup of ' + vinUnit]
           };
         }
         /* missing dividend */
@@ -318,6 +323,7 @@
     hintB: '👣 Test with cross products: a/b = c/d is true exactly when a × d = b × c.',
     guide: {
       key: 'Two ratios are equivalent if you can get from one to the other by multiplying or dividing both quantities by the same number. Equivalent ratios form a proportional relationship. A proportion is an equation stating two ratios are equal.',
+      fig: fig({k:'table', a:{head:['x','2','5','8'], rows:[['y','6','15','24'],['y ÷ x','3','3','3']], hi:['1,1','1,2','1,3','2,1','2,2','2,3'], light:true}}),
       rules: [
         { h: 'EQUIVALENT RATIOS', b: 'Multiply or divide both numbers by the same amount: 2 : 3 = 4 : 6 = 6 : 9' },
         { h: 'PROPORTION', b: 'An equation of two equal ratios: a/b = c/d' },
@@ -340,7 +346,9 @@
           /* complete the equivalent ratio */
           var a = ri(2, 9), b = ri(2, 9);
           if (gcd(a, b) !== 1) { var g = gcd(a, b); a /= g; b /= g; }
+          if (a === b) b = a + 1; /* a 1 : 1 ratio teaches nothing */
           var m = ri(2, 9);
+          if (b * m === b + m) m = 3; /* keeps the add-instead-of-multiply distractor off the answer */
           var ok = b * m;
           return {
             q: a + ' : ' + b + ' = ' + (a * m) + ' : ____',
@@ -357,6 +365,7 @@
           /* solve the proportion x */
           var a2 = ri(2, 9), b2 = ri(2, 9);
           var g2 = gcd(a2, b2); a2 /= g2; b2 /= g2;
+          if (a2 === b2) b2 = a2 + 1; /* never 1/1 = x/4 */
           var m2 = ri(2, 9);
           var D = b2 * m2, x = a2 * m2;
           var ok = String(x);
@@ -374,10 +383,11 @@
         /* are they equivalent? */
         var a3 = ri(2, 9), b3 = ri(2, 9);
         var g3 = gcd(a3, b3); a3 /= g3; b3 /= g3;
+        if (a3 === b3) b3 = a3 + 1; /* never compare 1 : 1 with anything */
         var m3 = ri(2, 7);
         var yes = Math.random() < 0.5;
         var c3 = a3 * m3, d3 = b3 * m3;
-        if (!yes) { c3 = a3 * m3 + ri(1, 3); }
+        if (!yes) { c3 = a3 * m3 + ri(1, 3); if (c3 === d3) c3 = d3 + ri(1, 3); }
         var okY = yes ? 'Yes — both simplify to ' + a3 + ' : ' + b3 : 'No — ' + a3 + ' × ' + d3 + ' ≠ ' + b3 + ' × ' + c3;
         return {
           q: 'Are ' + a3 + ' : ' + b3 + ' and ' + c3 + ' : ' + d3 + ' equivalent ratios?',
@@ -468,6 +478,7 @@
     hintB: '👣 Test one more row: every row must give the SAME k. If it changes, the table is not proportional.',
     guide: {
       key: 'A proportional relationship can always be written as the equation y = kx, where k is the constant of proportionality — the unit rate of y to x. Divide any pair y ÷ x and you always get the same number k.',
+      fig: fig({k:'table', a:{head:['x','y','y ÷ x'], rows:[['2','8','4'],['5','20','4'],['9','36','4']], hi:['0,2','1,2','2,2'], light:true}}),
       rules: [
         { h: 'THE EQUATION', b: 'y = kx — as x changes, y changes k times as fast: k = 3 → (1,3), (2,6), (5,15)' },
         { h: 'FIND k', b: 'k = y ÷ x. Pick any row of the table — they all give the same k' },
@@ -570,14 +581,14 @@
           var kk = ri(2, 7);
           var xa = ri(2, 6), xb = xa + ri(1, 5), xc = xb + ri(1, 5);
           var ya = xa * kk + b3, yb = xb * kk + b3, yc = xc * kk + b3;
-          var okP = prop ? 'Proportional — y ÷ x is the same in every row' : 'Not proportional — y ÷ x changes and x = 0 does not give y = 0';
+          var okP = prop ? 'Proportional — y ÷ x is constant' : 'Not proportional — y ÷ x changes';
           return {
             q: 'Is this relationship proportional?  x: ' + xa + ', ' + xb + ', ' + xc + ' · y: ' + ya + ', ' + yb + ', ' + yc,
             ok: okP,
             wrong: fill3(okP, [
-              { t: prop ? 'Not proportional — y is always bigger than x' : 'Proportional — y grows when x grows', d: 'Growing together is not enough — y ÷ x must be the SAME in every row: ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100) + ' but ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100) + '.' },
-              { t: 'Proportional — every table is proportional', d: 'Only tables where y ÷ x never changes are proportional.' },
-              { t: 'Not proportional — x and y cannot be in a table', d: 'Test the rows: divide y ÷ x in every row and compare.' }
+              { t: prop ? 'Proportional — y is always bigger' : 'Proportional — y grows with x', d: 'Growing together is not enough — y ÷ x must be the SAME in every row: ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100) + ' but ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100) + '.' },
+              { t: 'Proportional — every table is', d: 'Only tables where y ÷ x never changes are proportional.' },
+              { t: 'Not proportional — x and y in a table', d: 'Test the rows: divide y ÷ x in every row and compare.' }
             ], function () { return prop ? { t: 'Not proportional', d: 'All rows give k = ' + kk + ' — that is the definition of proportional.' } : { t: 'Proportional', d: ya + ' ÷ ' + xa + ' ≠ ' + yb + ' ÷ ' + xb + ' — k changes.' }; }),
             steps: ['Row (' + xa + ', ' + ya + '): ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100), 'Row (' + xb + ', ' + yb + '): ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100), (prop ? 'Same k every row → proportional (y = ' + kk + 'x)' : 'k changes → not proportional')]
           };
@@ -608,6 +619,7 @@
     hintB: '👣 From (0, 0) to (x, y): k = y ÷ x. A bigger k makes a steeper line.',
     guide: {
       key: 'The graph of y = kx is a straight line through the origin (0, 0). The constant of proportionality k is the slope of the line — how far y climbs for each 1 step of x. A bigger k makes a steeper line.',
+      fig: fig({k:'grid', a:{xmin:0, xmax:8, ymin:0, ymax:24, step:2, w:360, h:300, lines:[{m:3, b:0, label:'y = 3x'}], points:[{x:2, y:6, label:'(2, 6)'}], light:true}}),
       rules: [
         { h: 'STRAIGHT LINE', b: 'Every point (x, kx) lines up perfectly — draw it with a ruler: y = 2x → (0,0), (1,2), (2,4), (3,6)' },
         { h: 'THROUGH THE ORIGIN', b: '(0, 0) is always on the line, because k × 0 = 0' },
@@ -652,8 +664,8 @@
             ok: ok2,
             wrong: fill3(ok2, [
               { t: on ? 'No — the point is above the line' : 'Yes — it is close to the line', d: 'Substitute x = ' + X2 + ': y = ' + k2 + ' × ' + X2 + ' = ' + Y2 + '. ' + (on ? 'It matches.' : 'It does not match.') },
-              { t: 'Yes — every point is on every line', d: 'Substitute x = ' + X2 + ' and compare: y must equal ' + Y2 + '.' },
-              { t: 'No — lines contain no points', d: 'Substitute x = ' + X2 + ': y = ' + k2 + ' × ' + X2 + ' = ' + Y2 + '.' }
+              { t: 'Yes — whole-number points are always on it', d: 'Whole numbers guarantee nothing. Substitute x = ' + X2 + ': y must equal ' + Y2 + '.' },
+              { t: 'No — it is on the line only when x = 0', d: 'The line holds many points; (0, 0) is only where it crosses the axis. Substitute x = ' + X2 + ': y = ' + k2 + ' × ' + X2 + ' = ' + Y2 + '.' }
             ], function () { return on ? { t: 'No — ' + k2 + ' × ' + X2 + ' ≠ ' + shownY, d: k2 + ' × ' + X2 + ' = ' + Y2 + ' which matches the point.' } : { t: 'Yes — ' + k2 + ' × ' + X2 + ' = ' + shownY, d: 'Actually ' + k2 + ' × ' + X2 + ' = ' + Y2 + '.' }; }),
             steps: ['Substitute x = ' + X2 + ' into y = ' + k2 + 'x', 'y = ' + k2 + ' × ' + X2 + ' = ' + Y2, (on ? 'The point matches → it is on the line' : 'The line gives y = ' + Y2 + ' ≠ ' + shownY + ' → not on the line')]
           };
@@ -764,6 +776,7 @@
     hintC: '🗺️ Set up the proportion and cross-multiply: a/b = c/d means a × d = b × c.',
     guide: {
       key: 'Proportional reasoning means keeping the same ratio. You can scale up or down by the same factor, or find the unit rate and multiply. Every quantity changes by the same multiplier.',
+      fig: fig({k:'tape', a:{parts:[{label:'2 cups'},{label:'2 cups'}], totalLabel:'6 servings → 12 servings', caption:'scale factor 12 ÷ 6 = 2, so 2 × 2 = 4 cups', light:true}}),
       rules: [
         { h: 'SCALE FACTOR', b: 'new ÷ old · multiply every quantity by it' },
         { h: 'UNIT RATE', b: 'the amount for 1 unit · then multiply' },
@@ -838,7 +851,7 @@
             q: '<b>' + a + ' workers</b> finish a job in <b>' + b + ' days</b>. The same job must be done in <b>' + c + ' days</b> by one team working at the same rate each day.<br><b>How many workers are needed?</b>',
             ok: okTxt,
             wrong: fill3(okTxt, [
-              { t: (a * c / b) + ' hours', d: 'More days means FEWER workers, so the answer must be smaller than ' + a + '.' },
+              { t: (a * c / b) + ' workers', d: 'More days means FEWER workers, so the answer must be smaller than ' + a + '.' },
               { t: a + ' workers', d: 'The number of days changed from ' + b + ' to ' + c + ', so the workers must change too.' },
               { t: (a + c - b) + ' workers', d: 'This is a proportional relationship, not a subtraction: ' + a + ' × ' + b + ' ÷ ' + c + '.' }
             ], function () { return { t: (ok + 1) + ' workers', d: 'Work is constant: ' + a + ' × ' + b + ' = ' + (a * b) + ' worker-days, so ' + (a * b) + ' ÷ ' + c + ' = ' + ok + ' workers.' }; }),

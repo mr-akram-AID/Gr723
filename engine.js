@@ -695,6 +695,8 @@ var G7 = (function () {
 
   /* ═══════════════ session end ═══════════════ */
   function finish(partial) {
+    if (SES._done) return;   /* a double-click on End Early must not pay out twice */
+    SES._done = true;
     killTimer(SES);
     var secs = elapsed();
     var total = partial ? Math.max(1, SES.answered || 0) : SES.qs.length;

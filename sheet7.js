@@ -42,7 +42,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-        .then(function () { G7.toast('📤 Score sent to Mr. Akram'); })
+        .then(function () { G7.toast('📤 Score submitted'); })
         .catch(function () { G7.toast('📝 Saved locally — will send once you are back online'); });
     } catch (e) { /* سكوت — ممنوع نعطّل الكويز */ }
   }

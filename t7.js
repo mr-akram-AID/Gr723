@@ -333,7 +333,7 @@
           var n2 = pick([100, 200, 250, 400]), pp = pick([0.2, 0.25, 0.3, 0.4, 0.6]);
           var pred = Math.round(pp * n2);
           return {
-            q: 'In an experiment, a spinner landed on gold with experimental probability <b>' + pp + '</b>.<br><b>About how many golds in ' + n2 + ' spins?</b>',
+            q: 'Experimental P(gold) = <b>' + pp + '</b>.<br><b>About how many golds in ' + n2 + ' spins?</b>',
             ok: s(pred),
             wrong: fill3(s(pred), [
               { t: s(n2), d: 'That would be every spin. Multiply the probability by the number of spins.' },
@@ -345,7 +345,7 @@
         }
         var ok3 = 'The experimental probability gets closer to the theoretical probability';
         return {
-          q: 'A student flips a coin 10 times and gets 7 heads. Then flips it 500 times and gets 253 heads.<br><b>What usually happens as the number of trials increases?</b>',
+          q: '10 flips give 7 heads; 500 flips give 253 heads.<br><b>What happens as trials increase?</b>',
           ok: ok3,
           wrong: [
             { t: 'The experimental probability becomes exactly the theoretical probability', d: 'It gets close, but it is rarely exactly equal.' },
@@ -380,8 +380,8 @@
           var exp = n1(hit / n), theo = pick([0.2, 0.25, 0.3]);
           var th = Math.round(theo * n);
           return {
-            q: 'A spinner should land on gold with theoretical probability <b>' + theo + '</b>. In ' + n + ' spins it landed on gold ' + hit + ' times.<br><b>Which statement is true?</b>',
-            ok: 'The experimental probability is ' + exp + ', which is different from ' + theo + ' — that is normal',
+            q: 'Theoretical P(gold) = <b>' + theo + '</b>, but ' + hit + ' golds in ' + n + ' spins.<br><b>Which is true?</b>',
+            ok: 'That is normal: ' + exp + ' is not yet ' + theo,
             wrong: [
               { t: 'The spinner must be unfair', d: 'One run of ' + n + ' spins differing from ' + theo + ' is normal variation, not proof of unfairness.' },
               { t: 'The theoretical probability is wrong', d: 'Theoretical probability comes from the equal sections; it does not change because of one experiment.' },
@@ -392,7 +392,7 @@
         }
         var ok3 = 'Repeat the experiment with many more trials';
         return {
-          q: 'A student spins a spinner 10 times and says the experimental probability is 0.7.<br><b>What is the best way to get a more reliable experimental probability?</b>',
+          q: 'After 10 spins the experimental probability is 0.7.<br><b>How can it be made more reliable?</b>',
           ok: ok3,
           wrong: [
             { t: 'Use the theoretical probability instead and stop', d: 'That does not test the spinner. More trials make the experimental value reliable.' },
@@ -484,7 +484,7 @@
           var r = ri(3, 6), g = ri(2, 5);
           var pr = n1(r / (r + g));
           return {
-            q: 'A bag holds ' + r + ' red and ' + g + ' green marbles. A model says P(red) = ' + pr + '.<br><b>How many reds do you predict in 300 draws (replacing each marble)?</b>',
+            q: 'Bag: ' + r + ' red, ' + g + ' green. A model says P(red) = ' + pr + '.<br><b>Reds predicted in 300 draws?</b>',
             ok: s(Math.round(pr * 300)),
             wrong: fill3(s(Math.round(pr * 300)), [
               { t: s(r), d: 'That is the number of red marbles in the bag, not the prediction for 300 draws.' },
@@ -495,7 +495,7 @@
           };
         }
         if (kind === 2) {
-          var okTxt = 'The model with the probabilities closest to the data';
+          var okTxt = 'The model closest to the data';
           return {
             q: 'In 200 spins, a spinner landed on gold 50 times.<br><b>Which probability model fits this data best?</b>',
             ok: okTxt,
@@ -510,7 +510,7 @@
         var n = pick([4, 5, 6]), big = ri(2, 3);
         var pb = n1(big / (n + big - 1));
         return {
-          q: 'A spinner has ' + n + ' equal sections plus one extra large section, so one outcome is twice as likely as each of the others.<br><b>Is this model fair, and what is the probability of the large section?</b>',
+          q: 'A spinner: ' + n + ' equal sections plus one twice as likely.<br><b>Is it fair, and what is P(large)?</b>',
           ok: 'Not fair — the large section has probability ' + pb,
           wrong: [
             { t: 'Fair — the large section has probability ' + pb, d: 'A fair model needs equal probabilities. A bigger section is not fair.' },
@@ -555,7 +555,7 @@
           var a = pick([2, 3, 4]), b = pick([2, 3, 5, 6]);
           var okTxt = String(a * b);
           return {
-            q: 'A spinner has ' + a + ' equal sections and a number cube has ' + b + ' faces.<br><b>How many outcomes are in the sample space when you spin and roll once?</b>',
+            q: 'A spinner has ' + a + ' sections, a cube ' + b + ' faces.<br><b>How many outcomes for one spin and roll?</b>',
             ok: okTxt,
             wrong: fill3(okTxt, [
               { t: String(a + b), d: 'Adding counts the events separately. Multiply to count the combinations.' },
@@ -612,7 +612,7 @@
           var n1v = pick([2, 3, 4]), n2v = pick([3, 4, 5]);
           var ok3 = String(n1v * n2v);
           return {
-            q: 'A deli offers ' + n1v + ' kinds of bread and ' + n2v + ' kinds of filling.<br><b>How many different sandwiches are possible with one bread and one filling?</b>',
+            q: 'A deli has ' + n1v + ' breads and ' + n2v + ' fillings.<br><b>How many sandwiches, one of each?</b>',
             ok: ok3,
             wrong: fill3(ok3, [
               { t: String(n1v + n2v), d: 'Each bread pairs with each filling, so multiply.' },
@@ -625,7 +625,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         }
         var okTxt2 = '12';
         return {
-          q: 'A coin is flipped, then a spinner with 4 equal sections is spun, then a cube is rolled.<br><b>How many outcomes are in the sample space?</b>',
+          q: 'Flip a coin, spin a 4-section spinner, roll a cube.<br><b>How many outcomes in all?</b>',
           ok: '48',
           wrong: [
             { t: '12', d: 'That is only 2 × 6. The spinner adds another factor of 4.' },
@@ -747,7 +747,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         var g = pick([2, 3]), n = pick([5, 6]), r = pick([2, 3]);
         var ok3 = frac(g * r, n * n);
         return {
-          q: 'A bag holds ' + g + ' gold and ' + (n - g) + ' silver marbles. A marble is drawn, replaced, then another is drawn.<br><b>What is P(gold then gold)?</b>',
+          q: 'Bag: ' + g + ' gold, ' + (n - g) + ' silver. Draw, replace, draw again.<br><b>What is P(gold then gold)?</b>',
           ok: ok3,
           wrong: fill3(ok3, [
             { t: frac(g, n * n), d: 'Multiply both probabilities: (' + g + '/' + n + ') × (' + g + '/' + n + ').' },
@@ -791,7 +791,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         if (kind === 1) {
           var okTxt = 'Flip a coin';
           return {
-            q: 'A basketball player makes about half of her free throws.<br><b>Which is the best simulation for whether she makes the next shot?</b>',
+            q: 'A player makes about half her free throws.<br><b>Best simulation for the next shot?</b>',
             ok: okTxt,
             wrong: [
               { t: 'Roll a number cube and call 6 a success', d: 'A cube gives 1 in 6, about 17%, not 50%.' },
@@ -806,10 +806,11 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
           var pct = pick([30, 40, 60, 70]), digits = pct / 10;
           var okTxt2 = 'Digits ' + (function () { var a = [], i; for (i = 0; i < digits; i++) a.push(i); return a.join(', '); })();
           return {
-            q: 'A simulation uses random digits 0-9. The real probability of the event is <b>' + pct + '%</b>.<br><b>Which digits should count as a success?</b>',
+            q: 'Random digits 0-9. The event has probability <b>' + pct + '%</b>.<br><b>Which digits count as a success?</b>',
             ok: okTxt2,
             wrong: fill3(okTxt2, [
-              { t: 'Digits 0, 1, 2', d: 'That is 3 of 10 digits = 30%, not ' + pct + '%.' },
+              { t: 'Digits ' + (function () { var a = [], i; for (i = 1; i <= digits; i++) a.push(i); return a.join(', '); })(),
+                d: 'Starting at 1 instead of 0 leaves out one digit: ' + pct + '% is ' + digits + ' of the ten digits 0 to 9.' },
               { t: 'Digit 0 only', d: 'One digit is 10%.' },
               { t: 'All ten digits', d: 'That would be 100% — the event would always happen.' }
             ], function () { return { t: 'Digits 0 to ' + (digits - 2), d: pct + '% is ' + digits + ' of the 10 digits.' }; }),
@@ -832,9 +833,9 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
       medium: function () {
         var kind = ri(1, 3);
         if (kind === 1) {
-          var okTxt = 'Roll a number cube and call one face a success';
+          var okTxt = 'Roll a cube, one face is a success';
           return {
-            q: 'A bag has 1 gold marble and 5 silver marbles. A marble is drawn and replaced, 30 times.<br><b>Which simulation models one draw best?</b>',
+            q: 'Bag: 1 gold, 5 silver. Draw and replace, 30 times.<br><b>Which simulation fits one draw?</b>',
             ok: okTxt,
             wrong: [
               { t: 'Flip a coin', d: 'A coin gives 50%. Gold is 1 of 6, about 17%.' },
@@ -846,7 +847,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
           };
         }
         if (kind === 2) {
-          var okTxt2 = 'About 1/6, because the cube has six equally likely faces';
+          var okTxt2 = 'About 1/6 — six equally likely faces';
           return {
             q: 'A student simulates a 1-in-6 event by rolling a cube 60 times and gets 8 successes.<br><b>What should she conclude?</b>',
             ok: okTxt2,
@@ -861,7 +862,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         var t2 = pick([100, 200]), dg = pick([[3, 30], [4, 40], [5, 50]]);
         var expect = Math.round(dg[1] / 100 * t2);
         return {
-          q: 'A simulation uses random digits 0-9 with digits 0-' + (dg[0] - 1) + ' counted as successes. It runs <b>' + t2 + '</b> trials.<br><b>About how many successes should it record?</b>',
+          q: 'Random digits 0-9, 0-' + (dg[0] - 1) + ' count as successes, <b>' + t2 + '</b> trials.<br><b>About how many successes?</b>',
           ok: s(expect),
           wrong: fill3(s(expect), [
             { t: s(t2), d: 'That expects every trial to succeed.' },

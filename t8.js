@@ -148,7 +148,7 @@
         var f = b / a;
         var ok3 = String(f);
         return {
-          q: 'A rectangle is 3 cm by ' + (a) + ' cm on a drawing and 9 cm by ' + b + ' cm in real life.<br><b>What is the scale factor (real ÷ drawing)?</b>',
+          q: 'Drawing 3 cm by ' + a + ' cm; real life 9 cm by ' + b + ' cm.<br><b>Scale factor (real ÷ drawing)?</b>',
           ok: '3',
           wrong: [
             { t: '2', d: 'Check: 9 ÷ 3 = 3 and ' + b + ' ÷ ' + a + ' = ' + f + '. The factor is the same for both sides.' },
@@ -165,7 +165,7 @@
           var k = pick([1.5, 2.5, 3.5]), d = ri(4, 9);
           var real = n1(d * k);
           return {
-            q: 'A map uses the scale <b>1 cm : ' + k + ' km</b>. Two towns are <b>' + d + ' cm</b> apart on the map.<br><b>How far apart are they in real life?</b>',
+            q: 'Map scale <b>1 cm : ' + k + ' km</b>. Two towns are <b>' + d + ' cm</b> apart.<br><b>How far apart in real life?</b>',
             ok: s(real) + ' km',
             wrong: fill3(s(real) + ' km', [
               { t: s(d) + ' km', d: 'That is the map distance. Multiply by ' + k + '.' },
@@ -191,7 +191,7 @@
         }
         var k3 = pick([2, 3, 4]), dw = ri(4, 8), dh = ri(3, 6);
         return {
-          q: 'A rectangle is ' + dw + ' cm by ' + dh + ' cm on a drawing with scale <b>1 cm : ' + k3 + ' m</b>.<br><b>What is the real perimeter?</b>',
+          q: 'On a drawing, ' + dw + ' cm by ' + dh + ' cm, scale <b>1 cm : ' + k3 + ' m</b>.<br><b>Real perimeter?</b>',
           ok: s(2 * (dw + dh) * k3) + ' m',
           wrong: fill3(s(2 * (dw + dh) * k3) + ' m', [
             { t: s((dw + dh) * k3) + ' m', d: 'That is half the perimeter. A rectangle has two of each side.' },
@@ -375,7 +375,7 @@
         }
         if (kind === 2) {
           return {
-            q: 'A triangle is drawn with two sides of <b>5 cm</b> and <b>7 cm</b> and the angle between them of <b>50°</b>.<br><b>How many different triangles fit?</b>',
+            q: 'Two sides <b>5 cm</b> and <b>7 cm</b>, with <b>50°</b> between them.<br><b>How many different triangles fit?</b>',
             ok: 'Exactly one',
             wrong: [
               { t: 'Two', d: 'Two sides and the INCLUDED angle (SAS) fix one triangle.' },
@@ -387,7 +387,7 @@
           };
         }
         var p = ri(3, 6), q = ri(4, 8);
-        var ok3 = 'Any length greater than ' + Math.abs(p - q) + ' and less than ' + (p + q);
+        var ok3 = 'Any length between ' + Math.abs(p - q) + ' and ' + (p + q);
         return {
           q: 'Two sides of a triangle are <b>' + p + ' cm</b> and <b>' + q + ' cm</b>.<br><b>What lengths can the third side have?</b>',
           ok: ok3,
@@ -431,7 +431,7 @@
           };
         }
         var x = ri(3, 8);
-        var ok3 = 'Greater than 0 cm and less than ' + (2 * x) + ' cm';
+        var ok3 = 'Between 0 cm and ' + (2 * x) + ' cm';
         return {
           q: 'Two sides of a triangle are both <b>' + x + ' cm</b>.<br><b>What lengths can the third side have?</b>',
           ok: ok3,
@@ -662,7 +662,7 @@
           var c2 = n1(3.14 * d);
           var half = n1(c2 / 2);
           return {
-            q: 'A circular garden has a <b>diameter of ' + d + ' m</b>. A fence covers <b>half</b> the distance around it.<br><b>How long is the fence? Use π ≈ 3.14.</b>',
+            q: 'A circular garden, diameter <b>' + d + ' m</b>. The fence covers <b>half</b> the distance around.<br><b>How long? Use π ≈ 3.14.</b>',
             ok: half + ' m',
             wrong: fill3(half + ' m', [
               { t: c2 + ' m', d: 'That is the whole circumference. Take half of it.' },
@@ -787,7 +787,7 @@
           var rr = d / 2;
           var a = n1(3.14 * rr * rr);
           return {
-            q: 'A circular pool has a <b>diameter of ' + d + ' m</b>. One bag of sand covers <b>20 m²</b>.<br><b>How many bags are needed to cover the pool?</b>',
+            q: 'A circular pool, diameter <b>' + d + ' m</b>. A bag covers <b>20 m²</b>.<br><b>How many bags?</b>',
             ok: Math.ceil(a / 20) + ' bags',
             wrong: fill3(Math.ceil(a / 20) + ' bags', [
               { t: Math.floor(a / 20) + ' bags', d: 'The area is ' + a + ' m², so a part bag is still needed. Round up.' },
@@ -803,7 +803,7 @@
         var circ = n1(2 * 3.14 * rr2);
         return {
           q: 'A circle has a radius of <b>' + rr2 + ' cm</b>.<br><b>Which is greater, and by how much: the area or the circumference?</b>',
-          ok: 'The area is greater by ' + n1(area - circ) + ' (comparing ' + area + ' with ' + circ + ')',
+          ok: 'The area is greater by ' + n1(area - circ),
           wrong: [
             { t: 'The circumference is greater by ' + n1(circ - area), d: 'Circumference is 2πr = ' + circ + ', area is πr² = ' + area + '.' },
             { t: 'They are equal', d: 'They are different numbers and different units: ' + area + ' cm² vs ' + circ + ' cm.' },
@@ -886,7 +886,7 @@
         var kind = ri(1, 3);
         if (kind === 1) {
           return {
-            q: 'A <b>cube</b> is sliced by a plane that passes through three of its vertices, cutting off a corner.<br><b>What shape is the cross section?</b>',
+            q: 'A plane through three vertices of a <b>cube</b> cuts off a corner.<br><b>What shape is the cross section?</b>',
             ok: 'A triangle',
             wrong: [
               { t: 'A square', d: 'A square comes from a slice parallel to a face. This cut crosses three faces.' },

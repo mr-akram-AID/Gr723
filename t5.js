@@ -69,6 +69,9 @@
     ];
   }
 
+  /* ─── drawn figures: every table and diagram is real SVG from fig.js ─── */
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
   var T5 = {
     id: 't5', num: 5, icon: '⚖️', color: '#ea580c',
     title: 'Solve Problems Using Equations & Inequalities',
@@ -85,6 +88,7 @@
     hintB: '👣 Key words: is / equals / total → = · each / per → × · plus / fee → + · minus / spent → −. Write rate × variable ± fixed = total.',
     guide: {
       key: 'A two-step equation uses two operations. To write one, name the variable, find the rate (each / per) and the fixed amount, then set them equal to the total.',
+      fig: fig({k:'tape', a:{parts:[{label:'30 per ticket', value:'30t', w:3},{label:'fee', value:'15', w:1}], totalLabel:'total = 150', caption:'rate × number + fixed = total', light:true}}),
       rules: [
         { h: 'RATE (EACH / PER)', b: '4x + 10 = 34 → the amount for one unit; it multiplies the variable' },
         { h: 'FIXED AMOUNT', b: 'a one-time amount (fee, deposit, start) → added or subtracted' },
@@ -108,6 +112,7 @@
           var T = a * x + b;
           return {
             q: 'Write an equation: "' + a + ' times a number n, plus ' + b + ', equals ' + T + '."',
+            fig: fig({ k: 'tiles', a: { x: a, unit: b, xlabel: 'n', caption: a + 'n + ' + b + ' = ' + T } }),
             ok: a + 'n + ' + b + ' = ' + T,
             wrong: [
               { t: b + 'n + ' + a + ' = ' + T, d: '"times n" uses the ' + a + ' → ' + a + 'n. The ' + b + ' stands alone as the constant: ' + a + 'n + ' + b + '.' },
@@ -124,6 +129,7 @@
           var okE = '2n ' + (less ? '− ' : '+ ') + k + ' = ' + tot;
           return {
             q: 'Write an equation: "' + (less ? k + ' less than' : k + ' more than') + ' twice a number n is ' + tot + '."',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'n' }, { label: 'n' }, { label: (less ? '−' : '+') + k }], total: String(tot) } }),
             ok: okE,
             wrong: [
               { t: '2(n ' + (less ? '− ' : '+ ') + k + ') = ' + tot, d: '"Twice" multiplies ONLY the n: 2n, and then the ' + k + ' comes ' + (less ? 'off' : 'on') + ': ' + okE + '.' },
@@ -137,6 +143,7 @@
         var okF = 'y/' + d + ' + ' + c + ' = ' + TT;
         return {
           q: 'Write an equation: "A number y divided by ' + d + ', plus ' + c + ', equals ' + TT + '."',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'y/' + d }, { label: '+' + c }], total: String(TT) } }),
           ok: okF,
           wrong: [
             { t: d + 'y + ' + c + ' = ' + TT, d: '"divided by ' + d + '" puts the ' + d + ' on the BOTTOM: y/' + d + ' — not ' + d + 'y.' },
@@ -155,6 +162,7 @@
           var okE = R + 'm + ' + F + ' = ' + T;
           return {
             q: 'A phone plan costs EGP ' + R + ' per month plus a EGP ' + F + ' setup fee. After m months the total is EGP ' + T + '.<br>Which equation finds m?',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'months × ' + R }, { label: 'fee ' + F }], totalLabel: 'EGP ' + T } }),
             ok: okE,
             wrong: [
               { t: F + 'm + ' + R + ' = ' + T, d: 'The MONTHLY rate multiplies m: ' + R + 'm. The setup fee is the fixed ' + F + ' → ' + okE + '.' },
@@ -171,6 +179,7 @@
           var okH = H + ' − ' + N + 't = ' + L;
           return {
             q: 'Tarek had EGP ' + H + '. After buying ' + N + ' tickets at EGP ' + p + ' each (price t), he has EGP ' + L + ' left.<br>Which equation finds t?',
+            fig: fig({ k: 'tape', a: { parts: [{ label: N + ' tickets × t' }, { label: 'left ' + L }], totalLabel: 'EGP ' + H } }),
             ok: okH,
             wrong: [
               { t: H + ' + ' + N + 't = ' + L, d: 'Buying tickets SPENDS money, so the ' + N + 't is subtracted: ' + okH + '.' },
@@ -187,6 +196,7 @@
           var okV = V + ' − ' + Rd + 'h = ' + W;
           return {
             q: 'A pool holds ' + V + ' L. It loses ' + Rd + ' L every hour. After h hours it holds ' + W + ' L.<br>Which equation finds h?',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'lost ' + Rd + 'h' }, { label: 'left ' + W }], totalLabel: V + ' L' } }),
             ok: okV,
             wrong: [
               { t: V + ' + ' + Rd + 'h = ' + W, d: 'The pool is LOSING water — the ' + Rd + 'h is subtracted: ' + okV + '.' },
@@ -204,6 +214,8 @@
         var no = 'No — ' + a + '(' + testN + ') + ' + Fx + ' = ' + val + ' ≠ ' + TT;
         return {
           q: 'A school trip costs EGP ' + a + ' per student plus EGP ' + Fx + ' for the bus: ' + a + 's + ' + Fx + ' = ' + TT + '.<br>Is s = ' + testN + ' a solution of this equation?',
+          fig: fig({k:'balance', a:{left: a + 's + ' + Fx, right: String(TT), op: '='}}),
+            fig: fig({ k: 'table', a: { head: ['s', a + 's + ' + Fx, 'total'], rows: [[String(testN), '?', String(TT)]], hi: ['0,1'] } }),
           ok: isSol ? yes : no,
           wrong: [
             { t: isSol ? no : yes, d: 'Substitute and compare: ' + a + '(' + testN + ') + ' + Fx + ' = ' + val + ', and the total is ' + TT + ' — they ' + (isSol ? 'MATCH' : 'do NOT match') + '.' },
@@ -229,6 +241,7 @@
     hintB: '👣 After each move check the balance. Example: 3x + 5 = 20 → subtract 5 → 3x = 15 → divide by 3 → x = 5. Check: 3(5) + 5 = 20 ✓',
     guide: {
       key: 'To solve a two-step equation, use inverse operations to get the variable alone: undo + or − first, then undo × or ÷, and do the same to both sides.',
+      fig: fig({k:'balance', a:{left:'2x + 3', right:'11', op:'=', light:true}}),
       rules: [
         { h: 'UNDO ORDER', b: 'reverse of operations: first undo + / −, then undo × / ÷' },
         { h: 'KEEP BALANCED', b: 'do the same to BOTH sides' },
@@ -252,6 +265,7 @@
           var addErr = (c + b) % a === 0 ? { t: 'x = ' + ((c + b) / a), d: 'You ADDED ' + b + ' instead of subtracting it: ' + c + ' − ' + b + ' = ' + (c - b) + ', then ÷ ' + a + '.' } : null;
           return {
             q: 'Solve: ' + a + 'x + ' + b + ' = ' + c,
+            fig: fig({ k: 'tiles', a: { x: a, unit: b, caption: a + 'x + ' + b + ' = ' + c } }),
             ok: 'x = ' + x,
             wrong: fill3('x = ' + x, [
               { t: 'x = ' + wA, d: 'You subtracted ' + a + ' instead of DIVIDING by it. First undo +' + b + ': ' + a + 'x = ' + (c - b) + ', then ÷ ' + a + '.' },
@@ -269,6 +283,7 @@
           var d = ri(2, 6), k = ri(2, 9), bb = ri(2, 9), cc = k + bb, xx = d * k;
           return {
             q: 'Solve: x/' + d + ' + ' + bb + ' = ' + cc,
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'x/' + d }, { label: '+' + bb }], total: String(cc) } }),
             ok: 'x = ' + xx,
             wrong: fill3('x = ' + xx, [
               { t: 'x = ' + k, d: 'You found x/' + d + ' = ' + k + ' — now MULTIPLY both sides by ' + d + ' to get x.' },
@@ -285,6 +300,7 @@
         var b3 = ri(2, 5), x3 = ri(2, 9), c3 = ri(1, 9), a3 = b3 * x3 + c3;
         return {
           q: 'Solve: ' + a3 + ' − ' + b3 + 'x = ' + c3,
+            fig: fig({ k: 'tape', a: { parts: [{ label: b3 + 'x', w: b3 * x3 }, { label: String(c3), w: c3 }], total: String(a3), caption: 'the two parts add to ' + a3 } }),
           ok: 'x = ' + x3,
           wrong: fill3('x = ' + x3, [
             { t: 'x = ' + (a3 - c3 - b3), d: 'You subtracted ' + b3 + ' instead of DIVIDING by it: ' + b3 + 'x = ' + a3 + ' − ' + c3 + ' = ' + (a3 - c3) + ', then ÷ ' + b3 + '.' },
@@ -304,6 +320,7 @@
           var a = ri(2, 5), x = ri(2, 9), b = ri(2, 9), c = b - a * x;
           return {
             q: 'Solve: −' + a + 'x + ' + b + ' = ' + n2s(c),
+            fig: fig({ k: 'tape', a: { parts: [{ label: '−' + a + 'x', w: a * x }, { label: '+' + b, w: b }], total: n2s(c) } }),
             ok: 'x = ' + x,
             wrong: fill3('x = ' + x, [
               { t: 'x = ' + (-x), d: 'Watch the double negative: −' + a + 'x = ' + n2s(c - b) + ', and ' + n2s(c - b) + ' ÷ (−' + a + ') = +' + x + '.' },
@@ -322,6 +339,7 @@
           var astr = a2 === 0.5 ? '0.5' : '1.5';
           return {
             q: 'Solve: ' + astr + 'x + ' + b2 + ' = ' + c2,
+            fig: fig({ k: 'tape', a: { parts: [{ label: astr + 'x', w: c2 - b2 }, { label: '+' + b2, w: b2 }], total: String(c2) } }),
             ok: 'x = ' + x2,
             wrong: fill3('x = ' + x2, [
               { t: 'x = ' + ((c2 + b2) / a2), d: 'You ADDED ' + b2 + ' instead of subtracting: ' + c2 + ' − ' + b2 + ' = ' + (c2 - b2) + ', then ÷ ' + astr + '.' },
@@ -340,6 +358,7 @@
           var wrong1 = (T + F) % R === 0 ? { t: (T + F) / R + ' months', d: 'You ADDED the fee: ' + T + ' − ' + F + ' = ' + (T - F) + ', then ÷ ' + R + '.' } : null;
           return {
             q: 'A gym charges EGP ' + F + ' to join plus EGP ' + R + ' per month. Mona paid EGP ' + T + ' in total.<br>For how many months did she train? (Write and solve Rm + F = T)',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'months × ' + R }, { label: 'join ' + F }], totalLabel: 'EGP ' + T } }),
             ok: m + ' months',
             wrong: fill3(m + ' months', [
               { t: (m + R) + ' months', d: 'After ' + R + 'm = ' + (T - F) + ', DIVIDE by ' + R + ' — don\'t add it to the ' + m + '.' },
@@ -356,6 +375,7 @@
         var a4 = ri(2, 6), b4 = ri(2, 9), c4 = a4 * ri(2, 9) + b4;
         return {
           q: 'What is the FIRST step to solve ' + a4 + 'x + ' + b4 + ' = ' + c4 + '?',
+          fig: fig({k:'balance', a:{left: a4 + 'x + ' + b4, right: String(c4), op: '='}}),
           ok: 'Subtract ' + b4 + ' from both sides',
           wrong: [
             { t: 'Divide both sides by ' + a4, d: 'Undo the +' + b4 + ' FIRST — + and − are undone before × and ÷ when isolating x.' },
@@ -381,6 +401,7 @@
     hintB: '👣 Quickest when the outside number divides the right side evenly? Divide first. And a negative outside flips BOTH signs: −2(x − 4) = −2x + 8.',
     guide: {
       key: 'When an equation has parentheses, either distribute first or divide both sides by the outside number. Then finish with the two-step equation steps.',
+      fig: fig({k:'balance', a:{left:'3(x + 2)', right:'18', op:'=', light:true}}),
       rules: [
         { h: 'METHOD 1: DISTRIBUTE', b: '3(x + 2) = 15 → 3x + 6 = 15' },
         { h: 'METHOD 2: DIVIDE FIRST', b: '3(x + 2) = 15 → x + 2 = 5' },
@@ -403,6 +424,7 @@
           var distErr = (c - b) % a === 0 ? { t: 'x = ' + ((c - b) / a), d: 'The ' + a + ' multiplies BOTH numbers inside: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + ' — not ' + a + 'x + ' + b + '.' } : null;
           return {
             q: 'Solve: ' + a + '(x + ' + b + ') = ' + c,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'area = ' + c } }),
             ok: 'x = ' + x,
             wrong: fill3('x = ' + x, [
               { t: 'x = ' + (x + 2 * b), d: 'Divide first: x + ' + b + ' = ' + (x + b) + '. Then SUBTRACT ' + b + ': x = ' + x + ' — don\'t add it.' },
@@ -419,6 +441,7 @@
         var a2 = ri(2, 9), b2 = ri(1, 5), x2 = 2 * b2 + ri(1, 9), c2 = a2 * (x2 - b2);
         return {
           q: 'Solve: ' + a2 + '(x − ' + b2 + ') = ' + c2,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', '−' + b2], rows: [{ label: String(a2), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'area = ' + c2 } }),
           ok: 'x = ' + x2,
           wrong: fill3('x = ' + x2, [
             { t: 'x = ' + (x2 - 2 * b2), d: 'Divide first: x − ' + b2 + ' = ' + (x2 - b2) + '. Then ADD ' + b2 + ': x = ' + x2 + ' — don\'t subtract it.' },
@@ -438,6 +461,7 @@
           var a = ri(2, 6), b = ri(1, 6), x = ri(2, 9), c = ri(1, 9), d = a * (x + b) + c;
           return {
             q: 'Solve: ' + a + '(x + ' + b + ') + ' + c + ' = ' + d,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'then + ' + c + ' = ' + d } }),
             ok: 'x = ' + x,
             wrong: fill3('x = ' + x, [
               (d - a * b) % a === 0 ? { t: 'x = ' + ((d - a * b) / a), d: 'The +' + c + ' is OUTSIDE — undo it before the parentheses: subtract ' + c + ' first.' } : null,
@@ -455,6 +479,7 @@
           var a2 = ri(2, 4), b2 = ri(2, 4), c2 = ri(1, 5), x2 = ri(2, 9), d2 = a2 * (b2 * x2 - c2);
           return {
             q: 'Solve: ' + a2 + '(' + b2 + 'x − ' + c2 + ') = ' + d2,
+            fig: fig({ k: 'areaModel', a: { cols: [b2 + 'x', '−' + c2], rows: [{ label: String(a2), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'area = ' + d2 } }),
             ok: 'x = ' + x2,
             wrong: fill3('x = ' + x2, [
               { t: 'x = ' + ((d2 + a2 * c2) / a2), d: 'Divide by the FULL coefficient of x (' + (a2 * b2) + '), not just ' + a2 + ' — expand first: ' + (a2 * b2) + 'x − ' + (a2 * c2) + ' = ' + d2 + '.' },
@@ -472,6 +497,7 @@
           var a3 = ri(2, 4), b3 = ri(1, 6), x3 = -ri(2, 9), c3 = a3 * (b3 - x3);
           return {
             q: 'Solve: −' + a3 + '(x − ' + b3 + ') = ' + c3,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', '−' + b3], rows: [{ label: '−' + a3, cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'a negative outside flips both signs' } }),
             ok: 'x = ' + x3,
             wrong: fill3('x = ' + x3, [
               { t: 'x = ' + (-x3), d: 'Watch the negative divisor: −' + a3 + 'x = ' + (c3 - a3 * b3) + ', and ' + (c3 - a3 * b3) + ' ÷ (−' + a3 + ') = ' + x3 + '.' },
@@ -490,6 +516,7 @@
           var x4 = c4 + b4;
           return {
             q: 'Solve: ½(x + ' + (2 * b4) + ') = ' + c4,
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'x' }, { label: String(2 * b4) }], totalLabel: 'half of this = ' + c4 } }),
             ok: 'x = ' + (2 * (c4 - b4)),
             wrong: fill3('x = ' + (2 * (c4 - b4)), [
               { t: 'x = ' + (2 * (c4 + b4)), d: 'After × 2: x + ' + (2 * b4) + ' = ' + (2 * c4) + ' — SUBTRACT ' + (2 * b4) + ', don\'t add it.' },
@@ -506,6 +533,8 @@
         var a5 = ri(2, 5), b5 = ri(2, 6), x5 = ri(2, 9), R5 = a5 * (x5 + b5);
         return {
           q: 'Salma solved ' + a5 + '(x + ' + b5 + ') = ' + R5 + ' like this:<br>' + a5 + 'x + ' + b5 + ' = ' + R5 + ' , ' + a5 + 'x = ' + (R5 - b5) + '<br>What was her mistake?',
+          fig: fig({k:'balance', a:{left: a5 + '(x + ' + b5 + ')', right: String(R5), op: '='}}),
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b5)], rows: [{ label: String(a5), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'the ' + a5 + ' multiplies BOTH parts' } }),
           ok: 'She forgot to distribute the ' + a5 + ' to the +' + b5,
           wrong: [
             { t: 'She should have divided by ' + b5 + ' first', d: 'Dividing first is allowed — but by ' + a5 + ' (the outside number), and she never divided: she kept ' + a5 + 'x + ' + b5 + '.' },
@@ -531,6 +560,7 @@
     hintB: '👣 < and > get an OPEN circle ○ · ≤ and ≥ get a CLOSED circle ●. Shade right for > / ≥, left for < / ≤.',
     guide: {
       key: 'An inequality compares quantities with <, >, ≤ or ≥. Solve it like an equation: adding or subtracting the same number on both sides does not change the sign.',
+      fig: fig({k:'ineqLine', a:{min:-4, max:8, at:2, dir:'right', closed:false, label:'x > 2', caption:'adding or subtracting never flips the sign', light:true}}),
       rules: [
         { h: 'SYMBOLS', b: '< less than · > greater than · ≤ less or equal · ≥ greater or equal' },
         { h: 'OPEN / CLOSED', b: '< or > → open circle ○ · ≤ or ≥ → closed circle ●' },
@@ -552,6 +582,7 @@
           var S = pick(SYMS), b = ri(2, 9), x = ri(2, 9), c = x + b;
           return {
             q: 'Solve: x + ' + b + ' ' + S + ' ' + c,
+            fig: fig({k:'balance', a:{left: 'x + ' + b, right: String(c), op: S}}),
             ok: 'x ' + S + ' ' + x,
             wrong: [
               { t: 'x ' + flipS(S) + ' ' + x, d: 'Adding or subtracting on both sides does NOT flip the sign — it stays ' + S + '.' },
@@ -571,6 +602,7 @@
           var dir = (S2 === '<' || S2 === '≤') ? 'LEFT' : 'RIGHT';
           return {
             q: 'A number line shows a ' + (closed ? 'CLOSED' : 'OPEN') + ' circle at ' + n2 + ' with shading to the ' + dir + '.<br>Which inequality matches the graph?',
+            fig: fig({ k: 'ineqLine', a: { min: n2 - 5, max: n2 + 5, at: n2, dir: dir === 'LEFT' ? 'left' : 'right', closed: closed } }),
             ok: 'x ' + S2 + ' ' + n2,
             wrong: [
               { t: 'x ' + flipS(S2) + ' ' + n2, d: 'Shading to the ' + dir.toLowerCase() + ' of ' + n2 + ' means the solutions are ' + (dir === 'LEFT' ? 'smaller' : 'bigger') + ' than ' + n2 + ' → the symbol must be ' + S2 + ', not ' + flipS(S2) + '.' },
@@ -611,6 +643,7 @@
           var qTxt = swap ? (b + ' + x ' + S + ' ' + n2s(c)) : ('x + ' + b + ' ' + S + ' ' + n2s(c));
           return {
             q: 'Solve: ' + qTxt,
+            fig: fig({k:'balance', a:{left: swap ? (b + ' + x') : ('x + ' + b), right: n2s(c), op: S}}),
             ok: 'x ' + S + ' ' + n2s(x),
             wrong: [
               { t: 'x ' + flipS(S) + ' ' + n2s(x), d: 'Adding or subtracting on both sides keeps the sign ' + S + ' — it does NOT flip.' },
@@ -633,6 +666,7 @@
           var no = 'No — ' + v2 + ' − ' + b2 + ' = ' + val2 + ' and ' + val2 + ' ' + S2 + ' ' + c2 + ' is false';
           return {
             q: 'Is x = ' + v2 + ' a solution of x − ' + b2 + ' ' + S2 + ' ' + c2 + '?',
+            fig: fig({k:'ineqLine', a:{min: v2 - 6, max: v2 + 6, at: v2, point: true, label: 'x = ' + v2}}),
             ok: isSol ? yes : no,
             wrong: [
               { t: isSol ? no : yes, d: 'Substitute and compare: ' + v2 + ' − ' + b2 + ' = ' + val2 + ', and ' + val2 + ' ' + S2 + ' ' + c2 + ' is ' + (isSol ? 'TRUE' : 'FALSE') + '.' },
@@ -651,6 +685,7 @@
             var S3 = ri(3, 8) * 5, C3 = S3 + ri(2, 8) * 5;
             return {
               q: 'Ali has saved EGP ' + S3 + '. A game costs EGP ' + C3 + '. He saves the extra money e.<br>Write and solve the inequality for e.',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'saved ' + S3 }, { label: 'needs e' }], totalLabel: 'price EGP ' + C3 } }),
               ok: 'e ≥ ' + (C3 - S3),
               ws: [
                 { t: 'e ≤ ' + (C3 - S3), d: '"To afford it" means at LEAST the full price → ≥ (more saving is fine, less is not).' },
@@ -664,6 +699,7 @@
             var K = pick([400, 500, 600]), I = pick([130, 210, 260]);
             return {
               q: 'An elevator can carry at most ' + K + ' kg. The people inside weigh ' + I + ' kg in total.<br>How much more weight w can be added?',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'people ' + I }, { label: 'w' }], totalLabel: 'limit ' + K + ' kg' } }),
               ok: 'w ≤ ' + (K - I),
               ws: [
                 { t: 'w ≥ ' + (K - I), d: '"AT MOST" sets a ceiling → ≤ (adding more would overload it).' },
@@ -677,6 +713,7 @@
             var B = ri(3, 8) * 3, Cap = B + ri(2, 8) * 2;
             return {
               q: 'At 9 a.m. the temperature is ' + B + ' °C. It must stay BELOW ' + Cap + ' °C.<br>Which inequality gives the allowed rise t?',
+            fg: fig({ k: 'ineqLine', a: { min: B - 2, max: Cap + 2, at: Cap, dir: 'left', closed: false, label: Cap + '°' } }),
               ok: 't < ' + (Cap - B),
               ws: [
                 { t: 't ≤ ' + (Cap - B), d: '"BELOW" is strict — reaching exactly ' + Cap + ' °C is not allowed → <.' },
@@ -687,7 +724,7 @@
             };
           })()
         ])[0];
-        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st };
+        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st, fig: W.fg };
       }
     }
   });
@@ -701,6 +738,7 @@
     hintB: '👣 Why flip? 2 < 5, but (−1)(2) > (−1)(5) — multiplying by a negative reverses the order. Always ask: did I touch a negative?',
     guide: {
       key: 'To solve with multiplication or division, do the same to both sides. If you multiply or divide by a negative number, you must flip the inequality sign.',
+      fig: fig({k:'table', a:{head:['multiply / divide by','sign'], rows:[['positive number','stays the same'],['negative number','flips']], colw:160, hi:['1,1'], light:true}}),
       rules: [
         { h: 'POSITIVE NUMBER', b: '3x < 12 → x < 4 (keep the sign)' },
         { h: 'NEGATIVE NUMBER', b: '−2x < 12 → x > −6 (FLIP the sign)' },
@@ -722,6 +760,7 @@
           var S = pick(SYMS), a = ri(2, 9), x = ri(2, 9), c = a * x;
           return {
             q: 'Solve: ' + a + 'x ' + S + ' ' + c,
+            fig: fig({k:'balance', a:{left: a + 'x', right: String(c), op: S}}),
             ok: 'x ' + S + ' ' + x,
             wrong: [
               { t: 'x ' + flipS(S) + ' ' + x, d: 'Dividing by the POSITIVE ' + a + ' keeps the sign ' + S + ' — no flip here.' },
@@ -739,6 +778,7 @@
           var S2 = pick(SYMS), d2 = ri(2, 6), k2 = ri(2, 9), x2 = d2 * k2;
           return {
             q: 'Solve: x/' + d2 + ' ' + S2 + ' ' + k2,
+            fig: fig({k:'balance', a:{left: 'x/' + d2, right: String(k2), op: S2}}),
             ok: 'x ' + S2 + ' ' + x2,
             wrong: [
               { t: 'x ' + S2 + ' ' + k2, d: 'You stopped at x/' + d2 + ' — MULTIPLY both sides by ' + d2 + ': ' + k2 + ' × ' + d2 + ' = ' + x2 + '.' },
@@ -755,6 +795,7 @@
         var a3 = ri(2, 5), m3 = ri(2, 6), c3 = a3 * m3;
         return {
           q: 'Solve: −' + a3 + 'x < ' + c3,
+          fig: fig({k:'balance', a:{left: '−' + a3 + 'x', right: String(c3), op: '<'}}),
           ok: 'x > −' + m3,
           wrong: [
             { t: 'x < −' + m3, d: 'Dividing by the NEGATIVE −' + a3 + ' FLIPS the sign: < becomes >.' },
@@ -774,6 +815,7 @@
           var S = pick(SYMS), a = ri(2, 5), m = ri(2, 9), c = a * m;
           return {
             q: 'Solve: −' + a + 'x ' + S + ' ' + c,
+            fig: fig({k:'balance', a:{left: '−' + a + 'x', right: String(c), op: S}}),
             ok: 'x ' + flipS(S) + ' −' + m,
             wrong: [
               { t: 'x ' + S + ' −' + m, d: 'Dividing by the NEGATIVE −' + a + ' requires a FLIP: ' + S + ' becomes ' + flipS(S) + '.' },
@@ -791,6 +833,7 @@
           var S2 = pick(SYMS), d2 = ri(2, 6), k2 = ri(2, 9), big2 = d2 * k2;
           return {
             q: 'Solve: −x/' + d2 + ' ' + S2 + ' ' + k2,
+            fig: fig({k:'balance', a:{left: '−x/' + d2, right: String(k2), op: S2}}),
             ok: 'x ' + flipS(S2) + ' −' + big2,
             wrong: [
               { t: 'x ' + S2 + ' −' + big2, d: 'Multiplying by the NEGATIVE −' + d2 + ' requires a FLIP: ' + S2 + ' becomes ' + flipS(S2) + '.' },
@@ -809,6 +852,7 @@
           var name3 = pick(['Karim', 'Nour', 'Omar', 'Dina', 'Salma']);
           return {
             q: name3 + ' solved −' + a3 + 'x > ' + c3 + ' and wrote "x > −' + m3 + '".<br>What is the correct solution?',
+            fig: fig({k:'balance', a:{left: '−' + a3 + 'x', right: String(c3), op: '>'}}),
             ok: 'x < −' + m3,
             wrong: [
               { t: 'x > −' + m3, d: 'That is ' + name3 + '\'s answer — dividing by the negative −' + a3 + ' REQUIRES a flip: > becomes <.' },
@@ -827,6 +871,7 @@
             var p = ri(2, 6) * 5, n = ri(3, 9), M = p * n;
             return {
               q: 'Each ticket costs EGP ' + p + '. Mona has EGP ' + M + '. How many tickets t can she buy?',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'tickets × ' + p, w: n }, { label: 'spare', w: 1 }], totalLabel: 'EGP ' + M } }),
               ok: 't ≤ ' + n,
               ws: [
                 { t: 't ≥ ' + n, d: '"Can buy" sets a maximum → ≤ (fewer is fine, more is not affordable).' },
@@ -842,6 +887,7 @@
             var capTxt = (w === 0.5 ? n / 2 : (w === 1.5 ? n * 1.5 : n * 2.5));
             return {
               q: 'A bag can hold at most ' + capTxt + ' kg. Each book weighs ' + wtxt + ' kg. How many books b fit?',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'books × ' + wtxt, w: n }, { label: 'space', w: 1 }], totalLabel: capTxt + ' kg' } }),
               ok: 'b ≤ ' + n,
               ws: [
                 { t: 'b ≥ ' + n, d: '"At most" sets a maximum → ≤.' },
@@ -855,6 +901,7 @@
             var a = ri(2, 4), m = ri(4, 9), depth = a * m;
             return {
               q: 'A diver\'s depth after m minutes is −' + a + 'm meters. The diver is at least ' + depth + ' m deep when −' + a + 'm ≤ −' + depth + '. Solve.',
+            fg: fig({ k: 'ineqLine', a: { min: -depth - 2, max: 2, at: -depth, dir: 'left', closed: true, label: '−' + depth + ' m' } }),
               ok: 'm ≥ ' + m,
               ws: [
                 { t: 'm ≤ ' + m, d: 'Dividing by the NEGATIVE −' + a + ' flips ≤ to ≥.' },
@@ -868,6 +915,7 @@
             var f = ri(3, 6), E = ri(2, 6) * 5, tot = f * E;
             return {
               q: f + ' friends share the cost c of a trip equally. Each pays at most EGP ' + E + ': c/' + f + ' ≤ ' + E + '. What is the maximum cost of the trip?',
+            fg: fig({ k: 'table', a: { head: ['people', 'each pays', 'cost c'], rows: [[String(f), 'EGP ' + E, '?']], hi: ['0,2'] } }),
               ok: 'c ≤ ' + tot,
               ws: [
                 { t: 'c ≤ ' + (E + f), d: 'Multiply: ' + E + ' × ' + f + ' = ' + tot + ' — the whole cost is shared.' },
@@ -878,7 +926,7 @@
             };
           })()
         ])[0];
-        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st };
+        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st, fig: W.fg };
       }
     }
   });
@@ -892,6 +940,7 @@
     hintB: '👣 < or > → open circle ○ · ≤ or ≥ → closed circle ●. Test one value from your solution to check which way the shading goes.',
     guide: {
       key: 'A two-step inequality is solved just like a two-step equation: undo + or − first, then × or ÷. Flip the sign if you multiply or divide by a negative number.',
+      fig: fig({k:'balance', a:{left:'2x + 1', right:'9', op:'<', light:true}}),
       rules: [
         { h: 'STEP ORDER', b: '2x + 3 > 11 → 2x > 8 → x > 4' },
         { h: 'FLIP RULE', b: '−4x + 5 < 21 → −4x < 16 → x > −4' },
@@ -913,6 +962,7 @@
           var S = pick(SYMS), a = ri(2, 6), x = ri(2, 9), b = ri(2, 9), c = a * x + b;
           return {
             q: 'Solve: ' + a + 'x + ' + b + ' ' + S + ' ' + c,
+            fig: fig({k:'balance', a:{left: a + 'x + ' + b, right: String(c), op: S}}),
             ok: 'x ' + S + ' ' + x,
             wrong: fill3('x ' + S + ' ' + x, ineqWs(x, S, x + 1,
               'Dividing by the POSITIVE ' + a + ' keeps the sign ' + S + ' — no flip.',
@@ -928,6 +978,7 @@
         var S2 = pick(SYMS), d2 = ri(2, 5), k2 = ri(2, 9), b2 = ri(2, 9), c2 = k2 + b2, x2 = d2 * k2;
         return {
           q: 'Solve: x/' + d2 + ' + ' + b2 + ' ' + S2 + ' ' + c2,
+          fig: fig({k:'balance', a:{left: 'x/' + d2 + ' + ' + b2, right: String(c2), op: S2}}),
           ok: 'x ' + S2 + ' ' + x2,
           wrong: fill3('x ' + S2 + ' ' + x2, [
             { t: 'x ' + S2 + ' ' + k2, d: 'After x/' + d2 + ' = ' + k2 + ', MULTIPLY by ' + d2 + ': x = ' + x2 + '.' },
@@ -947,6 +998,7 @@
           var S = pick(SYMS), a = ri(2, 5), X = -ri(2, 9), b = ri(2, 9), c = b - a * X;
           return {
             q: 'Solve: −' + a + 'x + ' + b + ' ' + S + ' ' + c,
+            fig: fig({k:'balance', a:{left: '−' + a + 'x + ' + b, right: String(c), op: S}}),
             ok: 'x ' + flipS(S) + ' ' + n2s(X),
             wrong: [
               { t: 'x ' + S + ' ' + n2s(X), d: 'Dividing by the NEGATIVE −' + a + ' requires a FLIP: ' + S + ' becomes ' + flipS(S) + '.' },
@@ -964,6 +1016,7 @@
           var a2 = ri(3, 7), b2 = ri(2, 9), x2 = ri(2, 9), c2 = a2 * x2 + b2;
           return {
             q: 'Complete the steps: ' + a2 + 'x + ' + b2 + ' ≥ ' + c2 + ' → ' + a2 + 'x ≥ ____ → x ≥ ____',
+            fig: fig({k:'balance', a:{left: a2 + 'x + ' + b2, right: String(c2), op: '≥'}}),
             ok: (c2 - b2) + ' , ' + x2,
             wrong: fill3((c2 - b2) + ' , ' + x2, [
               { t: (c2 + b2) + ' , ' + (x2 + 2), d: 'Subtract ' + b2 + ' (not add): ' + c2 + ' − ' + b2 + ' = ' + (c2 - b2) + ' — then ÷ ' + a2 + '.' },
@@ -981,6 +1034,7 @@
           var a3 = ri(3, 6), x3 = ri(2, 9), b3 = ri(2, 9), c3 = a3 * x3 + b3;
           return {
             q: 'Describe the graph of the solution of ' + a3 + 'x + ' + b3 + ' > ' + c3 + '.',
+            fig: fig({k:'balance', a:{left: a3 + 'x + ' + b3, right: String(c3), op: '>'}}),
             ok: 'Open circle at ' + x3 + ', shade right',
             wrong: [
               { t: 'Closed circle at ' + x3 + ', shade right', d: 'The solution is x > ' + x3 + ' — a STRICT inequality gets an OPEN circle ○.' },
@@ -999,6 +1053,7 @@
             var B = ri(2, 5) * 2, R = ri(2, 5), k = ri(3, 9), T = B + R * k;
             return {
               q: 'A taxi charges EGP ' + B + ' plus EGP ' + R + ' per km. Mona has EGP ' + T + ' for the trip.<br>How far can she travel? (k = km)',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'base ' + B }, { label: 'km × ' + R }], totalLabel: 'EGP ' + T } }),
               ok: 'k ≤ ' + k,
               ws: [
                 { t: 'k ≥ ' + k, d: '"Can afford" sets a maximum distance → ≤.' },
@@ -1014,6 +1069,7 @@
             var left = money - Bg, pens = Math.floor(left / R);
             return {
               q: 'Layla has EGP ' + money + '. She buys a bag for EGP ' + Bg + ' and pens at EGP ' + R + ' each.<br>How many pens p can she buy?',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'bag ' + Bg }, { label: 'pens × ' + R }], totalLabel: 'EGP ' + money } }),
               ok: 'p ≤ ' + pens,
               ws: [
                 { t: 'p ≥ ' + pens, d: '"Can buy" sets a maximum → ≤.' },
@@ -1031,6 +1087,7 @@
             var W = V - R * n;
             return {
               q: 'A pool holds ' + V + ' L and drains ' + R + ' L every minute. After t minutes it holds less than ' + W + ' L:<br>' + V + ' − ' + R + 't < ' + W + '. Solve for t.',
+            fg: fig({ k: 'table', a: { head: ['start', 'drains each minute', 'after t min'], rows: [[V + ' L', R + ' L', '< ' + W + ' L']], hi: ['0,2'] } }),
               ok: 't > ' + n,
               ws: [
                 { t: 't < ' + n, d: 'Moving the numbers gives −' + R + 't < ' + n2s(W - V) + ' — dividing by the negative −' + R + ' FLIPS the sign.' },
@@ -1041,7 +1098,7 @@
             };
           })()
         ])[0];
-        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st };
+        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st, fig: W.fg };
       }
     }
   });
@@ -1055,6 +1112,7 @@
     hintB: '👣 Order: 1 Distribute → 2 Combine like terms → 3 Undo + / − → 4 Undo × / ÷ (flip if negative). Check with a value from your solution.',
     guide: {
       key: 'A multi-step inequality may need the distributive property and combining like terms before you solve. Then use inverse operations, and flip the sign when dividing or multiplying by a negative.',
+      fig: fig({k:'ineqLine', a:{min:-6, max:6, at:-2, dir:'right', closed:true, label:'x ≥ −2', caption:'flip only when you × or ÷ by a negative', light:true}}),
       rules: [
         { h: 'SIMPLIFY EACH SIDE', b: '3(x + 2) > 18 → 3x + 6 > 18' },
         { h: 'COMBINE LIKE TERMS', b: '2x + 5 + x ≤ 20 → 3x + 5 ≤ 20' },
@@ -1076,6 +1134,7 @@
           var S = pick(SYMS), a = ri(2, 6), b = ri(1, 6), x = ri(2, 9), c = a * (x + b);
           return {
             q: 'Solve: ' + a + '(x + ' + b + ') ' + S + ' ' + c,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
             ok: 'x ' + S + ' ' + x,
             wrong: fill3('x ' + S + ' ' + x, [
               { t: 'x ' + flipS(S) + ' ' + x, d: 'Dividing by the POSITIVE ' + a + ' keeps the sign ' + S + '.' },
@@ -1094,6 +1153,7 @@
           var T2 = A + B, rhs = T2 * x2 + cc;
           return {
             q: 'Solve: ' + A + 'x + ' + B + 'x + ' + cc + ' ' + S2 + ' ' + rhs,
+            fig: fig({ k: 'table', a: { head: ['x terms', 'numbers'], rows: [[A + 'x + ' + B + 'x', String(cc)]], hi: ['0,0'] } }),
             ok: 'x ' + S2 + ' ' + x2,
             wrong: fill3('x ' + S2 + ' ' + x2, [
               { t: 'x ' + flipS(S2) + ' ' + x2, d: 'Dividing by the POSITIVE ' + T2 + ' keeps the sign ' + S2 + '.' },
@@ -1110,6 +1170,7 @@
         var S3 = pick(SYMS), a3 = ri(2, 4), b3 = ri(1, 5), X3 = -ri(2, 9), c3 = a3 * (b3 - X3);
         return {
           q: 'Solve: −' + a3 + '(x − ' + b3 + ') ' + S3 + ' ' + c3,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', '−' + b3], rows: [{ label: '−' + a3, cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
           ok: 'x ' + flipS(S3) + ' ' + n2s(X3),
           wrong: [
             { t: 'x ' + S3 + ' ' + n2s(X3), d: 'Dividing by the NEGATIVE −' + a3 + ' requires a FLIP: ' + S3 + ' becomes ' + flipS(S3) + '.' },
@@ -1129,6 +1190,7 @@
           var S = pick(SYMS), a = ri(2, 5), b = ri(1, 6), x = ri(2, 9), c = ri(1, 9), d = a * (x + b) - c;
           return {
             q: 'Solve: ' + a + '(x + ' + b + ') − ' + c + ' ' + S + ' ' + d,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'then − ' + c } }),
             ok: 'x ' + S + ' ' + x,
             wrong: fill3('x ' + S + ' ' + x, [
               (d - a * b) % a === 0 ? { t: 'x ' + S + ' ' + ((d - a * b) / a), d: 'Undo the −' + c + ' FIRST (add ' + c + ' to both sides), then handle the parentheses.' } : null,
@@ -1146,6 +1208,7 @@
           var S2 = pick(SYMS), a2 = ri(2, 4), b2 = ri(1, 5), X2 = -ri(3, 9), c2 = a2 * (-X2 - b2);
           return {
             q: 'Solve: −' + a2 + '(x + ' + b2 + ') ' + S2 + ' ' + c2,
+            fig: fig({ k: 'areaModel', a: { cols: ['x', String(b2)], rows: [{ label: '−' + a2, cells: ['?', '?'] }], unknown: ['0,0', '0,1'] } }),
             ok: 'x ' + flipS(S2) + ' ' + n2s(X2),
             wrong: [
               { t: 'x ' + S2 + ' ' + n2s(X2), d: 'Dividing by the NEGATIVE −' + a2 + ' requires a FLIP: ' + S2 + ' becomes ' + flipS(S2) + '.' },
@@ -1168,6 +1231,7 @@
           var name = pick(['Nour', 'Salma', 'Karim', 'Dina', 'Omar']);
           return {
             q: name + ' solved ' + a3 + '(x − ' + b3 + ') > ' + d3 + ' like this:<br>' + a3 + 'x − ' + b3 + ' > ' + d3 + ' , ' + a3 + 'x > ' + (d3 + b3) + ' , x > ' + herTxt + '<br>What was the mistake?',
+            fig: fig({k:'balance', a:{left: a3 + '(x − ' + b3 + ')', right: String(d3), op: '>'}}),
             ok: 'She forgot to distribute the ' + a3 + ' to the −' + b3,
             wrong: [
               { t: 'She should have flipped the sign at the end', d: 'No negative division happens here — the error is earlier: ' + a3 + ' × (−' + b3 + ') = −' + (a3 * b3) + ' was never done.' },
@@ -1186,6 +1250,7 @@
             var F = ri(2, 6), x = ri(3, 9), T = 4 * (x + F);
             return {
               q: 'Four friends each pay (x + ' + F + ') EGP for a meal: the dish price x plus a EGP ' + F + ' service charge. Together they can spend at most EGP ' + T + '.<br>Solve for x.',
+            fg: fig({ k: 'table', a: { head: ['each pays', 'friends', 'total'], rows: [['x + ' + F, '4', '≤ ' + T]], hi: ['0,0'] } }),
               ok: 'x ≤ ' + x,
               ws: [
                 { t: 'x ≥ ' + x, d: '"At most" sets a ceiling → ≤.' },
@@ -1199,6 +1264,7 @@
             var w = ri(3, 6), x = ri(2, 8), F = ri(2, 5), A = w * (x + F);
             return {
               q: 'A rectangle has width ' + w + ' cm and length (x + ' + F + ') cm. Its area must be less than ' + A + ' cm².<br>Solve for x.',
+            fg: fig({ k: 'areaModel', a: { cols: ['x', '+' + F], rows: [{ label: String(w), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'area < ' + A + ' cm²' } }),
               ok: 'x < ' + x,
               ws: [
                 { t: 'x ≤ ' + x, d: '"LESS than" is strict — an area of exactly ' + A + ' cm² is not allowed → <.' },
@@ -1212,6 +1278,7 @@
             var B = ri(2, 6), a = ri(2, 4), s = ri(2, 5), m = ri(3, 9), T = B + a * (m + s);
             return {
               q: 'A phone plan costs EGP ' + B + ' plus ' + a + ' times (m + ' + s + ') EGP, and Mona wants to pay at most EGP ' + T + ':<br>' + B + ' + ' + a + '(m + ' + s + ') ≤ ' + T + '. Solve for m.',
+            fg: fig({ k: 'tape', a: { parts: [{ label: 'base ' + B }, { label: a + ' × (m + ' + s + ')' }], totalLabel: '≤ EGP ' + T } }),
               ok: 'm ≤ ' + m,
               ws: [
                 { t: 'm ≥ ' + m, d: '"At most" sets a ceiling → ≤.' },
@@ -1222,7 +1289,7 @@
             };
           })()
         ])[0];
-        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st };
+        return { q: W.q, ok: W.ok, wrong: W.ws, steps: W.st, fig: W.fg };
       }
     }
   });

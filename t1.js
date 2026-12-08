@@ -1,3 +1,5 @@
+/* singular when the amount is exactly 1 */
+function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 /* ============================================================
    AID Mathematics Academy · Grade 7 — t1.js
    Topic 1 · Integer and Rational Number Operations
@@ -97,7 +99,7 @@
             wrong: fill3(ok, [
               { t: n2s(sg * v), d: 'That is the number itself. The opposite is on the other side of 0.' },
               { t: String(v + 1), d: 'The opposite keeps the same distance from 0: ' + n2s(sg * v) + ' is ' + v + ' away, so the opposite is ' + n2s(-sg * v) + '.' },
-              { t: '0', d: 'Only 0 is its own opposite. ' + n2s(sg * v) + ' has an opposite on the other side of 0.' }
+              { t: n2s(sg * (v + 1)), d: 'You stayed on the same side of 0 and moved one step. The opposite is the same distance on the OTHER side: ' + n2s(-sg * v) + '.' }
             ], function () { return { t: n2s(-sg * (v + 2)), d: 'Same distance from 0, other side: ' + n2s(-sg * v) + '.' }; }),
             steps: ['The number is ' + v + ' away from 0', 'The opposite is the same distance on the other side', 'Answer: ' + ok],
             fig: fig({ k: 'numberLine', a: { min: -18, max: 18, marks: [{ v: sg * v, label: n2s(sg * v) }] } })
@@ -111,7 +113,7 @@
             ok: ok2,
             wrong: fill3(ok2, [
               { t: n2s(sg2 * v2), d: 'Absolute value is a distance, so it is never negative.' },
-              { t: '0', d: '|n| is the distance from 0 — here that distance is ' + v2 + '.' },
+              { t: String(2 * v2), d: 'You doubled the distance. The distance from 0 to ' + n2s(sg2 * v2) + ' is ' + v2 + '.' },
               { t: String(v2 + 1), d: 'Count how far ' + n2s(sg2 * v2) + ' is from 0: ' + v2 + '.' }
             ], function () { return { t: String(v2 + 3), d: 'Distance from 0 is ' + v2 + ', so |' + n2s(sg2 * v2) + '| = ' + v2 + '.' }; }),
             steps: ['Absolute value = distance from 0', n2s(sg2 * v2) + ' is ' + v2 + ' units from 0', '|' + n2s(sg2 * v2) + '| = ' + v2]
@@ -225,7 +227,7 @@
           };
         }
         if (kind === 2) {
-          var ok2 = 'Yes — it can be written as a fraction of integers';
+          var ok2 = 'Yes — it is a ratio of integers';
           return {
             q: 'Is <b>0.35</b> a rational number?',
             ok: ok2,
@@ -247,7 +249,8 @@
           wrong: fill3(ok3, [
             { t: ok3 === String(dec) ? String(other) : String(dec), d: 'Write the fraction as a decimal first: ' + f[0] + '/' + f[1] + ' = ' + dec + '.' },
             { t: 'They are equal', d: 'One is bigger: ' + dec + ' compared with ' + other + '.' },
-            { t: f[0] + '/' + f[1], d: 'Compare values, not the way they look — ' + dec + ' vs ' + other + '.' }
+            { t: ok3 === String(dec) ? 'Cannot tell without a calculator' : f[0] + '/' + f[1],
+              d: ok3 === String(dec) ? 'You can tell: ' + f[0] + ' ÷ ' + f[1] + ' = ' + dec + ', and ' + dec + ' is bigger than ' + other + '.' : 'Compare values, not the way they look — ' + dec + ' vs ' + other + '.' }
           ], function () { return { t: String(n1(Math.max(dec, other) + 0.2)), d: 'Write the fraction as a decimal first: ' + f[0] + ' ÷ ' + f[1] + ' = ' + dec + ', then compare ' + dec + ' with ' + other + '.' }; }),
           steps: [f[0] + ' ÷ ' + f[1] + ' = ' + dec, 'Compare ' + dec + ' with ' + other, 'Greater: ' + ok3]
         };
@@ -947,15 +950,16 @@
       medium: function () {
         var r = Math.random();
         if (r < 0.35) {
+          var NW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
           var a = ri(3, 12);
           if (Math.random() < 0.5) {
             return {
               q: '0 ÷ (' + n2s(-a) + ') = ?',
-              ok: '0',
+              ok: 'Always zero',
               wrong: [
-                { t: n2s(-a), d: 'Zero divided by ANY non-zero number is 0.' },
                 { t: 'Undefined', d: 'Undefined is when you divide BY zero. Here zero is the dividend, so the answer is 0.' },
-                { t: '1', d: '0 ÷ n = 0 for every non-zero n — not 1.' }
+                { t: 'Minus ' + NW[a], d: 'Zero divided by ANY non-zero number is 0 — the sign of the divisor changes nothing.' },
+                { t: 'Always one', d: '0 ÷ n = 0 for every non-zero n — not 1.' }
               ],
               steps: ['Zero divided by any non-zero number is 0', 'Answer: 0']
             };
@@ -964,9 +968,9 @@
             q: '(' + n2s(-a) + ') ÷ 0 = ?',
             ok: 'Undefined',
             wrong: [
-              { t: '0', d: 'That rule is 0 ÷ n = 0. Here you are dividing BY zero — which is never allowed.' },
-              { t: n2s(-a), d: 'You cannot divide by zero at all — the answer is Undefined.' },
-              { t: '1', d: 'n ÷ 0 has no answer — it is Undefined.' }
+              { t: 'Always zero', d: 'That rule is 0 ÷ n = 0. Here you are dividing BY zero — which is never allowed.' },
+              { t: 'Minus ' + NW[a], d: 'You cannot divide by zero at all — the answer is Undefined.' },
+              { t: 'Always one', d: 'n ÷ 0 has no answer — it is Undefined.' }
             ],
             steps: ['Dividing by zero is never allowed', 'Answer: Undefined']
           };
@@ -1206,11 +1210,11 @@
         var ans = frac(num, den);
         return {
           q: 'A recipe uses ' + n + '/' + d + ' cup of sugar. How much sugar is needed for ' + w + ' ' + hn + '/' + hd + ' batches?',
-          ok: ans + ' cups',
+          ok: ans + cupWord(ans),
           wrong: [
-            { t: frac(n + w * hd + hn, d + hd) + ' cups', d: 'You added the amounts — "for ' + w + ' ' + hn + '/' + hd + ' batches" means MULTIPLY.' },
-            { t: frac(n * (w * hd - hn), den) + ' cups', d: 'Convert the batches correctly: ' + w + ' ' + hn + '/' + hd + ' = ' + (w * hd + hn) + '/' + hd + '.' },
-            { t: frac(n * hd, d * (w * hd + hn)) + ' cups', d: 'You divided — the sugar per batch times the number of batches means multiply.' }
+            { t: frac(n + w * hd + hn, d + hd) + cupWord(frac(n + w * hd + hn, d + hd)), d: 'You added the amounts — "for ' + w + ' ' + hn + '/' + hd + ' batches" means MULTIPLY.' },
+            { t: frac(n * (w * hd - hn), den) + cupWord(frac(n * (w * hd - hn), den)), d: 'Convert the batches correctly: ' + w + ' ' + hn + '/' + hd + ' = ' + (w * hd + hn) + '/' + hd + '.' },
+            { t: frac(n * hd, d * (w * hd + hn)) + cupWord(frac(n * hd, d * (w * hd + hn))), d: 'You divided — the sugar per batch times the number of batches means multiply.' }
           ],
           steps: [
             'Convert: ' + w + ' ' + hn + '/' + hd + ' = ' + (w * hd + hn) + '/' + hd,

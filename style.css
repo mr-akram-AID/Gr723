@@ -136,6 +136,8 @@ h2{font-family:var(--fs); font-weight:600; font-size:1.35rem; color:var(--gold);
 .q-meta{display:flex; align-items:center; gap:.7rem; margin-bottom:1.2rem; flex-wrap:wrap}
 .chip{background:var(--card); border:1px solid var(--line2); border-radius:99px; padding:.45rem 1rem; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .chip.plain{color:var(--muted)}
+/* lesson title: wrap instead of truncating, so the full title is readable on a phone */
+#qz-title{max-width:100%; white-space:normal; overflow:visible; text-overflow:clip; letter-spacing:.06em; line-height:1.3}
 .q-progress{flex:1; min-width:160px; height:12px; border-radius:6px; background:var(--card); border:1px solid var(--line); position:relative}
 .q-progress-fill{position:absolute; inset:1px; width:0%; border-radius:5px; background:var(--gold); transition:width .4s}
 .q-card{background:var(--card); border:1px solid var(--line2); border-radius:18px; padding:clamp(1.4rem,4vw,2.6rem)}
@@ -375,6 +377,8 @@ h2{font-family:var(--fs); font-weight:600; font-size:1.35rem; color:var(--gold);
 
   .sg-key{ background:#fdf6e3; border:2px solid #a5843f; border-radius:10px; padding:10px 12px; font-size:10.5pt; margin-bottom:12px; color:#241c0d; }
   .sg-key b{ color:#7c5b1c; }
+  .sg-fig{ text-align:center; margin:0 0 10px; }
+  .sg-fig svg{ max-width:80%; height:auto; }
   .sg-rules{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
   .sg-rule{ border:1.5px solid #cbd5e1; border-radius:8px; padding:8px 10px; }
   .sg-rule h4{ margin:0 0 3px; font-size:9.5pt; font-weight:900; color:#fff; background:#7c5b1c; display:inline-block; padding:1px 8px; border-radius:4px; }

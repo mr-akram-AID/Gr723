@@ -25,6 +25,9 @@
   }
   function money(n) { return 'EGP ' + n; }
 
+  /* ─── drawn figures: every table and diagram is real SVG from fig.js ─── */
+  function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
     seen[String(ok)] = 1;
@@ -62,6 +65,7 @@
     hintB: '👣 Write the percent as a decimal first (move the point two places left), then multiply — or use the 10% / 25% / 50% benchmarks.',
     guide: {
       key: 'A percent always means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole. Benchmarks like 50%, 25% and 10% turn hard problems into mental math — and into fast checks.',
+      fig: fig({k:'pctBar', a:{segs:[{pct:50,value:'÷ 2'},{pct:25,value:'÷ 4'},{pct:10,value:'÷ 10'}], light:true}}),
       rules: [
         { h: 'PERCENT = OUT OF 100', b: '45% = 45/100 = 0.45 · 7% = 0.07' },
         { h: 'BENCHMARKS', b: '50% = half · 25% = quarter · 10% = ÷ 10 · 5% = half of 10%' },
@@ -89,6 +93,7 @@
           var ok0 = p0 + '%';
           return {
             q: '<b>' + part0 + '</b> is what percent of <b>' + W0 + '</b>?',
+            fig: fig({ k: 'tape', a: { parts: [{ label: String(part0), w: part0 }, { label: '?', w: W0 - part0 }], total: String(W0), caption: 'the part inside the whole' } }),
             ok: ok0,
             wrong: fill3(ok0, [
               { t: String(part0) + '%', d: 'The part itself is not the percent. Divide the part by the whole: ' + part0 + ' ÷ ' + W0 + ' = ' + (p0 / 100) + '.' },
@@ -107,6 +112,7 @@
           var ok1 = String(W1);
           return {
             q: '<b>' + part1 + '</b> is <b>' + p1 + '%</b> of what number?',
+            fig: fig({ k: 'pctBar', a: { pct: p1, pctLabel: String(part1), wholeLabel: 'whole = ?' } }),
             ok: ok1,
             wrong: fill3(ok1, [
               { t: String(part1), d: 'That is the part, not the whole. Divide by the percent: ' + part1 + ' ÷ ' + (p1 / 100) + '.' },
@@ -129,11 +135,12 @@
         var dec = p >= 10 ? '0.' + p : '0.0' + p;
         return {
           q: 'Find ' + p + '% of ' + W + '.',
+            fig: fig({ k: 'pctBar', a: { pct: p, whole: W } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: String((p * W) / 10), d: p + '% = ' + dec + ', not ' + (p / 10) + '. Move the decimal point TWO places left: ' + dec + ' × ' + W + ' = ' + part + '.' },
             { t: String(W - part), d: 'That subtracts the part from the whole. The part itself is ' + dec + ' × ' + W + ' = ' + part + '.' },
-            { t: String(part + p), d: 'Check with a benchmark: 10% of ' + W + ' = ' + (W / 10) + ' → use it to test your answer.' }
+            { t: String(W * p), d: 'You used ' + p + ' as a whole number. ' + p + '% = ' + dec + ', so multiply by ' + dec + ', not by ' + p + '.' }
           ], function () { return { t: String(part + ri(3, 15)), d: dec + ' × ' + W + ' = ' + part + '.' }; }),
           steps: [p + '% = ' + dec, dec + ' × ' + W + ' = ' + part, 'Check: 10% of ' + W + ' = ' + (W / 10) + ' — does your answer fit?']
         };
@@ -149,6 +156,7 @@
           var ok1 = String(part1);
           return {
             q: 'Find ' + p1 + '% of ' + W1 + '.',
+            fig: fig({ k: 'pctBar', a: { pct: p1, max: 200, whole: W1 } }),
             ok: ok1,
             wrong: fill3(ok1, [
               { t: String(part1 / 10), d: p1 + '% = ' + (p1 / 100) + '. Multiply: ' + (p1 / 100) + ' × ' + W1 + ' = ' + part1 + '.' },
@@ -167,6 +175,7 @@
           var ok2 = part2 + ' girls';
           return {
             q: 'In a class of ' + W2 + ' students, ' + p2 + '% are girls. How many girls are there?',
+            fig: fig({ k: 'pctBar', a: { segs: [{ pct: p2, label: 'girls', value: '?' }, { pct: 100 - p2, label: 'boys' }] } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: (W2 - part2) + ' girls', d: 'That is the BOYS count (the remaining ' + (100 - p2) + '%). Girls: ' + (p2 / 100) + ' × ' + W2 + '.' },
@@ -185,6 +194,7 @@
           var ok3 = real + ' — ' + p3 + '% = 0.0' + p3 + ', not 0.' + p3;
           return {
             q: 'FIND THE MISTAKE — Hassan wrote: ' + p3 + '% = 0.' + p3 + ', so ' + p3 + '% of ' + W3 + ' = ' + his + '. What is the correct answer?',
+            fig: fig({ k: 'pctBar', a: { pct: p3, whole: W3, note: 'the shaded slice is what ' + p3 + '% really is' } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: his + ' — Hassan is right', d: '0.' + p3 + ' is ' + (p3 * 10) + '%! ' + p3 + '% = 0.0' + p3 + ' (two places left).' },
@@ -203,6 +213,7 @@
         var ok4 = part4 + ' people';
         return {
           q: 'In a survey of ' + W4 + ' people, ' + a4 + '% chose tea and ' + b4 + '% chose coffee. The rest chose juice. How many chose juice?',
+            fig: fig({ k: 'pctBar', a: { segs: [{ pct: a4, label: 'tea' }, { pct: b4, label: 'coffee' }, { pct: rest, label: 'juice', value: '?' }] } }),
           ok: ok4,
           wrong: fill3(ok4, [
             { t: ((a4 + b4) * W4 / 100) + ' people', d: 'That is tea + coffee. The rest = 100% − ' + a4 + '% − ' + b4 + '% = ' + rest + '%.' },
@@ -224,6 +235,7 @@
     hintB: '👣 Label first: the number after "is" is the part, the number after "of" is the whole. Then cross multiply.',
     guide: {
       key: 'Every percent statement hides a proportion: part over whole equals percent over 100. Cross products then solve all three question types — find the part, find the percent, or find the whole.',
+      fig: fig({k:'table', a:{head:['proportion','cross products'], rows:[['15/60 = p/100','15 × 100 = 60 × p'],['1500 = 60p','p = 25']], colw:150, light:true}}),
       rules: [
         { h: 'THE PROPORTION', b: 'part/whole = n/100 — the percent always sits over 100: 12 out of 48 → 12/48 = n/100' },
         { h: 'CROSS PRODUCTS', b: 'part × 100 = whole × n: 12 × 100 = 48 × n → n = 25' },
@@ -251,6 +263,7 @@
           var ok = String(part);
           return {
             q: 'What is ' + p + '% of ' + W + '?  (Use a proportion: part/' + W + ' = ' + p + '/100)',
+            fig: fig({ k: 'doubleLine', a: { whole: W, pct: p, value: '?' } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: String(W - part), d: 'That is the remaining ' + (100 - p) + '%. Cross multiply: part × 100 = ' + W + ' × ' + p + '.' },
@@ -269,6 +282,7 @@
           var ok2 = p2 + '%';
           return {
             q: part2 + ' is what percent of ' + W2 + '?',
+            fig: fig({ k: 'doubleLine', a: { whole: W2, value: part2 } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: (100 - p2) + '%', d: 'Cross multiply: ' + part2 + ' × 100 = ' + (part2 * 100) + ' and ' + W2 + ' × n → n = ' + p2 + '.' },
@@ -286,6 +300,7 @@
         var ok3 = String(W3);
         return {
           q: part3 + ' is ' + p3 + '% of what number?',
+            fig: fig({ k: 'pctBar', a: { pct: p3, pctLabel: String(part3), wholeLabel: 'whole = ?' } }),
           ok: ok3,
           wrong: fill3(ok3, [
             { t: String(part3 * 100 / p3 / 10), d: 'Cross multiply: ' + part3 + ' × 100 = ' + (part3 * 100) + ' = ' + p3 + ' × whole → whole = ' + W3 + '.' },
@@ -306,6 +321,7 @@
           var ok = p + '%';
           return {
             q: 'A team won ' + won + ' of its ' + W + ' games. What percent of the games did it win?',
+            fig: fig({ k: 'doubleLine', a: { whole: W, value: won } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: (100 - p) + '%', d: 'That is the losing percent. won/total = n/100 → ' + won + ' × 100 ÷ ' + W + '.' },
@@ -324,6 +340,7 @@
           var ok2 = right + ' questions';
           return {
             q: 'A test has ' + Q + ' questions. A student answered ' + p2 + '% of them correctly. How many questions did she answer correctly?',
+            fig: fig({ k: 'pctBar', a: { pct: p2, whole: Q } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: (Q - right) + ' questions', d: 'That is the wrong count (' + (100 - p2) + '%). Right: ' + p2 + '% of ' + Q + '.' },
@@ -338,15 +355,16 @@
           var part3 = pick([8, 9, 12, 10, 6]);
           var W3 = part3 * pick([2, 4, 5, 10]); /* part/W clean percent */
           var realPct = (part3 * 100) / W3;
-          var ok3 = realPct + '% — write ' + part3 + '/' + W3 + ' = n/100';
+          var ok3 = realPct + '% — ' + part3 + '/' + W3 + ' = n/100';
           return {
             q: 'FIND THE MISTAKE — For "' + part3 + ' is what percent of ' + W3 + '?", Ali wrote ' + part3 + '/100 = n/' + W3 + ' and got a strange answer. What is the correct percent?',
+            fig: fig({ k: 'doubleLine', a: { whole: W3, value: part3 } }),
             ok: ok3,
             wrong: fill3(ok3, [
-              { t: Math.round(part3 * 100 / W3) / 10 + '% — Ali was right', d: 'The percent goes OVER 100: ' + part3 + '/' + W3 + ' = n/100.' },
-              { t: (100 / W3) + '%', d: 'n = ' + part3 + ' × 100 ÷ ' + W3 + ' = ' + realPct + '.' },
-              { t: (realPct + 10) + '%', d: part3 + ' × 100 = ' + (part3 * 100) + ' and ' + W3 + ' × n — divide: ' + realPct + '.' }
-            ], function () { return { t: (realPct + ri(5, 15)) + '%', d: part3 + '/' + W3 + ' = n/100 → n = ' + realPct + '.' }; }),
+              { t: realPct + '% — ' + W3 + '/' + part3 + ' = n/100', d: 'The part goes on top and the whole on the bottom: ' + part3 + '/' + W3 + ' = n/100.' },
+              { t: (realPct + 10) + '% — ' + part3 + '/' + W3 + ' = n/100', d: 'The setup is right, the division is not: ' + part3 + ' × 100 ÷ ' + W3 + ' = ' + realPct + '.' },
+              { t: Math.round(part3 * 100 / W3) / 10 + '% — ' + part3 + '/' + W3 + ' = n/100', d: 'Check the value: ' + part3 + '/' + W3 + ' = n/100 → n = ' + realPct + '.' }
+            ], function () { return { t: (realPct + ri(5, 15)) + '% — ' + part3 + '/' + W3 + ' = n/100', d: part3 + '/' + W3 + ' = n/100 → n = ' + realPct + '.' }; }),
             steps: ['The part goes on top, the whole on the bottom: ' + part3 + '/' + W3 + ' = n/100, ' + part3 + '/100 = n/' + W3, 'Cross multiply: ' + part3 + ' × 100 = ' + W3 + ' × n', 'n = ' + (part3 * 100) + ' ÷ ' + W3 + ' = ' + realPct + ' → ' + realPct + '%']
           };
         }
@@ -359,6 +377,7 @@
         var ok4 = gp + '% girls · ' + bp + '% boys';
         return {
           q: 'A class has ' + g + ' girls and ' + b + ' boys. What percent of the class is girls, and what percent is boys?',
+            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: Math.round(g / (g + b) * 1000) / 10, label: 'girls', value: String(g) }, { pct: Math.round(b / (g + b) * 1000) / 10, label: 'boys', value: String(b) }] } }),
           ok: ok4,
           wrong: fill3(ok4, [
             { t: bp + '% girls · ' + gp + '% boys', d: 'You swapped them: girls are ' + g + ' of ' + tot + ' → ' + g + ' × 100 ÷ ' + tot + ' = ' + gp + '%.' },
@@ -380,6 +399,7 @@
     hintB: '👣 Decide which value is missing: A = r × W, or r = A ÷ W, or W = A ÷ r. If r is the unknown, × 100 at the end.',
     guide: {
       key: 'The proportion collapses into one powerful equation: Part = percent × whole, written A = r × W, with the percent as a decimal. Rearrange it to find whichever value is missing.',
+      fig: fig({k:'doubleLine', a:{whole:80, pct:35, value:28, light:true}}),
       rules: [
         { h: 'THE EQUATION', b: 'A = r × W — A is the part, r the percent as a decimal, W the whole: 8% of 325 = 0.08 × 325 = 26' },
         { h: 'FIND THE PERCENT', b: 'r = A ÷ W, then × 100: 42 ÷ 56 = 0.75 → 75%' },
@@ -407,6 +427,7 @@
           var ok = String(A);
           return {
             q: 'Use the percent equation A = r × W.  Find A: ' + p + '% of ' + W + '.',
+            fig: fig({ k: 'pctBar', a: { pct: p, whole: W } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: String(A / 10), d: 'r = ' + (p / 100) + ' (two places left!). A = ' + (p / 100) + ' × ' + W + ' = ' + A + '.' },
@@ -425,6 +446,7 @@
           var ok2 = p2 + '%';
           return {
             q: 'Use r = A ÷ W.  ' + A2 + ' is what percent of ' + W2 + '?',
+            fig: fig({ k: 'doubleLine', a: { whole: W2, value: A2 } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: (100 - p2) + '%', d: 'r = ' + A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100) + ' → ' + p2 + '%.' },
@@ -442,6 +464,7 @@
         var ok3 = String(W3);
         return {
           q: 'Use W = A ÷ r.  ' + A3 + ' is ' + p3 + '% of what number?',
+            fig: fig({ k: 'pctBar', a: { pct: p3, pctLabel: String(A3), wholeLabel: 'whole = ?' } }),
           ok: ok3,
           wrong: fill3(ok3, [
             { t: String(A3 * p3), d: 'W = A ÷ r = ' + A3 + ' ÷ ' + (p3 / 100) + ' = ' + W3 + '.' },
@@ -461,6 +484,7 @@
           var ok = String(A);
           return {
             q: 'Use the equation A = r × W.  Find ' + p10 + '% of ' + W + '.',
+            fig: fig({ k: 'pctBar', a: { pct: p10, whole: W } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: String(A * 10), d: p10 + '% = ' + (p10 / 100) + ' — two places left, not one: ' + (p10 / 100) + ' × ' + W + ' = ' + A + '.' },
@@ -478,6 +502,7 @@
           var ok2 = String(A2);
           return {
             q: 'Find ' + p2 + '% of ' + W2 + '.  (Watch the decimal!)',
+            fig: fig({ k: 'pctBar', a: { pct: p2, whole: W2, note: 'a small percent is a thin slice of the whole' } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: String(A2 * 10), d: p2 + '% = ' + (p2 / 100) + ' — move the point TWO places left. ' + (p2 / 100) + ' × ' + W2 + ' = ' + A2 + '.' },
@@ -496,6 +521,7 @@
           var ok3 = String(x3);
           return {
             q: 'A number increased by ' + p3 + '% gives ' + N3 + '. Find the number.',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'the number' }, { label: '+' + p3 + '%' }], total: String(N3) } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: String(N3 - (p3 * N3) / 100), d: 'You removed ' + p3 + '% of the NEW number — the percent acts on the ORIGINAL: x × ' + (1 + p3 / 100) + ' = ' + N3 + '.' },
@@ -514,6 +540,7 @@
         var ok4 = W4 + ' — divide: W = ' + A4 + ' ÷ ' + (p4 / 100);
         return {
           q: 'FIND THE MISTAKE — For "' + A4 + ' is ' + p4 + '% of what number?", Nour wrote ' + A4 + ' × ' + (p4 / 100) + ' = ' + hisProd + '. What is the correct answer?',
+            fig: fig({ k: 'pctBar', a: { pct: p4, pctLabel: String(A4), wholeLabel: 'whole = ?' } }),
           ok: ok4,
           wrong: fill3(ok4, [
             { t: hisProd + ' — Nour is right', d: 'Multiplying finds ' + p4 + '% OF ' + A4 + ' — but the whole is MISSING, so divide: ' + A4 + ' ÷ ' + (p4 / 100) + '.' },
@@ -535,6 +562,7 @@
     hintB: '👣 Chant it: "New on top, old on the bottom." Always divide by the ORIGINAL — never by the new value.',
     guide: {
       key: 'Percent change measures how much a value changed compared to the ORIGINAL. Percent error measures how far a measurement is from the EXACT value. In both, divide the change by the base — then multiply by 100.',
+      fig: fig({k:'table', a:{head:['change','original','% change'], rows:[['+12','60','+20%']], colw:120, hi:['0,2'], light:true}}),
       rules: [
         { h: 'PERCENT CHANGE', b: '% change = (change/original) × 100 — the change is new − old: 80 → 100 is 20/80 = 25% increase' },
         { h: 'INCREASE OR DECREASE', b: 'New > original → increase · New < original → decrease: 45 → 36 = 20% decrease' },
@@ -563,6 +591,7 @@
           var ok2 = String(W2);
           return {
             q: 'A price falls by <b>' + p2 + '%</b> to <b>EGP ' + after + '</b>.<br><b>What was the price before the fall?</b>',
+            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - p2, label: 'price now', value: money(after) }, { pct: p2, label: 'the fall' }] } }),
             ok: 'EGP ' + ok2,
             wrong: fill3('EGP ' + ok2, [
               { t: 'EGP ' + after, d: 'That is the price AFTER the fall. The original was larger.' },
@@ -579,6 +608,7 @@
           var ok3 = (Math.round(err / actual * 1000) / 10) + '%';
           return {
             q: 'A student estimated <b>' + guess + '</b>. The actual value is <b>' + actual + '</b>.<br><b>What is the percent error?</b>',
+            fig: fig({ k: 'bars', a: { labels: ['estimate', 'actual'], values: [guess, actual], h: 168 } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: (Math.round(err / guess * 1000) / 10) + '%', d: 'Divide by the ACTUAL value (' + actual + '), not by the estimate.' },
@@ -602,6 +632,7 @@
         var ok = pct + '% ' + (inc ? 'increase' : 'decrease');
         return {
           q: 'Find the percent of change: ' + O + ' → ' + N + '.',
+            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O, N], h: 168 } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: Math.round(diff * 100 / N) + '% ' + (inc ? 'increase' : 'decrease'), d: 'You divided by the NEW value. The base is the ORIGINAL: ' + diff + ' ÷ ' + O + '.' },
@@ -633,6 +664,7 @@
           var ok2 = pct2 + '% ' + (ctx.inc ? 'increase' : 'decrease');
           return {
             q: ctx.make(O2, N2),
+            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O2, N2], h: 168 } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: Math.round(diff2 * 100 / N2) + '% ' + (ctx.inc ? 'increase' : 'decrease'), d: 'New on top is the classic trap — divide by the ORIGINAL ' + O2 + ': ' + diff2 + ' ÷ ' + O2 + '.' },
@@ -653,6 +685,7 @@
           var ok3 = pe + '% error';
           return {
             q: 'A bottle\'s exact capacity is ' + E + ' L, but a scale shows ' + M + ' L. Find the percent error.',
+            fig: fig({ k: 'bars', a: { labels: ['exact', 'measured'], values: [E, M], h: 168 } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: Math.round(err * 100 / M) + '% error', d: 'The base is the EXACT value ' + E + ', not the measurement: ' + err + ' ÷ ' + E + '.' },
@@ -670,9 +703,10 @@
           var diff4 = (O4 * pct4) / 100;
           var N4 = O4 + diff4;
           var hisPct = Math.round(diff4 * 100 / N4);
-          var ok4 = pct4 + '% — divide by the original ' + O4 + ', not the new ' + N4;
+          var ok4 = pct4 + '% — divide by the original ' + O4;
           return {
             q: 'FIND THE MISTAKE — A price changed from EGP ' + O4 + ' to EGP ' + N4 + '. Karim said: change = ' + diff4 + ', so the percent of change = ' + diff4 + ' ÷ ' + N4 + ' = ' + hisPct + '%. What is the correct percent of change?',
+            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O4, N4], h: 168 } }),
             ok: ok4,
             wrong: fill3(ok4, [
               { t: hisPct + '% — Karim is right', d: 'He divided by the NEW price. The base is the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100) + '.' },
@@ -687,9 +721,10 @@
         var i5 = pick([10, 20, 25, 50]), d5 = pick([10, 20, 25, 50]);
         var step1 = B + (B * i5) / 100;
         var final = step1 - (step1 * d5) / 100;
-        var ok5 = final + ' — the two percents act on DIFFERENT bases';
+        var ok5 = final + ' — different bases';
         return {
           q: 'A quantity of ' + B + ' increases by ' + i5 + '%, then the result decreases by ' + d5 + '%. What is the final value?',
+            fig: fig({ k: 'table', a: { head: ['Step', 'Multiply by', 'Value'], rows: [['start', '—', String(B)], ['increase', '× ' + (1 + i5 / 100), '?'], ['decrease', '× ' + (1 - d5 / 100), '?']], hi: ['1,2', '2,2'] } }),
           ok: ok5,
           wrong: fill3(ok5, [
             { t: B + ' — the percents cancel out', d: 'They only cancel when the base is the SAME. Here the second percent acts on ' + step1 + ', not on ' + B + '.' },
@@ -711,6 +746,7 @@
     hintB: '👣 One-multiply shortcut: increase → × (1 + r), decrease → × (1 − r). Selling = cost + markup · Sale = regular − discount.',
     guide: {
       key: 'A markup lifts the cost up to a selling price; a markdown (discount) cuts the regular price down to a sale price. Each percent acts on its own base: markup percent on the cost, discount percent on the regular price.',
+      fig: fig({k:'tape', a:{parts:[{label:'cost', value:'40', w:4},{label:'markup 25%', value:'10', w:1}], totalLabel:'selling price = 50', caption:'the markup percent acts on the cost', light:true}}),
       rules: [
         { h: 'MARKUP', b: 'selling price = cost + markup · markup = markup% × cost: cost 200, markup 40% → 200 × 1.4 = 280' },
         { h: 'MARKDOWN (DISCOUNT)', b: 'sale price = regular − discount · discount = discount% × regular: 350 with 20% off → 350 × 0.8 = 280' },
@@ -742,6 +778,7 @@
           var ok = 'EGP ' + SP;
           return {
             q: 'A shop buys a vase for ' + money(C) + ' and marks it up ' + m + '%. Find the selling price.',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: '+' + m + '%' }], totalLabel: 'selling price = ?' } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: 'EGP ' + mk, d: 'That is the markup AMOUNT — add it to the cost: ' + C + ' + ' + mk + ' = ' + SP + '.' },
@@ -763,6 +800,7 @@
         var ok2 = 'EGP ' + sale;
         return {
           q: 'A jacket\'s regular price is ' + money(R) + ' with a ' + d + '% discount. Find the sale price.',
+            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - d, label: 'sale price', value: '?' }, { pct: d, label: 'discount' }] } }),
           ok: ok2,
           wrong: fill3(ok2, [
             { t: 'EGP ' + disc, d: 'That is the DISCOUNT amount — subtract it: ' + R + ' − ' + disc + ' = ' + sale + '.' },
@@ -783,6 +821,7 @@
           var ok = m2 + '% markup';
           return {
             q: 'A table costs ' + money(C2) + ' and sells for ' + money(SP2) + '. Find the markup percent.',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: 'markup = ?' }], total: money(SP2) } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: Math.round(mk2 * 100 / SP2) + '% markup', d: 'The base is the COST ' + C2 + ', not the selling price: ' + mk2 + ' ÷ ' + C2 + '.' },
@@ -804,6 +843,7 @@
           var ok3 = 'EGP ' + final3;
           return {
             q: 'A shop buys a vase for ' + money(C3) + ', marks it up ' + m3 + '%, then offers a ' + d3 + '% discount on the selling price. What is the final price?',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: '+' + m3 + '%' }], totalLabel: 'then −' + d3 + '% of that', caption: 'the discount acts on the marked-up price' } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: 'EGP ' + C3, d: 'The percents do not cancel — they act on different bases (' + C3 + ' then ' + SP3 + ').' },
@@ -819,9 +859,10 @@
           var d4 = pick([20, 30, 25, 50]);
           while ((R4 * d4) % 100 !== 0) { d4 = pick([20, 50]); }
           var disc4 = (R4 * d4) / 100, sale4 = R4 - disc4;
-          var ok4 = 'EGP ' + sale4 + ' — subtract the discount from the regular price';
+          var ok4 = 'EGP ' + sale4 + ' — the sale price';
           return {
             q: 'FIND THE MISTAKE — A jacket costs ' + money(R4) + ' with a ' + d4 + '% discount. Mona computed ' + R4 + ' × ' + (d4 / 100) + ' = ' + disc4 + ' and said the sale price is ' + money(disc4) + '. What is the correct sale price?',
+            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - d4, label: 'sale price', value: '?' }, { pct: d4, label: 'discount', value: money(disc4) }] } }),
             ok: ok4,
             wrong: fill3(ok4, [
               { t: 'EGP ' + disc4 + ' — Mona is right', d: disc4 + ' is the DISCOUNT amount. The sale price is what remains: ' + R4 + ' − ' + disc4 + '.' },
@@ -841,6 +882,7 @@
         var ok5 = 'EGP ' + total;
         return {
           q: 'A shirt costs ' + money(C5) + ' and sells for ' + money(SP5) + '. Find the profit on selling ' + n5 + ' shirts.',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: 'profit = ?' }], total: money(SP5) } }),
           ok: ok5,
           wrong: fill3(ok5, [
             { t: 'EGP ' + (SP5 * n5), d: 'That is the total REVENUE. Profit per shirt = ' + SP5 + ' − ' + C5 + ' = ' + profitEach + '.' },
@@ -862,6 +904,7 @@
     hintB: '👣 Convert BEFORE substituting: 6% → 0.06, and 9 months → 0.75 year. Then I = Prt and A = P + I.',
     guide: {
       key: 'Simple interest pays the same amount every year: I = P × r × t — the principal times the annual rate (as a decimal) times the time in years. Add the interest to the principal for the total amount.',
+      fig: fig({k:'table', a:{head:['P','r','t','I = P·r·t'], rows:[['500','0.04','3','60']], colw:92, hi:['0,3'], light:true}}),
       rules: [
         { h: 'THE FORMULA', b: 'I = P × r × t: 2,000 × 0.05 × 3 = 300' },
         { h: 'TOTAL AMOUNT', b: 'A = P + I: 2,000 + 300 = 2,300' },
@@ -886,6 +929,7 @@
           var ok6 = r0 + '%';
           return {
             q: 'EGP <b>' + P0 + '</b> earns <b>EGP ' + I0 + '</b> of simple interest in <b>' + y0 + ' years</b>.<br><b>What is the annual interest rate?</b>',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P0), '?', y0 + ' yr', String(I0)]], hi: ['0,1'] } }),
             ok: ok6,
             wrong: fill3(ok6, [
               { t: (r0 * y0) + '%', d: 'That is the rate for the whole ' + y0 + ' years. Divide by the years to get one year.' },
@@ -901,6 +945,7 @@
           var ok7 = y1 + ' years';
           return {
             q: 'EGP <b>' + P1 + '</b> is invested at <b>' + r1 + '%</b> simple interest. It earns <b>EGP ' + I1 + '</b>.<br><b>How many years did it take?</b>',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P1), r1 + '%', '?', String(I1)]], hi: ['0,2'] } }),
             ok: ok7,
             wrong: fill3(ok7, [
               { t: (y1 * r1) + ' years', d: 'Do not multiply the years by the rate. Solve I = P × r × t for t.' },
@@ -916,6 +961,7 @@
         var ok = 'EGP ' + I;
         return {
           q: money(P) + ' is deposited at ' + r + '% simple interest for ' + t + ' years. Find the interest I.',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P), r + '%', String(t), '?']], hi: ['0,3'] } }),
           ok: ok,
           wrong: fill3(ok, [
             { t: 'EGP ' + (P * r * t), d: 'You forgot to convert the rate: ' + r + '% = ' + (r / 100) + '. I = ' + P + ' × ' + (r / 100) + ' × ' + t + '.' },
@@ -938,6 +984,7 @@
           var ok = 'EGP ' + I2;
           return {
             q: money(P2) + ' is invested at ' + r2 + '% simple interest for ' + m + ' months. Find the interest.',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P2), r2 + '%', m + ' months', '?']], hi: ['0,2', '0,3'] } }),
             ok: ok,
             wrong: fill3(ok, [
               { t: 'EGP ' + ((P2 * r2 * (m / 12)) / 10), d: 'Convert the months FIRST: ' + m + ' months = ' + (m / 12) + ' year, then I = ' + P2 + ' × ' + (r2 / 100) + ' × ' + (m / 12) + '.' },
@@ -955,6 +1002,7 @@
           var ok2 = 'EGP ' + A3;
           return {
             q: money(P3) + ' is deposited at ' + r3 + '% simple interest for ' + t3 + ' years. Find the TOTAL amount after ' + t3 + ' years.',
+            fig: fig({ k: 'tape', a: { parts: [{ label: 'principal' }, { label: 'interest' }], totalLabel: 'total A = ?' } }),
             ok: ok2,
             wrong: fill3(ok2, [
               { t: 'EGP ' + I3, d: 'That is the INTEREST only. Total = P + I = ' + P3 + ' + ' + I3 + '.' },
@@ -971,6 +1019,7 @@
           var ok3 = r4 + '%';
           return {
             q: money(P4) + ' earns ' + money(I4) + ' of interest in ' + t4 + ' years. Find the rate r.',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P4), '?', String(t4), String(I4)]], hi: ['0,1'] } }),
             ok: ok3,
             wrong: fill3(ok3, [
               { t: (r4 * 100) + '%', d: 'r = I ÷ (P × t) = ' + I4 + ' ÷ ' + (P4 * t4) + ' = ' + (r4 / 100) + ' — a decimal. × 100 → ' + r4 + '%.' },
@@ -987,6 +1036,7 @@
           var ok4 = t5 + ' years';
           return {
             q: money(P5) + ' at ' + r5 + '% simple interest earns ' + money(I5) + '. Find the time t.',
+            fig: fig({ k: 'table', a: { head: ['P', 'r', 't', 'I'], rows: [[String(P5), r5 + '%', '?', String(I5)]], hi: ['0,2'] } }),
             ok: ok4,
             wrong: fill3(ok4, [
               { t: (I5 / r5) + ' years', d: 't = I ÷ (P × r) = ' + I5 + ' ÷ (' + P5 + ' × ' + r5 + ') — the principal is missing from your division.' },

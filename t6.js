@@ -110,7 +110,7 @@
           var pop2 = pick([400, 500, 600, 800]);
           var est = Math.round(part / n * pop2);
           return {
-            q: 'In a random sample of ' + n + ' students, ' + part + ' walk to school.<br>About how many of the ' + pop2 + ' students in the school walk to school?',
+            q: 'Sample: ' + part + ' of ' + n + ' students walk.<br>About how many of ' + pop2 + ' walk?',
             ok: s(est) + ' students',
             wrong: fill3(s(est) + ' students', [
               { t: s(part) + ' students', d: 'That is how many walked in the SAMPLE. Scale it up: ' + part + ' ÷ ' + n + ' × ' + pop2 + '.' },
@@ -151,9 +151,9 @@
           };
         }
         if (kind === 2) {
-          var ok2 = 'The sample taken from a list of every student in the school';
+          var ok2 = 'A list of every student, chosen at random';
           return {
-            q: 'A school wants to know how many hours students sleep.<br>Which sample gives the best estimate for the whole school?',
+            q: 'A school studies how long students sleep.<br>Which sample best estimates the whole school?',
             ok: ok2,
             wrong: [
               { t: 'A sample taken from the students in the sleep club', d: 'Students who join a sleep club care about sleep more than most. That group is not the whole school.' },
@@ -163,9 +163,9 @@
             steps: ['The best sample gives every student the same chance', 'A list of every student is the whole population, so a sample from it is random', 'Clubs, teams and one teacher\'s classes are single groups → biased']
           };
         }
-        var ok3 = 'No — people at a gym are more likely to exercise, so the sample is biased';
+        var ok3 = 'No — a gym sample is biased, not random';
         return {
-          q: 'A survey of 200 people at a gym finds that 70% exercise every day.<br>Can Mr. Akram conclude that 70% of the town exercises every day?',
+          q: '200 people at a gym: 70% exercise daily.<br>Can he conclude that 70% of the town does?',
           ok: ok3,
           wrong: [
             { t: 'Yes — 200 people is a large enough sample', d: 'Size is not the problem; who was asked is. A gym is not the town.' },
@@ -274,7 +274,7 @@
         }
         if (kind === 2) {
           var base = dataSet(6, 6, 9), out = base.concat([ri(18, 22)]);
-          var okTxt = 'The median, because one very large value pulls the mean up';
+          var okTxt = 'The median — an outlier pulls the mean up';
           return {
             q: 'A sample of sleep hours is ' + out.join(', ') + '.<br><b>Which measure describes a typical student better, and why?</b>',
             ok: okTxt,
@@ -302,7 +302,7 @@
         }
         var q1b = sortN(d)[1], q3b = sortN(d)[5];
         return {
-          q: 'The box plot shows the daily minutes students spend reading.<br><b>About what percent of students read for more than Q3?</b>',
+          q: 'Box plot of daily reading minutes.<br><b>About what percent read more than Q3?</b>',
           ok: 'About 25%',
           wrong: [
             { t: 'About 50%', d: 'Q3 is the 75th percentile: three quarters of the data are at or below it, so one quarter is above.' },
@@ -352,7 +352,7 @@
           var mA = ri(10, 20), mB = mA + ri(3, 9);
           var okA = 'Population B likely has the greater mean';
           return {
-            q: 'Two random samples are taken from two similar populations.<br>Sample A mean = <b>' + mA + '</b> · Sample B mean = <b>' + mB + '</b><br><b>What can you infer?</b>',
+            q: 'Two samples from similar populations.<br>Mean A = <b>' + mA + '</b> · Mean B = <b>' + mB + '</b><br><b>What can you infer?</b>',
             ok: okA,
             wrong: fill3(okA, [
               { t: 'Population A likely has the greater mean', d: 'The larger sample mean points to the larger population mean: ' + mB + ' > ' + mA + '.' },
@@ -430,7 +430,7 @@
         var medA = median(a), medB = median(b);
         var okTxt = medA === medB ? 'The medians are equal' : (medA > medB ? 'Class A' : 'Class B');
         return {
-          q: 'The two box plots show the heights of plants grown with two fertilisers.<br><b>Which group has the greater median height?</b>',
+          q: 'Box plots: plant heights under two fertilisers.<br><b>Which group has the greater median?</b>',
           ok: okTxt,
           wrong: fill3(okTxt, [
             { t: 'The group with the taller box', d: 'A taller box means more spread (a bigger IQR), not a higher median. The median is the line inside the box.' },
@@ -503,9 +503,9 @@
             fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 12 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 12 } }))
           };
         }
-        var ok3 = 'The samples overlap a lot, so the difference may not be real';
+        var ok3 = 'The samples overlap, so it may be chance';
         return {
-          q: 'A sample of 10 students from each of two schools gives mean sleep of 7.2 h and 7.5 h, and the two sets overlap a lot.<br><b>What is the safest conclusion?</b>',
+          q: 'Two schools, 10 students each: mean sleep 7.2 h and 7.5 h, and the sets overlap.<br><b>What is the safest conclusion?</b>',
           ok: ok3,
           wrong: [
             { t: 'School B students definitely sleep more', d: 'A 0.3-hour difference in small, heavily overlapping samples is weak evidence.' },
@@ -546,9 +546,9 @@
             fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 9 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 9 } }))
           };
         }
-        var ok3 = 'Increase the sample size and take a random sample from the whole town';
+        var ok3 = 'Increase the sample size and pick at random';
         return {
-          q: 'A student surveys 8 friends at the sports club and concludes that most people in the town play football.<br><b>What should the student change?</b>',
+          q: 'A student asks 8 friends at a club, then claims most of the town plays football.<br><b>What should change?</b>',
           ok: ok3,
           wrong: [
             { t: 'Nothing — 8 people is enough', d: 'Eight friends from one club is small AND biased. Both must change.' },

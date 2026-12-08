@@ -43,8 +43,14 @@
     if (RUN) { if (cb) cb(0); return; }
     RUN = true;
 
-    /* a break that teaches: quick questions from THIS lesson's own generators */
-    if (lesson && lesson.gen) { mathRush(lesson, cb); return; }
+    /* the break is a game now — games7.js owns it. Math Rush is retired. */
+    if (window.Games7) {
+      Games7.open({ lesson: lesson, onDone: function (e) { RUN = false; if (cb) cb(e || 0); } });
+      return;
+    }
+    RUN = false;
+    if (cb) cb(0);
+    return;
 
     var g = pick(ARCADE);
 

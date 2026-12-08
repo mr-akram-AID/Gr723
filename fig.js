@@ -14,6 +14,7 @@
   var GOLD = '#d2a44d', GOLDHI = '#ecc87e', INK = '#efe6d2', MUT = '#a6997e',
       BAD = '#cf7f65', TEAL = '#2dd4bf', BLUE = '#7fb2d9', GRID = 'rgba(214,190,140,.20)',
       AXIS = 'rgba(214,190,140,.55)';
+  var SEGC = [GOLD, TEAL, BLUE, BAD, '#b39ddb', '#90c98a'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -93,6 +94,12 @@
   function numberLine(o) {
     o = o || {};
     var min = o.min == null ? -5 : o.min, max = o.max == null ? 5 : o.max;
+    /* a marker outside the given range used to land off the canvas: widen the axis to hold every mark */
+    var ext = [min, max];
+    (o.marks || []).forEach(function (m) { if (typeof m.v === 'number') ext.push(m.v); });
+    (o.spans || []).forEach(function (sp) { if (typeof sp.from === 'number') ext.push(sp.from); if (typeof sp.to === 'number') ext.push(sp.to); });
+    min = Math.min.apply(null, ext); max = Math.max.apply(null, ext);
+    if (max === min) max = min + 1;
     var W = o.w || 420, H = o.h || 96, pad = 26, y = 46;
     function X(v) { return pad + (v - min) / (max - min) * (W - pad * 2); }
     var s = '<line x1="' + X(min) + '" y1="' + y + '" x2="' + X(max) + '" y2="' + y + '" stroke="' + AXIS + '" stroke-width="2"/>';
@@ -131,9 +138,14 @@
       head.forEach(function (h, i) { s += txt(4 + cw * i + cw / 2, yy + rh / 2 + 5, h, { size: 13, fill: GOLDHI, anchor: 'middle', weight: '600' }); });
       yy += rh;
     }
+    var hi = o.hi || [];
     rows.forEach(function (r, ri) {
       if (ri % 2 === 1) s += '<rect x="1" y="' + (yy) + '" width="' + (W - 2) + '" height="' + rh + '" fill="rgba(255,255,255,.02)"/>';
-      r.forEach(function (c, ci) { s += txt(4 + cw * ci + cw / 2, yy + rh / 2 + 5, c, { size: 13, fill: INK, anchor: 'middle' }); });
+      r.forEach(function (c, ci) {
+        var on = hi.indexOf(ri + ',' + ci) >= 0;
+        if (on) s += '<rect x="' + (4 + cw * ci) + '" y="' + yy + '" width="' + cw + '" height="' + rh + '" fill="rgba(210,164,77,.30)"/>';
+        s += txt(4 + cw * ci + cw / 2, yy + rh / 2 + 5, c, { size: 13, fill: INK, anchor: 'middle', weight: on ? '700' : '' });
+      });
       yy += rh;
     });
     for (var i = 1; i < cols; i++) s += '<line x1="' + (4 + cw * i) + '" y1="2" x2="' + (4 + cw * i) + '" y2="' + (H - 3) + '" stroke="' + GRID + '"/>';
@@ -288,6 +300,7 @@
   /* kind: 'vertical' | 'adjacent' | 'supplementary' | 'parallel' | 'triangle' */
   function angles(o) {
     o = o || {};
+    if (!o.kind && o.mode) o.kind = o.mode;   /* topics pass mode, not kind */
     var W = o.w || 320, H = o.h || 220, cx = W / 2, cy = H / 2;
     var s = '';
     if (o.kind === 'parallel') {
@@ -307,7 +320,7 @@
     s += '<line x1="' + (cx - 130) + '" y1="' + (cy + 60) + '" x2="' + (cx + 130) + '" y2="' + (cy - 60) + '" stroke="' + GOLD + '" stroke-width="2"/>';
     s += '<line x1="' + (cx - 130) + '" y1="' + (cy - 60) + '" x2="' + (cx + 130) + '" y2="' + (cy + 60) + '" stroke="' + TEAL + '" stroke-width="2"/>';
     (o.labels || []).forEach(function (L) { s += txt(L.x, L.y, L.t, { size: 13, fill: INK, weight: '700', anchor: 'middle' }); });
-    return svg(W, H, s, o.extra);
+    return svg(W + 70, H + 80, '<g transform="translate(35,45)">' + s + '</g>', o.extra);
   }
 
   /* ═══════════════ 11) circle ═══════════════ */
@@ -384,7 +397,7 @@
   /* ═══════════════ 14) solids (surface area / volume) ═══════════════ */
   function solid(o) {
     o = o || {};
-    var W = o.w || 300, H = o.h || 230, s = '', k = o.kind || 'prism';
+    var W = o.w || 300, H = (typeof o.h === 'number' ? o.h : 230), s = '', k = o.kind || o.shape || 'prism';
     if (k === 'prism') {
       var x = 60, y = 80, w = 130, h = 90, d = 46;
       s += '<polygon points="' + x + ',' + y + ' ' + (x + w) + ',' + y + ' ' + (x + w + d) + ',' + (y - d) + ' ' + (x + d) + ',' + (y - d) + '" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
@@ -397,12 +410,12 @@
       s += '<ellipse cx="150" cy="60" rx="62" ry="18" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<path d="M88,60 L88,168 A62,18 0 0 0 212,168 L212,60" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
       if (o.r) s += '<line x1="150" y1="60" x2="212" y2="60" stroke="' + TEAL + '" stroke-width="2"/>' + txt(182, 52, o.r, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
-      if (o.h) s += txt(226, 120, o.h, { size: 13, fill: GOLDHI, weight: '600' });
+      if (o.hh) s += txt(226, 120, o.hh, { size: 13, fill: GOLDHI, weight: '600' });
     } else if (k === 'cone') {
       s += '<ellipse cx="150" cy="170" rx="62" ry="18" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<path d="M88,170 L150,44 L212,170" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
       if (o.r) s += '<line x1="150" y1="170" x2="212" y2="170" stroke="' + TEAL + '" stroke-width="2"/>' + txt(182, 190, o.r, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
-      if (o.h) s += '<line x1="150" y1="44" x2="150" y2="170" stroke="' + GOLDHI + '" stroke-dasharray="5 4"/>' + txt(140, 110, o.h, { size: 13, fill: GOLDHI, anchor: 'end', weight: '600' });
+      if (o.hh) s += '<line x1="150" y1="44" x2="150" y2="170" stroke="' + GOLDHI + '" stroke-dasharray="5 4"/>' + txt(140, 110, o.hh, { size: 13, fill: GOLDHI, anchor: 'end', weight: '600' });
     } else if (k === 'pyramid') {
       s += '<polygon points="60,180 240,180 210,140 90,140" fill="rgba(210,164,77,.10)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<polygon points="60,180 240,180 150,40" fill="rgba(210,164,77,.06)" stroke="' + GOLD + '" stroke-width="2"/>';
@@ -435,7 +448,7 @@
       s += txt(x0 + w / 2, y0 - d / 2 + 4, o.labels.top || '', { size: 12, fill: MUT, anchor: 'middle' });
       s += txt(x0 + w / 2, y0 + h + d / 2 + 4, o.labels.bottom || '', { size: 12, fill: MUT, anchor: 'middle' });
     }
-    return svg(W, H, s, o.extra);
+    return svg(W, H + 30, '<g transform="translate(0,20)">' + s + '</g>', o.extra);
   }
 
   /* ═══════════════ 16) scale drawing / map ═══════════════ */
@@ -476,9 +489,10 @@
   /* ═══════════════ 18) adjacent angle pair (complementary / supplementary) ═══════════════ */
   function anglePair(o) {
     o = o || {};
-    var W = o.w || 320, H = o.h || 210, vx = 70, vy = 165, s = '';
+    var W = o.w || 320, H = o.h || 210, s = '';
     var comp = o.mode === 'comp';
-    var len = 210;
+    /* the old vertex (70,165) and 210px rays ran off the top and the left edge */
+    var vx = comp ? 60 : 110, vy = 180, len = 150;
     function ray(deg) {
       var rad = deg * Math.PI / 180;
       return [vx + len * Math.cos(rad), vy - len * Math.sin(rad)];
@@ -513,10 +527,291 @@
     return svg(W, H, s, o.extra);
   }
 
+
+  /* ═══════════════ 19) percent bar (0 → 100%) ═══════════════ */
+  /* One shaded part of a 100% bar, or several parts side by side.
+     o = { pct, pctLabel, whole, wholeLabel, title, note,
+           segs: [{ pct, label, value, color }], max, w, h, light } */
+  function pctBar(o) {
+    o = o || {};
+    var segs = o.segs && o.segs.length ? o.segs : null;
+    var span = Math.max(100, o.max || 0, segs ? 0 : (o.pct || 0));
+    var W = o.w || 420, pad = 26, barY = 44, barH = 30;
+    var H = o.h || (segs ? 132 : ((o.whole != null || o.wholeLabel || o.note) ? 128 : 104));
+    function X(p) { return pad + (p / span) * (W - pad * 2); }
+    var s = '';
+    if (o.title) s += txt(W / 2, 18, o.title, { size: 12.5, fill: MUT, anchor: 'middle', weight: '600' });
+    s += '<rect x="' + pad + '" y="' + barY + '" width="' + (W - pad * 2) + '" height="' + barH + '" rx="4" fill="rgba(255,255,255,.05)" stroke="' + AXIS + '"/>';
+    if (segs) {
+      var run = 0;
+      segs.forEach(function (g, i) {
+        var x0 = X(run), x1 = X(run + g.pct), col = g.color || SEGC[i % SEGC.length];
+        s += '<rect x="' + x0 + '" y="' + barY + '" width="' + Math.max(0, x1 - x0) + '" height="' + barH + '" fill="' + col + '" stroke="#141210" stroke-width="1.2"/>';
+        if (!o.noPct && x1 - x0 >= 40) s += txt((x0 + x1) / 2, barY + barH / 2 + 4.5, g.pct + '%', { size: 11.5, fill: '#141210', anchor: 'middle', weight: '700' });
+        if (g.label) s += txt((x0 + x1) / 2, barY + barH + 34, g.label, { size: 11, fill: INK, anchor: 'middle' });
+        if (g.value != null) s += txt((x0 + x1) / 2, barY + barH + 50, String(g.value), { size: 11, fill: GOLDHI, anchor: 'middle', weight: '600' });
+        run += g.pct;
+      });
+    } else if (o.pct != null) {
+      s += '<rect x="' + pad + '" y="' + barY + '" width="' + Math.max(0, X(o.pct) - pad) + '" height="' + barH + '" rx="4" fill="' + GOLD + '"/>';
+      s += txt((pad + X(o.pct)) / 2, barY + barH / 2 + 4.5, o.pctLabel || (o.pct + '%'), { size: 12, fill: '#141210', anchor: 'middle', weight: '700' });
+    }
+    if (span > 100) {
+      s += '<line x1="' + X(100) + '" y1="' + (barY - 7) + '" x2="' + X(100) + '" y2="' + (barY + barH + 7) + '" stroke="' + MUT + '" stroke-dasharray="5 4"/>';
+      s += txt(X(100), barY - 11, '100%', { size: 10, fill: MUT, anchor: 'middle' });
+    }
+    var ticks = span > 100 ? [0, 50, 100, 150, 200] : [0, 25, 50, 75, 100];
+    ticks.forEach(function (t) {
+      if (t > span) return;
+      s += '<line x1="' + X(t) + '" y1="' + (barY + barH) + '" x2="' + X(t) + '" y2="' + (barY + barH + 5) + '" stroke="' + AXIS + '"/>';
+      s += txt(X(t), barY + barH + 17, t + '%', { size: 10.5, fill: MUT, anchor: 'middle' });
+    });
+    if (o.whole != null) s += txt(X(100), barY + barH + 33, 'whole = ' + o.whole, { size: 11.5, fill: GOLDHI, anchor: 'end', weight: '600' });
+    if (o.wholeLabel) s += txt(X(100), barY + barH + 33, o.wholeLabel, { size: 11.5, fill: GOLDHI, anchor: 'end', weight: '600' });
+    if (o.note) s += txt(W / 2, H - 6, o.note, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 20) hundred grid (10 × 10) ═══════════════ */
+  /* o = { pct, label, color, w, light } */
+  function hundredGrid(o) {
+    o = o || {};
+    var pct = o.pct == null ? 0 : o.pct;
+    var cell = 26, W = cell * 10 + 24, H = cell * 10 + 46, x0 = 12, y0 = 12;
+    var s = '';
+    for (var i = 0; i < 100; i++) {
+      var cx = x0 + (i % 10) * cell, cy = y0 + Math.floor(i / 10) * cell;
+      s += '<rect x="' + cx + '" y="' + cy + '" width="' + cell + '" height="' + cell + '" fill="' + (i < pct ? (o.color || GOLD) : 'rgba(255,255,255,.03)') + '" stroke="' + AXIS + '" stroke-width=".8"/>';
+    }
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (cell * 10) + '" height="' + (cell * 10) + '" fill="none" stroke="' + AXIS + '" stroke-width="1.6"/>';
+    s += txt(W / 2, H - 14, o.label || (pct + ' out of 100 = ' + pct + '%'), { size: 11.5, fill: INK, anchor: 'middle', weight: '600' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 21) double number line (% ↔ value) ═══════════════ */
+  /* o = { whole, pct, value, topLabel, bottomLabel, step, w, light } */
+  function doubleLine(o) {
+    o = o || {};
+    var W = o.w || 420, H = o.h || 150, pad = 34;
+    var whole = o.whole == null ? 100 : o.whole, pct = o.pct;
+    var yT = 52, yB = 108;
+    function X(f) { return pad + f * (W - pad * 2); }
+    var s = '';
+    /* top line: percent */
+    s += '<line x1="' + X(0) + '" y1="' + yT + '" x2="' + X(1) + '" y2="' + yT + '" stroke="' + AXIS + '" stroke-width="1.8"/>';
+    [0, 25, 50, 75, 100].forEach(function (t) {
+      s += '<line x1="' + X(t / 100) + '" y1="' + (yT - 5) + '" x2="' + X(t / 100) + '" y2="' + (yT + 5) + '" stroke="' + AXIS + '"/>';
+      if (pct != null && t === pct) return;
+      s += txt(X(t / 100), yT - 12, t + '%', { size: 10.5, fill: MUT, anchor: t === 0 ? 'start' : (t === 100 ? 'end' : 'middle') });
+    });
+    s += txt(X(0) - 6, yT + 4, o.topLabel || '%', { size: 11, fill: MUT, anchor: 'end' });
+    /* bottom line: values */
+    s += '<line x1="' + X(0) + '" y1="' + yB + '" x2="' + X(1) + '" y2="' + yB + '" stroke="' + AXIS + '" stroke-width="1.8"/>';
+    var steps = o.step ? Math.round(100 / o.step) : 4;
+    for (var k = 0; k <= steps; k++) {
+      var f = k / steps;
+      s += '<line x1="' + X(f) + '" y1="' + (yB - 5) + '" x2="' + X(f) + '" y2="' + (yB + 5) + '" stroke="' + AXIS + '"/>';
+      s += txt(X(f), yB + 19, num(Math.round(whole * f * 100) / 100), { size: 10.5, fill: MUT, anchor: k === 0 ? 'start' : (k === steps ? 'end' : 'middle') });
+    }
+    s += txt(X(0) - 6, yB + 4, o.bottomLabel || 'value', { size: 11, fill: MUT, anchor: 'end' });
+    /* the marked pair, joined by a dashed line */
+    var frac = pct != null ? pct / 100 : (o.value != null && whole ? o.value / whole : null);
+    if (frac != null) {
+      var f2 = frac;
+      s += '<line x1="' + X(f2) + '" y1="' + yT + '" x2="' + X(f2) + '" y2="' + yB + '" stroke="' + TEAL + '" stroke-dasharray="5 4"/>';
+      s += '<circle cx="' + X(f2) + '" cy="' + yT + '" r="5.5" fill="' + GOLD + '"/>';
+      s += '<circle cx="' + X(f2) + '" cy="' + yB + '" r="5.5" fill="' + GOLD + '"/>';
+      s += txt(X(f2), yT - 26, pct != null ? pct + '%' : (o.pctLabel || 'n%'), { size: 12, fill: GOLDHI, anchor: 'middle', weight: '700' });
+      if (o.value != null) s += txt(X(f2), yB + 34, String(o.value), { size: 12, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    }
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 22) tape / bar model ═══════════════ */
+  /* o = { parts: [{ label, value, w, color }], total, totalLabel, caption, w, light } */
+  function tape(o) {
+    o = o || {};
+    var parts = o.parts || [];
+    var W = o.w || 420, pad = 30, y = 40, h = 40;
+    var H = o.h || (((o.total != null || o.totalLabel) ? (o.caption ? 140 : 124) : (o.caption ? 124 : 106)));
+    var sum = parts.reduce(function (a, p) { return a + (p.w == null ? 1 : p.w); }, 0) || 1;
+    var s = '', run = 0;
+    parts.forEach(function (p, i) {
+      var w = (p.w == null ? 1 : p.w) / sum * (W - pad * 2);
+      var x = pad + run;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + (p.color || (i % 2 ? 'rgba(210,164,77,.18)' : 'rgba(210,164,77,.34)')) + '" stroke="' + GOLD + '" stroke-width="1.6"/>';
+      if (p.label) s += txt(x + w / 2, y + h / 2 + 5, p.label, { size: 13, fill: INK, anchor: 'middle', weight: '600' });
+      if (p.value) s += txt(x + w / 2, y + h + 17, String(p.value), { size: 11, fill: GOLDHI, anchor: 'middle' });
+      run += w;
+    });
+    /* bracket + total */
+    var x1 = pad, x2 = pad + (W - pad * 2);
+    var by = y + h + (o.totalLabel || o.total ? 30 : 12);
+    s += '<line x1="' + x1 + '" y1="' + by + '" x2="' + x2 + '" y2="' + by + '" stroke="' + MUT + '"/>';
+    s += '<line x1="' + x1 + '" y1="' + (by - 6) + '" x2="' + x1 + '" y2="' + (by + 6) + '" stroke="' + MUT + '"/>';
+    s += '<line x1="' + x2 + '" y1="' + (by - 6) + '" x2="' + x2 + '" y2="' + (by + 6) + '" stroke="' + MUT + '"/>';
+    if (o.total != null) s += txt(W / 2, by - 8, 'total = ' + o.total, { size: 12, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    else if (o.totalLabel) s += txt(W / 2, by - 8, o.totalLabel, { size: 12, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    if (o.caption) s += txt(W / 2, H - 8, o.caption, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 23) area model (distributive / factor) ═══════════════ */
+  /* o = { cols: ['x', '3'], rows: [{ label: '4', cells: ['4x', '12'] }],
+           caption, unknown: ['0,1'], w, light } */
+  function areaModel(o) {
+    o = o || {};
+    var cols = o.cols || ['x', '3'], rows = o.rows || [{ label: '4', cells: ['4x', '12'] }];
+    var headW = 46, headH = 28, cw = o.cw || 104, rh = o.rh || 46;
+    var W = headW + cw * cols.length + 2, H = headH + rh * rows.length + (o.caption ? 26 : 2);
+    var unk = o.unknown || [];
+    var s = '';
+    cols.forEach(function (c, i) {
+      s += '<rect x="' + (headW + i * cw) + '" y="1" width="' + cw + '" height="' + headH + '" fill="rgba(210,164,77,.16)" stroke="' + AXIS + '"/>';
+      s += txt(headW + i * cw + cw / 2, headH / 2 + 5, c, { size: 13, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    });
+    rows.forEach(function (r, ri) {
+      var yy = headH + ri * rh;
+      s += '<rect x="1" y="' + yy + '" width="' + headW + '" height="' + rh + '" fill="rgba(210,164,77,.16)" stroke="' + AXIS + '"/>';
+      s += txt(1 + headW / 2, yy + rh / 2 + 5, r.label, { size: 13, fill: GOLDHI, anchor: 'middle', weight: '700' });
+      (r.cells || []).forEach(function (c, ci) {
+        var key = ri + ',' + ci;
+        s += '<rect x="' + (headW + ci * cw) + '" y="' + yy + '" width="' + cw + '" height="' + rh + '" fill="' + (unk.indexOf(key) >= 0 ? 'rgba(210,164,77,.30)' : 'rgba(255,255,255,.03)') + '" stroke="' + AXIS + '"/>';
+        s += txt(headW + ci * cw + cw / 2, yy + rh / 2 + 5, c, { size: 13.5, fill: INK, anchor: 'middle', weight: '600' });
+      });
+    });
+    if (o.caption) s += txt(W / 2, H - 8, o.caption, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 24) algebra tiles ═══════════════ */
+  /* o = { x, unit, nx, nu, xlabel, caption, w, light } */
+  function tiles(o) {
+    o = o || {};
+    var xl = o.x || 0, un = o.unit || 0, nxl = o.nx || 0, nun = o.nu || 0;
+    var W = o.w || 420, pad = 16, tw = 54, th = 22, uw = 22;
+    var s = '', cx = pad, cy = 26, rowH = 34;
+    function fit(w) { if (cx + w > W - pad) { cx = pad; cy += rowH; } }
+    var i;
+    for (i = 0; i < xl; i++) { fit(tw); s += '<rect x="' + cx + '" y="' + (cy - th) + '" width="' + tw + '" height="' + th + '" rx="3" fill="rgba(210,164,77,.34)" stroke="' + GOLD + '"/>' + txt(cx + tw / 2, cy - 6, o.xlabel || 'x', { size: 12, fill: INK, anchor: 'middle', weight: '600' }); cx += tw + 6; }
+    for (i = 0; i < nxl; i++) { fit(tw); s += '<rect x="' + cx + '" y="' + (cy - th) + '" width="' + tw + '" height="' + th + '" rx="3" fill="rgba(207,127,101,.20)" stroke="' + BAD + '"/>' + txt(cx + tw / 2, cy - 6, '−' + (o.xlabel || 'x'), { size: 12, fill: INK, anchor: 'middle', weight: '600' }); cx += tw + 6; }
+    for (i = 0; i < un; i++) { fit(uw); s += '<rect x="' + cx + '" y="' + (cy - uw) + '" width="' + uw + '" height="' + uw + '" rx="3" fill="rgba(45,212,191,.22)" stroke="' + TEAL + '"/>' + txt(cx + uw / 2, cy - 6, '1', { size: 11, fill: INK, anchor: 'middle' }); cx += uw + 5; }
+    for (i = 0; i < nun; i++) { fit(uw); s += '<rect x="' + cx + '" y="' + (cy - uw) + '" width="' + uw + '" height="' + uw + '" rx="3" fill="rgba(207,127,101,.18)" stroke="' + BAD + '"/>' + txt(cx + uw / 2, cy - 6, '−1', { size: 10, fill: INK, anchor: 'middle' }); cx += uw + 5; }
+    var H = (o.caption ? cy + 34 : cy + 12);
+    if (o.caption) s += txt(W / 2, H - 8, o.caption, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 25) inequality number line ═══════════════ */
+  /* o = { min, max, at, dir: 'left' | 'right', closed, label, caption, w, light } */
+  function ineqLine(o) {
+    o = o || {};
+    var min = o.min == null ? -10 : o.min, max = o.max == null ? 10 : o.max;
+    var W = o.w || 420, H = o.h || (o.caption ? 116 : 96), pad = 30, y = 56;
+    function X(v) { return pad + (v - min) / (max - min) * (W - pad * 2); }
+    var s = '<line x1="' + X(min) + '" y1="' + y + '" x2="' + X(max) + '" y2="' + y + '" stroke="' + AXIS + '" stroke-width="2"/>';
+    var span = max - min, every = span > 16 ? 2 : 1;
+    for (var v = min; v <= max; v++) {
+      s += '<line x1="' + X(v) + '" y1="' + (y - 5) + '" x2="' + X(v) + '" y2="' + (y + 5) + '" stroke="' + AXIS + '"/>';
+      if ((v - min) % every === 0) s += txt(X(v), y + 22, num(v), { size: 11, fill: MUT, anchor: 'middle' });
+    }
+    if (o.at != null && o.point) {
+      var px = X(o.at);
+      s += '<circle cx="' + px + '" cy="' + y + '" r="6.5" fill="' + GOLD + '" stroke="' + GOLD + '" stroke-width="2"/>';
+      s += txt(px, y - 16, o.label || ('x = ' + num(o.at)), { size: 12.5, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    } else if (o.at != null) {
+      var ax = X(o.at), dir = o.dir || 'right';
+      var x2 = dir === 'left' ? X(min) : X(max);
+      s += '<line x1="' + ax + '" y1="' + (y - 14) + '" x2="' + x2 + '" y2="' + (y - 14) + '" stroke="' + TEAL + '" stroke-width="4"/>';
+      s += '<polygon points="' + x2 + ',' + (y - 14) + ' ' + (x2 + (dir === 'left' ? 11 : -11)) + ',' + (y - 20) + ' ' + (x2 + (dir === 'left' ? 11 : -11)) + ',' + (y - 8) + '" fill="' + TEAL + '"/>';
+      s += '<circle cx="' + ax + '" cy="' + y + '" r="6.5" fill="' + (o.closed ? GOLD : '#141210') + '" stroke="' + GOLD + '" stroke-width="2.2"/>';
+      s += txt(ax, y - 26, o.label || num(o.at), { size: 12.5, fill: GOLDHI, anchor: 'middle', weight: '700' });
+    }
+    if (o.caption) s += txt(W / 2, H - 10, o.caption, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 26) balance (an equation, or an inequality as a tipped scale) ═══════════════ */
+  /* An equation sits level. An inequality tips: the greater side hangs lower, so the
+     picture says "not equal - this side is heavier", which is what < and > mean.
+     o = { left, right, op, caption, w, h } */
+  function balance(o) {
+    o = o || {};
+    var op = o.op || '=';
+    var tipped = /[<>\u2264\u2265]/.test(op);
+    var W = o.w || 420, H = o.h || (o.caption ? 168 : 154);
+    var cx = W / 2, beamY = 40, hx = 70, panDrop = 44, panW = 58;
+    var tilt = tipped ? 14 : 0;
+    var leftLower = op.charAt(0) === '>' || op === '\u2265';
+    var dl = tilt ? (leftLower ? tilt : -tilt) : 0, dr = -dl;
+    var s = '';
+    /* post and base */
+    s += '<line x1="' + cx + '" y1="' + beamY + '" x2="' + cx + '" y2="' + (H - 26) + '" stroke="' + AXIS + '" stroke-width="2"/>';
+    s += '<path d="M' + (cx - 40) + ',' + (H - 18) + ' L' + (cx + 40) + ',' + (H - 18) + ' L' + (cx + 26) + ',' + (H - 28) + ' L' + (cx - 26) + ',' + (H - 28) + ' Z" fill="' + GRID + '" stroke="' + AXIS + '"/>';
+    /* beam (level for = , tipped for an inequality) with a pivot under it */
+    s += '<line x1="' + hx + '" y1="' + (beamY + dl) + '" x2="' + (W - hx) + '" y2="' + (beamY + dr) + '" stroke="' + GOLD + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<polygon points="' + cx + ',' + (beamY - 2) + ' ' + (cx - 10) + ',' + (beamY + 12) + ' ' + (cx + 10) + ',' + (beamY + 12) + '" fill="' + GOLD + '"/>';
+    /* the relation, in a badge above the pivot */
+    s += '<circle cx="' + cx + '" cy="14" r="12" fill="' + (tipped ? 'rgba(207,127,101,.28)' : 'rgba(210,164,77,.22)') + '" stroke="' + (tipped ? BAD : GOLD) + '" stroke-width="1.6"/>';
+    s += txt(cx, 19, op, { size: 15, fill: tipped ? BAD : GOLDHI, anchor: 'middle', weight: '700' });
+    /* the two pans: hanger line from the beam end, a shallow bowl, the label above it */
+    [[hx, dl, o.left], [W - hx, dr, o.right]].forEach(function (p) {
+      var x = p[0], d = p[1], label = p[2], panY = beamY + d + panDrop;
+      s += '<line x1="' + x + '" y1="' + (beamY + d) + '" x2="' + x + '" y2="' + panY + '" stroke="' + MUT + '" stroke-width="1.4"/>';
+      s += '<path d="M' + (x - panW) + ',' + panY + ' L' + (x + panW) + ',' + panY + ' L' + (x + panW - 18) + ',' + (panY + 20) + ' L' + (x - panW + 18) + ',' + (panY + 20) + ' Z" fill="rgba(210,164,77,.18)" stroke="' + GOLD + '" stroke-width="1.4"/>';
+      s += txt(x, panY - 9, label == null ? '?' : String(label), { size: 16, fill: INK, anchor: 'middle', weight: '700' });
+    });
+    if (o.caption) s += txt(W / 2, H - 4, o.caption, { size: 10.5, fill: MUT, anchor: 'middle' });
+    return svg(W, H, s, o.extra);
+  }
+
+  /* ═══════════════ 26) light theme for printed sheets ═══════════════ */
+  /* Printed study guides are white paper, so a figure can be asked for in
+     light colours with { light: true } — same drawing, print-safe palette. */
+  var LIGHTMAP = [
+    [/#efe6d2/g, '#231d13'], [/#ecc87e/g, '#7a570f'], [/#d2a44d/g, '#9a6f14'],
+    [/#a6997e/g, '#6d6455'], [/#cf7f65/g, '#a8442a'], [/#2dd4bf/g, '#0d8578'],
+    [/#7fb2d9/g, '#1f6b9c'], [/#b39ddb/g, '#6b4fa0'], [/#90c98a/g, '#3f7a38'],
+    [/rgba\(214,190,140,\.20\)/g, 'rgba(120,100,60,.25)'],
+    [/rgba\(214,190,140,\.55\)/g, 'rgba(90,75,40,.65)'],
+    [/#141210/g, '#ffffff'],
+    [/rgba\(255,255,255,\.05\)/g, 'rgba(120,100,60,.10)'],
+    [/rgba\(255,255,255,\.03\)/g, 'rgba(210,164,77,.12)'],
+    [/rgba\(255,255,255,\.02\)/g, 'rgba(120,100,60,.06)'],
+    [/rgba\(210,164,77,\.34\)/g, 'rgba(210,164,77,.42)'],
+    [/rgba\(210,164,77,\.30\)/g, 'rgba(210,164,77,.36)'],
+    [/rgba\(210,164,77,\.18\)/g, 'rgba(210,164,77,.20)'],
+    [/rgba\(210,164,77,\.16\)/g, 'rgba(210,164,77,.24)'],
+    [/rgba\(210,164,77,\.14\)/g, 'rgba(210,164,77,.26)'],
+    [/rgba\(45,212,191,\.22\)/g, 'rgba(13,133,120,.18)'],
+    [/rgba\(45,212,191,\.06\)/g, 'rgba(13,133,120,.08)'],
+    [/rgba\(207,127,101,\.20\)/g, 'rgba(168,68,42,.16)'],
+    [/rgba\(207,127,101,\.18\)/g, 'rgba(168,68,42,.14)']
+  ];
+  function toLight(html) {
+    for (var i = 0; i < LIGHTMAP.length; i++) html = html.replace(LIGHTMAP[i][0], LIGHTMAP[i][1]);
+    return html;
+  }
+
   window.G7Fig = {
     grid: grid, numberLine: numberLine, table: table, bars: bars, pie: pie,
     lineChart: lineChart, histogram: histogram, dotPlot: dotPlot, boxPlot: boxPlot,
     angles: angles, circle: circle, spinner: spinner, shape2d: shape2d,
-    solid: solid, net: net, scaleMap: scaleMap, probScale: probScale, anglePair: anglePair, txt: txt, svg: svg, num: num
+    solid: solid, net: net, scaleMap: scaleMap, probScale: probScale, anglePair: anglePair,
+    pctBar: pctBar, hundredGrid: hundredGrid, doubleLine: doubleLine, tape: tape,
+    areaModel: areaModel, tiles: tiles, ineqLine: ineqLine, balance: balance,
+    txt: txt, svg: svg, num: num
   };
+
+  /* every drawing accepts { light: true } for the printed sheets */
+  ['grid', 'numberLine', 'table', 'bars', 'pie', 'lineChart', 'histogram', 'dotPlot',
+   'boxPlot', 'angles', 'circle', 'spinner', 'shape2d', 'solid', 'net', 'scaleMap',
+   'probScale', 'anglePair', 'pctBar', 'hundredGrid', 'doubleLine', 'tape',
+   'areaModel', 'tiles', 'ineqLine', 'balance'].forEach(function (k) {
+    var draw = window.G7Fig[k];
+    window.G7Fig[k] = function (o) {
+      var out = draw(o || {});
+      return (o && o.light) ? toLight(out) : out;
+    };
+  });
 })();
