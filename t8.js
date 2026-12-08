@@ -41,6 +41,9 @@
         var L = a.labels || [];
         return F.shape2d({ kind: 'triangle', labels: { s1: L[0] || '', s2: L[1] || '', s3: L[2] || '' } });
       }
+      if (a.shape === 'poly' || a.shape === 'square') {
+        return F.regularPoly({ sides: a.shape === 'square' ? 4 : (a.sides || 5) });
+      }
       var R = a.labels || [];
       return F.shape2d({ kind: a.shape || 'rect', labels: { w: R[0] || '', h: R[1] || '' } });
     }
@@ -286,14 +289,14 @@
           var ang = 360 / n;
           var ok = ang + '°';
           return {
-            q: 'A regular polygon has <b>' + n + ' equal sides</b>.<br><b>What is the measure of each interior angle?</b>',
+            q: 'A regular polygon has <b>' + n + ' equal sides</b>.<br><b>What is the measure of each exterior angle?</b>',
             ok: ok,
             wrong: fill3(ok, [
-              { t: (180 - ang) + '°', d: 'That is the exterior angle, not the interior one.' },
-              { t: Math.round(180 / n) + '°', d: 'Divide 360 by the number of sides for a full turn around the shape.' },
-              { t: (360 / n * 2) + '°', d: 'Each exterior angle is 360 ÷ ' + n + ' = ' + ang + '°; the interior is 180° minus that.' }
-            ], function () { return { t: (ang + 10) + '°', d: '360 ÷ ' + n + ' gives the exterior angle; the interior is 180° − ' + ang + '°.' }; }),
-            steps: ['Exterior angle = 360 ÷ ' + n + ' = ' + ang + '°', 'Interior angle = 180 − ' + ang, '= ' + ang + '°'],
+              { t: (180 - ang) + '°', d: 'That is the interior angle: 180 − ' + ang + ' = ' + (180 - ang) + '°.' },
+              { t: Math.round(180 / n) + '°', d: 'A full turn is 360°: divide 360 by ' + n + ', not 180.' },
+              { t: (360 / n * 2) + '°', d: 'One full turn is 360°, so each exterior angle is 360 ÷ ' + n + ' = ' + ang + '°.' }
+            ], function () { return { t: (ang + 10) + '°', d: '360 ÷ ' + n + ' = ' + ang + '°.' }; }),
+            steps: ['The exterior angles of any polygon add to 360°', 'Each one is 360 ÷ ' + n + ' = ' + ang + '°', 'The interior angle is 180 − ' + ang + ' = ' + (180 - ang) + '°'],
             fig: fig({ k: 'shape2d', a: { shape: n === 3 ? 'triangle' : (n === 4 ? 'square' : 'poly'), sides: n } })
           };
         }

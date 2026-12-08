@@ -408,6 +408,15 @@
       if (o.l) s += txt(x + w / 2, y + h + 22, o.l, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
       if (o.w2) s += txt(x - 12, y + h / 2, o.w2, { size: 13, fill: TEAL, anchor: 'end', weight: '600' });
       if (o.h2) s += txt(x + w + 16, y + h / 2, o.h2, { size: 13, fill: TEAL, weight: '600' });
+    } else if (k === 'cube') {
+      /* topics ask for a cube; without its own branch the svg came out empty */
+      var cx0 = 75, cy0 = 85, e = 110, d0 = 40;
+      s += '<polygon points="' + cx0 + ',' + cy0 + ' ' + (cx0 + d0) + ',' + (cy0 - d0) + ' ' + (cx0 + e + d0) + ',' + (cy0 - d0) + ' ' + (cx0 + e) + ',' + cy0 + '" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
+      s += '<rect x="' + cx0 + '" y="' + cy0 + '" width="' + e + '" height="' + e + '" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
+      s += '<polygon points="' + (cx0 + e) + ',' + cy0 + ' ' + (cx0 + e + d0) + ',' + (cy0 - d0) + ' ' + (cx0 + e + d0) + ',' + (cy0 + e - d0) + ' ' + (cx0 + e) + ',' + (cy0 + e) + '" fill="rgba(210,164,77,.12)" stroke="' + GOLD + '" stroke-width="2"/>';
+      if (o.l) s += txt(cx0 + e / 2, cy0 + e + 22, o.l, { size: 13, fill: TEAL, anchor: 'middle', weight: '600' });
+      if (o.w2) s += txt(cx0 - 12, cy0 + e / 2, o.w2, { size: 13, fill: TEAL, anchor: 'end', weight: '600' });
+      if (o.h2) s += txt(cx0 + e + d0 + 14, cy0 + e / 2 - d0 / 2, o.h2, { size: 13, fill: TEAL, weight: '600' });
     } else if (k === 'cylinder') {
       s += '<ellipse cx="150" cy="60" rx="62" ry="18" fill="rgba(210,164,77,.16)" stroke="' + GOLD + '" stroke-width="2"/>';
       s += '<path d="M88,60 L88,168 A62,18 0 0 0 212,168 L212,60" fill="rgba(210,164,77,.08)" stroke="' + GOLD + '" stroke-width="2"/>';
@@ -795,11 +804,25 @@
     return html;
   }
 
+  function regularPoly(o) {
+    o = o || {};
+    var W = o.w || 300, H = o.h || 230, n = Math.max(3, Math.min(12, o.sides || 5));
+    var cx = W / 2, cy = H / 2 + 4, r = 86, s = '', pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+    }
+    s += '<polygon points="' + pts.join(' ') + '" fill="rgba(210,164,77,.10)" stroke="' + GOLD + '" stroke-width="2"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="' + MUT + '"/>';
+    if (o.label) s += txt(cx, cy + r + 30, o.label, { size: 13, fill: INK, anchor: 'middle', weight: '600' });
+    return svg(W, H, s, o.extra);
+  }
+
   window.G7Fig = {
     grid: grid, numberLine: numberLine, table: table, bars: bars, pie: pie,
     lineChart: lineChart, histogram: histogram, dotPlot: dotPlot, boxPlot: boxPlot,
     angles: angles, circle: circle, spinner: spinner, shape2d: shape2d,
-    solid: solid, net: net, scaleMap: scaleMap, probScale: probScale, anglePair: anglePair,
+    solid: solid, net: net, regularPoly: regularPoly, scaleMap: scaleMap, probScale: probScale, anglePair: anglePair,
     pctBar: pctBar, hundredGrid: hundredGrid, doubleLine: doubleLine, tape: tape,
     areaModel: areaModel, tiles: tiles, ineqLine: ineqLine, balance: balance,
     txt: txt, svg: svg, num: num
@@ -807,7 +830,7 @@
 
   /* every drawing accepts { light: true } for the printed sheets */
   ['grid', 'numberLine', 'table', 'bars', 'pie', 'lineChart', 'histogram', 'dotPlot',
-   'boxPlot', 'angles', 'circle', 'spinner', 'shape2d', 'solid', 'net', 'scaleMap',
+   'boxPlot', 'angles', 'circle', 'spinner', 'shape2d', 'solid', 'net', 'regularPoly', 'scaleMap',
    'probScale', 'anglePair', 'pctBar', 'hundredGrid', 'doubleLine', 'tape',
    'areaModel', 'tiles', 'ineqLine', 'balance'].forEach(function (k) {
     var draw = window.G7Fig[k];
