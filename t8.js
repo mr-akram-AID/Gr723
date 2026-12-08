@@ -863,7 +863,7 @@
               { t: 'An oval', d: 'A slice parallel to the base matches the base exactly, so it is a circle.' }
             ],
             steps: ['The base of a cylinder is a circle', 'A parallel slice copies the base', 'Cross section: a circle'],
-            fig: fig({ k: 'solid', a: { shape: 'cylinder', slice: 'parallel' } })
+            fig: fig({ k: 'slice', a: { shape: 'cylinder', mode: 'parallel' } })
           };
         }
         if (kind === 2) {
@@ -876,7 +876,7 @@
               { t: 'A trapezoid', d: 'Only a slanted cut could give a trapezoid. Straight down gives a rectangle.' }
             ],
             steps: ['The cut goes straight down through the prism', 'The cut face has four right angles', 'Cross section: a rectangle'],
-            fig: fig({ k: 'solid', a: { shape: 'prism', slice: 'vertical' } })
+            fig: fig({ k: 'slice', a: { shape: 'prism', mode: 'vertical' } })
           };
         }
         return {
@@ -888,7 +888,7 @@
             { t: 'A smaller cone', d: 'The cut face itself is flat — a circle. The piece left behind is a smaller cone.' }
           ],
           steps: ['The base of a cone is a circle', 'A parallel slice copies the base', 'Cross section: a circle'],
-          fig: fig({ k: 'solid', a: { shape: 'cone', slice: 'parallel' } })
+          fig: fig({ k: 'slice', a: { shape: 'cone', mode: 'parallel' } })
         };
       },
       medium: function () {
@@ -903,7 +903,7 @@
               { t: 'A hexagon', d: 'A hexagon needs a cut through all six faces.' }
             ],
             steps: ['The plane crosses three faces', 'Each face gives one edge of the cut', 'Three edges → a triangle'],
-            fig: fig({ k: 'solid', a: { shape: 'cube', slice: 'corner' } })
+            fig: fig({ k: 'slice', a: { shape: 'cube', mode: 'corner' } })
           };
         }
         if (kind === 2) {
@@ -916,7 +916,7 @@
               { t: 'A square the same size as the base', d: 'The slice is above the base, so it is smaller.' }
             ],
             steps: ['The base is a square', 'A parallel slice is a smaller copy of the base', 'Cross section: a smaller square'],
-            fig: fig({ k: 'solid', a: { shape: 'pyramid', slice: 'parallel' } })
+            fig: fig({ k: 'slice', a: { shape: 'pyramid', mode: 'parallel' } })
           };
         }
         return {
@@ -928,7 +928,7 @@
             { t: 'A triangle', d: 'The cut has four sides: two straight sides and two curved ends flattened into straight edges.' }
           ],
           steps: ['The cut runs straight down through the cylinder', 'Two straight sides plus the top and bottom edges', 'Cross section: a rectangle'],
-          fig: fig({ k: 'solid', a: { shape: 'cylinder', slice: 'vertical' } })
+          fig: fig({ k: 'slice', a: { shape: 'cylinder', mode: 'vertical' } })
         };
       }
     }
@@ -1464,41 +1464,57 @@
   }
 
   /* 8-7 cross sections */
+  var T8L7A_SOLID = ['cylinder', 'cone', 'cylinder', 'cone', 'cylinder', 'cone'];
+  var t8l7Ai = 0;
   function t8l7A(hard) {
+    var solid = T8L7A_SOLID[t8l7Ai++ % T8L7A_SOLID.length];
+    var d = pick([6, 8, 10, 12, 14, 16]);
+    var h = pick([9, 12, 15, 18, 21, 24]);
     var ok = 'A circle';
     return {
       idea: 't8l7-cylinder',
-      q: 'A cylinder is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
+      fig: fig({ k: 'slice', a: { shape: solid, mode: 'parallel' } }),
+      q: 'A <b>' + solid + '</b> ' + d + ' cm across and ' + h + ' cm tall is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: 'A rectangle', d: 'A rectangle appears when the cut is perpendicular to the base.' },
-        { t: 'A triangle', d: 'A cylinder has no straight edges to cut into a triangle.' },
+        { t: 'A triangle', d: 'A cut parallel to the base copies the base, so it cannot be a triangle.' },
         { t: 'An oval', d: 'A cut parallel to the base matches the base exactly.' }
-      ], function () { return { t: 'A trapezoid', d: 'The cut is the same shape as the base of the cylinder.' }; }),
-      steps: ['The base of a cylinder is a circle', 'A cut parallel to the base copies the base', 'So the cross section is a circle']
+      ], function () { return { t: 'A trapezoid', d: 'The cut is the same shape as the base of the ' + solid + '.' }; }),
+      steps: ['The base of a ' + solid + ' is a circle', 'A cut parallel to the base copies the base', 'So the cross section is a circle']
     };
   }
+  var T8L7B_D = [6, 8, 10, 12, 14, 16];
+  var t8l7Bi = 0;
   function t8l7B(hard) {
+    var d = T8L7B_D[t8l7Bi++ % T8L7B_D.length];
+    var h = pick([7, 9, 11, 13, 15, 17]);
     var ok = 'A rectangle';
     return {
       idea: 't8l7-cylinderVert',
-      q: 'A cylinder is cut by a plane <b>through its top and bottom centres</b>, perpendicular to the base.<br><b>What shape is the cross section?</b>',
+      fig: fig({ k: 'slice', a: { shape: 'cylinder', mode: 'vertical' } }),
+      q: 'A cylinder <b>' + d + ' cm</b> across and <b>' + h + ' cm</b> tall is cut by a plane <b>through its top and bottom centres</b>, perpendicular to the base.<br><b>What shape is the cross section?</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: 'A circle', d: 'A circle appears when the cut is parallel to the base.' },
-        { t: 'A square', d: 'The width is the diameter and the height is the height of the cylinder. They are not equal in general.' },
+        { t: 'A square', d: 'The width is the ' + d + ' cm diameter and the height is ' + h + ' cm. They are not equal.' },
         { t: 'A triangle', d: 'Both cut edges are straight and parallel, so the shape has four sides.' }
       ], function () { return { t: 'A parallelogram', d: 'The cut has two straight vertical edges joined by the flat top and bottom widths.' }; }),
-      steps: ['The cut runs straight down through the cylinder', 'Its width is the diameter and its height is the height', 'So the cross section is a rectangle']
+      steps: ['The cut runs straight down through the cylinder', 'Its width is the diameter, ' + d + ' cm, and its height is ' + h + ' cm', 'So the cross section is a rectangle']
     };
   }
+  var T8L7C_S = [4, 6, 8, 10, 12, 14];
+  var t8l7Ci = 0;
   function t8l7C(hard) {
-    var ok = 'A triangle';
+    var s0 = T8L7C_S[t8l7Ci++ % T8L7C_S.length];
+    var h = pick([6, 9, 12, 15, 18, 21]);
+    var ok = 'A square';
     return {
       idea: 't8l7-pyramid',
-      q: 'A square pyramid is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
-      ok: ok === 'A triangle' ? 'A square' : ok,
-      wrong: fill3('A square', [
+      fig: fig({ k: 'slice', a: { shape: 'pyramid', mode: 'parallel' } }),
+      q: 'A square pyramid <b>' + s0 + ' cm</b> along each side of its base and <b>' + h + ' cm</b> tall is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
         { t: 'A triangle', d: 'A cut through the apex gives a triangle. Parallel to the base gives a square.' },
         { t: 'A rectangle that is not a square', d: 'A cut parallel to a square base gives a smaller square.' },
         { t: 'A circle', d: 'A pyramid has flat faces, so the cut has straight edges.' }

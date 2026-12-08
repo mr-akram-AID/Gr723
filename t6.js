@@ -721,12 +721,18 @@
     }
   });
   /* ─── 6-4 أفكار إضافية ─── */
+  var T6L4A_CTX = ['two classes\' quiz scores', 'two runners\' weekly kilometres', 'two friends\' minutes of reading', 'two teams\' goals per game', 'two students\' test scores', 'two plants\' weekly growth in cm'];
+  var t6l4Ai = 0;
   function t6l4A(hard) {
-    var a = [4, 6, 8], b = [3, 7, 11];
+    var ctx = T6L4A_CTX[t6l4Ai++ % T6L4A_CTX.length];
+    var m = pick([5, 6, 7, 8]);
+    var d = ri(1, 2);
+    var e = d + ri(1, 3);
+    var a = [m - d, m, m + d], b = [m - e, m, m + e];
     var ok = 'Set B — its values are farther from the mean';
     return {
       idea: 't6l4-mad',
-      q: 'The table shows two sets with the same mean.<br><b>Which set has the greater mean absolute deviation?</b>',
+      q: 'The table shows ' + ctx + ' with the same mean of <b>' + m + '</b>.<br><b>Which set has the greater mean absolute deviation?</b>',
       fig: fig({ k: 'table', a: { head: ['Set', 'Values'], rows: [['A', a.join(', ')], ['B', b.join(', ')]], colw: 130 } }),
       ok: ok,
       wrong: fill3(ok, [
@@ -734,33 +740,44 @@
         { t: 'They are the same because the means are equal', d: 'Equal means do not mean equal spread.' },
         { t: 'Set B — it has the biggest value', d: 'MAD uses the average distance from the mean, not the biggest value.' }
       ], function () { return { t: 'Set A — its numbers are closer together', d: 'Closer numbers → SMALLER deviation. Set B spreads farther from the mean.' }; }),
-      steps: ['Mean of each set is 6', 'Distances in A: 2, 0, 2 → MAD ≈ 1.33', 'Distances in B: 3, 1, 5 → MAD = 3 → Set B is more spread out']
+      steps: ['Mean of each set is ' + m, 'Distances in A: ' + d + ', 0, ' + d + ' → MAD ≈ ' + n1(mad(a)), 'Distances in B: ' + e + ', 0, ' + e + ' → MAD = ' + n1(mad(b)) + ' → Set B is more spread out']
     };
   }
+  var T6L4B_WHO = ['students', 'runners', 'teenagers', 'players', 'volunteers', 'twins'];
+  var t6l4Bi = 0;
   function t6l4B(hard) {
+    var who = T6L4B_WHO[t6l4Bi++ % T6L4B_WHO.length];
+    var k = pick([8, 10, 12, 14]);
+    var m1 = pick([7.0, 7.2, 7.4, 7.6]);
+    var diff = pick([0.2, 0.3, 0.4]);
+    var m2 = n1(m1 + diff);
     var ok = 'The samples overlap, so the difference may not be real';
     return {
       idea: 't6l4-overlap',
-      q: 'Two samples from two schools have means 7.2 h and 7.5 h of sleep, and the values overlap a lot.<br><b>What is the safest conclusion?</b>',
+      q: 'Two samples of ' + k + ' ' + who + ' each have mean sleep <b>' + n1(m1) + ' h</b> and <b>' + m2 + ' h</b>, and the values overlap a lot.<br><b>What is the safest conclusion?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The second school definitely sleeps more', d: 'A small difference with overlapping samples is not reliable.' },
-        { t: 'The two schools are exactly the same', d: 'The means differ slightly — you cannot say they are identical either.' },
+        { t: 'The second group definitely sleeps more', d: 'A small difference with overlapping samples is not reliable.' },
+        { t: 'The two groups are exactly the same', d: 'The means differ slightly — you cannot say they are identical either.' },
         { t: 'The sample size does not matter', d: 'Bigger samples make an estimate more reliable.' }
       ], function () { return { t: 'You should double the means', d: 'Overlapping data means the small difference may be chance.' }; }),
-      steps: ['Difference in means: 0.3 h — small', 'The sets overlap heavily', 'So you cannot claim a real difference']
+      steps: ['Difference in means: ' + diff + ' h — small', 'The sets overlap heavily', 'So you cannot claim a real difference']
     };
   }
+  var T6L4C_SET = [[6, 'sports club'], [8, 'chess club'], [10, 'gym'], [12, 'swimming club'], [7, 'football club'], [9, 'debate club']];
+  var t6l4Ci = 0;
   function t6l4C(hard) {
+    var sv = T6L4C_SET[t6l4Ci++ % T6L4C_SET.length];
+    var n = sv[0], grp = sv[1];
     var ok = 'Ask a random sample from the whole town';
     return {
       idea: 't6l4-improve',
-      q: 'A student asks <b>8 friends at his sports club</b> and claims most of the town plays football.<br><b>What should change?</b>',
+      q: 'A student asks <b>' + n + ' friends at his ' + grp + '</b> and claims most of the town plays football.<br><b>What should change?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Ask the same 8 friends again', d: 'Repeating a biased sample keeps the bias.' },
+        { t: 'Ask the same ' + n + ' friends again', d: 'Repeating a biased sample keeps the bias.' },
         { t: 'Ask more friends at the same club', d: 'More people from one club is still one group.' },
-        { t: 'Nothing — 8 people is enough', d: 'A small biased group cannot represent a town.' }
+        { t: 'Nothing — ' + n + ' people is enough', d: 'A small biased group cannot represent a town.' }
       ], function () { return { t: 'Ask only football players', d: 'Use a random sample from the whole town, not one club.' }; }),
       steps: ['The sample is small and from one group', 'That makes it biased', 'Use a random sample from the whole population']
     };

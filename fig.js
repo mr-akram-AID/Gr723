@@ -818,6 +818,58 @@
     return svg(W, H, s, o.extra);
   }
 
+  /* ═══════════════ 29) solid with its cutting plane (cross sections) ═══════════════ */
+  /* Added for lesson 8-7. Draws the solid with the existing renderer, then
+     lays the cutting plane on top, so the solid itself is unchanged. */
+  function slice(o) {
+    o = o || {};
+    var shape = o.shape || 'cylinder';
+    var mode = o.mode || 'parallel';
+    var face = 'rgba(210,164,77,.30)', edge = GOLDHI, dash = 'stroke-dasharray="6 5" opacity=".8"';
+    var base = solid({ shape: shape });
+    var s = '';
+    var band = function (y0, y1) {
+      return '<rect x="144" y="' + y0 + '" width="12" height="' + (y1 - y0) + '" fill="rgba(236,200,126,.28)"'
+        + ' stroke="' + edge + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    };
+    if (shape === 'cylinder') {
+      if (mode === 'vertical') { s += band(36, 190); }
+      else {
+        s += '<line x1="40" y1="115" x2="260" y2="115" stroke="' + edge + '" stroke-width="1.4" ' + dash + '/>';
+        s += '<ellipse cx="150" cy="115" rx="62" ry="18" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      }
+    } else if (shape === 'cone') {
+      if (mode === 'vertical') { s += band(30, 186); }
+      else {
+        s += '<line x1="40" y1="110" x2="260" y2="110" stroke="' + edge + '" stroke-width="1.4" ' + dash + '/>';
+        s += '<ellipse cx="150" cy="110" rx="29.5" ry="8.6" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      }
+    } else if (shape === 'pyramid') {
+      if (mode === 'vertical') { s += band(30, 192); }
+      else {
+        s += '<line x1="40" y1="120" x2="260" y2="120" stroke="' + edge + '" stroke-width="1.4" ' + dash + '/>';
+        s += '<polygon points="98.6,120 201.4,120 184.3,97.1 115.7,97.1" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      }
+    } else if (shape === 'cube') {
+      if (mode === 'corner') {
+        s += '<polygon points="205,65 185,115 155,85" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      } else if (mode === 'vertical') {
+        s += band(30, 200);
+      } else {
+        s += '<line x1="40" y1="140" x2="256" y2="140" stroke="' + edge + '" stroke-width="1.4" ' + dash + '/>';
+        s += '<polygon points="75,140 185,140 225,100 115,100" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      }
+    } else {
+      if (mode === 'vertical') { s += band(26, 186); }
+      else {
+        s += '<line x1="40" y1="125" x2="256" y2="125" stroke="' + edge + '" stroke-width="1.4" ' + dash + '/>';
+        s += '<polygon points="60,125 190,125 236,79 106,79" fill="' + face + '" stroke="' + edge + '" stroke-width="2.5"/>';
+      }
+    }
+    s += txt(150, 212, 'cross section', { size: 11, fill: edge, anchor: 'middle' });
+    return base.replace(/<\/svg>\s*$/, s + '</svg>');
+  }
+
   window.G7Fig = {
     grid: grid, numberLine: numberLine, table: table, bars: bars, pie: pie,
     lineChart: lineChart, histogram: histogram, dotPlot: dotPlot, boxPlot: boxPlot,
@@ -839,4 +891,11 @@
       return (o && o.light) ? toLight(out) : out;
     };
   });
+
+  /* 8-7 cross sections: the solid with its cutting plane drawn on it.
+     Assigned after the wrapper above so the printed sheets get light mode too. */
+  window.G7Fig.slice = function (o) {
+    var out = slice(o || {});
+    return (o && o.light) ? toLight(out) : out;
+  };
 })();

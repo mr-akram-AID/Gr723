@@ -517,8 +517,12 @@
         }
         var n = pick([4, 5, 6]);
         var pb = n1(2 / (n + 2));
+        var sp = [], si;
+        for (si = 0; si < n; si++) sp.push({ label: '', weight: 1, color: '#2dd4bf' });
+        sp.push({ label: 'large', weight: 2, color: '#d2a44d' });
         return {
           q: 'A spinner: ' + n + ' equal sections plus one twice as likely.<br><b>Is it fair, and what is P(large)?</b>',
+          fig: fig({ k: 'spinner', a: { sections: sp } }),
           ok: 'Not fair — the large section has probability ' + pb,
           wrong: [
             { t: 'Fair — the large section has probability ' + pb, d: 'A fair model needs equal probabilities. A bigger section is not fair.' },
