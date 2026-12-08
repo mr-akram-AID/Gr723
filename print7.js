@@ -41,10 +41,13 @@
   /* توليد 20 سؤال زي المحرك بالظبط (نسخة محلية مستقلة) */
   function genSheet(lesson, level) {
     var out = [], seen = {}, guard = 0;
+    /* نفس الأفكار اللي في المحرك: gen[level] + gen[level+'X'] بالتبادل */
+    var fns = (window.G7 && G7.ideaFns) ? G7.ideaFns(lesson, level) : [lesson.gen[level]];
+    if (!fns.length) fns = [lesson.gen[level]];
     while (out.length < 20 && guard < 600) {
       guard++;
       var q = null;
-      try { q = lesson.gen[level](); } catch (e) { q = null; }
+      try { q = fns[(out.length + guard) % fns.length](); } catch (e) { q = null; }
       if (!q || !q.q || !q.ok) continue;
       if (seen[q.q]) continue;
       seen[q.q] = 1;

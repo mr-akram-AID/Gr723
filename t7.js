@@ -144,7 +144,8 @@
           if (pa === pc) pc = pc - 0.05;
           more = pa > pc ? 'Bag A' : 'Bag B';
           return {
-            q: 'Bag A: ' + a + ' red out of ' + at + ' marbles. Bag B: ' + c + ' red out of ' + ct + ' marbles.<br><b>From which bag is a red marble more likely?</b>',
+            q: 'The table shows two bags of marbles.<br><b>From which bag is a red marble more likely?</b>',
+            fig: fig({ k: 'table', a: { head: ['Bag', 'Red', 'Total'], rows: [['A', a, at], ['B', c, ct]], colw: 80 } }),
             ok: more,
             wrong: fill3(more, [
               { t: more === 'Bag A' ? 'Bag B' : 'Bag A', d: 'Compare the fractions: A = ' + a + '/' + at + ' ≈ ' + n1(pa) + ', B = ' + c + '/' + ct + ' ≈ ' + n1(pc) + '.' },
@@ -874,6 +875,347 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
       }
     }
   });
+
+  /* ══════════════════════════════════════════════════════════
+     Extra idea generators (distinct ideas per lesson)
+     ══════════════════════════════════════════════════════════ */
+  function addIdeas(G, fns) {
+    G.easyX = fns.map(function (f) { return function () { return f(0); }; });
+    G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
+  }
+
+  /* 7-1 likelihood */
+  function t7l1A(hard) {
+    var ev = pick(['rolling a 6 on a number cube', 'picking a red card from a standard deck',
+      'a coin landing on heads', 'rolling a number greater than 4 on a number cube']);
+    var ok = 'Possible but not certain';
+    return {
+      idea: 't7l1-likelyword',
+      q: 'Describe the likelihood of <b>' + ev + '</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Certain', d: 'Certain means it must happen every time. Other results are possible here.' },
+        { t: 'Impossible', d: 'Impossible means it can never happen. This result can happen.' },
+        { t: 'Equally likely as not', d: 'Equally likely as not means a probability of 1/2. This event has a different chance.' }
+      ], function () { return { t: 'Likely', d: 'There is more than one possible result, so this event is possible but not certain.' }; }),
+      steps: ['The event can happen, so it is not impossible', 'Other results can happen, so it is not certain', 'So it is possible but not certain']
+    };
+  }
+  function t7l1B(hard) {
+    var p = pick([0, 1]);
+    var ok = p === 0 ? '0' : '1';
+    var ev = p === 0 ? 'rolling a 7 on a number cube' : 'rolling a number less than 7 on a number cube';
+    return {
+      idea: 't7l1-zeroone',
+      q: 'What is the probability of <b>' + ev + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/6', d: 'A probability of 1/6 means one of six equally likely results. Count how many results fit.' },
+        { t: '6', d: 'Probability is never greater than 1. Count the results that fit and divide by all results.' },
+        { t: '1/2', d: '1/2 is the chance when exactly half the results fit. Count them here.' }
+      ], function () { return { t: p === 0 ? '1/7' : '7/6', d: 'A number cube has only 6 results. Compare the results that fit with 6.' }; }),
+      steps: ['Count the results that fit: ' + (p === 0 ? 0 : 6), 'There are 6 equally likely results', 'Probability = ' + (p === 0 ? '0/6 = 0' : '6/6 = 1')]
+    };
+  }
+  function t7l1C(hard) {
+    var a = pick(['rolling an even number on a number cube', 'picking a consonant from the word MATH']);
+    var b = pick(['rolling a 2 on a number cube', 'picking the letter M from the word MATH']);
+    var ok = a;
+    return {
+      idea: 't7l1-compare',
+      q: 'Which event is <b>more likely</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: b, d: 'Count the results that fit each event. The one with more results is more likely.' },
+        { t: 'They are equally likely', d: 'The two events do not fit the same number of results.' }
+      ], function () { return { t: 'Neither, both are impossible', d: 'Both events can happen, so one must be more likely.' }; }),
+      steps: ['Event 1 fits more of the possible results', 'More results that fit means a greater probability', 'So event 1 is more likely']
+    };
+  }
+
+  /* 7-2 theoretical probability */
+  function t7l2A(hard) {
+    var f = pick([[1, 6], [2, 6], [3, 6], [1, 8], [3, 8]]);
+    var ok = frac(f[0], f[1]);
+    return {
+      idea: 't7l2-simple',
+      q: 'A number cube is rolled once. What is the probability of rolling a number <b>greater than ' + (6 - f[0]) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(f[0], 6 - f[0]), d: 'Divide the results that fit by ALL results, not by the results that do not fit.' },
+        { t: String(f[0]), d: 'A probability is a fraction of the whole, not a count.' },
+        { t: frac(6 - f[0], 6), d: 'That is the probability of the opposite event (the complement).' }
+      ], function () { return { t: frac(f[0] + 1, 6), d: 'Count the numbers greater than ' + (6 - f[0]) + ' again.' }; }),
+      steps: ['Results that fit: ' + f[0] + ' of them', 'All equally likely results: 6', 'Probability = ' + f[0] + '/6 = ' + ok]
+    };
+  }
+  function t7l2B(hard) {
+    var p = pick([[1, 5], [2, 7], [3, 8], [1, 4]]);
+    var comp = frac(p[1] - p[0], p[1]);
+    return {
+      idea: 't7l2-complement',
+      q: 'The probability that it rains tomorrow is <b>' + frac(p[0], p[1]) + '</b>. What is the probability that it does <b>not</b> rain?',
+      ok: comp,
+      wrong: fill3(comp, [
+        { t: frac(p[0], p[1]), d: 'That is the probability that it DOES rain. You want the other outcome.' },
+        { t: '1', d: 'The two outcomes together make 1, so neither one alone can be 1 unless the other is 0.' },
+        { t: '0', d: 'Not raining is possible, so its probability is not 0.' }
+      ], function () { return { t: frac(p[1], p[0]), d: 'Use 1 minus the given probability, then simplify.' }; }),
+      steps: ['The two outcomes must add to 1', '1 − ' + frac(p[0], p[1]) + ' = ' + comp]
+    };
+  }
+  function t7l2C(hard) {
+    var s = pick([['A spinner has 5 equal sections numbered 1 to 5. It lands on 1', 1, 5],
+      ['A bag has 4 red and 6 blue marbles. You pick red', 4, 10],
+      ['A letter is picked from the word LEVEL. It is an L', 2, 5]]);
+    var ok = frac(s[1], s[2]);
+    return {
+      idea: 't7l2-context',
+      q: s[0].replace('. ', '.<br>') + '. What is the theoretical probability?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(s[2] - s[1], s[2]), d: 'That is the probability of the other outcome, not this one.' },
+        { t: frac(s[1], s[2] - s[1]), d: 'Divide by the TOTAL number of equally likely outcomes.' },
+        { t: String(s[1]), d: 'A probability is a fraction of the whole, not a count of outcomes.' }
+      ], function () { return { t: frac(1, s[2]), d: 'Count how many outcomes fit, then divide by all outcomes: ' + s[1] + '/' + s[2] + '.' }; }),
+      steps: ['Favourable outcomes: ' + s[1], 'All equally likely outcomes: ' + s[2], 'Probability = ' + s[1] + '/' + s[2] + ' = ' + ok]
+    };
+  }
+
+  /* 7-3 experimental probability */
+  function t7l3A(hard) {
+    var tr = pick([50, 80, 100]), hit = pick([12, 20, 35]);
+    var ok = frac(hit, tr);
+    return {
+      idea: 't7l3-count',
+      q: 'A player took <b>' + tr + ' shots</b> and scored <b>' + hit + '</b> times.<br><b>What is the experimental probability of scoring?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(tr - hit, tr), d: 'That is the experimental probability of MISSING.' },
+        { t: frac(hit, tr - hit), d: 'Divide by all the trials, not only the misses.' },
+        { t: String(hit), d: 'A probability is a fraction of the trials, not a count.' }
+      ], function () { return { t: frac(tr, hit), d: 'It is successes ÷ all trials, so the fraction is less than 1.' }; }),
+      steps: ['Successes: ' + hit, 'Trials: ' + tr, 'Experimental probability = ' + hit + '/' + tr + ' = ' + ok]
+    };
+  }
+  function t7l3B(hard) {
+    var tr = pick([60, 90, 120]), hit = pick([15, 30, 45]);
+    var expect = Math.round(hit / tr * 200);
+    return {
+      idea: 't7l3-predict',
+      q: 'In <b>' + tr + ' trials</b> an event happened <b>' + hit + '</b> times. At that rate, about how many times will it happen in <b>200 trials</b>?',
+      ok: String(expect),
+      wrong: fill3(String(expect), [
+        { t: String(hit), d: 'That is the count in the smaller number of trials. Scale it up to 200.' },
+        { t: String(200 - expect), d: 'That is the number of times it does NOT happen.' },
+        { t: String(Math.round(tr / hit * 200)), d: 'Multiply by the probability, do not divide by it.' }
+      ], function () { return { t: String(expect + tr), d: 'Multiply 200 by the experimental probability ' + frac(hit, tr) + '.' }; }),
+      steps: ['Experimental probability = ' + hit + '/' + tr + ' = ' + frac(hit, tr), 'Multiply by 200 trials', 'About ' + expect + ' times']
+    };
+  }
+  function t7l3C(hard) {
+    var ok = 'Experimental probability gets closer to the theoretical probability';
+    return {
+      idea: 't7l3-moreTrials',
+      q: 'You roll a number cube 20 times and get 6 five times. Then you roll it 600 times.<br><b>What happens to the experimental probability of rolling a 6 as the number of trials increases?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'It stays exactly the same', d: 'With more trials the result settles near the theoretical value, so it changes and then settles.' },
+        { t: 'It always goes up', d: 'It can move either way. It settles near the theoretical probability.' },
+        { t: 'It becomes 0', d: 'A 6 keeps appearing, so its experimental probability does not fall to 0.' }
+      ], function () { return { t: 'It moves further from the theoretical probability', d: 'More trials pull the experimental probability TOWARDS the theoretical one.' }; }),
+      steps: ['Theoretical probability of a 6 is 1/6', 'Few trials give results that jump around', 'Many trials settle near 1/6']
+    };
+  }
+
+  /* 7-4 probability models */
+  function t7l4A(hard) {
+    var n = pick([10, 20, 25]), k = pick([3, 4, 5]);
+    var expect = Math.round(n * k / 10);
+    return {
+      idea: 't7l4-expected',
+      q: 'A probability model says the chance of a win is <b>' + frac(k, 10) + '</b>. You play <b>' + n + ' times</b>.<br><b>About how many wins should you expect?</b>',
+      ok: String(expect),
+      wrong: fill3(String(expect), [
+        { t: String(n - expect), d: 'That is the expected number of losses.' },
+        { t: String(k), d: 'That is the numerator of the probability, not a count of wins.' },
+        { t: String(n), d: 'Not every play wins, so it is not all ' + n + '.' }
+      ], function () { return { t: String(expect + n), d: 'Multiply the number of plays by the probability of a win.' }; }),
+      steps: ['Expected wins = probability × number of plays', frac(k, 10) + ' × ' + n + ' = ' + expect]
+    };
+  }
+  function t7l4B(hard) {
+    var ok = 'The model is not a good fit, because the results are far from the predicted ones';
+    return {
+      idea: 't7l4-fit',
+      q: 'A model says a spinner lands on blue with probability <b>1/2</b>. In 200 spins blue came up <b>38</b> times.<br><b>What does this tell you about the model?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The model is a good fit', d: 'The model predicts about 100 blues. Getting 38 is far from that.' },
+        { t: 'The spinner must be fair', d: 'A fair spinner would give about 100 blues in 200 spins.' },
+        { t: 'You need more spins before the model can be checked', d: '200 spins is already many trials, and the gap is large.' }
+      ], function () { return { t: 'The model is wrong because 38 is not 1/2', d: 'Compare 38 with the predicted 100 out of 200.' }; }),
+      steps: ['Predicted blues = 1/2 × 200 = 100', 'Observed blues = 38', '38 is far from 100, so the model does not fit']
+    };
+  }
+  function t7l4C(hard) {
+    var ok = 'Not a valid model, because the probabilities do not add to 1';
+    return {
+      idea: 't7l4-valid',
+      q: 'A model for a spinner gives P(red) = <b>0.4</b>, P(blue) = <b>0.4</b>, P(green) = <b>0.3</b>.<br><b>Is this a valid probability model?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Valid, because every probability is between 0 and 1', d: 'Each one is fine, but the total must also be exactly 1.' },
+        { t: 'Valid, because there are three outcomes', d: 'Three outcomes is not the test. The total of the probabilities is.' },
+        { t: 'Not valid, because two outcomes have the same probability', d: 'Equal probabilities are allowed. The problem is the total.' }
+      ], function () { return { t: 'Valid, because 1.1 is close enough to 1', d: 'A model must total exactly 1, not close to it.' }; }),
+      steps: ['0.4 + 0.4 + 0.3 = 1.1', 'A valid model must total exactly 1', 'So the model is not valid']
+    };
+  }
+
+  /* 7-5 outcomes of compound events */
+  function t7l5A(hard) {
+    var a = pick([4, 5, 6]), b = pick([2, 3, 4]);
+    return {
+      idea: 't7l5-count',
+      q: 'You spin a spinner with <b>' + a + ' equal sections</b> and roll a number cube.<br><b>How many outcomes are in the sample space?</b>',
+      ok: String(a * 6),
+      wrong: fill3(String(a * 6), [
+        { t: String(a + 6), d: 'Count pairs, so MULTIPLY the number of choices instead of adding them.' },
+        { t: String(a), d: 'That counts only the spinner results, not the pairs.' },
+        { t: '6', d: 'That counts only the cube results, not the pairs.' }
+      ], function () { return { t: String(a * b), d: 'A number cube has 6 results, so multiply the spinner sections by 6.' }; }),
+      steps: ['Spinner results: ' + a, 'Cube results: 6', 'Total outcomes = ' + a + ' × 6 = ' + (a * 6)]
+    };
+  }
+  function t7l5B(hard) {
+    var ok = 'H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6';
+    return {
+      idea: 't7l5-list',
+      q: 'A coin is flipped and a number cube is rolled.<br><b>Which list shows the full sample space?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'H1, H2, H3, T1, T2, T3', d: 'That leaves out the results 4, 5 and 6 on the cube.' },
+        { t: 'H, T, 1, 2, 3, 4, 5, 6', d: 'These are the separate results, not the pairs. The sample space lists the PAIRS.' },
+        { t: 'H1, T6', d: 'That lists only two of the twelve pairs.' }
+      ], function () { return { t: 'H, T', d: 'You need the pairs of a coin result and a cube result.' }; }),
+      steps: ['Each outcome is a pair: coin result then cube result', '2 coin results × 6 cube results = 12 pairs', 'List all 12 pairs']
+    };
+  }
+  function t7l5C(hard) {
+    var ok = '8';
+    return {
+      idea: 't7l5-tree',
+      q: 'A sandwich shop offers <b>2 breads</b> and <b>4 fillings</b>.<br><b>How many different sandwiches can you make, using one bread and one filling?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '6', d: 'Multiply the choices instead of adding them.' },
+        { t: '4', d: 'Each of the 4 fillings can go with EITHER bread, so the count is larger.' },
+        { t: '2', d: 'That counts only the breads.' }
+      ], function () { return { t: '24', d: 'Count one bread with one filling: 2 × 4.' }; }),
+      steps: ['Each bread can be paired with each of the 4 fillings', '2 × 4 = 8 sandwiches']
+    };
+  }
+
+  /* 7-6 probabilities of compound events */
+  function t7l6A(hard) {
+    var ok = frac(1, 4);
+    return {
+      idea: 't7l6-twoCoins',
+      q: 'A coin is flipped twice.<br><b>What is the probability of heads both times?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/2', d: 'That is the chance for ONE flip. Two flips multiply.' },
+        { t: '1/3', d: 'Count the pairs: HH, HT, TH, TT. That is 4 pairs, not 3.' },
+        { t: '2/4', d: 'That simplifies to 1/2, the chance of one heads.' }
+      ], function () { return { t: '3/4', d: 'Multiply the chance of heads on the first flip by the chance on the second.' }; }),
+      steps: ['P(H) on one flip = 1/2', 'The flips are independent, so multiply', '1/2 × 1/2 = 1/4']
+    };
+  }
+  function t7l6B(hard) {
+    var a = pick([[1, 2], [1, 3], [2, 3]]), b = pick([[1, 4], [1, 6], [3, 4]]);
+    var ok = frac(a[0] * b[0], a[1] * b[1]);
+    return {
+      idea: 't7l6-multiply',
+      q: 'P(A) = <b>' + frac(a[0], a[1]) + '</b> and P(B) = <b>' + frac(b[0], b[1]) + '</b>. A and B are independent.<br><b>What is P(A and B)?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]), d: 'That is P(A or B) for mutually exclusive events. For independent events you multiply.' },
+        { t: frac(a[0], a[1]) + ' + ' + frac(b[0], b[1]), d: 'That is adding. Independent events multiply.' },
+        { t: frac(a[0] + b[0], a[1] + b[1]), d: 'Add numerators and denominators is not a rule for probability.' }
+      ], function () { return { t: frac(b[0], b[1]), d: 'Multiply the two probabilities together.' }; }),
+      steps: ['Independent events: P(A and B) = P(A) × P(B)', frac(a[0], a[1]) + ' × ' + frac(b[0], b[1]) + ' = ' + ok]
+    };
+  }
+  function t7l6C(hard) {
+    var ok = '1/6';
+    return {
+      idea: 't7l6-cubeEven',
+      q: 'A number cube is rolled twice.<br><b>What is the probability of an even number both times?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/2', d: 'That is the chance of an even number on ONE roll.' },
+        { t: '1/4', d: 'Count the even results: 2, 4, 6 means the chance is 3/6 = 1/2, not 1/2 × 1/2 of something else.' },
+        { t: '1/3', d: 'Multiply the two single-roll probabilities together.' }
+      ], function () { return { t: '1/12', d: 'The chance of even on one roll is 1/2, so multiply 1/2 by 1/2.' }; }),
+      steps: ['P(even) on one roll = 3/6 = 1/2', 'Rolls are independent, so multiply', '1/2 × 1/2 = 1/4']
+    };
+  }
+
+  /* 7-7 simulate compound events */
+  function t7l7A(hard) {
+    var ok = 'Roll two number cubes and count the rolls where both show 6';
+    return {
+      idea: 't7l7-design',
+      q: 'You want to simulate the probability of getting <b>two 6s</b> when two number cubes are rolled.<br><b>Which simulation fits?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Roll one number cube and count the 6s', d: 'You need TWO cubes to model two independent results.' },
+        { t: 'Flip a coin twice and count two heads', d: 'A coin has 2 results, but the event involves 6 possible results on each cube.' },
+        { t: 'Roll two number cubes and count the rolls where the total is 12', d: 'A total of 12 means 6 and 6, but counting totals hides which cube showed what.' }
+      ], function () { return { t: 'Roll two number cubes and add the numbers', d: 'Model each cube with one cube and check for 6 on both.' }; }),
+      steps: ['Each cube has 6 equally likely results', 'The event is a 6 on the first AND a 6 on the second', 'So roll two cubes and count the double 6s']
+    };
+  }
+  function t7l7B(hard) {
+    var tr = pick([40, 50, 100]), hit = pick([8, 10, 15]);
+    var ok = frac(hit, tr);
+    return {
+      idea: 't7l7-fromSim',
+      q: 'A simulation of <b>' + tr + ' trials</b> gave the event <b>' + hit + '</b> times.<br><b>What probability does the simulation suggest?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(tr - hit, tr), d: 'That is the simulated probability of the event NOT happening.' },
+        { t: frac(hit, tr - hit), d: 'Divide by all the trials, not by the trials where it did not happen.' },
+        { t: String(hit), d: 'A probability is a fraction of the trials.' }
+      ], function () { return { t: frac(tr, hit), d: 'It is successes ÷ trials, so the value is below 1.' }; }),
+      steps: ['Simulated probability = successes ÷ trials', hit + '/' + tr + ' = ' + ok]
+    };
+  }
+  function t7l7C(hard) {
+    var tr = pick([50, 100]), hit = pick([10, 20]);
+    var expect = Math.round(hit / tr * 400);
+    return {
+      idea: 't7l7-predict',
+      q: 'A simulation gave the event <b>' + hit + ' times in ' + tr + ' trials</b>.<br><b>About how many times would you expect it in 400 trials?</b>',
+      ok: String(expect),
+      wrong: fill3(String(expect), [
+        { t: String(hit), d: 'Scale the result up to 400 trials.' },
+        { t: String(400 - expect), d: 'That is the number of times you expect it NOT to happen.' },
+        { t: String(expect * 2), d: 'The probability is ' + frac(hit, tr) + ', so multiply 400 by that.' }
+      ], function () { return { t: String(400), d: 'Not every trial gives the event. Multiply 400 by the simulated probability.' }; }),
+      steps: ['Simulated probability = ' + hit + '/' + tr + ' = ' + frac(hit, tr), 'Multiply by 400', 'About ' + expect + ' times']
+    };
+  }
+
+  addIdeas(T7.lessons[0].gen, [t7l1A, t7l1B, t7l1C]);
+  addIdeas(T7.lessons[1].gen, [t7l2A, t7l2B, t7l2C]);
+  addIdeas(T7.lessons[2].gen, [t7l3A, t7l3B, t7l3C]);
+  addIdeas(T7.lessons[3].gen, [t7l4A, t7l4B, t7l4C]);
+  addIdeas(T7.lessons[4].gen, [t7l5A, t7l5B, t7l5C]);
+  addIdeas(T7.lessons[5].gen, [t7l6A, t7l6B, t7l6C]);
+  addIdeas(T7.lessons[6].gen, [t7l7A, t7l7B, t7l7C]);
+
 
   hook();
 })();

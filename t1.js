@@ -54,6 +54,12 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function n1(v) { return Math.round(v * 100) / 100; }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
+  /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
+  function addIdeas(G, fns) {
+    G.easyX = fns.map(function (f) { return function () { return f(0); }; });
+    G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
+  }
+
   var T1 = {
     id: 't1', num: 1, icon: '🧮', color: '#0d9488',
     title: 'Integer and Rational Number Operations',
@@ -183,6 +189,56 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     }
   });
 
+  /* ─── 1-1 أفكار إضافية ─── */
+  function t1l1A(hard) {
+    var a = -ri(2, hard ? 15 : 9), b = ri(2, hard ? 12 : 9);
+    if (Math.abs(a) === Math.abs(b)) { a = a - 1; }
+    var far = Math.abs(a) > Math.abs(b) ? a : b, near = Math.abs(a) > Math.abs(b) ? b : a;
+    var ok = n2s(far) + ' — it is ' + Math.abs(far) + ' away from 0';
+    return {
+      idea: 't1l1-far',
+      q: 'Which number is <b>farther from 0</b>: ' + n2s(a) + ' or ' + n2s(b) + '?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(near) + ' — it is ' + Math.abs(near) + ' away from 0', d: 'Distance from 0 is the absolute value: |' + n2s(far) + '| = ' + Math.abs(far) + ' and |' + n2s(near) + '| = ' + Math.abs(near) + '.' },
+        { t: n2s(far) + ' — it is bigger because it has the minus sign', d: 'A minus sign does not make a number farther from 0. Compare the absolute values.' },
+        { t: 'They are the same distance from 0', d: '|' + n2s(a) + '| = ' + Math.abs(a) + ' and |' + n2s(b) + '| = ' + Math.abs(b) + '.' }
+      ], function () { return { t: n2s(far) + ' — it is ' + (Math.abs(far) + 1) + ' away from 0', d: 'Count the units from 0: ' + Math.abs(far) + '.' }; }),
+      steps: ['Absolute value = distance from 0', '|' + n2s(a) + '| = ' + Math.abs(a) + ' and |' + n2s(b) + '| = ' + Math.abs(b), n2s(far) + ' is farther from 0']
+    };
+  }
+  function t1l1B(hard) {
+    var v = ri(3, hard ? 40 : 12), unit = pick([['°C', 'temperature'], ['EGP', 'bank balance'], ['m', 'depth below sea level']]);
+    var ok = unit[0] === '°C' ? v + '°C above zero' : (unit[0] === 'EGP' ? 'EGP ' + v + ' in the account' : v + ' m above sea level');
+    return {
+      idea: 't1l1-opposite-mean',
+      q: 'A ' + unit[1] + ' is recorded as <b>' + n2s(-v) + ' ' + unit[0] + '</b>.<br><b>What does the OPPOSITE of that number mean?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(-v) + ' ' + unit[0] + ' again', d: 'The opposite of a negative number is positive: −(' + n2s(-v) + ') = ' + v + '.' },
+        { t: '0 ' + unit[0], d: 'Zero is not the opposite — the opposite is the same distance on the other side of 0.' },
+        { t: (v * 2) + ' ' + unit[0], d: 'The opposite keeps the same distance from 0, just the other sign: ' + v + ' ' + unit[0] + '.' }
+      ], function () { return { t: (v + 1) + ' ' + unit[0] + ' more than the opposite', d: 'The opposite of ' + n2s(-v) + ' is ' + v + '.' }; }),
+      steps: ['The number is ' + n2s(-v), 'Opposite means change the sign: ' + v, 'Meaning: ' + ok]
+    };
+  }
+  function t1l1C(hard) {
+    var v = ri(3, hard ? 20 : 9);
+    var ok = n2s(-v) + ' and ' + v;
+    return {
+      idea: 't1l1-pair',
+      q: 'Which pair of numbers are <b>opposites</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(-v) + ' and ' + n2s(-v), d: 'Opposites have different signs and the same distance from 0.' },
+        { t: n2s(-v) + ' and 0', d: 'The opposite of ' + n2s(-v) + ' is ' + v + ', not 0.' },
+        { t: n2s(-v) + ' and ' + (v + 2), d: 'Opposites are the SAME distance from 0: ' + v + ' and ' + n2s(-v) + '.' }
+      ], function () { return { t: n2s(-v) + ' and ' + (v + 1), d: 'The opposite of ' + n2s(-v) + ' is ' + v + '.' }; }),
+      steps: ['Opposites are the same distance from 0 with different signs', n2s(-v) + ' is ' + v + ' units left of 0', 'So its opposite is ' + v]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l1A, t1l1B, t1l1C]);
+
   /* ═══════════ 1-2 Understand Rational Numbers ═══════════ */
   T1.lessons.push({
     id: 't1lb', code: '1-2', video: 'zbI0Y_M7wqE', title: 'Understand Rational Numbers',
@@ -307,6 +363,58 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       }
     }
   });
+
+  /* ─── 1-2 أفكار إضافية ─── */
+  function t1l2A(hard) {
+    var f = pick(hard ? [[1, 6], [5, 12], [7, 9], [2, 11], [5, 6]] : [[1, 6], [1, 3], [2, 9], [1, 7]]);
+    var ok = 'Repeat — the digits go on forever';
+    return {
+      idea: 't1l2-term',
+      q: 'When you write <b>' + f[0] + '/' + f[1] + '</b> as a decimal, what happens?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Terminate — the decimal stops', d: 'A fraction terminates only when the denominator is built from 2s and 5s. ' + f[1] + ' has another prime factor.' },
+        { t: 'It is not a rational number', d: 'Every fraction of two integers is rational, whether it repeats or stops.' },
+        { t: 'The decimal is exactly ' + (Math.round(f[0] / f[1] * 100) / 100), d: 'That is a rounded value. Dividing ' + f[0] + ' by ' + f[1] + ' never stops.' }
+      ], function () { return { t: 'It terminates after one digit', d: 'Divide ' + f[0] + ' ÷ ' + f[1] + ': the remainder keeps coming back, so the digits repeat.' }; }),
+      steps: ['Divide the numerator by the denominator', f[0] + ' ÷ ' + f[1] + ' never gives remainder 0', 'A repeating decimal is still rational']
+    };
+  }
+  function t1l2B(hard) {
+    var d = pick(hard ? [0.125, 0.375, 0.625, 0.875, 0.24] : [0.5, 0.25, 0.75, 0.2]);
+    var den = d === 0.125 ? 8 : d === 0.375 ? 8 : d === 0.625 ? 8 : d === 0.875 ? 8 : d === 0.24 ? 25 : d === 0.2 ? 5 : 4;
+    var num = Math.round(d * den);
+    var ok = frac(num, den);
+    return {
+      idea: 't1l2-dec-to-frac',
+      q: 'Write <b>' + d + '</b> as a fraction in simplest form.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(num * 10, den * 10), d: 'That fraction is right but not in simplest form. Divide the top and bottom by their GCF.' },
+        { t: frac(num, den * 10), d: 'Use the place value: ' + d + ' has ' + String(d).split('.')[1].length + ' decimal place(s), so the denominator is ' + den + '.' },
+        { t: frac(num + 1, den), d: 'Count the digits: ' + d + ' = ' + num + '/' + den + ' before simplifying.' }
+      ], function () { return { t: frac(num + 2, den), d: d + ' = ' + num + '/' + den + ' = ' + ok + '.' }; }),
+      steps: [d + ' = ' + num + '/' + den, 'GCF of ' + num + ' and ' + den + ' is ' + gcd(num, den), 'Simplest form: ' + ok]
+    };
+  }
+  function t1l2C(hard) {
+    var pairs = hard ? [[-3, 4, -0.7], [-5, 8, -0.6], [-2, 3, -0.65]] : [[-1, 2, -0.4], [-3, 4, -0.7], [-1, 4, -0.2]];
+    var pr = pick(pairs), n = pr[0], dd = pr[1], dec = pr[2];
+    var fv = n / dd;
+    var ok = fv > dec ? frac(n, dd) : String(dec);
+    return {
+      idea: 't1l2-neg-compare',
+      q: 'Which is <b>greater</b>: ' + frac(n, dd) + ' or ' + String(dec) + '?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fv > dec ? String(dec) : frac(n, dd), d: 'Write the fraction as a decimal: ' + frac(n, dd) + ' = ' + n1(fv) + '. On the left of 0, the number closer to 0 is greater.' },
+        { t: 'They are equal', d: n1(fv) + ' is not ' + dec + '.' },
+        { t: 'You cannot compare a fraction with a decimal', d: 'Write both in the same form: ' + frac(n, dd) + ' = ' + n1(fv) + '.' }
+      ], function () { return { t: frac(n + 1, dd), d: frac(n, dd) + ' = ' + n1(fv) + ', and ' + n1(fv) + ' vs ' + dec + '.' }; }),
+      steps: ['Write the fraction as a decimal: ' + frac(n, dd) + ' = ' + n1(fv), 'Compare ' + n1(fv) + ' with ' + dec, 'Both are negative — the one nearer 0 is greater']
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l2A, t1l2B, t1l2C]);
 
   /* ═══════════ 1-3 Add Integers ═══════════ */
   T1.lessons.push({
@@ -435,6 +543,58 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     }
   });
 
+  /* ─── 1-3 أفكار إضافية ─── */
+  function t1l3A(hard) {
+    var v = ri(3, hard ? 25 : 12), sg = Math.random() < 0.5 ? -1 : 1;
+    var a = sg * v;
+    var ok = n2s(-a);
+    return {
+      idea: 't1l3-inverse',
+      q: 'What number do you add to <b>' + n2s(a) + '</b> to get <b>0</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(a), d: 'Adding a number to itself doubles it. You need the opposite sign: ' + n2s(-a) + '.' },
+        { t: '0', d: 'Adding 0 keeps ' + n2s(a) + '. The additive inverse is ' + n2s(-a) + '.' },
+        { t: n2s(-a - 1), d: n2s(a) + ' + ' + n2s(-a) + ' = 0 exactly — that is the additive inverse.' }
+      ], function () { return { t: n2s(-a + 2), d: n2s(a) + ' and ' + n2s(-a) + ' are opposites, so their sum is 0.' }; }),
+      steps: ['The additive inverse has the opposite sign', 'Opposite of ' + n2s(a) + ' is ' + n2s(-a), n2s(a) + ' + ' + n2s(-a) + ' = 0']
+    };
+  }
+  function t1l3B(hard) {
+    var a = -ri(2, hard ? 20 : 9), r = ri(2, hard ? 18 : 8) * (Math.random() < 0.5 ? 1 : -1);
+    var miss = r - a;
+    var ok = n2s(miss);
+    return {
+      idea: 't1l3-missing',
+      q: 'Fill the blank: <b>(' + n2s(a) + ') + ___ = ' + n2s(r) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(r + a), d: 'You added instead of subtracting. The blank = ' + n2s(r) + ' − (' + n2s(a) + ') = ' + n2s(miss) + '.' },
+        { t: n2s(-miss), d: 'Check the sign: ' + n2s(a) + ' + ' + n2s(miss) + ' = ' + n2s(r) + '.' },
+        { t: n2s(r), d: 'That is the answer, not the missing number. Subtract the starting number.' }
+      ], function () { return { t: n2s(miss + 1), d: 'Blank = ' + n2s(r) + ' − (' + n2s(a) + ') = ' + n2s(miss) + '.' }; }),
+      steps: ['Blank = total − starting number', '= ' + n2s(r) + ' − (' + n2s(a) + ')', '= ' + n2s(miss)]
+    };
+  }
+  function t1l3C(hard) {
+    var a = -ri(3, hard ? 20 : 10), b = ri(2, hard ? 15 : 9);
+    var sum = a + b;
+    var wrongSum = a - b;
+    var ok = n2s(sum);
+    return {
+      idea: 't1l3-mistake',
+      q: 'FIND THE MISTAKE — Ali says <b>(' + n2s(a) + ') + ' + b + ' = ' + n2s(wrongSum) + '</b>.<br><b>What is the correct sum?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(wrongSum), d: 'That is Ali\'s answer — he subtracted. Add with the signs: ' + n2s(a) + ' + ' + b + '.' },
+        { t: n2s(-(a + b)), d: 'The signs differ, so the answer takes the sign of the bigger absolute value: ' + Math.abs(b) + ' > ' + Math.abs(a) + '.' },
+        { t: n2s(a - b - 1), d: 'Different signs means subtract the absolute values: ' + Math.abs(b) + ' − ' + Math.abs(a) + ' = ' + Math.abs(sum) + '.' }
+      ], function () { return { t: n2s(sum - 1), d: '|' + b + '| − |' + n2s(a) + '| = ' + Math.abs(sum) + ', and ' + b + ' is bigger, so the sum is positive.' }; }),
+      steps: ['The signs are different → subtract the absolute values', Math.abs(b) + ' − ' + Math.abs(a) + ' = ' + Math.abs(sum), 'Keep the sign of ' + b + ' → ' + n2s(sum)]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l3A, t1l3B, t1l3C]);
+
   /* ═══════════ 1-4 Subtract Integers ═══════════ */
   T1.lessons.push({
     id: 't1ld', code: '1-4', video: 'CX2s52MhdbU', title: 'Subtract Integers',
@@ -558,6 +718,56 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     }
   });
 
+  /* ─── 1-4 أفكار إضافية ─── */
+  function t1l4A(hard) {
+    var a = ri(2, hard ? 20 : 9), b = -ri(2, hard ? 18 : 9);
+    var ok = a + ' + ' + Math.abs(b);
+    return {
+      idea: 't1l4-rewrite',
+      q: 'Rewrite <b>' + a + ' − (' + n2s(b) + ')</b> as an <b>addition</b> expression.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + ' + (' + n2s(b) + ')', d: 'Subtracting a negative is ADDING: a − (−b) = a + b.' },
+        { t: a + ' − ' + Math.abs(b), d: 'The minus before the bracket flips the sign of ' + n2s(b) + '.' },
+        { t: Math.abs(b) + ' − ' + a, d: 'Keep the first number first: ' + a + ' − (' + n2s(b) + ') = ' + ok + '.' }
+      ], function () { return { t: a + ' + ' + (Math.abs(b) + 1), d: 'a − (−b) becomes a + b: ' + a + ' + ' + Math.abs(b) + '.' }; }),
+      steps: ['Subtracting is adding the opposite', a + ' − (' + n2s(b) + ') = ' + a + ' + ' + Math.abs(b), 'The value is ' + (a - b)]
+    };
+  }
+  function t1l4B(hard) {
+    var a = -ri(2, hard ? 25 : 10), b = ri(2, hard ? 25 : 10);
+    if (a === b) b = b + 3;
+    var ok = Math.abs(a - b);
+    return {
+      idea: 't1l4-distance',
+      q: 'How far apart are <b>' + n2s(a) + '</b> and <b>' + n2s(b) + '</b> on the number line?',
+      ok: String(ok),
+      wrong: fill3(String(ok), [
+        { t: String(a + b), d: 'Distance is the difference: ' + n2s(b) + ' − (' + n2s(a) + ') = ' + ok + '.' },
+        { t: String(Math.abs(a) + Math.abs(b) + 1), d: 'Count the units between them: ' + n2s(a) + ' → 0 is ' + Math.abs(a) + ', then 0 → ' + n2s(b) + ' is ' + Math.abs(b) + '.' },
+        { t: String(Math.abs(a - b) + 1), d: 'The difference ' + n2s(b) + ' − (' + n2s(a) + ') = ' + ok + '.' }
+      ], function () { return { t: String(ok + 2), d: 'Subtract the two numbers and take the positive result: ' + ok + '.' }; }),
+      steps: ['Distance = bigger − smaller', n2s(b) + ' − (' + n2s(a) + ') = ' + (b - a), '= ' + ok + ' units']
+    };
+  }
+  function t1l4C(hard) {
+    var b = -ri(2, hard ? 20 : 8), r = ri(2, hard ? 15 : 8) * (Math.random() < 0.5 ? 1 : -1);
+    var miss = r + b;
+    var ok = n2s(miss);
+    return {
+      idea: 't1l4-missing',
+      q: 'Fill the blank: <b>___ − (' + n2s(b) + ') = ' + n2s(r) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(r - b), d: 'The blank = ' + n2s(r) + ' + (' + n2s(b) + ') = ' + n2s(miss) + '.' },
+        { t: n2s(-miss), d: 'Check: ' + n2s(miss) + ' − (' + n2s(b) + ') = ' + n2s(r) + '.' },
+        { t: n2s(r), d: 'That is the result, not the missing number. Add ' + n2s(b) + ' to it.' }
+      ], function () { return { t: n2s(miss + 1), d: 'Blank = result + the number you subtract: ' + n2s(r) + ' + (' + n2s(b) + ') = ' + n2s(miss) + '.' }; }),
+      steps: ['Blank = result + the subtracted number', '= ' + n2s(r) + ' + (' + n2s(b) + ')', '= ' + n2s(miss)]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l4A, t1l4B, t1l4C]);
+
   /* ═══════════ 1-5 Add and Subtract Rational Numbers ═══════════ */
   T1.lessons.push({
     id: 't1le', code: '1-5', video: 'VVPVuGemY8k', title: 'Add and Subtract Rational Numbers',
@@ -679,6 +889,59 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     }
   });
 
+  /* ─── 1-5 أفكار إضافية ─── */
+  function t1l5A(hard) {
+    var pr = pick(hard ? [[-3, 4, 5, 6], [-5, 6, 1, 4], [-7, 8, 3, 4]] : [[-1, 2, 1, 3], [-1, 4, 1, 2], [-2, 3, 1, 6]]);
+    var a = pr[0], b = pr[1], c = pr[2], d = pr[3];
+    var l = b * d / gcd(b, d);
+    var ok = 'Rewrite both fractions with denominator ' + l;
+    return {
+      idea: 't1l5-first-step',
+      q: 'What is the <b>first step</b> to compute <b>(' + frac(a, b) + ') + ' + frac(c, d) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Add the numerators and add the denominators', d: 'Denominators are not added. Find a common denominator first: ' + l + '.' },
+        { t: 'Multiply the two fractions', d: 'This is addition, not multiplication. Make the denominators match.' },
+        { t: 'Change the sign of the second fraction', d: 'Changing signs belongs to subtraction. Here both fractions are added.' }
+      ], function () { return { t: 'Divide both fractions by ' + l, d: 'The LCM of ' + b + ' and ' + d + ' is ' + l + ' — rewrite both fractions over it.' }; }),
+      steps: ['The denominators are different', 'LCM of ' + b + ' and ' + d + ' is ' + l, 'Rewrite both over ' + l + ', then add']
+    };
+  }
+  function t1l5B(hard) {
+    var dec = pick(hard ? [0.75, 0.4, 0.6] : [0.5, 0.25, 0.75]);
+    var fr = pick(hard ? [[1, 4], [3, 8], [1, 8]] : [[1, 4], [1, 2], [3, 4]]);
+    var val = n1(dec + fr[0] / fr[1]);
+    var ok = String(val);
+    return {
+      idea: 't1l5-mixed-forms',
+      q: 'Compute <b>' + dec + ' + ' + frac(fr[0], fr[1]) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(n1(dec + fr[0] / fr[1] + 0.5)), d: 'Write both in the same form: ' + frac(fr[0], fr[1]) + ' = ' + n1(fr[0] / fr[1]) + ', then add.' },
+        { t: String(n1(dec * fr[0] / fr[1])), d: 'The sign is +, so add — do not multiply.' },
+        { t: String(n1(dec - fr[0] / fr[1])), d: 'This is addition: ' + dec + ' + ' + n1(fr[0] / fr[1]) + '.' }
+      ], function () { return { t: String(n1(val + 0.25)), d: frac(fr[0], fr[1]) + ' = ' + n1(fr[0] / fr[1]) + ', and ' + dec + ' + ' + n1(fr[0] / fr[1]) + ' = ' + val + '.' }; }),
+      steps: ['Write the fraction as a decimal: ' + frac(fr[0], fr[1]) + ' = ' + n1(fr[0] / fr[1]), dec + ' + ' + n1(fr[0] / fr[1]), '= ' + val]
+    };
+  }
+  function t1l5C(hard) {
+    var start = -(ri(2, hard ? 9 : 5) + 0.5), rise = n1(ri(5, hard ? 40 : 20) / 4);
+    var val = n1(start + rise);
+    var ok = n2s(val) + '°C';
+    return {
+      idea: 't1l5-context',
+      q: 'The temperature was <b>' + n2s(start) + '°C</b> and rose by <b>' + rise + '°C</b>.<br><b>What is the new temperature?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(n1(start - rise)) + '°C', d: 'It ROSE, so add: ' + n2s(start) + ' + ' + rise + '.' },
+        { t: n2s(n1(-start + rise)) + '°C', d: 'Keep the starting number: ' + n2s(start) + ' + ' + rise + ' = ' + n2s(val) + '.' },
+        { t: n2s(n1(start + rise + 1)) + '°C', d: n2s(start) + ' + ' + rise + ' = ' + n2s(val) + '.' }
+      ], function () { return { t: n2s(n1(val - 0.5)) + '°C', d: 'Add the rise: ' + n2s(start) + ' + ' + rise + ' = ' + n2s(val) + '.' }; }),
+      steps: ['Rising means adding', n2s(start) + ' + ' + rise, '= ' + n2s(val) + '°C']
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l5A, t1l5B, t1l5C]);
+
   /* ═══════════ 1-6 Multiply Integers ═══════════ */
   T1.lessons.push({
     id: 't1l1', code: '1-6', video: '6za1HR9t4Fw', title: 'Multiply Integers',
@@ -772,6 +1035,59 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       }
     }
   });
+
+  /* ─── 1-6 أفكار إضافية ─── */
+  function t1l6A(hard) {
+    var negs = hard ? 3 : 2, vals = [], i;
+    for (i = 0; i < negs; i++) vals.push(-ri(2, 9));
+    for (i = negs; i < 3; i++) vals.push(ri(2, 9));
+    var prod = vals[0] * vals[1] * vals[2];
+    var ok = (prod > 0 ? 'Positive' : 'Negative') + ' — ' + negs + ' negative factor' + (negs > 1 ? 's' : '');
+    return {
+      idea: 't1l6-sign',
+      q: 'Without multiplying, is <b>(' + vals.join(') × (') + ')</b> positive or negative?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: prod > 0 ? 'Negative' : 'Positive', d: 'Count the negative factors: ' + negs + '. An ' + (negs % 2 ? 'odd' : 'even') + ' number of negatives gives a ' + (prod > 0 ? 'positive' : 'negative') + ' product.' },
+        { t: 'Zero', d: 'None of the factors is 0, so the product is not 0.' },
+        { t: 'You cannot tell without multiplying', d: 'The sign depends only on how many negative factors there are.' }
+      ], function () { return { t: (prod > 0 ? 'Negative' : 'Positive') + ' because of the first factor', d: 'Count the minus signs: ' + negs + ' → ' + (prod > 0 ? 'positive' : 'negative') + '.' }; }),
+      steps: ['Count the negative factors: ' + negs, negs % 2 ? 'Odd count → negative product' : 'Even count → positive product', 'The product is ' + prod]
+    };
+  }
+  function t1l6B(hard) {
+    var a = -ri(2, hard ? 15 : 9), q2 = ri(2, hard ? 12 : 9) * (Math.random() < 0.5 ? 1 : -1);
+    var prod = a * q2, miss = prod / a;
+    var ok = n2s(miss);
+    return {
+      idea: 't1l6-missing',
+      q: 'Fill the blank: <b>(' + n2s(a) + ') × ___ = ' + n2s(prod) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(-miss), d: 'Check the sign: ' + n2s(a) + ' × ' + n2s(miss) + ' = ' + n2s(prod) + '.' },
+        { t: n2s(prod), d: 'That is the product. Divide it by ' + n2s(a) + '.' },
+        { t: n2s(prod - a), d: 'Divide, do not subtract: ' + n2s(prod) + ' ÷ ' + n2s(a) + ' = ' + n2s(miss) + '.' }
+      ], function () { return { t: n2s(miss + 1), d: 'Blank = product ÷ factor = ' + n2s(prod) + ' ÷ ' + n2s(a) + ' = ' + n2s(miss) + '.' }; }),
+      steps: ['Blank = product ÷ known factor', '= ' + n2s(prod) + ' ÷ ' + n2s(a), '= ' + n2s(miss)]
+    };
+  }
+  function t1l6C(hard) {
+    var cand = [], i, a, b;
+    for (i = 0; i < 3; i++) { a = ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1); b = ri(2, hard ? 9 : 6) * (Math.random() < 0.5 ? -1 : 1); cand.push([a, b]); }
+    cand.sort(function (x, y) { return Math.abs(y[0] * y[1]) - Math.abs(x[0] * x[1]); });
+    var best = cand[0], vals = cand.map(function (c) { return c[0] * c[1]; });
+    if (vals.filter(function (v) { return v === vals[0]; }).length > 1) { cand[0][0] = cand[0][0] + 1; best = cand[0]; }
+    var ok = '(' + n2s(best[0]) + ')(' + n2s(best[1]) + ') = ' + n2s(best[0] * best[1]);
+    var others = cand.slice(1).map(function (c) { return { t: '(' + n2s(c[0]) + ')(' + n2s(c[1]) + ') = ' + n2s(c[0] * c[1]), d: 'Multiply each pair: ' + c[0] + ' × ' + c[1] + ' = ' + (c[0] * c[1]) + ', which is less than ' + (best[0] * best[1]) + '.' }; });
+    return {
+      idea: 't1l6-greatest',
+      q: 'Which product has the <b>greatest</b> value?',
+      ok: ok,
+      wrong: fill3(ok, others.concat([{ t: 'All three products are equal', d: 'Multiply each pair and compare: ' + vals.join(', ') + '.' }]), function () { return { t: '(' + n2s(best[0] + 1) + ')(' + n2s(best[1]) + ') = ' + n2s((best[0] + 1) * best[1]), d: 'The largest product is ' + (best[0] * best[1]) + '.' }; }),
+      steps: ['Multiply each pair', 'Products: ' + vals.join(', '), 'Greatest = ' + (best[0] * best[1])]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l6A, t1l6B, t1l6C]);
 
   /* ═══════════ 1-7 Multiply Rational Numbers ═══════════ */
   T1.lessons.push({
@@ -898,6 +1214,74 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     }
   });
 
+  /* ─── 1-7 أفكار إضافية ─── */
+  function t1l7A(hard) {
+    var a = pick([4, 6, 8]), b = pick([9, 12]), c = pick([3, 2]), d = pick([8, 10]);
+    var g1 = gcd(a, d), g2 = gcd(c, b);
+    var ok = 'Divide ' + a + ' and ' + d + ' by ' + g1 + ', and ' + c + ' and ' + b + ' by ' + g2;
+    return {
+      idea: 't1l7-simplify-first',
+      q: 'What is the <b>best first step</b> for <b>(' + a + '/' + b + ') × (' + c + '/' + d + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Multiply the numerators and the denominators first', d: 'You can, but the numbers get big. Cross-cancel first: ' + a + ' with ' + d + ', and ' + c + ' with ' + b + '.' },
+        { t: 'Find a common denominator', d: 'Common denominators are for adding. Multiplying fractions needs no common denominator.' },
+        { t: 'Flip the second fraction', d: 'Flipping belongs to division. This is multiplication.' }
+      ], function () { return { t: 'Add the numerators and keep the denominator', d: 'Multiplication, not addition — simplify diagonally first.' }; }),
+      steps: ['Cross-cancel: ' + a + ' with ' + d + ' (GCF ' + g1 + '), ' + c + ' with ' + b + ' (GCF ' + g2 + ')', 'Then multiply straight across', 'Answer: ' + frac(a * c, b * d)]
+    };
+  }
+  function t1l7B(hard) {
+    var w = ri(1, 2), n = ri(1, 2), d = n + ri(1, 2);
+    var m = pick([[2, 3], [1, 2], [3, 4], [2, 5]]);
+    var val = (w * d + n) / d * m[0] / m[1];
+    var ok = frac(Math.round(val * 100), 100);
+    return {
+      idea: 't1l7-mixed',
+      q: 'Compute <b>(' + w + ' ' + n + '/' + d + ') × (' + m[0] + '/' + m[1] + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(w * n * m[0], d * m[1]), d: 'Convert the mixed number first: ' + w + ' ' + n + '/' + d + ' = ' + (w * d + n) + '/' + d + '.' },
+        { t: frac(w * d + n, d + m[0] * m[1]), d: 'Multiply the fractions — do not add the denominators.' },
+        { t: frac((w * d + n) * m[1], d * m[0]), d: 'You flipped the second fraction. Multiplication keeps it as it is.' }
+      ], function () { return { t: frac(Math.round(val * 100) + 25, 100), d: 'Change ' + w + ' ' + n + '/' + d + ' to ' + (w * d + n) + '/' + d + ', then multiply.' }; }),
+      steps: ['Mixed → fraction: ' + w + ' ' + n + '/' + d + ' = ' + (w * d + n) + '/' + d, 'Multiply: ' + (w * d + n) + '/' + d + ' × ' + m[0] + '/' + m[1], '= ' + ok]
+    };
+  }
+  function t1l7C(hard) {
+    var a = ri(1, 3), b = a + ri(1, 3), c = ri(1, 3), d = c + ri(1, 3);
+    var val = (a * c) / (b * d);
+    var ok = frac(a * c, b * d);
+    return {
+      idea: 't1l7-negative',
+      q: 'Compute <b>(−' + a + '/' + b + ') × (−' + c + '/' + d + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '−' + frac(a * c, b * d), d: 'Negative × negative = positive, so the answer has no minus sign.' },
+        { t: frac(a * d, b * c), d: 'Multiply straight across: ' + a + ' × ' + c + ' over ' + b + ' × ' + d + '.' },
+        { t: frac(a + c, b + d), d: 'Add numerators only when adding. Here multiply: ' + a + ' × ' + c + ' = ' + (a * c) + '.' }
+      ], function () { return { t: '−' + frac(a * c + 1, b * d), d: 'Two negatives give a positive: ' + frac(a * c, b * d) + '.' }; }),
+      steps: ['Negative × negative = positive', 'Multiply: ' + a + '/' + b + ' × ' + c + '/' + d + ' = ' + (a * c) + '/' + (b * d), 'Simplify: ' + ok]
+    };
+  }
+  function t1l7D(hard) {
+    var n = pick([1, 2, 3]), d = n + pick([2, 3]), w = pick([2, 3]);
+    var val = n / d * w;
+    var ok = frac(Math.round(val * 100), 100) + ' cup';
+    return {
+      idea: 't1l7-recipe',
+      q: 'A recipe uses <b>' + n + '/' + d + ' cup</b> of oil for one batch.<br><b>How much oil is needed for ' + w + ' batches?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(n + w, d) + ' cup', d: 'Adding is wrong — each batch uses ' + n + '/' + d + ', so multiply by ' + w + '.' },
+        { t: frac(n, d * w) + ' cup', d: 'More batches means MORE oil. Multiply: ' + n + '/' + d + ' × ' + w + '.' },
+        { t: frac(n * w, d * w) + ' cup', d: 'Multiply by the number of batches only: ' + n + '/' + d + ' × ' + w + ' = ' + ok + '.' }
+      ], function () { return { t: frac(Math.round(val * 100) + 25, 100) + ' cup', d: n + '/' + d + ' × ' + w + ' = ' + ok + '.' }; }),
+      steps: [n + '/' + d + ' × ' + w + ' = ' + (n * w) + '/' + d, 'Simplify: ' + ok, 'Check: ' + w + ' batches × ' + n + '/' + d + ' cup']
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l7A, t1l7B, t1l7C, t1l7D]);
+
   /* ═══════════ 1-8 Divide Integers ═══════════ */
   T1.lessons.push({
     id: 't1l3', code: '1-8', video: '_CQL0ZKtlQo', title: 'Divide Integers',
@@ -999,6 +1383,58 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       }
     }
   });
+
+  /* ─── 1-8 أفكار إضافية ─── */
+  function t1l8A(hard) {
+    var v = ri(3, hard ? 20 : 9);
+    var ok = v + ' ÷ 0';
+    return {
+      idea: 't1l8-undefined',
+      q: 'Which division is <b>undefined</b> (has no answer)?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '0 ÷ ' + v, d: '0 divided by a non-zero number is 0 — that is defined.' },
+        { t: n2s(-v) + ' ÷ ' + v, d: 'A negative divided by a positive is defined: it equals −1.' },
+        { t: v + ' ÷ ' + n2s(-v), d: 'That is also defined: −1.' }
+      ], function () { return { t: '0 ÷ 0 + ' + v, d: 'Dividing BY zero has no answer. ' + v + ' ÷ 0 is undefined.' }; }),
+      steps: ['You can divide 0 by a number: 0 ÷ ' + v + ' = 0', 'You cannot divide a number by 0', v + ' ÷ 0 is undefined']
+    };
+  }
+  function t1l8B(hard) {
+    var q2 = ri(2, hard ? 12 : 9) * (Math.random() < 0.5 ? 1 : -1);
+    var a = ri(2, hard ? 15 : 9) * (Math.random() < 0.5 ? 1 : -1);
+    var prod = q2 * a, miss = q2;
+    var ok = n2s(miss);
+    return {
+      idea: 't1l8-missing',
+      q: 'Fill the blank: <b>(' + n2s(prod) + ') ÷ ___ = ' + n2s(a) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(-miss), d: 'Check: ' + n2s(prod) + ' ÷ ' + n2s(miss) + ' = ' + n2s(a) + '.' },
+        { t: n2s(prod), d: 'That is the dividend. Divide it by ' + n2s(a) + '.' },
+        { t: n2s(prod * a), d: 'To undo a division, divide the other way: ' + n2s(prod) + ' ÷ ' + n2s(a) + '.' }
+      ], function () { return { t: n2s(miss + 1), d: 'Blank = ' + n2s(prod) + ' ÷ ' + n2s(a) + ' = ' + n2s(miss) + '.' }; }),
+      steps: ['Blank = dividend ÷ quotient', '= ' + n2s(prod) + ' ÷ ' + n2s(a), '= ' + n2s(miss)]
+    };
+  }
+  function t1l8C(hard) {
+    var a = ri(2, hard ? 15 : 9), b = ri(2, hard ? 12 : 8);
+    var negs = hard ? 2 : 1;
+    var val = negs === 2 ? a / b : -a / b;
+    var ok = negs === 2 ? 'Positive' : 'Negative';
+    return {
+      idea: 't1l8-sign',
+      q: 'Without dividing, is <b>' + (negs === 2 ? '(' + n2s(-a) + ') ÷ (' + n2s(-b) + ')' : '(' + n2s(-a) + ') ÷ ' + b) + '</b> positive or negative?',
+      ok: ok + (negs === 2 ? ' — two negative signs' : ' — one negative sign'),
+      wrong: fill3(ok + (negs === 2 ? ' — two negative signs' : ' — one negative sign'), [
+        { t: (negs === 2 ? 'Negative' : 'Positive') + ' — because of the first number', d: 'Count the negative signs: ' + negs + '. An ' + (negs % 2 ? 'odd' : 'even') + ' number gives a ' + (negs % 2 ? 'negative' : 'positive') + ' answer.' },
+        { t: 'Zero', d: 'Neither number is 0, so the quotient is not 0.' },
+        { t: 'You cannot tell without dividing', d: 'The sign depends only on the signs of the two numbers.' }
+      ], function () { return { t: (negs === 2 ? 'Negative' : 'Positive'), d: 'Same signs give a positive quotient; different signs give a negative one.' }; }),
+      steps: ['Count the negative signs: ' + negs, negs % 2 ? 'Odd → negative quotient' : 'Even → positive quotient', 'The quotient is ' + n2s(Math.round(val * 100) / 100)]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l8A, t1l8B, t1l8C]);
 
   /* ═══════════ 1-9 Divide Rational Numbers ═══════════ */
   T1.lessons.push({
@@ -1104,6 +1540,71 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       }
     }
   });
+
+  /* ─── 1-9 أفكار إضافية ─── */
+  function t1l9A(hard) {
+    var w = ri(1, hard ? 3 : 2), n = ri(1, 3), d = n + ri(1, 3);
+    var imp = w * d + n;
+    var ok = frac(d, imp);
+    return {
+      idea: 't1l9-reciprocal',
+      q: 'What is the <b>reciprocal</b> of <b>' + w + ' ' + n + '/' + d + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(imp, d), d: 'That is the number itself as a fraction. A reciprocal flips it: ' + d + '/' + imp + '.' },
+        { t: frac(d, n), d: 'Change the whole mixed number first: ' + w + ' ' + n + '/' + d + ' = ' + imp + '/' + d + ', then flip.' },
+        { t: frac(1, imp), d: 'Flip the fraction ' + imp + '/' + d + ' → ' + d + '/' + imp + '.' }
+      ], function () { return { t: frac(d + 1, imp), d: w + ' ' + n + '/' + d + ' = ' + imp + '/' + d + ', so the reciprocal is ' + d + '/' + imp + '.' }; }),
+      steps: ['Mixed → fraction: ' + w + ' ' + n + '/' + d + ' = ' + imp + '/' + d, 'Flip numerator and denominator', 'Reciprocal = ' + ok]
+    };
+  }
+  function t1l9B(hard) {
+    var a = ri(1, 3), b = a + ri(1, 3), c = ri(1, 3), d = c + ri(1, 3);
+    var ok = frac(a * d, b * c);
+    var bad = frac(a * c, b * d);
+    return {
+      idea: 't1l9-flip',
+      q: 'FIND THE MISTAKE — Ali wrote <b>(' + a + '/' + b + ') ÷ (' + c + '/' + d + ') = (' + a + '/' + b + ') × (' + c + '/' + d + ') = ' + bad + '</b>.<br><b>What is the correct answer?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: bad, d: 'That is Ali\'s answer — he multiplied instead of flipping. Keep–change–FLIP: ' + a + '/' + b + ' × ' + d + '/' + c + '.' },
+        { t: frac(b * c, a * d), d: 'Flip only the second fraction: ' + a + '/' + b + ' × ' + d + '/' + c + '.' },
+        { t: frac(a + d, b + c), d: 'Do not add. Keep–change–flip then multiply: ' + ok + '.' }
+      ], function () { return { t: frac(a * d + 1, b * c), d: a + '/' + b + ' × ' + d + '/' + c + ' = ' + ok + '.' }; }),
+      steps: ['Keep the first, change ÷ to ×, flip the second', a + '/' + b + ' × ' + d + '/' + c, '= ' + ok]
+    };
+  }
+  function t1l9C(hard) {
+    var d = pick(hard ? [3, 4, 6, 8] : [2, 3, 4]), whole = d * ri(2, hard ? 8 : 5);
+    var ok = String(whole / d) + ' servings';
+    return {
+      idea: 't1l9-servings',
+      q: 'How many <b>1/' + d + '-cup</b> servings are in <b>' + whole + ' cups</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(whole * d) + ' servings', d: 'You multiplied. Ask "how many 1/' + d + ' fit in ' + whole + '?" → divide: ' + whole + ' ÷ 1/' + d + '.' },
+        { t: String(whole - d) + ' servings', d: 'Subtracting does not count the servings. Divide: ' + whole + ' × ' + d + '.' },
+        { t: '1/' + d + ' of a serving', d: 'Each serving is smaller than a cup, so there are MORE than ' + whole + ' servings.' }
+      ], function () { return { t: String(whole / d + 1) + ' servings', d: whole + ' ÷ 1/' + d + ' = ' + whole + ' × ' + d + ' = ' + (whole * d) + '.' }; }),
+      steps: ['Servings = total ÷ size of one serving', whole + ' ÷ 1/' + d + ' = ' + whole + ' × ' + d, '= ' + (whole * d) + ' servings']
+    };
+  }
+  function t1l9D(hard) {
+    var b = pick([2, 3, 4]), r = ri(2, hard ? 9 : 6), miss = r / b;
+    var ok = frac(r, b);
+    return {
+      idea: 't1l9-missing',
+      q: 'Fill the blank: <b>___ ÷ 1/' + b + ' = ' + r + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(r * b), d: 'That is ' + r + ' × ' + b + '. The blank divided by 1/' + b + ' equals ' + r + ', so the blank is ' + r + ' ÷ ' + b + '.' },
+        { t: frac(1, r * b), d: 'Multiply the result by the divisor: ' + r + ' × 1/' + b + '.' },
+        { t: String(r), d: 'Check: ' + r + ' ÷ 1/' + b + ' = ' + (r * b) + ', not ' + r + '.' }
+      ], function () { return { t: frac(r + 1, b), d: 'Blank = ' + r + ' × 1/' + b + ' = ' + ok + '.' }; }),
+      steps: ['Blank = result × divisor', '= ' + r + ' × 1/' + b, '= ' + ok]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l9A, t1l9B, t1l9C, t1l9D]);
 
   /* ═══════════ 1-10 Solve Problems with Rational Numbers ═══════════ */
   T1.lessons.push({
@@ -1225,6 +1726,56 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       }
     }
   });
+  /* ─── 1-10 أفكار إضافية ─── */
+  function t1l10A(hard) {
+    var rate = ri(4, hard ? 25 : 12), mins = ri(2, 6), rise = ri(5, hard ? 40 : 20);
+    var val = -rate * mins + rise;
+    var ok = n2s(val) + ' m';
+    return {
+      idea: 't1l10-two-steps',
+      q: 'A submarine descends <b>' + rate + ' m every minute</b> for <b>' + mins + ' minutes</b>, then rises <b>' + rise + ' m</b>.<br><b>What is its net change in depth?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(-rate * mins) + ' m', d: 'You stopped after the descent. Add the rise of ' + rise + ' m.' },
+        { t: n2s(-rate * mins - rise) + ' m', d: 'Rising means ADD ' + rise + ', not subtract it.' },
+        { t: n2s(-rate - mins + rise) + ' m', d: 'Descending ' + rate + ' m every minute for ' + mins + ' minutes multiplies: −' + rate + ' × ' + mins + '.' }
+      ], function () { return { t: n2s(val + 1) + ' m', d: 'Descent: −' + rate + ' × ' + mins + ' = ' + n2s(-rate * mins) + ', then + ' + rise + ' = ' + n2s(val) + '.' }; }),
+      steps: ['Descent: −' + rate + ' × ' + mins + ' = ' + n2s(-rate * mins) + ' m', 'Rise: +' + rise + ' m', 'Net change: ' + n2s(val) + ' m']
+    };
+  }
+  function t1l10B(hard) {
+    var a = -ri(2, 8), b = ri(2, 8), c = -ri(2, 8);
+    var sum = a + b + c;
+    var ok = frac(sum, 3) + '°C';
+    return {
+      idea: 't1l10-average',
+      q: 'Daily temperature changes were <b>' + n2s(a) + '°C</b>, <b>' + n2s(b) + '°C</b> and <b>' + n2s(c) + '°C</b>.<br><b>What is the average change per day?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(Math.abs(sum), 3) + '°C', d: 'Add with the signs first: ' + n2s(a) + ' + ' + n2s(b) + ' + ' + n2s(c) + ' = ' + n2s(sum) + '.' },
+        { t: n2s(sum) + '°C', d: 'That is the total for 3 days. Divide by 3 for the average.' },
+        { t: frac(sum, 2) + '°C', d: 'There are 3 days, so divide by 3.' }
+      ], function () { return { t: frac(sum + 1, 3) + '°C', d: 'Sum = ' + n2s(sum) + ', average = ' + n2s(sum) + ' ÷ 3.' }; }),
+      steps: ['Sum: ' + n2s(a) + ' + ' + n2s(b) + ' + ' + n2s(c) + ' = ' + n2s(sum), 'Average = sum ÷ 3', '= ' + ok]
+    };
+  }
+  function t1l10C(hard) {
+    var debt = ri(2, hard ? 25 : 9) * 10, fr = ri(2, hard ? 8 : 5);
+    var ok = '−' + debt + ' ÷ ' + fr;
+    return {
+      idea: 't1l10-choose-expression',
+      q: 'A debt of <b>EGP ' + debt + '</b> is shared equally among <b>' + fr + ' friends</b>.<br><b>Which expression gives each friend\'s change in money?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: debt + ' ÷ ' + fr, d: 'A debt is a NEGATIVE change: the answer must be −' + (debt / fr) + '.' },
+        { t: '−' + debt + ' × ' + fr, d: 'Sharing means dividing, not multiplying.' },
+        { t: '−' + debt + ' + ' + fr, d: 'Sharing equally divides by the number of friends.' }
+      ], function () { return { t: '−' + (debt + fr) + ' ÷ ' + fr, d: 'Each share = −' + debt + ' ÷ ' + fr + ' = −' + (debt / fr) + '.' }; }),
+      steps: ['A debt is negative: −' + debt, 'Shared equally → divide by ' + fr, 'Each change = −' + debt + ' ÷ ' + fr + ' = −' + (debt / fr)]
+    };
+  }
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l10A, t1l10B, t1l10C]);
+
 
   hook();
 })();

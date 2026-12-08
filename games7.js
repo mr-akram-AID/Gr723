@@ -358,10 +358,12 @@
     var out = [], guard = 0, seen = {};
     if (!L || !L.gen) return out;
     var lv = L.gen.easy ? 'easy' : 'medium';
+    var fns = (window.G7 && G7.ideaFns) ? G7.ideaFns(L, lv) : [L.gen[lv]];
+    if (!fns.length) fns = [L.gen[lv]];
     while (out.length < 6 && guard < 500) {
       guard++;
       var q = null;
-      try { q = L.gen[lv](); } catch (e) { q = null; }
+      try { q = fns[(out.length + guard) % fns.length](); } catch (e) { q = null; }
       if (!q || !q.q || q.ok == null) continue;
       var a = strip(q.q), b = strip(q.ok);
       if (!a || a.length > 24 || b.length > 12) continue;

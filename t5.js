@@ -72,6 +72,12 @@
   /* ─── drawn figures: every table and diagram is real SVG from fig.js ─── */
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
+  /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
+  function addIdeas(G, fns) {
+    G.easyX = fns.map(function (f) { return function () { return f(0); }; });
+    G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
+  }
+
   var T5 = {
     id: 't5', num: 5, icon: '⚖️', color: '#ea580c',
     title: 'Solve Problems Using Equations & Inequalities',
@@ -231,6 +237,56 @@
       }
     }
   });
+
+  /* ─── 5-1 أفكار إضافية ─── */
+  function t5l1A(hard) {
+    var fee = ri(5, hard ? 45 : 20), rate = ri(2, hard ? 15 : 8);
+    var ok = 'EGP ' + fee + ' — the fixed amount';
+    return {
+      idea: 't5l1-fixed',
+      q: 'A phone plan costs <b>EGP ' + fee + ' to start</b> plus <b>EGP ' + rate + ' per month</b>.<br><b>Which number is the FIXED amount?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'EGP ' + rate + ' — the monthly rate', d: 'That changes with the number of months. The fixed amount is paid once: EGP ' + fee + '.' },
+        { t: 'EGP ' + (fee + rate) + ' — the first month', d: 'That mixes the fee with one month. The fixed amount alone is EGP ' + fee + '.' },
+        { t: 'EGP ' + (rate * 3) + ' — three months', d: 'The fixed amount never changes: EGP ' + fee + '.' }
+      ], function () { return { t: 'EGP ' + (fee + 10), d: 'The fixed amount is the one-time charge: EGP ' + fee + '.' }; }),
+      steps: ['Fixed = paid once, does not change', 'Rate = paid every month', 'Fixed amount = EGP ' + fee]
+    };
+  }
+  function t5l1B(hard) {
+    var fee = ri(4, hard ? 30 : 15), rate = ri(2, hard ? 12 : 7), m1 = 2, m2 = 5, m3 = 7;
+    var ok = 'c = ' + rate + 'm + ' + fee;
+    return {
+      idea: 't5l1-table',
+      q: 'The table shows the total cost c for m months.<br><b>Which equation models the table?</b>',
+      fig: fig({ k: 'table', a: { head: ['Months m', 'Cost c'], rows: [[String(m1), String(rate * m1 + fee)], [String(m2), String(rate * m2 + fee)], [String(m3), String(rate * m3 + fee)]], colw: 108 } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'c = ' + (rate + fee) + 'm', d: 'Check m = ' + m1 + ': ' + (rate + fee) + ' × ' + m1 + ' = ' + ((rate + fee) * m1) + ', not ' + (rate * m1 + fee) + '.' },
+        { t: 'c = ' + rate + 'm', d: 'With m = ' + m1 + ' that gives ' + (rate * m1) + '. The EGP ' + fee + ' start-up is missing.' },
+        { t: 'c = ' + fee + 'm + ' + rate, d: 'The monthly rate multiplies m, and the start-up is added once.' }
+      ], function () { return { t: 'c = ' + rate + 'm + ' + (fee + 5), d: 'Each month adds ' + rate + ', and the start is ' + fee + '.' }; }),
+      steps: ['Each month adds the same amount: rate = ' + rate, 'At m = 0 the cost would be ' + fee + ' → fixed ' + fee, 'Equation: ' + ok]
+    };
+  }
+  function t5l1C(hard) {
+    var a = ri(2, 6), b = ri(2, 9), x = ri(2, hard ? 9 : 6);
+    var rhs = a * x + b;
+    var ok = 'Yes — ' + a + '(' + x + ') + ' + b + ' = ' + rhs;
+    return {
+      idea: 't5l1-check',
+      q: 'Is <b>x = ' + x + '</b> a solution of <b>' + a + 'x + ' + b + ' = ' + rhs + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — x = ' + (x + 1), d: 'Substitute ' + x + ': ' + a + ' × ' + x + ' + ' + b + ' = ' + rhs + '. It works.' },
+        { t: 'No — you must divide first', d: 'Substituting the value shows it is correct.' },
+        { t: 'Yes — but only if x is positive', d: 'A solution works for the number given, whatever its sign.' }
+      ], function () { return { t: 'No — it equals ' + (rhs + a), d: a + ' × ' + x + ' + ' + b + ' = ' + rhs + '.' }; }),
+      steps: ['Substitute x = ' + x, a + ' × ' + x + ' + ' + b + ' = ' + rhs, 'Both sides match → it is a solution']
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l1A, t5l1B, t5l1C]);
 
   /* ═══════════ 5-2 Solve Two-Step Equations ═══════════ */
   T5.lessons.push({
@@ -392,6 +448,55 @@
     }
   });
 
+  /* ─── 5-2 أفكار إضافية ─── */
+  function t5l2A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, 12);
+    var ok = 'Add ' + b + ' to both sides';
+    return {
+      idea: 't5l2-first-step',
+      q: 'What is the <b>first step</b> to solve <b>' + a + 'x − ' + b + ' = ' + (a * 4) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Divide both sides by ' + a, d: 'Undo the + and − first: add ' + b + ', then divide by ' + a + '.' },
+        { t: 'Multiply both sides by ' + a, d: 'Multiplying is not the inverse of multiplying. Add ' + b + ' first.' },
+        { t: 'Subtract ' + b + ' from both sides', d: 'The left side has − ' + b + ', so you ADD ' + b + ' to undo it.' }
+      ], function () { return { t: 'Divide both sides by ' + b, d: 'Undo the subtraction first: add ' + b + '.' }; }),
+      steps: ['The order is undo + / − first', a + 'x − ' + b + ' → add ' + b, 'Then divide by ' + a]
+    };
+  }
+  function t5l2B(hard) {
+    var a = ri(2, 7), b = ri(2, 9), x = ri(2, hard ? 9 : 6);
+    var rhs = a * x + b, wrongX = x + 1;
+    var ok = 'x = ' + x;
+    return {
+      idea: 't5l2-mistake',
+      q: 'FIND THE MISTAKE — Ali solved <b>' + a + 'x + ' + b + ' = ' + rhs + '</b> and got <b>x = ' + wrongX + '</b>.<br><b>What is the correct solution?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x = ' + wrongX, d: 'That is Ali\'s answer. Subtract ' + b + ' first: ' + a + 'x = ' + (rhs - b) + ', then divide by ' + a + '.' },
+        { t: 'x = ' + (rhs - b), d: 'That is ' + a + 'x, not x. Divide by ' + a + ' as well.' },
+        { t: 'x = ' + (rhs + b), d: 'You must SUBTRACT ' + b + ' from ' + rhs + ', not add.' }
+      ], function () { return { t: 'x = ' + (x + 2), d: a + 'x = ' + (rhs - b) + ', so x = ' + (rhs - b) + ' ÷ ' + a + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': ' + a + 'x = ' + (rhs - b), 'Divide by ' + a + ': x = ' + x, 'Check: ' + a + ' × ' + x + ' + ' + b + ' = ' + rhs]
+    };
+  }
+  function t5l2C(hard) {
+    var a = ri(2, 6), b = ri(2, 9), x = ri(2, 8);
+    var ok = a + 'x + ' + b + ' = ' + (a * x + b);
+    return {
+      idea: 't5l2-which-equation',
+      q: 'Which equation has the solution <b>x = ' + x + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b + ' = ' + (a * x + b + a), d: 'Substitute ' + x + ': ' + a + ' × ' + x + ' + ' + b + ' = ' + (a * x + b) + ', not ' + (a * x + b + a) + '.' },
+        { t: a + 'x − ' + b + ' = ' + (a * x + b), d: 'Substitute ' + x + ': ' + (a * x) + ' − ' + b + ' = ' + (a * x - b) + '.' },
+        { t: 'x + ' + b + ' = ' + (x + b + 1), d: 'Substitute ' + x + ': ' + x + ' + ' + b + ' = ' + (x + b) + '.' }
+      ], function () { return { t: a + 'x + ' + b + ' = ' + (a * x + b + 2), d: 'Only ' + ok + ' gives ' + (a * x + b) + ' when x = ' + x + '.' }; }),
+      steps: ['Substitute x = ' + x + ' into each equation', 'The true one gives ' + (a * x + b) + ' on the right', 'Answer: ' + ok]
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l2A, t5l2B, t5l2C]);
+
   /* ═══════════ 5-3 Solve Equations Using the Distributive Property ═══════════ */
   T5.lessons.push({
     id: 't5l3', code: '5-3', video: 'WYD0jWSAfyk', title: 'Solve Equations Using the Distributive Property',
@@ -550,6 +655,56 @@
       }
     }
   });
+
+  /* ─── 5-3 أفكار إضافية ─── */
+  function t5l3A(hard) {
+    var a = ri(2, 6), b = ri(2, 9);
+    var ok = 'Divide both sides by ' + a;
+    return {
+      idea: 't5l3-first-step',
+      q: 'What is the fastest <b>first step</b> for <b>' + a + '(x + ' + b + ') = ' + (a * 8) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Add ' + b + ' to both sides', d: 'Adding outside the bracket does not undo it. Either divide by ' + a + ' or distribute.' },
+        { t: 'Subtract ' + a + ' from both sides', d: 'The bracket is multiplied by ' + a + ', so divide by ' + a + '.' },
+        { t: 'Distribute and then add ' + b, d: 'You can distribute, but dividing by ' + a + ' first is faster: x + ' + b + ' = ' + (a * 8 / a) + '.' }
+      ], function () { return { t: 'Multiply both sides by ' + a, d: 'Divide by ' + a + ' to remove the factor in front of the bracket.' }; }),
+      steps: ['The bracket is multiplied by ' + a, 'Divide both sides by ' + a + ': x + ' + b + ' = ' + (8), 'Then subtract ' + b + ' → x = ' + (8 - b)]
+    };
+  }
+  function t5l3B(hard) {
+    var a = ri(2, 6), b = ri(2, 8), x = ri(2, hard ? 9 : 6);
+    var rhs = a * (x + b);
+    var ok = 'x = ' + x;
+    return {
+      idea: 't5l3-mistake',
+      q: 'FIND THE MISTAKE — Salma solved <b>' + a + '(x + ' + b + ') = ' + rhs + '</b> as <b>' + a + 'x + ' + b + ' = ' + rhs + '</b>.<br><b>What is the correct solution?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x = ' + ((rhs - b) / a), d: 'That comes from the wrong line. Distribute: ' + a + 'x + ' + (a * b) + ' = ' + rhs + '.' },
+        { t: 'x = ' + (x + 2), d: 'Expand correctly: ' + a + 'x + ' + (a * b) + ' = ' + rhs + ' → x = ' + x + '.' },
+        { t: 'x = ' + (rhs / a), d: 'The ' + b + ' inside the bracket must be multiplied by ' + a + ' first.' }
+      ], function () { return { t: 'x = ' + (x + 1), d: a + 'x + ' + (a * b) + ' = ' + rhs + ', so ' + a + 'x = ' + (rhs - a * b) + ' and x = ' + x + '.' }; }),
+      steps: ['Distribute: ' + a + 'x + ' + (a * b) + ' = ' + rhs, 'Subtract ' + (a * b) + ': ' + a + 'x = ' + (rhs - a * b), 'Divide by ' + a + ': x = ' + x]
+    };
+  }
+  function t5l3C(hard) {
+    var b = ri(2, 8), k = ri(2, hard ? 9 : 5), x = k * 2 - b;
+    if (x < 1) x = x + 2;
+    var ok = 'x = ' + x;
+    return {
+      idea: 't5l3-half',
+      q: 'Solve <b>½(x + ' + b + ') = ' + k + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x = ' + (2 * k + b), d: 'Multiplying by 2 gives x + ' + b + ' = ' + (2 * k) + ', so SUBTRACT ' + b + '.' },
+        { t: 'x = ' + (k - b), d: 'Multiply both sides by 2 first: x + ' + b + ' = ' + (2 * k) + '.' },
+        { t: 'x = ' + (k * 2), d: 'That is x + ' + b + '. Subtract ' + b + ' to get x.' }
+      ], function () { return { t: 'x = ' + (x + 2), d: '×2: x + ' + b + ' = ' + (2 * k) + ', so x = ' + (2 * k) + ' − ' + b + ' = ' + (2 * k - b) + '.' }; }),
+      steps: ['Multiply both sides by 2: x + ' + b + ' = ' + (2 * k), 'Subtract ' + b, 'x = ' + (2 * k - b)]
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l3A, t5l3B, t5l3C]);
 
   /* ═══════════ 5-4 Solve Inequalities Using Addition or Subtraction ═══════════ */
   T5.lessons.push({
@@ -728,6 +883,54 @@
       }
     }
   });
+
+  /* ─── 5-4 أفكار إضافية ─── */
+  function t5l4A(hard) {
+    var b = ri(2, hard ? 15 : 9), k = ri(5, hard ? 25 : 15);
+    var ok = 'x + ' + b + ' < ' + k;
+    return {
+      idea: 't5l4-write',
+      q: 'Write the inequality: <b>"a number x plus ' + b + ' is less than ' + k + '"</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x + ' + b + ' > ' + k, d: '"Less than" means the left side is SMALLER, so use <.' },
+        { t: 'x + ' + b + ' ≤ ' + k, d: '"Less than" does not include the equal case — that would be "at most".' },
+        { t: b + 'x < ' + k, d: 'Adding ' + b + ' is written as + ' + b + ', not multiplied.' }
+      ], function () { return { t: 'x − ' + b + ' < ' + k, d: 'The words say "plus ' + b + '": x + ' + b + ' < ' + k + '.' }; }),
+      steps: ['"A number x plus ' + b + '" → x + ' + b, '"is less than ' + k + '" → < ' + k, 'Inequality: ' + ok]
+    };
+  }
+  function t5l4B(hard) {
+    var v = ri(2, hard ? 15 : 9);
+    var ok = 'The point at ' + v + ' is included';
+    return {
+      idea: 't5l4-endpoint',
+      q: 'The graph of <b>x ≥ ' + v + '</b> has a <b>closed</b> circle at ' + v + '.<br><b>What does the closed circle mean?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The point at ' + v + ' is NOT included', d: 'A closed circle means the endpoint IS a solution of ≥.' },
+        { t: 'The solution is only ' + v, d: 'The shading shows every number to one side, not just ' + v + '.' },
+        { t: 'The graph stops at ' + v, d: 'The closed circle marks where the shading starts and whether ' + v + ' counts.' }
+      ], function () { return { t: 'Only whole numbers are allowed', d: 'A closed circle includes ' + v + ' because the symbol is ≥.' }; }),
+      steps: ['≥ means "greater than or equal to"', 'Equal to → the endpoint counts', 'So the circle at ' + v + ' is closed (filled)']
+    };
+  }
+  function t5l4C(hard) {
+    var b = ri(2, 9), k = ri(6, hard ? 20 : 14);
+    var ok = 'x ≤ ' + (k - b);
+    return {
+      idea: 't5l4-solve',
+      q: 'Solve <b>x + ' + b + ' ≤ ' + k + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≤ ' + (k + b), d: 'Subtract ' + b + ' from both sides: ' + k + ' − ' + b + ' = ' + (k - b) + '.' },
+        { t: 'x ≥ ' + (k - b), d: 'Adding and subtracting never flip the inequality symbol.' },
+        { t: 'x ≤ ' + k, d: 'The + ' + b + ' must be removed: subtract ' + b + '.' }
+      ], function () { return { t: 'x ≤ ' + (k - b + 1), d: 'x ≤ ' + k + ' − ' + b + ' = ' + (k - b) + '.' }; }),
+      steps: ['Subtract ' + b + ' from both sides', 'x ≤ ' + k + ' − ' + b, 'x ≤ ' + (k - b)]
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l4A, t5l4B, t5l4C]);
 
   /* ═══════════ 5-5 Solve Inequalities Using Multiplication or Division ═══════════ */
   T5.lessons.push({
@@ -931,6 +1134,56 @@
     }
   });
 
+  /* ─── 5-5 أفكار إضافية ─── */
+  function t5l5A(hard) {
+    var a = ri(2, 9);
+    var ok = 'The inequality sign flips';
+    return {
+      idea: 't5l5-flip',
+      q: 'You divide both sides of <b>−' + a + 'x < ' + (a * 4) + '</b> by <b>−' + a + '</b>.<br><b>What happens to the inequality sign?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The inequality sign stays the same', d: 'Dividing by a NEGATIVE number always flips the sign: −' + a + 'x < ' + (a * 4) + ' → x > −4.' },
+        { t: 'The inequality becomes an equation', d: 'It stays an inequality, but the direction changes.' },
+        { t: 'Both sides become negative', d: 'The sign of the numbers is separate from flipping the symbol.' }
+      ], function () { return { t: 'The inequality sign flips only for addition', d: 'Addition never flips it; multiplying or dividing by a negative number does.' }; }),
+      steps: ['Divide by −' + a + ': x ? −4', 'Dividing by a negative flips the symbol', 'x > −4']
+    };
+  }
+  function t5l5B(hard) {
+    var v = -ri(2, hard ? 12 : 8);
+    var ok = 'To the right of ' + n2s(v) + ', closed circle';
+    return {
+      idea: 't5l5-graph',
+      q: 'The solution is <b>x ≥ ' + n2s(v) + '</b>.<br><b>How is it graphed on a number line?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'To the left of ' + n2s(v) + ', closed circle', d: 'x ≥ ' + n2s(v) + ' means the numbers BIGGER than ' + n2s(v) + ' → shade right.' },
+        { t: 'To the right of ' + n2s(v) + ', open circle', d: '≥ includes the endpoint, so the circle is closed.' },
+        { t: 'Only the point ' + n2s(v), d: 'An inequality covers a whole range, not a single point.' }
+      ], function () { return { t: 'To the left of ' + n2s(v) + ', open circle', d: 'Greater than or equal → shade right with a closed circle at ' + n2s(v) + '.' }; }),
+      steps: ['≥ means greater than or equal', 'Greater → shade to the right', 'Equal → closed circle at ' + n2s(v)]
+    };
+  }
+  function t5l5C(hard) {
+    var a = ri(2, 9), v = ri(2, hard ? 12 : 8);
+    var neg = Math.random() < 0.5;
+    var sol = neg ? -v : v;
+    var ok = 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol);
+    return {
+      idea: 't5l5-solve',
+      q: 'Solve <b>' + (neg ? '−' : '') + a + 'x > ' + (neg ? a * v : a * v) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ' + (neg ? '>' : '<') + ' ' + n2s(sol), d: (neg ? 'Dividing by a negative FLIPS the sign.' : 'Dividing by a positive keeps the sign: > stays >.') },
+        { t: 'x ' + (neg ? '<' : '>') + ' ' + n2s(-sol), d: 'Divide both sides by ' + (neg ? '−' : '') + a + ': the number is ' + n2s(sol) + '.' },
+        { t: 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol * 2), d: 'Divide by ' + (neg ? '−' : '') + a + ' exactly: ' + (neg ? a * v : a * v) + ' ÷ ' + (neg ? '−' : '') + a + ' = ' + n2s(sol) + '.' }
+      ], function () { return { t: 'x ' + (neg ? '>' : '<') + ' ' + n2s(sol + 1), d: 'The answer is x ' + (neg ? '<' : '>') + ' ' + n2s(sol) + '.' }; }),
+      steps: ['Divide both sides by ' + (neg ? '−' : '') + a, neg ? 'Dividing by a negative flips the sign' : 'Dividing by a positive keeps the sign', 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol)]
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l5A, t5l5B, t5l5C]);
+
   /* ═══════════ 5-6 Solve Two-Step Inequalities ═══════════ */
   T5.lessons.push({
     id: 't5l6', code: '5-6', video: '05rWD3Injq0', title: 'Solve Two-Step Inequalities',
@@ -1102,6 +1355,55 @@
       }
     }
   });
+
+  /* ─── 5-6 أفكار إضافية ─── */
+  function t5l6A(hard) {
+    var a = ri(2, 7), b = ri(2, 9);
+    var ok = 'Subtract ' + b + ' from both sides';
+    return {
+      idea: 't5l6-first-step',
+      q: 'What is the <b>first step</b> to solve <b>' + a + 'x + ' + b + ' ≤ ' + (a * 5 + b) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Divide both sides by ' + a, d: 'Undo the + first: subtract ' + b + ', then divide by ' + a + '.' },
+        { t: 'Add ' + b + ' to both sides', d: 'The left side has + ' + b + ', so SUBTRACT ' + b + '.' },
+        { t: 'Multiply both sides by ' + a, d: 'Division undoes multiplication — but first remove the + ' + b + '.' }
+      ], function () { return { t: 'Subtract ' + a + ' from both sides', d: 'Remove the constant term: subtract ' + b + '.' }; }),
+      steps: ['Undo + / − before × / ÷', 'Subtract ' + b + ': ' + a + 'x ≤ ' + (a * 5), 'Then divide by ' + a + ': x ≤ 5']
+    };
+  }
+  function t5l6B(hard) {
+    var a = ri(2, 6), b = ri(3, hard ? 20 : 12);
+    var ok = a + 'x + ' + b + ' ≤ ' + (a * 5 + b);
+    return {
+      idea: 't5l6-write',
+      q: 'A taxi charges <b>EGP ' + b + ' to start</b> plus <b>EGP ' + a + ' per km</b>. Mona has <b>EGP ' + (a * 5 + b) + '</b>.<br><b>Which inequality gives the distance x she can travel?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b + ' ≥ ' + (a * 5 + b), d: 'She can spend AT MOST that much, so use ≤.' },
+        { t: a + 'x ≤ ' + (a * 5 + b), d: 'The start charge EGP ' + b + ' must be added too.' },
+        { t: b + 'x + ' + a + ' ≤ ' + (a * 5 + b), d: 'The per-km rate multiplies x: ' + a + 'x.' }
+      ], function () { return { t: a + 'x + ' + b + ' < ' + (a * 5 + b), d: 'She may spend exactly that much too, so use ≤: ' + ok + '.' }; }),
+      steps: ['Cost = ' + a + 'x + ' + b, 'She has at most ' + (a * 5 + b), 'Inequality: ' + ok]
+    };
+  }
+  function t5l6C(hard) {
+    var a = ri(2, 6), b = ri(2, 9), k = ri(3, hard ? 9 : 6);
+    var bound = (a * k + b);
+    var ok = 'Yes — ' + a + '(' + k + ') + ' + b + ' = ' + bound;
+    return {
+      idea: 't5l6-check',
+      q: 'Is <b>x = ' + k + '</b> a solution of <b>' + a + 'x + ' + b + ' ≥ ' + bound + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — the inequality is false', d: 'Substitute: ' + a + ' × ' + k + ' + ' + b + ' = ' + bound + ', and ' + bound + ' ≥ ' + bound + ' is true.' },
+        { t: 'No — x must be greater than ' + k, d: 'The symbol is ≥, so the boundary value itself is a solution.' },
+        { t: 'Yes — but only for x > ' + k, d: 'The value ' + k + ' satisfies the inequality exactly.' }
+      ], function () { return { t: 'No — it equals ' + (bound + 1), d: a + ' × ' + k + ' + ' + b + ' = ' + bound + '.' }; }),
+      steps: ['Substitute x = ' + k, a + ' × ' + k + ' + ' + b + ' = ' + bound, bound + ' ≥ ' + bound + ' is true → it is a solution']
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l6A, t5l6B, t5l6C]);
 
   /* ═══════════ 5-7 Solve Multi-Step Inequalities ═══════════ */
   T5.lessons.push({
@@ -1300,6 +1602,54 @@
     if (!window.G7 || !G7.registerTopic) { setTimeout(hook, 100); return; }
     G7.registerTopic(T5);
   }
+  /* ─── 5-7 أفكار إضافية ─── */
+  function t5l7A(hard) {
+    var a = ri(2, 6), b = ri(2, 7);
+    var ok = a + 'x + ' + (a * b) + ' < ' + (a * 5);
+    return {
+      idea: 't5l7-distribute',
+      q: 'After distributing, <b>' + a + '(x + ' + b + ') < ' + (a * 5) + '</b> becomes:',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b + ' < ' + (a * 5), d: 'Both terms inside are multiplied by ' + a + ': ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: a + 'x + ' + (a * b) + ' > ' + (a * 5), d: 'Distributing does not change the direction of the inequality.' },
+        { t: 'x + ' + (a * b) + ' < ' + (a * 5), d: 'The ' + a + ' multiplies the x too: ' + a + 'x.' }
+      ], function () { return { t: a + 'x + ' + (a * b + 1) + ' < ' + (a * 5), d: a + ' × ' + b + ' = ' + (a * b) + ', so ' + ok + '.' }; }),
+      steps: ['Multiply ' + a + ' by each term inside', 'The x-term stays ' + a + 'x', 'The constant becomes ' + (a * b) + ', so the inequality is ' + ok]
+    };
+  }
+  function t5l7B(hard) {
+    var a = ri(2, 5), b = ri(2, 5);
+    var ok = 'Combine ' + a + 'x + ' + b + 'x into ' + (a + b) + 'x';
+    return {
+      idea: 't5l7-first-step',
+      q: 'What is the <b>first step</b> for <b>' + a + 'x + ' + b + 'x + 4 ≤ ' + (a + b) * 3 + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Divide both sides by ' + a, d: 'There are two x-terms — combine them first: ' + (a + b) + 'x + 4 ≤ ' + (a + b) * 3 + '.' },
+        { t: 'Subtract 4 from both sides', d: 'You can, but combining the x-terms first makes it simpler.' },
+        { t: 'Multiply both sides by ' + b, d: 'The x-terms need combining, not multiplying.' }
+      ], function () { return { t: 'Subtract ' + a + 'x from both sides', d: 'Add the like terms: ' + a + 'x + ' + b + 'x = ' + (a + b) + 'x.' }; }),
+      steps: ['Like terms: ' + a + 'x + ' + b + 'x = ' + (a + b) + 'x', 'Then the inequality is ' + (a + b) + 'x + 4 ≤ ' + (a + b) * 3, 'Then subtract 4 and divide by ' + (a + b)]
+    };
+  }
+  function t5l7C(hard) {
+    var a = ri(2, 5), b = ri(1, 5), k = ri(2, 6);
+    var ok = 'x ≤ ' + k;
+    return {
+      idea: 't5l7-solve',
+      q: 'Solve <b>' + a + '(x + ' + b + ') ≤ ' + (a * (k + b)) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≤ ' + (k + b), d: 'Divide by ' + a + ' first: x + ' + b + ' ≤ ' + (k + b) + ', then subtract ' + b + '.' },
+        { t: 'x ≥ ' + k, d: 'You divided by a positive number, so the symbol does not flip.' },
+        { t: 'x ≤ ' + (k * a), d: 'Divide both sides by ' + a + ': the right side becomes ' + (k + b) + ', then subtract ' + b + '.' }
+      ], function () { return { t: 'x ≤ ' + (k + 1), d: 'Divide by ' + a + ': x + ' + b + ' ≤ ' + (k + b) + ', so x ≤ ' + k + '.' }; }),
+      steps: ['Divide by ' + a + ': x + ' + b + ' ≤ ' + (k + b), 'Subtract ' + b + ': x ≤ ' + k, 'Answer: ' + ok]
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l7A, t5l7B, t5l7C]);
+
 
   hook();
 })();

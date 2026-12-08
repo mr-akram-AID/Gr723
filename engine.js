@@ -380,19 +380,128 @@ var G7 = (function () {
   }
 
   /* ═══════════════ build session questions ═══════════════ */
+  /* ==VARIETY-BEGIN==
+     A lesson answers from a list of ideas: gen[level] plus the optional
+     gen[level + 'X'] — extra generators for other ideas at the same level.
+     The 20-question set is drawn so that every idea is used before any idea
+     repeats, and two questions in a row never come from the same idea.
+     An idea is either the question's own tag (q.idea) or the shape of its
+     wording with the numbers and the everyday context words taken out —
+     so "x: 2, 4 · y: 6, 12" and "x: 5, 9 · y: 15, 27" count as one idea. */
+  var CTXW = ('egp pound pounds dollar dollars cent cents kg kgs gram grams km kms cm mm meter meters metre metres ' +
+    'inch inches mile miles foot feet yard yards liter liters litre litres ml cup cups quart gallon ' +
+    'minute minutes hour hours day days week weeks month months year years student students teacher ' +
+    'class classes school gym town city shop store price prices cost costs sell sells sold buy buys ' +
+    'bought pay pays paid spend spent money bag bags box boxes basket pool diver temperature recipe ' +
+    'juice milk water oil flour sugar honey syrup lemon rice tea coffee pen pens pencil pencils book ' +
+    'books ticket tickets marker markers marble marbles cube cubes coin coins card cards spinner ' +
+    'spinners gold golds silver red blue green yellow girl girls boy boys people person friend ' +
+    'friends tree trees plant plants seed seeds sleep score scores game games player trip bus car ' +
+    'cars train phone bottle vase jacket shirt shirts hat hats table chair door window field pond ' +
+    'river road map maps page pages car garden bike ball balls stick stones').split(' ');
+  var STOPW = ('the and for are was that this with from you not its has can one two all any many does did will use ' +
+    'out get when then there their them more than into have been were only some such also she her his him ' +
+    'they what which how who why is it of in on to a an at as be by do if or so we he me my no up us very ' +
+    'much each every about between before after below above now same other new old too just still even again ' +
+    'once most least first last next three two one four five six seven eight nine ten hundred what whats ' +
+    'would should could must may might here where while because both other another own same such').split(' ');
+  var CTXSET = {}, STOPSET = {};
+  (function () { var i; for (i = 0; i < CTXW.length; i++) CTXSET[CTXW[i]] = 1; for (i = 0; i < STOPW.length; i++) STOPSET[STOPW[i]] = 1; })();
+
+  function qShape(q) {
+    var s = String(q == null ? '' : q).replace(/<[^>]*>/g, ' ').toLowerCase();
+    s = s.replace(/[−-]?\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g, ' # ');
+    var w = s.replace(/[^a-z#]+/g, ' ').split(' '), keep = [], i, t;
+    for (i = 0; i < w.length; i++) {
+      t = w[i];
+      if (!t) continue;
+      if (t === '#') { keep.push('#'); continue; }
+      if (STOPSET[t] || CTXSET[t]) continue;
+      if (t.length < 2) continue;
+      keep.push(t);
+    }
+    return keep.join(' ');
+  }
+  function ideaOf(q) { return (q && q.idea) ? ('i:' + q.idea) : qShape(q && q.q); }
+
+  function ideaFns(L, level) {
+    var out = [], g = L && L.gen, i, x;
+    if (!g) return out;
+    if (typeof g[level] === 'function') out.push(g[level]);
+    x = g[level + 'X'];
+    if (x && x.length) for (i = 0; i < x.length; i++) if (typeof x[i] === 'function') out.push(x[i]);
+    return out;
+  }
+
+  /* a question is new when the wording OR the drawing is new — two table
+     questions with the same sentence but different tables are different */
+  function qKey(q) { return String(q.q) + '|' + (q.fig || ''); }
+
+  function drawOne(fns, i) {
+    var q = null;
+    try { q = fns[i % fns.length](); } catch (e) { q = null; }
+    if (!q || !q.q || q.ok == null) return null;
+    q._idea = ideaOf(q);
+    return q;
+  }
+
   function buildQs(L, level, n, strict) {
-    var out = [], seen = {}, guard = 0;
-    while (out.length < n && guard < 600) {
+    var fns = ideaFns(L, level);
+    if (!fns.length) return [];
+    var want = Math.min(Math.max(n * 4, 20), 90);
+    var perFn = Math.max(10, Math.ceil(want / fns.length));
+    var groups = {}, order = [], seenTxt = {}, i, j, k;
+    for (i = 0; i < fns.length; i++) {
+      var got = 0, tries = 0;
+      while (got < perFn && tries < perFn * 8) {
+        tries++;
+        var q = drawOne(fns, i);
+        if (!q || seenTxt[qKey(q)]) continue;
+        seenTxt[qKey(q)] = 1;
+        got++;
+        k = q._idea;
+        if (!groups[k]) { groups[k] = []; order.push(k); }
+        groups[k].push(q);
+      }
+    }
+    if (!order.length) return [];
+    /* keep the ideas in balance, so a big idea cannot crowd the others out */
+    var cap = Math.ceil(n / order.length) + 1;
+    for (i = 0; i < order.length; i++) if (groups[order[i]].length > cap) groups[order[i]] = groups[order[i]].slice(0, cap);
+    var out = [], counts = {}, last = '', guard = 0;
+    while (out.length < n && guard < n * 40) {
       guard++;
-      var q = null;
-      try { q = L.gen[level](); } catch (e) { q = null; }
-      if (!q || !q.q || !q.ok) continue;
-      if (strict && seen[q.q]) continue;
-      seen[q.q] = 1;
-      out.push(finalizeQ(q));
+      var best = -1, bestScore = -1e9;
+      for (i = 0; i < order.length; i++) {
+        k = order[i];
+        if (k === last) continue;
+        if ((counts[k] || 0) >= groups[k].length) continue;
+        var sc = -(counts[k] || 0) * 100 + Math.random();
+        if (sc > bestScore) { bestScore = sc; best = i; }
+      }
+      if (best < 0) {
+        for (i = 0; i < order.length; i++) {
+          if ((counts[order[i]] || 0) < groups[order[i]].length) { best = i; break; }
+        }
+      }
+      if (best < 0) break;
+      k = order[best];
+      var q2 = groups[k][counts[k] || 0];
+      counts[k] = (counts[k] || 0) + 1;
+      last = k;
+      out.push(finalizeQ(q2));
+    }
+    /* top up if the ideas ran dry — keeps a full set */
+    guard = 0;
+    while (out.length < n && guard < n * 20) {
+      guard++;
+      var q3 = drawOne(fns, guard + out.length);
+      if (!q3) continue;
+      out.push(finalizeQ(q3));
     }
     return out;
   }
+  /* ==VARIETY-END== */
   function finalizeQ(q) {
     var okTxt = String(q.ok);
     var texts = [okTxt];
@@ -1031,6 +1140,9 @@ var G7 = (function () {
     booted: true,
     on: on, emit: emit,
     registerTopic: registerTopic,
+    ideaFns: ideaFns,
+    buildQs: buildQs,
+    qShape: qShape,
     topicCount: topicCount,
     allLessons: allLessons,
     lessonById: lessonById,

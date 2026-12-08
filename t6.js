@@ -36,6 +36,12 @@
   function n1(v) { return Math.round(v * 10) / 10; }
   function s(v) { return String(v).replace('-', '−'); }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
+
+  /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
+  function addIdeas(G, fns) {
+    G.easyX = fns.map(function (f) { return function () { return f(0); }; });
+    G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
+  }
   function two(a, b) { return '<div class="figrow">' + a + b + '</div>'; }
 
   function fill3(ok, ws, fallback) {
@@ -184,6 +190,54 @@
     for (i = 0; i < n; i++) a.push(ri(lo, hi));
     return a;
   }
+  /* ─── 6-1 أفكار إضافية ─── */
+  function t6l1A(hard) {
+    var pop = pick([400, 600, 900]), samp = pick([30, 40, 50]);
+    var ok = 'The ' + samp + ' students he asked';
+    return {
+      idea: 't6l1-sample',
+      q: 'A school has <b>' + pop + ' students</b>. Mr. Akram asks <b>' + samp + ' of them</b> how they travel to school.<br><b>Which is the SAMPLE?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The ' + pop + ' students in the school', d: 'That is the POPULATION — everyone. The sample is the part you ask.' },
+        { t: 'The question Mr. Akram asked', d: 'The question is the survey, not the sample.' },
+        { t: 'All the schools in the city', d: 'Only this school is being studied.' }
+      ], function () { return { t: 'The ' + (pop + samp) + ' students', d: 'The sample is the group actually asked: ' + samp + ' students.' }; }),
+      steps: ['Population = the whole group: ' + pop + ' students', 'Sample = the part you ask: ' + samp + ' students', 'So the sample is the ' + samp + ' students']
+    };
+  }
+  function t6l1B(hard) {
+    var ok = 'Asking the football team about their favourite sport';
+    return {
+      idea: 't6l1-bias',
+      q: 'Which sample is <b>biased</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Choosing 40 students at random from the whole school', d: 'Random choice from the whole population is not biased.' },
+        { t: 'Choosing every 10th student on the school list', d: 'A systematic sample across the whole list is acceptable.' },
+        { t: 'Choosing 40 names from a hat with every student in it', d: 'A draw from all students gives everyone the same chance.' }
+      ], function () { return { t: 'Asking 40 students from one class only', d: 'A group that shares one trait (a team, one class) does not represent the whole school.' }; }),
+      steps: ['A biased sample favours one group', 'Asking only the football team favours football', 'So that sample is biased']
+    };
+  }
+  function t6l1C(hard) {
+    var n = pick([25, 40, 50]), good = pick([6, 8, 10]), pop = pick([400, 600, 800]);
+    var est = Math.round(good / n * pop);
+    var ok = 'Yes — about ' + est + ' students';
+    return {
+      idea: 't6l1-valid',
+      q: 'In a random sample of <b>' + n + '</b> students, <b>' + good + '</b> walk to school.<br><b>Can you estimate the number of walkers in the whole school of ' + pop + '?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — a sample can never be used for an estimate', d: 'A random sample CAN be used: ' + good + '/' + n + ' × ' + pop + ' = ' + est + '.' },
+        { t: 'Yes — exactly ' + good + ' students', d: 'The sample gives an ESTIMATE for ' + pop + ' students, not the same count.' },
+        { t: 'Yes — about ' + (good * 10) + ' students', d: 'Scale by the population: ' + good + '/' + n + ' × ' + pop + ' = ' + est + '.' }
+      ], function () { return { t: 'Yes — about ' + (est + 20) + ' students', d: good + ' ÷ ' + n + ' × ' + pop + ' ≈ ' + est + '.' }; }),
+      steps: ['Sample proportion: ' + good + '/' + n, 'Multiply by the population: ' + pop, '≈ ' + est + ' students']
+    };
+  }
+  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l1A, t6l1B, t6l1C]);
+
   T6.lessons.push({
     id: 't6l2', code: '6-2', video: 'JL5Zq6AfDOU', title: 'Draw Inferences from Data',
     sub: 'Dot plots · mean, median, mode, range · estimates from samples',
@@ -322,6 +376,62 @@
     if (mean(a) === mean(b)) b[b.length - 1] += 1;
     return [a, b];
   }
+  /* ─── 6-2 أفكار إضافية ─── */
+  function t6l2A(hard) {
+    var base = ri(3, hard ? 9 : 6), n = 5, vals = [], i;
+    for (i = 0; i < n; i++) vals.push(base + ri(0, 4));
+    vals[2] = base + ri(0, 4);
+    var counts = {}, best = vals[0], bestC = 0;
+    vals.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; if (counts[v] > bestC) { bestC = counts[v]; best = v; } });
+    if (bestC === 1) { vals[4] = vals[0]; best = vals[0]; }
+    var ok = String(best);
+    return {
+      idea: 't6l2-mode',
+      q: 'The dot plot shows a sample of daily minutes spent reading.<br><b>What is the mode?</b>',
+      fig: fig({ k: 'dotPlot', a: { values: vals } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length * 10) / 10), d: 'That is the MEAN. The mode is the value that appears most often.' },
+        { t: String(Math.max.apply(null, vals)), d: 'That is the maximum. The mode is the most frequent value.' },
+        { t: String(Math.max.apply(null, vals) - Math.min.apply(null, vals)), d: 'That is the range. The mode is the value repeated most.' }
+      ], function () { return { t: String(best + 1), d: 'Count how often each value appears; ' + best + ' appears most often.' }; }),
+      steps: ['List the values in order', 'Count how many times each appears', 'The most frequent value is ' + best]
+    };
+  }
+  function t6l2B(hard) {
+    var vals = [], i, base = ri(2, 9);
+    for (i = 0; i < 6; i++) vals.push(base + ri(0, hard ? 12 : 6));
+    var range = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+    var ok = String(range);
+    return {
+      idea: 't6l2-range',
+      q: 'The dot plot shows a sample of hours of sleep.<br><b>What is the range?</b>',
+      fig: fig({ k: 'dotPlot', a: { values: vals } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.max.apply(null, vals)), d: 'That is the greatest value. Range = greatest − least.' },
+        { t: String(Math.min.apply(null, vals)), d: 'That is the least value. Range = greatest − least.' },
+        { t: String(Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length * 10) / 10), d: 'That is the mean. Range measures the spread.' }
+      ], function () { return { t: String(range + 1), d: Math.max.apply(null, vals) + ' − ' + Math.min.apply(null, vals) + ' = ' + range + '.' }; }),
+      steps: ['Greatest = ' + Math.max.apply(null, vals), 'Least = ' + Math.min.apply(null, vals), 'Range = ' + range]
+    };
+  }
+  function t6l2C(hard) {
+    var ok = 'The mean rises a lot, the median barely moves';
+    return {
+      idea: 't6l2-outlier',
+      q: 'A data set has one very large value (an outlier).<br><b>Which measure is affected most?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The median', d: 'The median only depends on the middle position, so one huge value barely moves it.' },
+        { t: 'The mode', d: 'The mode is about repetition, not size.' },
+        { t: 'None of them', d: 'An outlier pulls the total, and the mean uses the total.' }
+      ], function () { return { t: 'The range only', d: 'The mean uses every value, so an outlier pulls it strongly.' }; }),
+      steps: ['The mean uses the sum of all values', 'One huge value adds a lot to the sum', 'The median only uses the middle → the mean changes most']
+    };
+  }
+  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C]);
+
   T6.lessons.push({
     id: 't6l3', code: '6-3', video: '6Ouk06o3FTA', title: 'Make Comparative Inferences About Populations',
     sub: 'Compare two populations with dot plots and box plots',
@@ -446,6 +556,53 @@
   });
 
   /* ─────────── 6-4 Make More Comparative Inferences ─────────── */
+  /* ─── 6-3 أفكار إضافية ─── */
+  function t6l3A(hard) {
+    var mA = ri(60, 75), mB = mA + ri(4, 12);
+    var ok = 'Class B — its median is higher';
+    return {
+      idea: 't6l3-median',
+      q: 'Class A: median score <b>' + mA + '</b>.<br>Class B: median score <b>' + mB + '</b>.<br>Both classes took the same quiz.<br><b>What can you conclude?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Class A is better', d: 'The higher median is Class B: ' + mB + ' > ' + mA + '.' },
+        { t: 'Every student in Class B scored higher', d: 'A median compares the middle scores, not every student.' },
+        { t: 'Nothing — medians cannot be compared', d: 'Medians of the same measure can be compared directly.' }
+      ], function () { return { t: 'Class B by ' + (mB - mA) + ' points, and every student improved', d: 'Only the middle scores are compared: ' + mB + ' vs ' + mA + '.' }; }),
+      steps: ['Compare the two medians', mB + ' > ' + mA, 'Class B has the higher typical score']
+    };
+  }
+  function t6l3B(hard) {
+    var rA = ri(4, 9), rB = rA + ri(3, 9);
+    var ok = 'Class A — its range is smaller';
+    return {
+      idea: 't6l3-consistency',
+      q: 'Class A scores: range <b>' + rA + '</b>.<br>Class B scores: range <b>' + rB + '</b>.<br><b>Which class is more consistent?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Class B — its range is bigger', d: 'A bigger range means MORE spread, so less consistent.' },
+        { t: 'Both are equally consistent', d: 'The ranges differ: ' + rA + ' vs ' + rB + '.' },
+        { t: 'You cannot compare spread with a range', d: 'Range is a measure of spread — it can be compared.' }
+      ], function () { return { t: 'Class A because its range is bigger', d: 'Smaller spread = more consistent: ' + rA + ' < ' + rB + '.' }; }),
+      steps: ['Consistency = small spread', 'Class A range ' + rA + ', Class B range ' + rB, 'Smaller range → Class A is more consistent']
+    };
+  }
+  function t6l3C(hard) {
+    var ok = 'Class A — a higher median with a smaller range';
+    return {
+      idea: 't6l3-both',
+      q: 'Class A: median <b>80</b>, range <b>10</b>.<br>Class B: median <b>72</b>, range <b>25</b>.<br><b>Which class would you rather be in for a high, steady score?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Class B — the wider range helps', d: 'A wide range means more low scores too.' },
+        { t: 'Class B — a lower median is safer', d: 'A lower median means the typical score is lower.' },
+        { t: 'It makes no difference', d: 'Median and range both favour Class A.' }
+      ], function () { return { t: 'Class B — its range is more interesting', d: 'High median (80 > 72) and small spread (10 < 25) → Class A.' }; }),
+      steps: ['Higher median → better typical score: 80 > 72', 'Smaller range → steadier: 10 < 25', 'Class A wins on both']
+    };
+  }
+  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l3A, t6l3B, t6l3C]);
+
   T6.lessons.push({
     id: 't6l4', code: '6-4', video: 'Pcz43dNbfOc', title: 'Make More Comparative Inferences About Populations',
     sub: 'Line plots · mean absolute deviation · judging an inference',
@@ -478,7 +635,8 @@
           var m = mean(d);
           var mv = n1(mad(d));
           return {
-            q: 'A sample of daily minutes spent on homework: ' + d.join(', ') + '.<br><b>What is the mean absolute deviation?</b>',
+            q: 'The dot plot shows a sample of daily minutes spent on homework.<br><b>What is the mean absolute deviation?</b>',
+            fig: fig({ k: 'dotPlot', a: { values: d } }),
             ok: s(mv),
             wrong: fill3(s(mv), [
               { t: s(n1(m)), d: 'That is the mean. The MAD is the average DISTANCE from the mean.' },
@@ -521,7 +679,8 @@
           var d = [ri(1, 4), ri(3, 6), ri(5, 8), ri(7, 10)];
           var m = mean(d), mv = n1(mad(d));
           return {
-            q: 'A sample of waiting times in minutes: ' + d.join(', ') + '.<br><b>What is the mean absolute deviation?</b>',
+            q: 'The dot plot shows a sample of waiting times in minutes.<br><b>What is the mean absolute deviation?</b>',
+            fig: fig({ k: 'dotPlot', a: { values: d } }),
             ok: s(mv),
             wrong: fill3(s(mv), [
               { t: s(n1(m)), d: 'That is the mean waiting time. The MAD averages the distances from the mean.' },
@@ -560,6 +719,53 @@
       }
     }
   });
+  /* ─── 6-4 أفكار إضافية ─── */
+  function t6l4A(hard) {
+    var a = [4, 6, 8], b = [3, 7, 11];
+    var ok = 'Set B — its values are farther from the mean';
+    return {
+      idea: 't6l4-mad',
+      q: 'The table shows two sets with the same mean.<br><b>Which set has the greater mean absolute deviation?</b>',
+      fig: fig({ k: 'table', a: { head: ['Set', 'Values'], rows: [['A', a.join(', ')], ['B', b.join(', ')]], colw: 130 } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Set A — it has more values', d: 'Both sets have 3 values. Compare the distances from the mean.' },
+        { t: 'They are the same because the means are equal', d: 'Equal means do not mean equal spread.' },
+        { t: 'Set B — it has the biggest value', d: 'MAD uses the average distance from the mean, not the biggest value.' }
+      ], function () { return { t: 'Set A — its numbers are closer together', d: 'Closer numbers → SMALLER deviation. Set B spreads farther from the mean.' }; }),
+      steps: ['Mean of each set is 6', 'Distances in A: 2, 0, 2 → MAD ≈ 1.33', 'Distances in B: 3, 1, 5 → MAD = 3 → Set B is more spread out']
+    };
+  }
+  function t6l4B(hard) {
+    var ok = 'The samples overlap, so the difference may not be real';
+    return {
+      idea: 't6l4-overlap',
+      q: 'Two samples from two schools have means 7.2 h and 7.5 h of sleep, and the values overlap a lot.<br><b>What is the safest conclusion?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The second school definitely sleeps more', d: 'A small difference with overlapping samples is not reliable.' },
+        { t: 'The two schools are exactly the same', d: 'The means differ slightly — you cannot say they are identical either.' },
+        { t: 'The sample size does not matter', d: 'Bigger samples make an estimate more reliable.' }
+      ], function () { return { t: 'You should double the means', d: 'Overlapping data means the small difference may be chance.' }; }),
+      steps: ['Difference in means: 0.3 h — small', 'The sets overlap heavily', 'So you cannot claim a real difference']
+    };
+  }
+  function t6l4C(hard) {
+    var ok = 'Ask a random sample from the whole town';
+    return {
+      idea: 't6l4-improve',
+      q: 'A student asks <b>8 friends at his sports club</b> and claims most of the town plays football.<br><b>What should change?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Ask the same 8 friends again', d: 'Repeating a biased sample keeps the bias.' },
+        { t: 'Ask more friends at the same club', d: 'More people from one club is still one group.' },
+        { t: 'Nothing — 8 people is enough', d: 'A small biased group cannot represent a town.' }
+      ], function () { return { t: 'Ask only football players', d: 'Use a random sample from the whole town, not one club.' }; }),
+      steps: ['The sample is small and from one group', 'That makes it biased', 'Use a random sample from the whole population']
+    };
+  }
+  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l4A, t6l4B, t6l4C]);
+
 
   hook();
 })();

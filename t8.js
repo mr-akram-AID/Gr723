@@ -1172,5 +1172,439 @@
     }
   });
 
+  /* ══════════════════════════════════════════════════════════
+     Extra idea generators (distinct ideas per lesson)
+     ══════════════════════════════════════════════════════════ */
+  function addIdeas(G, fns) {
+    G.easyX = fns.map(function (f) { return function () { return f(0); }; });
+    G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
+  }
+
+  /* 8-1 scale drawings */
+  function t8l1A(hard) {
+    var k = pick([2, 3, 4, 5]), d = pick([3, 4, 6]);
+    var ok = String(k * d);
+    return {
+      idea: 't8l1-actual',
+      q: 'A scale drawing uses <b>1 cm = ' + k + ' m</b>. A wall is <b>' + d + ' cm</b> on the drawing.<br><b>What is the actual length of the wall?</b>',
+      ok: ok + ' m',
+      wrong: fill3(ok + ' m', [
+        { t: String(d) + ' m', d: 'That is the drawing length. Multiply by the scale to get the real length.' },
+        { t: String(k + d) + ' m', d: 'The scale MULTIPLIES the drawing length; do not add.' },
+        { t: String(k) + ' m', d: 'That is the real length of 1 cm on the drawing, not of ' + d + ' cm.' }
+      ], function () { return { t: String(k * d * 10) + ' m', d: 'Multiply ' + d + ' cm by ' + k + ' m per cm.' }; }),
+      steps: ['Each 1 cm on the drawing means ' + k + ' m in real life', d + ' × ' + k + ' = ' + (k * d) + ' m']
+    };
+  }
+  function t8l1B(hard) {
+    var ok = '1 cm = 5 m';
+    return {
+      idea: 't8l1-findScale',
+      q: 'A door that is <b>10 m</b> wide is drawn <b>2 cm</b> wide.<br><b>What is the scale?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1 cm = 2 m', d: 'Divide the real width by the drawing width: 10 ÷ 2.' },
+        { t: '1 cm = 10 m', d: 'That would make 2 cm equal 20 m, not 10 m.' },
+        { t: '1 cm = 20 m', d: 'That would make 2 cm equal 40 m.' }
+      ], function () { return { t: '1 cm = 8 m', d: 'Real length ÷ drawing length = 10 ÷ 2.' }; }),
+      steps: ['Scale = real length ÷ drawing length', '10 ÷ 2 = 5', 'So 1 cm = 5 m']
+    };
+  }
+  function t8l1C(hard) {
+    var k = pick([50, 100, 200]);
+    var ok = 'The drawing is smaller than the real object';
+    return {
+      idea: 't8l1-meaning',
+      q: 'A scale drawing uses the scale <b>1 cm : ' + k + ' cm</b>.<br><b>What does this tell you about the drawing?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The drawing is larger than the real object', d: 'A scale of 1 to ' + k + ' shrinks the object, it does not enlarge it.' },
+        { t: 'The drawing is the same size as the real object', d: 'Same size would be a scale of 1 : 1.' },
+        { t: 'The drawing shows only part of the object', d: 'A scale drawing shows the whole object, just smaller.' }
+      ], function () { return { t: 'You cannot tell without the real measurements', d: 'The scale alone says the drawing is ' + k + ' times smaller.' }; }),
+      steps: ['1 cm on the drawing stands for ' + k + ' cm in real life', 'So the drawing is ' + k + ' times smaller']
+    };
+  }
+
+  /* 8-2 draw geometric figures */
+  function t8l2A(hard) {
+    var a = pick([40, 55, 65]), b = pick([50, 60, 70]);
+    var ok = String(180 - a - b);
+    return {
+      idea: 't8l2-thirdAngle',
+      q: 'A triangle has angles <b>' + a + '°</b> and <b>' + b + '°</b>.<br><b>What is the third angle?</b>',
+      ok: ok + '°',
+      wrong: fill3(ok + '°', [
+        { t: String(a + b) + '°', d: 'The three angles add to 180°, so subtract the two you know from 180.' },
+        { t: String(360 - a - b) + '°', d: '360° is the total for a quadrilateral, not a triangle.' },
+        { t: String(180 - a) + '°', d: 'You still have to subtract the second angle too.' }
+      ], function () { return { t: String(a + b - 180) + '°', d: 'Angles cannot be negative. Use 180 − ' + a + ' − ' + b + '.' }; }),
+      steps: ['The angles of a triangle add to 180°', '180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '°']
+    };
+  }
+  function t8l2B(hard) {
+    var ok = 'A triangle with sides 3 cm, 4 cm and 9 cm';
+    return {
+      idea: 't8l2-impossible',
+      q: 'Which set of side lengths <b>cannot</b> form a triangle?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A triangle with sides 5 cm, 5 cm and 5 cm', d: 'Equal sides always form a triangle.' },
+        { t: 'A triangle with sides 4 cm, 5 cm and 6 cm', d: 'Any two sides add to more than the third, so this triangle exists.' },
+        { t: 'A triangle with sides 6 cm, 8 cm and 10 cm', d: '6 + 8 > 10, so these sides do form a triangle.' }
+      ], function () { return { t: 'A triangle with sides 2 cm, 3 cm and 6 cm', d: 'Check the smallest two sides: do they add to more than the longest?' }; }),
+      steps: ['In a triangle, any two sides add to more than the third', '3 + 4 = 7, and 7 is not more than 9', 'So 3, 4 and 9 cannot form a triangle']
+    };
+  }
+  function t8l2C(hard) {
+    var ok = 'One unique triangle';
+    return {
+      idea: 't8l2-unique',
+      q: 'You are given the three side lengths of a triangle that can be drawn.<br><b>How many different triangles can you draw?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Infinitely many', d: 'Three side lengths fix the shape completely.' },
+        { t: 'No triangle', d: 'The lengths you are given do form a triangle.' },
+        { t: 'Two triangles', d: 'Once the sides are fixed, the triangle is fixed.' }
+      ], function () { return { t: 'It depends on the angles', d: 'With all three sides given, the angles are forced, so the triangle is unique.' }; }),
+      steps: ['Three side lengths decide every angle', 'So there is exactly one triangle']
+    };
+  }
+
+  /* 8-3 triangles with given conditions */
+  function t8l3A(hard) {
+    var ok = 'No triangle';
+    return {
+      idea: 't8l3-none',
+      q: 'You are asked to draw a triangle with sides <b>2 cm, 3 cm and 7 cm</b>.<br><b>How many triangles can you draw?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Exactly one triangle', d: 'The two shorter sides must add to more than the longest.' },
+        { t: 'Infinitely many triangles', d: 'The sides do not even meet, so there is no triangle at all.' },
+        { t: 'Exactly two triangles', d: 'If the sides cannot close up, there is no triangle.' }
+      ], function () { return { t: 'As many as you like', d: 'Check 2 + 3 against 7.' }; }),
+      steps: ['2 + 3 = 5', '5 is not greater than 7', 'So no triangle can be drawn']
+    };
+  }
+  function t8l3B(hard) {
+    var ok = 'Infinitely many triangles';
+    return {
+      idea: 't8l3-many',
+      q: 'You are given two angles of a triangle: <b>50°</b> and <b>60°</b>.<br><b>How many different triangles can you draw?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Exactly one triangle', d: 'Angles fix the shape but not the size. Any size works.' },
+        { t: 'No triangle', d: '50° + 60° = 110°, so a third angle of 70° is possible.' },
+        { t: 'Exactly two triangles', d: 'You can draw the same shape larger or smaller as many times as you like.' }
+      ], function () { return { t: 'Three triangles', d: 'The angles fix the shape, and any side length gives a bigger or smaller copy.' }; }),
+      steps: ['The third angle is 180 − 50 − 60 = 70°', 'The angles fix the shape but not the size', 'So there are infinitely many sizes']
+    };
+  }
+  function t8l3C(hard) {
+    var ok = 'One unique triangle';
+    return {
+      idea: 't8l3-sas',
+      q: 'You are given two sides of <b>4 cm</b> and <b>6 cm</b> and the <b>90°</b> angle between them.<br><b>How many triangles can you draw?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Infinitely many triangles', d: 'The angle between the two given sides locks the shape.' },
+        { t: 'No triangle', d: 'These conditions can be drawn.' },
+        { t: 'Exactly two triangles', d: 'The included angle fixes the third side, so only one triangle fits.' }
+      ], function () { return { t: 'It depends on which side is longest', d: 'Two sides and the angle between them fix the triangle.' }; }),
+      steps: ['Two sides and the included angle fix the third side', 'So exactly one triangle fits']
+    };
+  }
+
+  /* 8-4 angle relationships */
+  function t8l4A(hard) {
+    var a = pick([35, 48, 62]);
+    var ok = String(90 - a);
+    return {
+      idea: 't8l4-comp',
+      q: 'Two angles are <b>complementary</b>. One angle is <b>' + a + '°</b>.<br><b>What is the other angle?</b>',
+      ok: ok + '°',
+      wrong: fill3(ok + '°', [
+        { t: String(180 - a) + '°', d: 'That is the supplement. Complementary angles add to 90°.' },
+        { t: String(a) + '°', d: 'The two angles add to 90°, so they are not usually equal.' },
+        { t: String(360 - a) + '°', d: '360° is a full turn, not a complementary pair.' }
+      ], function () { return { t: String(a - 90) + '°', d: 'Angles cannot be negative. Use 90 − ' + a + '.' }; }),
+      steps: ['Complementary angles add to 90°', '90 − ' + a + ' = ' + (90 - a) + '°']
+    };
+  }
+  function t8l4B(hard) {
+    var a = pick([110, 125, 148]);
+    var ok = String(180 - a);
+    return {
+      idea: 't8l4-supp',
+      q: 'Two angles are <b>supplementary</b>. One angle is <b>' + a + '°</b>.<br><b>What is the other angle?</b>',
+      ok: ok + '°',
+      wrong: fill3(ok + '°', [
+        { t: String(90 - a) + '°', d: '90° is the total for complementary angles, not supplementary ones.' },
+        { t: String(360 - a) + '°', d: '360° is a full turn, not a supplementary pair.' },
+        { t: String(a) + '°', d: 'The two angles add to 180°, so they are not usually equal.' }
+      ], function () { return { t: String(a - 180) + '°', d: 'Use 180 − ' + a + '.' }; }),
+      steps: ['Supplementary angles add to 180°', '180 − ' + a + ' = ' + (180 - a) + '°']
+    };
+  }
+  function t8l4C(hard) {
+    var a = pick([55, 68, 74]), sum = 2 * a + 10;
+    var ok = String(sum) + '\u00b0';
+    return {
+      idea: 't8l4-triExt',
+      q: 'In a triangle, the two remote interior angles are <b>' + a + '\u00b0</b> and <b>' + (a + 10) + '\u00b0</b>.<br><b>What is the exterior angle at the third vertex?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(180 - sum) + '\u00b0', d: 'That is the third INTERIOR angle. The exterior angle equals the two remote interior angles added.' },
+        { t: String(90 - a) + '\u00b0', d: 'That is a complementary angle, not an exterior angle.' },
+        { t: String(a + 10) + '\u00b0', d: 'Add BOTH remote interior angles.' }
+      ], function () { return { t: String(180 - a) + '\u00b0', d: 'The exterior angle equals the sum of the two remote interior angles.' }; }),
+      steps: ['Exterior angle = sum of the two remote interior angles', a + ' + ' + (a + 10) + ' = ' + sum + '\u00b0']
+    };
+  }
+
+  /* 8-5 circumference */
+  function t8l5A(hard) {
+    var d = pick([10, 14, 20]);
+    var ok = String(Math.round(3.14 * d * 100) / 100);
+    return {
+      idea: 't8l5-fromDiameter',
+      q: 'A circle has diameter <b>' + d + ' cm</b>. Use π ≈ 3.14.<br><b>What is the circumference?</b>',
+      ok: ok + ' cm',
+      wrong: fill3(ok + ' cm', [
+        { t: String(Math.round(3.14 * d * d / 4 * 100) / 100) + ' cm', d: 'That is the AREA. Circumference is π times the diameter.' },
+        { t: String(Math.round(3.14 * d / 2 * 100) / 100) + ' cm', d: 'You used half the diameter. C = π × d.' },
+        { t: String(Math.round(2 * 3.14 * d * 100) / 100) + ' cm', d: 'That uses the diameter as a radius. C = π × d.' }
+      ], function () { return { t: String(d) + ' cm', d: 'Multiply the diameter by π.' }; }),
+      steps: ['C = π × d', '3.14 × ' + d + ' = ' + ok + ' cm']
+    };
+  }
+  function t8l5B(hard) {
+    var c = pick([31.4, 62.8, 94.2]);
+    var ok = String(Math.round(c / 3.14 * 100) / 100);
+    return {
+      idea: 't8l5-fromCircumference',
+      q: 'A circle has circumference <b>' + c + ' m</b>. Use π ≈ 3.14.<br><b>What is its diameter?</b>',
+      ok: ok + ' m',
+      wrong: fill3(ok + ' m', [
+        { t: String(Math.round(c / 3.14 / 2 * 100) / 100) + ' m', d: 'That is the radius. Divide the circumference by π for the diameter.' },
+        { t: String(Math.round(c * 3.14 * 100) / 100) + ' m', d: 'Divide by π; do not multiply.' },
+        { t: String(c) + ' m', d: 'The diameter is smaller than the circumference.' }
+      ], function () { return { t: String(Math.round(2 * c / 3.14 * 100) / 100) + ' m', d: 'd = C ÷ π.' }; }),
+      steps: ['C = π × d, so d = C ÷ π', c + ' ÷ 3.14 = ' + ok + ' m']
+    };
+  }
+  function t8l5C(hard) {
+    var r = pick([4, 6, 10]);
+    var ok = String(Math.round(3.14 * r * 100) / 100);
+    return {
+      idea: 't8l5-semicircle',
+      q: 'A semicircle has diameter <b>' + (2 * r) + ' cm</b>. Use π ≈ 3.14.<br><b>What is the length of its curved edge?</b>',
+      ok: ok + ' cm',
+      wrong: fill3(ok + ' cm', [
+        { t: String(Math.round(2 * 3.14 * r * 100) / 100) + ' cm', d: 'That is the whole circle. A semicircle is half of it.' },
+        { t: String(Math.round(3.14 * r * r / 2 * 100) / 100) + ' cm', d: 'That is the AREA of the semicircle, not its curved edge.' },
+        { t: String(2 * r) + ' cm', d: 'That is the straight edge. You want the curved part.' }
+      ], function () { return { t: String(Math.round(3.14 * 2 * r / 4 * 100) / 100) + ' cm', d: 'Half of π × diameter.' }; }),
+      steps: ['Whole circumference = 3.14 × ' + (2 * r) + ' = ' + (Math.round(3.14 * 2 * r * 100) / 100), 'Half of it is the curved edge', 'Curved edge = ' + ok + ' cm']
+    };
+  }
+
+  /* 8-6 area of a circle */
+  function t8l6A(hard) {
+    var r = pick([5, 7, 10]);
+    var ok = String(Math.round(3.14 * r * r * 100) / 100);
+    return {
+      idea: 't8l6-fromRadius',
+      q: 'A circle has radius <b>' + r + ' cm</b>. Use π ≈ 3.14.<br><b>What is its area?</b>',
+      ok: ok + ' cm²',
+      wrong: fill3(ok + ' cm²', [
+        { t: String(Math.round(3.14 * 2 * r * 100) / 100) + ' cm²', d: 'That is the CIRCUMFERENCE. Area uses r².' },
+        { t: String(Math.round(3.14 * r * 2 * 100) / 100) + ' cm²', d: 'Multiply by the square of the radius, not the radius twice.' },
+        { t: String(Math.round(3.14 * r * 4 * 100) / 100) + ' cm²', d: 'Use r², which is ' + (r * r) + '.' }
+      ], function () { return { t: String(r * r) + ' cm²', d: 'Multiply π by r × r.' }; }),
+      steps: ['A = π × r²', '3.14 × ' + (r * r) + ' = ' + ok + ' cm²']
+    };
+  }
+  function t8l6B(hard) {
+    var d = pick([10, 12, 16]);
+    var r = d / 2;
+    var ok = String(Math.round(3.14 * r * r * 100) / 100);
+    return {
+      idea: 't8l6-fromDiameter',
+      q: 'A circle has diameter <b>' + d + ' m</b>. Use π ≈ 3.14.<br><b>What is its area?</b>',
+      ok: ok + ' m²',
+      wrong: fill3(ok + ' m²', [
+        { t: String(Math.round(3.14 * d * d * 100) / 100) + ' m²', d: 'That squares the DIAMETER. Halve it first to get the radius.' },
+        { t: String(Math.round(3.14 * d * 100) / 100) + ' m²', d: 'That is the circumference. Area is π × r².' },
+        { t: String(Math.round(3.14 * r * 100) / 100) + ' m²', d: 'You need r squared, not r.' }
+      ], function () { return { t: String(Math.round(3.14 * d * 100) / 100) + ' m²', d: 'First find the radius: ' + d + ' ÷ 2 = ' + r + '.' }; }),
+      steps: ['Radius = ' + d + ' ÷ 2 = ' + r + ' m', 'A = 3.14 × ' + r + '² = 3.14 × ' + (r * r), 'A = ' + ok + ' m²']
+    };
+  }
+  function t8l6C(hard) {
+    var r = pick([4, 6, 8]);
+    var ok = String(Math.round(3.14 * r * r / 2 * 100) / 100);
+    return {
+      idea: 't8l6-semicircle',
+      q: 'A semicircle has radius <b>' + r + ' cm</b>. Use π ≈ 3.14.<br><b>What is its area?</b>',
+      ok: ok + ' cm²',
+      wrong: fill3(ok + ' cm²', [
+        { t: String(Math.round(3.14 * r * r * 100) / 100) + ' cm²', d: 'That is the whole circle. A semicircle is half of it.' },
+        { t: String(Math.round(3.14 * r * 2 * 100) / 100) + ' cm²', d: 'That is half the circumference, not the area.' },
+        { t: String(Math.round(3.14 * r * r * 2 * 100) / 100) + ' cm²', d: 'A semicircle is half the circle, so divide by 2.' }
+      ], function () { return { t: String(r * r) + ' cm²', d: 'Use π × r², then halve it.' }; }),
+      steps: ['Whole circle area = 3.14 × ' + r + '² = ' + (Math.round(3.14 * r * r * 100) / 100), 'Halve it for the semicircle', 'Area = ' + ok + ' cm²']
+    };
+  }
+
+  /* 8-7 cross sections */
+  function t8l7A(hard) {
+    var ok = 'A circle';
+    return {
+      idea: 't8l7-cylinder',
+      q: 'A cylinder is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A rectangle', d: 'A rectangle appears when the cut is perpendicular to the base.' },
+        { t: 'A triangle', d: 'A cylinder has no straight edges to cut into a triangle.' },
+        { t: 'An oval', d: 'A cut parallel to the base matches the base exactly.' }
+      ], function () { return { t: 'A trapezoid', d: 'The cut is the same shape as the base of the cylinder.' }; }),
+      steps: ['The base of a cylinder is a circle', 'A cut parallel to the base copies the base', 'So the cross section is a circle']
+    };
+  }
+  function t8l7B(hard) {
+    var ok = 'A rectangle';
+    return {
+      idea: 't8l7-cylinderVert',
+      q: 'A cylinder is cut by a plane <b>through its top and bottom centres</b>, perpendicular to the base.<br><b>What shape is the cross section?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A circle', d: 'A circle appears when the cut is parallel to the base.' },
+        { t: 'A square', d: 'The width is the diameter and the height is the height of the cylinder. They are not equal in general.' },
+        { t: 'A triangle', d: 'Both cut edges are straight and parallel, so the shape has four sides.' }
+      ], function () { return { t: 'A parallelogram', d: 'The cut has two straight vertical edges joined by the flat top and bottom widths.' }; }),
+      steps: ['The cut runs straight down through the cylinder', 'Its width is the diameter and its height is the height', 'So the cross section is a rectangle']
+    };
+  }
+  function t8l7C(hard) {
+    var ok = 'A triangle';
+    return {
+      idea: 't8l7-pyramid',
+      q: 'A square pyramid is cut by a plane <b>parallel to its base</b>.<br><b>What shape is the cross section?</b>',
+      ok: ok === 'A triangle' ? 'A square' : ok,
+      wrong: fill3('A square', [
+        { t: 'A triangle', d: 'A cut through the apex gives a triangle. Parallel to the base gives a square.' },
+        { t: 'A rectangle that is not a square', d: 'A cut parallel to a square base gives a smaller square.' },
+        { t: 'A circle', d: 'A pyramid has flat faces, so the cut has straight edges.' }
+      ], function () { return { t: 'A trapezoid', d: 'The cut copies the square base, just smaller.' }; }),
+      steps: ['The base of the pyramid is a square', 'A cut parallel to the base copies it', 'So the cross section is a square']
+    };
+  }
+
+  /* 8-8 surface area */
+  function t8l8A(hard) {
+    var a = pick([3, 4, 5]);
+    var ok = String(6 * a * a);
+    return {
+      idea: 't8l8-cube',
+      q: 'A cube has edge length <b>' + a + ' cm</b>.<br><b>What is its surface area?</b>',
+      ok: ok + ' cm²',
+      wrong: fill3(ok + ' cm²', [
+        { t: String(a * a * a) + ' cm²', d: 'That is the VOLUME. Surface area adds the 6 square faces.' },
+        { t: String(a * a) + ' cm²', d: 'That is one face. A cube has 6 faces.' },
+        { t: String(4 * a * a) + ' cm²', d: 'That is 4 faces. A cube has 6.' }
+      ], function () { return { t: String(12 * a) + ' cm²', d: 'Each face is ' + a + ' × ' + a + ', and there are 6 faces.' }; }),
+      steps: ['One face = ' + a + ' × ' + a + ' = ' + (a * a) + ' cm²', '6 faces', '6 × ' + (a * a) + ' = ' + ok + ' cm²']
+    };
+  }
+  function t8l8B(hard) {
+    var l = pick([4, 5, 6]), w = 3, h = 2;
+    var ok = String(2 * (l * w + l * h + w * h));
+    return {
+      idea: 't8l8-prism',
+      q: 'A rectangular prism is <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its surface area?</b>',
+      ok: ok + ' cm²',
+      wrong: fill3(ok + ' cm²', [
+        { t: String(l * w * h) + ' cm²', d: 'That is the VOLUME. Surface area adds the areas of all 6 faces.' },
+        { t: String(l * w + l * h + w * h) + ' cm²', d: 'That is only half of the faces. Each pair of faces is counted twice.' },
+        { t: String(2 * (l + w + h)) + ' cm²', d: 'That adds edge lengths. You need the areas of the faces.' }
+      ], function () { return { t: String(4 * (l * w)) + ' cm²', d: 'Use 2(lw + lh + wh).' }; }),
+      steps: ['Top and bottom: 2 × ' + l + ' × ' + w + ' = ' + (2 * l * w), 'Front and back: 2 × ' + l + ' × ' + h + ' = ' + (2 * l * h), 'Sides: 2 × ' + w + ' × ' + h + ' = ' + (2 * w * h), 'Total = ' + ok + ' cm²']
+    };
+  }
+  function t8l8C(hard) {
+    var r = pick([2, 3, 5]), h = pick([4, 6, 10]);
+    var ok = String(Math.round(2 * 3.14 * r * (r + h) * 100) / 100);
+    return {
+      idea: 't8l8-cylinder',
+      q: 'A cylinder has radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b>. Use π ≈ 3.14.<br><b>What is its surface area?</b>',
+      ok: ok + ' cm²',
+      wrong: fill3(ok + ' cm²', [
+        { t: String(Math.round(3.14 * r * r * h * 100) / 100) + ' cm²', d: 'That is the VOLUME. Surface area covers the two circles and the curved side.' },
+        { t: String(Math.round(2 * 3.14 * r * h * 100) / 100) + ' cm²', d: 'That is only the curved side. Add the two circular bases.' },
+        { t: String(Math.round(3.14 * r * r * 100) / 100) + ' cm²', d: 'That is one base. There are two bases plus the curved side.' }
+      ], function () { return { t: String(Math.round(2 * 3.14 * r * r * 100) / 100) + ' cm²', d: 'Use 2πr² + 2πrh.' }; }),
+      steps: ['Two bases: 2 × 3.14 × ' + r + '² = ' + (Math.round(2 * 3.14 * r * r * 100) / 100), 'Curved side: 2 × 3.14 × ' + r + ' × ' + h + ' = ' + (Math.round(2 * 3.14 * r * h * 100) / 100), 'Total = ' + ok + ' cm²']
+    };
+  }
+
+  /* 8-9 volume */
+  function t8l9A(hard) {
+    var l = pick([4, 6, 8]), w = pick([2, 3, 5]), h = pick([3, 5, 7]);
+    var ok = String(l * w * h);
+    return {
+      idea: 't8l9-prism',
+      q: 'A rectangular prism is <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its volume?</b>',
+      ok: ok + ' cm³',
+      wrong: fill3(ok + ' cm³', [
+        { t: String(2 * (l * w + l * h + w * h)) + ' cm³', d: 'That is the SURFACE AREA. Volume multiplies the three dimensions.' },
+        { t: String(l * w) + ' cm³', d: 'That is the area of the base. Multiply by the height.' },
+        { t: String(l + w + h) + ' cm³', d: 'Add the dimensions is not volume. Multiply them.' }
+      ], function () { return { t: String(l * w + h) + ' cm³', d: 'V = length × width × height.' }; }),
+      steps: ['V = l × w × h', l + ' × ' + w + ' × ' + h + ' = ' + ok + ' cm³']
+    };
+  }
+  function t8l9B(hard) {
+    var r = pick([2, 3, 5]), h = pick([5, 8, 10]);
+    var ok = String(Math.round(3.14 * r * r * h * 100) / 100);
+    return {
+      idea: 't8l9-cylinder',
+      q: 'A cylinder has radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b>. Use π ≈ 3.14.<br><b>What is its volume?</b>',
+      ok: ok + ' cm³',
+      wrong: fill3(ok + ' cm³', [
+        { t: String(Math.round(2 * 3.14 * r * (r + h) * 100) / 100) + ' cm³', d: 'That is the SURFACE AREA. Volume is the base area times the height.' },
+        { t: String(Math.round(3.14 * r * h * 100) / 100) + ' cm³', d: 'The base area uses r², not r.' },
+        { t: String(Math.round(2 * 3.14 * r * h * 100) / 100) + ' cm³', d: 'That is the curved surface. Multiply the circle area by the height.' }
+      ], function () { return { t: String(Math.round(3.14 * r * h * 100) / 100) + ' cm³', d: 'V = π r² h.' }; }),
+      steps: ['Base area = 3.14 × ' + r + '² = ' + (Math.round(3.14 * r * r * 100) / 100), 'Multiply by height ' + h, 'V = ' + ok + ' cm³']
+    };
+  }
+  function t8l9C(hard) {
+    var r = pick([2, 4, 6]), h = pick([6, 10, 12]);
+    var ok = String(Math.round(3.14 * r * r * h / 3 * 100) / 100);
+    return {
+      idea: 't8l9-cone',
+      q: 'A cone has radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b>. Use π ≈ 3.14.<br><b>What is its volume?</b>',
+      ok: ok + ' cm³',
+      wrong: fill3(ok + ' cm³', [
+        { t: String(Math.round(3.14 * r * r * h * 100) / 100) + ' cm³', d: 'That is the cylinder with the same base and height. A cone is one third of it.' },
+        { t: String(Math.round(3.14 * r * h / 3 * 100) / 100) + ' cm³', d: 'The base area uses r², not r.' },
+        { t: String(Math.round(3.14 * r * r * h / 2 * 100) / 100) + ' cm³', d: 'A cone is one third of the cylinder, not one half.' }
+      ], function () { return { t: String(Math.round(3.14 * r * r * 100) / 100) + ' cm³', d: 'V = (1/3) π r² h.' }; }),
+      steps: ['Base area = 3.14 × ' + r + '² = ' + (Math.round(3.14 * r * r * 100) / 100), 'Multiply by height and divide by 3', 'V = ' + ok + ' cm³']
+    };
+  }
+
+  addIdeas(T8.lessons[0].gen, [t8l1A, t8l1B, t8l1C]);
+  addIdeas(T8.lessons[1].gen, [t8l2A, t8l2B, t8l2C]);
+  addIdeas(T8.lessons[2].gen, [t8l3A, t8l3B, t8l3C]);
+  addIdeas(T8.lessons[3].gen, [t8l4A, t8l4B, t8l4C]);
+  addIdeas(T8.lessons[4].gen, [t8l5A, t8l5B, t8l5C]);
+  addIdeas(T8.lessons[5].gen, [t8l6A, t8l6B, t8l6C]);
+  addIdeas(T8.lessons[6].gen, [t8l7A, t8l7B, t8l7C]);
+  addIdeas(T8.lessons[7].gen, [t8l8A, t8l8B, t8l8C]);
+  addIdeas(T8.lessons[8].gen, [t8l9A, t8l9B, t8l9C]);
+
+
   hook();
 })();
