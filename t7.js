@@ -126,9 +126,10 @@
       medium: function () {
         var kind = ri(1, 3);
         if (kind === 1) {
-          var r = ri(2, 6), b = ri(4, 9);
-          var p = Math.round(r / (r + b) * 20) / 20;
-          while (p === 0.5) { b += 1; p = Math.round(r / (r + b) * 20) / 20; }
+          /* bags whose P(red) lands exactly on a 0.05 tick of the number line */
+          var bag = pick([[1, 4], [2, 8], [3, 7], [4, 6], [5, 15], [6, 14], [8, 12], [4, 16]]);
+          var r = bag[0], b = bag[1];
+          var p = r / (r + b);
           return {
             q: 'A bag holds ' + r + ' red and ' + b + ' blue marbles. One marble is picked at random.<br><b>Drag the marker to P(red).</b>',
             ok: s(p),
@@ -137,7 +138,7 @@
               { t: p === 0.5 ? '0.45' : '0.5', d: 'An even chance is 0.5. There are ' + r + ' red out of ' + (r + b) + ', so P(red) = ' + p + '.' },
               { t: '1', d: 'Certain would mean every marble is red. Only ' + r + ' of ' + (r + b) + ' are red.' }
             ],
-            steps: ['P(red) = ' + r + ' ÷ ' + (r + b), '= ' + n1(r / (r + b)), 'On the scale that is about ' + p],
+            steps: ['P(red) = ' + r + ' ÷ ' + (r + b), '= ' + n1(r / (r + b)), 'On the scale: ' + p],
             inter: { kind: 'numberLine', min: 0, max: 1, step: 0.05, answer: p, help: 'Drag the marker to the probability, then press Check.', why: 'P(red) = red marbles ÷ all marbles.' },
             fig: fig({ k: 'probScale', a: { ticks: [0, 0.25, 0.5, 0.75, 1] } })
           };
@@ -368,7 +369,7 @@
         if (kind === 1) {
           var trials = pick([12, 16, 20]), secs = pick([4, 5, 6]);
           return {
-            q: 'Spin the spinner ' + trials + ' times. The tally table records every result.<br><b>Fill the table, then check it.</b>',
+            q: 'Spin the spinner ' + trials + ' times. The tally table records every result as you spin.<br><b>Spin all ' + trials + ' times, then check the table.</b>',
             ok: 'All ' + trials + ' spins recorded',
             wrong: [
               { t: 'Only some spins recorded', d: 'Every spin must be recorded or the experimental probability is wrong.' },

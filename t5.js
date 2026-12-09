@@ -95,7 +95,7 @@
 
   /* ═══════════ 5-1 Write Two-Step Equations ═══════════ */
   T5.lessons.push({
-    id: 't5l1', code: '5-1', video: 'xZa2YoH7gf4', title: 'Write Two-Step Equations',
+    id: 't5l1', code: '5-1', video: 'arGN8Hobie0', title: 'Write Two-Step Equations',
     sub: 'Rate · Fixed amount · Total',
     calc: false,
     hintA: '🧭 Name the variable, find the RATE (each / per — it multiplies the variable), find the FIXED amount (fee / spent), then set them equal to the TOTAL.',
@@ -298,7 +298,7 @@
 
   /* ═══════════ 5-2 Solve Two-Step Equations ═══════════ */
   T5.lessons.push({
-    id: 't5l2', code: '5-2', video: '-Ap3dAy0mYg', title: 'Solve Two-Step Equations',
+    id: 't5l2', code: '5-2', video: 'dVHXy1ZrgL4', title: 'Solve Two-Step Equations',
     sub: 'Inverse operations · Keeping the equation balanced',
     calc: false,
     hintA: '🧭 Undo in the REVERSE order of operations: first undo + or −, then undo × or ÷ — and do the same to both sides.',
@@ -507,7 +507,7 @@
 
   /* ═══════════ 5-3 Solve Equations Using the Distributive Property ═══════════ */
   T5.lessons.push({
-    id: 't5l3', code: '5-3', video: 'WYD0jWSAfyk', title: 'Solve Equations Using the Distributive Property',
+    id: 't5l3', code: '5-3', video: 'tprByif_6ss', title: 'Solve Equations Using the Distributive Property',
     sub: 'Distribute first or divide first',
     calc: false,
     hintA: '🧭 With parentheses you have two ways: distribute the outside number to every term inside, OR divide both sides by it first — then finish like a two-step equation.',
@@ -715,7 +715,7 @@
 
   /* ═══════════ 5-4 Solve Inequalities Using Addition or Subtraction ═══════════ */
   T5.lessons.push({
-    id: 't5l4', code: '5-4', video: 'QBN3nQjcVn8', title: 'Solve Inequalities Using Addition or Subtraction',
+    id: 't5l4', code: '5-4', video: 'XXdYu7Gnt8c', title: 'Solve Inequalities Using Addition or Subtraction',
     sub: 'Symbols · Open and closed circles · Graphing',
     calc: false,
     hintA: '🧭 Solve it like an equation: add or subtract the same number on both sides — the sign STAYS the same.',
@@ -941,7 +941,7 @@
 
   /* ═══════════ 5-5 Solve Inequalities Using Multiplication or Division ═══════════ */
   T5.lessons.push({
-    id: 't5l5', code: '5-5', video: 'OmxJ4I_-Eeo', title: 'Solve Inequalities Using Multiplication or Division',
+    id: 't5l5', code: '5-5', video: 'u7h_sNGcD1w', title: 'Solve Inequalities Using Multiplication or Division',
     sub: 'Flip the sign when you multiply or divide by a negative',
     calc: false,
     hintA: '🧭 Multiply or divide both sides by the same number. If that number is NEGATIVE, you must FLIP the inequality sign.',
@@ -1193,7 +1193,7 @@
 
   /* ═══════════ 5-6 Solve Two-Step Inequalities ═══════════ */
   T5.lessons.push({
-    id: 't5l6', code: '5-6', video: '05rWD3Injq0', title: 'Solve Two-Step Inequalities',
+    id: 't5l6', code: '5-6', video: 'lqb73uMLpZw', title: 'Solve Two-Step Inequalities',
     sub: 'Undo + / − first, then × / ÷',
     calc: false,
     hintA: '🧭 Solve it exactly like a two-step EQUATION: undo + or − first, then × or ÷ — but if you divide or multiply by a negative, FLIP the sign.',
@@ -1414,7 +1414,7 @@
 
   /* ═══════════ 5-7 Solve Multi-Step Inequalities ═══════════ */
   T5.lessons.push({
-    id: 't5l7', code: '5-7', video: 'fixfwdyviJE', title: 'Solve Multi-Step Inequalities',
+    id: 't5l7', code: '5-7', video: 'wN-CQQ_AImw', title: 'Solve Multi-Step Inequalities',
     sub: 'Distribute · Combine like terms · Solve',
     calc: false,
     hintA: '🧭 Simplify FIRST: distribute to remove parentheses and combine like terms. Then solve like a two-step inequality — flip the sign if you divide by a negative.',

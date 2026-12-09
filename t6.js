@@ -605,7 +605,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l3A, t6l3B, t6l3C]);
 
   T6.lessons.push({
-    id: 't6l4', code: '6-4', video: 'Pcz43dNbfOc', title: 'Make More Comparative Inferences About Populations',
+    id: 't6l4', code: '6-4', video: 'KctMMqkJt-I', title: 'Make More Comparative Inferences About Populations',
     sub: 'Line plots · mean absolute deviation · judging an inference',
     calc: true,
     hintA: '🧭 Mean absolute deviation (MAD) measures spread: find the mean, then the distance of every value from the mean, then average those distances.',

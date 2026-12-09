@@ -1,0 +1,139 @@
+// ================================================================
+// Score1 - COMPLETE Code.gs (AID receiver)
+// Handles: Old platform (Scores) + Grade 8 + Grade 7
+// Paste this as the WHOLE content of Code.gs (replace everything)
+// ================================================================
+
+var SHEET_ID = '11DLlBhYzpSL-gT1U49dX0aKS5zayYWGYVNXoJ9Yy48U';
+
+// ---------------- Health check ----------------
+function doGet() {
+  return ContentService.createTextOutput(
+    'AID receiver is running OK - this link receives results automatically from the platform.');
+}
+
+// ---------------- Router ----------------
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents);
+    if (d && d.g8) return doPostG8(d);
+    if (d && d.g7) return doPostG7(d);
+  } catch (err) {}
+  return doPostOld(e);
+}
+
+// ---------------- Old platform (Scores tab) ----------------
+function doPostOld(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet() ||
+             SpreadsheetApp.openById(SHEET_ID);
+    var sheet = ss.getSheetByName('Scores');
+    if (!sheet) sheet = ss.getSheets()[0];
+    var name = '', teacher = '', lesson = '';
+    var score = 0, total = 0, time = '', rank = '';
+    if (e && e.postData && e.postData.contents) {
+      try {
+        var d = JSON.parse(e.postData.contents);
+        name = d.name || 'Unknown';
+        teacher = d.teacher || '';
+        lesson = d.lesson || '';
+        score = d.score || 0;
+        total = d.total || 0;
+        time = d.time || '';
+        rank = d.rank || '';
+      } catch (err) {
+        name = 'DATA ERROR';
+      }
+    } else {
+      name = 'EMPTY BODY';
+    }
+    sheet.appendRow([new Date(), name, teacher, lesson, score, total, time, rank]);
+    return ContentService.createTextOutput('OK');
+  } catch (err) {
+    return ContentService.createTextOutput('ERROR: ' + err);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------------- Grade 8 ----------------
+function doPostG8(d) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet() ||
+             SpreadsheetApp.openById(SHEET_ID);
+    var sh = ss.getSheetByName('Grade8');
+    if (!sh) {
+      sh = ss.insertSheet('Grade8');
+      sh.appendRow(['Timestamp', 'Student', 'Coach', 'Mode', 'Item',
+                    'Score', 'Total', 'Percent', 'Hints', 'Seconds',
+                    'Mistakes']);
+      sh.getRange(1, 1, 1, 11)
+        .setFontWeight('bold')
+        .setBackground('#1e3a5f')
+        .setFontColor('#ffffff');
+    }
+    sh.appendRow([d.ts || new Date(), d.name || '', d.coach || '',
+                  d.mode || '', d.item || '', d.score, d.total, d.pct,
+                  d.hints, d.secs, d.wrong || '']);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------------- Grade 7 ----------------
+function doPostG7(d) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet() ||
+             SpreadsheetApp.openById(SHEET_ID);
+    var sh = ss.getSheetByName('Grade7');
+    if (!sh) {
+      sh = ss.insertSheet('Grade7');
+      sh.appendRow(['Timestamp', 'Student', 'Coach', 'Mode', 'Item',
+                    'Score', 'Total', 'Percent', 'Hints', 'Seconds',
+                    'Mistakes']);
+      sh.getRange(1, 1, 1, 11)
+        .setFontWeight('bold')
+        .setBackground('#1e3a5f')
+        .setFontColor('#ffffff');
+    }
+    sh.appendRow([d.ts || new Date(), d.name || '', d.coach || '',
+                  d.mode || '', d.item || '', d.score, d.total, d.pct,
+                  d.hints, d.secs, d.wrong || '']);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, err: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------------- Test (run from editor) ----------------
+function testG7() {
+  var fake = {
+    postData: {
+      contents: JSON.stringify({
+        g7: 1, name: 'test', coach: 'Akram', mode: 'Lesson',
+        item: '5-1', score: 18, total: 20, pct: 90,
+        hints: 2, secs: 310, wrong: 2
+      })
+    }
+  };
+  Logger.log(doPost(fake).getContent());
+}

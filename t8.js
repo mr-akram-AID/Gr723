@@ -1244,7 +1244,7 @@
         { t: String(a + b) + '°', d: 'The three angles add to 180°, so subtract the two you know from 180.' },
         { t: String(360 - a - b) + '°', d: '360° is the total for a quadrilateral, not a triangle.' },
         { t: String(180 - a) + '°', d: 'You still have to subtract the second angle too.' }
-      ], function () { return { t: String(a + b - 180) + '°', d: 'Angles cannot be negative. Use 180 − ' + a + ' − ' + b + '.' }; }),
+      ], function () { return { t: String(180 - a - b + 10) + '°', d: 'The three angles add to 180°: 180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '°.' }; }),
       steps: ['The angles of a triangle add to 180°', '180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '°']
     };
   }

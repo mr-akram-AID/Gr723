@@ -1165,7 +1165,7 @@
 
   /* ═══════════ 4-7 Subtract Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l7', code: '4-7', video: 'jlZ9Z_n53Dg', title: 'Subtract Expressions',
+    id: 't4l7', code: '4-7', video: 'MBjcXHc336w', title: 'Subtract Expressions',
     sub: 'Add the opposite · Change every sign',
     calc: false,
     hintA: '🧭 Subtracting = adding the opposite: change the sign of EVERY term in the second expression.',
@@ -1334,7 +1334,7 @@
 
   /* ═══════════ 4-8 Analyze Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l8', code: '4-8', video: 'sqOtU2LTa2s', title: 'Analyze Equivalent Expressions',
+    id: 't4l8', code: '4-8', video: 'GEf-J6PCrOw', title: 'Analyze Equivalent Expressions',
     sub: 'Simplify · Test values · Compare forms',
     calc: false,
     hintA: '🧭 Same value for EVERY x → equivalent. Different for ANY x → not equivalent.',

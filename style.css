@@ -281,6 +281,8 @@ h2{font-family:var(--fs); font-weight:600; font-size:1.35rem; color:var(--gold);
 .wa-float::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:2px solid rgba(34,197,94,.5); animation:waPulse 2.2s ease-out infinite}
 @keyframes waPulse{0%{transform:scale(.85); opacity:1}70%{transform:scale(1.35); opacity:0}100%{transform:scale(1.35); opacity:0}}
 .wa-float .wa-dot{display:none}
+/* never sit on top of the certificate or the lesson-video overlay */
+#cert-ov:not(.hidden) ~ .wa-float, #vid-ov:not(.hidden) ~ .wa-float{display:none}
 .wa-box .wa-ico{color:#22c55e}
 @media print{ .wa-float{ display:none !important; } }
 
@@ -352,6 +354,9 @@ h2{font-family:var(--fs); font-weight:600; font-size:1.35rem; color:var(--gold);
   .cs-sig .sig{min-width:120px}
   .cs-conf i{font-size:.8rem}
   .cert-ov-btns .btn{width:100%}
+  /* keep the floating WhatsApp button off the last control on the page */
+  .wrap, .quiz-wrap{padding-bottom:96px}
+  .cs-eyebrow{letter-spacing:.13em; font-size:.6rem}
 }
 
 /* ════════════════════════════════════════════════════════════

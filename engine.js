@@ -502,15 +502,33 @@ var G7 = (function () {
     return out;
   }
   /* ==VARIETY-END== */
+  /* one place that fixes how numbers are printed on screen:
+     a real minus sign instead of a hyphen, and no raw floating-point
+     tails such as 1.3333333333333333 or -23.333333333333332 */
+  function tidyTxt(s) {
+    var t = String(s);
+    t = t.replace(/(^|[^0-9A-Za-z])-(\d)/g, '$1\u2212$2');
+    t = t.replace(/(\d+\.\d{4,})/g, function (m) {
+      return String(Math.round(parseFloat(m) * 1000) / 1000);
+    });
+    return t;
+  }
+
   function finalizeQ(q) {
-    var okTxt = String(q.ok);
-    var texts = [okTxt];
-    (q.wrong || []).forEach(function (w) { texts.push(w.t); });
+    var okTxt = tidyTxt(q.ok);
+    var texts = [okTxt], diag = {}, seen = {};
+    seen[okTxt] = 1;
+    (q.wrong || []).forEach(function (w) {
+      var raw = String(w.t), t = tidyTxt(raw);
+      if (seen[t]) t = raw;      /* tidying must never collapse two options into one */
+      if (seen[t]) return;
+      seen[t] = 1;
+      texts.push(t);
+      diag[t] = tidyTxt(w.d);
+    });
     var arr = shuffle(texts);
     var a = arr.indexOf(okTxt);
-    var diag = {};
-    (q.wrong || []).forEach(function (w) { diag[w.t] = w.d; });
-    var steps = (q.steps || []).slice();
+    var steps = (q.steps || []).map(tidyTxt);
     /* every worked solution must end by stating the answer */
     var flat = function (x) { return String(x).toLowerCase().replace(/\s+/g, ''); };
     if (!steps.length) {
@@ -518,7 +536,7 @@ var G7 = (function () {
     } else if (steps.join(' ').toLowerCase().replace(/\s+/g, '').indexOf(flat(okTxt)) < 0) {
       steps.push('Answer: ' + okTxt);
     }
-    return { q: q.q, choices: arr, a: a, diag: diag, steps: steps, ok: okTxt,
+    return { q: tidyTxt(q.q), choices: arr, a: a, diag: diag, steps: steps, ok: okTxt,
              fig: q.fig || '', inter: q.inter || null, help: q.help || '' };
   }
 

@@ -1139,7 +1139,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         var kind = ri(1, 3);
         if (kind === 1) {
           var T = pick([12, 18, 24, 36]), divs = [], dv;
-          for (dv = 2; dv <= 12; dv++) { if (T % dv === 0) { divs.push(dv); } }
+          for (dv = 2; dv <= 12 && dv < T; dv++) { if (T % dv === 0) { divs.push(dv); } }
           var b = pick(divs), c = pick(divs);
           while (c === b) { c = pick(divs); }
           var a = T / b, ok = T / c;
@@ -1148,9 +1148,9 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             q: '<b>' + a + ' workers</b> finish a job in <b>' + b + ' days</b>. The same job must be done in <b>' + c + ' days</b> by one team working at the same rate each day.<br><b>How many workers are needed?</b>',
             ok: okTxt,
             wrong: fill3(okTxt, [
-              { t: (a * c / b) + ' workers', d: 'More days means FEWER workers, so the answer must be smaller than ' + a + '.' },
+              { t: Math.max(2, Math.round(a * c / b * 10) / 10) + ' workers', d: 'More days means FEWER workers, so the answer must be smaller than ' + a + '.' },
               { t: a + ' workers', d: 'The number of days changed from ' + b + ' to ' + c + ', so the workers must change too.' },
-              { t: (a + c - b) + ' workers', d: 'This is a proportional relationship, not a subtraction: ' + a + ' × ' + b + ' ÷ ' + c + '.' }
+              { t: Math.max(2, a + c - b) + ' workers', d: 'This is a proportional relationship, not a subtraction: ' + a + ' × ' + b + ' ÷ ' + c + '.' }
             ], function () { return { t: (ok + 1) + ' workers', d: 'Work is constant: ' + a + ' × ' + b + ' = ' + (a * b) + ' worker-days, so ' + (a * b) + ' ÷ ' + c + ' = ' + ok + ' workers.' }; }),
             steps: ['Total work: ' + a + ' × ' + b + ' = ' + (a * b) + ' worker-days', 'Workers needed: ' + (a * b) + ' ÷ ' + c, '= ' + ok + ' workers'],
             fig: fig({ k: 'table', a: { head: ['Workers', 'Days'], rows: [[String(a), String(b)], ['?', String(c)]] } })
