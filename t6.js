@@ -71,7 +71,7 @@
 
   /* ─────────── 6-1 Populations and Samples ─────────── */
   T6.lessons.push({
-    id: 't6l1', code: '6-1', video: 'hmOwIw9wL8U', title: 'Populations and Samples',
+    id: 't6l1', code: '6-1', video: 'WYJA_y-hdD4', title: 'Populations and Samples',
     sub: 'Population · sample · random and biased samples',
     calc: false,
     hintA: '🧭 Ask yourself: who is the WHOLE group the question is about? That is the population. Who was actually asked? That is the sample.',
@@ -239,7 +239,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l1A, t6l1B, t6l1C]);
 
   T6.lessons.push({
-    id: 't6l2', code: '6-2', video: 'JL5Zq6AfDOU', title: 'Draw Inferences from Data',
+    id: 't6l2', code: '6-2', video: 'xvClNIz1ot8', title: 'Draw Inferences from Data',
     sub: 'Dot plots · mean, median, mode, range · estimates from samples',
     calc: true,
     hintA: '🧭 Put the data in order first. Mean uses every value; median is the middle; mode is the most frequent; range is largest − smallest.',
@@ -434,7 +434,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C]);
 
   T6.lessons.push({
-    id: 't6l3', code: '6-3', video: '6Ouk06o3FTA', title: 'Make Comparative Inferences About Populations',
+    id: 't6l3', code: '6-3', video: 'vlHkaWLXK1Y', title: 'Make Comparative Inferences About Populations',
     sub: 'Compare two populations with dot plots and box plots',
     calc: true,
     hintA: '🧭 Two data sets are compared by a statistic: mean, median, range or IQR. Find the same statistic for both, then compare.',
