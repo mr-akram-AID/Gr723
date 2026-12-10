@@ -290,8 +290,24 @@
     s += '<rect x="' + X(o.q1) + '" y="' + (y - 34) + '" width="' + (X(o.q3) - X(o.q1)) + '" height="32" rx="3" fill="rgba(210,164,77,.20)" stroke="' + GOLD + '" stroke-width="2"/>';
     s += '<line x1="' + X(o.med) + '" y1="' + (y - 34) + '" x2="' + X(o.med) + '" y2="' + (y - 2) + '" stroke="' + GOLDHI + '" stroke-width="2.5"/>';
     var labs = o.labels || { min: 'min', q1: 'Q1', med: 'median', q3: 'Q3', max: 'max' };
-    [[o.min, labs.min], [o.q1, labs.q1], [o.med, labs.med], [o.q3, labs.q3], [o.max, labs.max]].forEach(function (p) {
-      s += txt(X(p[0]), y - 44, p[1], { size: 10, fill: MUT, anchor: 'middle' });
+    var pts = [[o.min, labs.min], [o.q1, labs.q1], [o.med, labs.med], [o.q3, labs.q3], [o.max, labs.max]];
+    var lx = [], lhw = [];
+    pts.forEach(function (p) { lx.push(X(p[0])); lhw.push(String(p[1]).length * 3.5); });
+    /* keep the five labels apart: when two marks sit on top of each other (min = Q1, max = Q3)
+       the words overlap, so nudge each label just far enough to stay readable */
+    for (var li = 1; li < lx.length; li++) {
+      var lneed = lhw[li - 1] + lhw[li] + 4;
+      if (lx[li] - lx[li - 1] < lneed) lx[li] = lx[li - 1] + lneed;
+    }
+    for (var lj = lx.length - 1; lj >= 0; lj--) {
+      var lhi = W - lhw[lj] - 1, llo = lhw[lj] + 1;
+      if (lx[lj] > lhi) lx[lj] = lhi;
+      if (lj > 0 && lx[lj] - lx[lj - 1] < lhw[lj - 1] + lhw[lj] + 4) {
+        lx[lj - 1] = Math.max(llo, lx[lj] - (lhw[lj - 1] + lhw[lj] + 4));
+      }
+    }
+    pts.forEach(function (p, pi) {
+      s += txt(lx[pi], y - 44, p[1], { size: 10, fill: MUT, anchor: 'middle' });
     });
     return svg(W, H, s, o.extra);
   }

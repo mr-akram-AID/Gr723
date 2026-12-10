@@ -541,14 +541,14 @@
         var medA = median(a), medB = median(b);
         var okTxt = medA === medB ? 'The medians are equal' : (medA > medB ? 'Class A' : 'Class B');
         return {
-          q: 'Box plots: plant heights under two fertilisers.<br><b>Which group has the greater median?</b>',
+          q: 'Box plots: plant heights grown by Class A and Class B.<br><b>Which class has the greater median?</b>',
           ok: okTxt,
           wrong: fill3(okTxt, [
             { t: 'The group with the taller box', d: 'A taller box means more spread (a bigger IQR), not a higher median. The median is the line inside the box.' },
             { t: 'The group with the longer whiskers', d: 'Whiskers show the range. The median is the line inside the box.' },
             { t: 'You cannot tell from a box plot', d: 'The median is drawn as the line inside the box — it can be read directly.' }
           ], function () { return { t: okTxt === 'Class A' ? 'Class B' : 'Class A', d: 'Read the line inside each box: A = ' + medA + ', B = ' + medB + '.' }; }),
-          steps: ['Read the line inside each box', 'Group A median = ' + medA + ', group B median = ' + medB, 'Answer: ' + okTxt],
+          steps: ['Read the line inside each box', 'Class A median = ' + medA + ', Class B median = ' + medB, 'Answer: ' + okTxt],
           fig: two(fig({ k: 'boxPlot', a: { min: sortN(a)[0], q1: sortN(a)[1], med: medA, q3: sortN(a)[5], max: sortN(a)[6], lo: 0, hi: 16 } }),
                    fig({ k: 'boxPlot', a: { min: sortN(b)[0], q1: sortN(b)[1], med: medB, q3: sortN(b)[5], max: sortN(b)[6], lo: 0, hi: 16 } }))
         };
