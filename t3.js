@@ -65,7 +65,7 @@
 
   /* ═══════════ 3-1 Analyze Percents of Numbers ═══════════ */
   T3.lessons.push({
-    id: 't3l1', code: '3-1', video: 'UEhnrSlIzdo', title: 'Analyze Percents of Numbers',
+    id: 't3l1', code: '3-1', video: 'OsHsX36aVa4', title: 'Analyze Percents of Numbers',
     sub: 'Benchmarks · Mental math moves · Percent of a whole',
     calc: true,
     hintA: '🧭 Percent means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole.',
@@ -79,11 +79,33 @@
         { h: 'THE MULTIPLY MOVE', b: 'part = percent × whole: 30% of 80 = 0.3 × 80 = 24' },
         { h: 'MORE THAN 100%', b: 'The part beats the whole: 150% of 40 = 60 (40 + half of 40)' }
       ],
-      steps: ['Write the percent as a decimal (move the point two places left)', 'Multiply by the whole — or use benchmarks (10%, 25%, 50%)', 'Sanity-check: compare your answer with a nearby benchmark'],
+      steps: [
+        'Write the percent as a decimal first by moving the point two places to the left, because a percent is a fraction out of 100: 30% becomes 0.30.',
+        'Multiply the decimal by the whole number. That one multiplication gives the part.',
+        'If the numbers are friendly, use a benchmark instead: 50% is half, 25% is a quarter, 10% is divide by 10. It is faster and harder to get wrong.',
+        'Build awkward percents from benchmarks: 15% is 10% plus 5%, and 5% is half of 10%.',
+        'Check the answer against a benchmark. 30% of 80 must sit between 10% of 80 and 50% of 80, so 24 is the right size.',
+      ],
       ex: [
-        { t: 'Find 30% of 80.', s: ['30% = 0.30', '0.30 × 80 = 24', 'Check with 10%: 10% of 80 = 8 → 3 × 8 = 24'] },
-        { t: 'Find 15% of 60.', s: ['10% of 60 = 6', '5% = half of 10% = 3', '6 + 3 = 9'] },
-        { t: 'Find 125% of 40.', s: ['125% = 1.25', '1.25 × 40 = 50', 'Check: 100% = 40 and 25% = 10 → 40 + 10 = 50'] }
+        { t: 'Find 30% of 80.', s: [
+          'Write the percent as a decimal: 30% = 0.30.',
+          'Multiply by the whole: 0.30 × 80 = 24.',
+          'Answer: 24.',
+          'Check with a benchmark: 10% of 80 = 8, and 30% is three of those, so 3 × 8 = 24.',
+        ] },
+        { t: 'Find 15% of 60.', s: [
+          '15% is not a friendly benchmark on its own, so build it from two that are.',
+          '10% of 60 is 6, because dividing by 10 is easy.',
+          '5% is half of 10%, so 5% of 60 = 6 ÷ 2 = 3.',
+          'Add the two parts: 6 + 3 = 9.',
+          'Answer: 15% of 60 = 9.',
+        ] },
+        { t: 'Find 125% of 40.', s: [
+          'Write the percent as a decimal: 125% = 1.25.',
+          'Multiply by the whole: 1.25 × 40 = 50.',
+          'Answer: 50, which is more than 40, and that is expected because 125% is more than the whole.',
+          'Check by splitting: 100% of 40 = 40 and 25% of 40 = 10, so 40 + 10 = 50.',
+        ] },
       ],
       try: ['Find 40% of 90.', 'Find 65% of 200.', 'Find 150% of 24.'],
       tryAns: ['36', '130', '36']
@@ -288,7 +310,7 @@
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
-    id: 't3l2', code: '3-2', video: 'hRLnz7QfmEU', title: 'Connect Percent and Proportion',
+    id: 't3l2', code: '3-2', video: 'HDM96ZFwyzI', title: 'Connect Percent and Proportion',
     sub: 'part/whole = n/100 · Cross products · Three question types',
     calc: true,
     hintA: '🧭 Every percent statement hides a proportion: part/whole = n/100 — the percent always sits over 100.',
@@ -302,11 +324,36 @@
         { h: 'IS / OF MAP', b: 'The number after "is" is the part; the number after "of" is the whole: 8 is 20% of 40' },
         { h: 'THREE QUESTIONS', b: 'Same proportion, different unknown: the part, the percent, or the whole' }
       ],
-      steps: ['Label: the part (the "is" number), the whole (the "of" number) and the percent n', 'Write the proportion part/whole = n/100 with the unknown in its place', 'Cross multiply and solve — label the answer with % or units'],
+      steps: [
+        'Label the story first. The number after is is the part, the number after of is the whole, and the percent goes over 100.',
+        'Write the proportion with the labels in place: part over whole equals the percent over 100. Leave the unknown as a letter where it belongs.',
+        'Cross multiply. Multiply the part by 100, and the whole by the percent.',
+        'Solve the small equation you get by dividing both sides by the number in front of the letter.',
+        'Write the answer in the right form: a plain number if you found the part or the whole, and a percent with the % sign if you found the percent.',
+        'Check by putting the answer back: the part divided by the whole must give the percent over 100.',
+      ],
       ex: [
-        { t: 'What is 30% of 40?', s: ['Proportion: part/40 = 30/100', 'Cross multiply: part × 100 = 40 × 30 = 1,200', 'part = 1,200 ÷ 100 = 12'] },
-        { t: '12 is what percent of 48?', s: ['Proportion: 12/48 = n/100', '12 × 100 = 48 × n → 1,200 = 48n', 'n = 1,200 ÷ 48 = 25 → 25%'] },
-        { t: '15 is 60% of what number?', s: ['Proportion: 15/w = 60/100', '15 × 100 = 60 × w → 1,500 = 60w', 'w = 1,500 ÷ 60 = 25. Check: 60% of 25 = 15'] }
+        { t: 'What is 30% of 40?', s: [
+          'Label it: 30 is the percent and 40 is the whole, because it comes after of. The part is the unknown.',
+          'Write the proportion: part over 40 equals 30 over 100.',
+          'Cross multiply: part × 100 = 40 × 30, so part × 100 = 1,200.',
+          'Divide both sides by 100: part = 12.',
+          'Answer: 30% of 40 is 12.',
+        ] },
+        { t: '12 is what percent of 48?', s: [
+          'Label it: 12 is the part, because it comes after is, and 48 is the whole, because it comes after of.',
+          'Write the proportion: 12 over 48 equals n over 100.',
+          'Cross multiply: 12 × 100 = 48 × n, so 1,200 = 48n.',
+          'Divide both sides by 48: n = 1,200 ÷ 48 = 25.',
+          'Answer: 12 is 25% of 48.',
+        ] },
+        { t: '15 is 60% of what number?', s: [
+          'Label it: 15 is the part and 60 is the percent, so the whole is the unknown.',
+          'Write the proportion: 15 over w equals 60 over 100.',
+          'Cross multiply: 15 × 100 = 60 × w, so 1,500 = 60w.',
+          'Divide both sides by 60: w = 1,500 ÷ 60 = 25.',
+          'Check: 60% of 25 = 0.6 × 25 = 15, which is the part we started with.',
+        ] },
       ],
       try: ['What is 45% of 60?', '18 is what percent of 72?', '21 is 35% of what number?'],
       tryAns: ['27', '25%', '60']
@@ -502,7 +549,7 @@
 
   /* ═══════════ 3-3 Represent and Use the Percent Equation ═══════════ */
   T3.lessons.push({
-    id: 't3l3', code: '3-3', video: 'I_w0UFwNVR4', title: 'Represent and Use the Percent Equation',
+    id: 't3l3', code: '3-3', video: 'vN7zLWXnCLw', title: 'Represent and Use the Percent Equation',
     sub: 'Part = Percent × Whole · Finding any missing value',
     calc: true,
     hintA: '🧭 The proportion collapses into one equation: A = r × W — A is the part, r the percent as a decimal, W the whole.',
@@ -516,11 +563,34 @@
         { h: 'FIND THE WHOLE', b: 'W = A ÷ r: 27 ÷ 0.18 = 150' },
         { h: 'DECIMAL FIRST', b: '6% → 0.06 · 125% → 1.25 · 0.5% → 0.005 — convert before multiplying' }
       ],
-      steps: ['Name A, r, W — decide which of the three is the unknown', 'Write the form you need: A = r × W, or r = A ÷ W, or W = A ÷ r', 'Compute — if r was the unknown, × 100 to name it as a percent'],
+      steps: [
+        'Name the three values before you calculate: the part A, the percent r as a decimal, and the whole W.',
+        'Look at the question to see which one is missing. That choice decides the form of the equation you write.',
+        'If the part is missing, multiply: A = r × W.',
+        'If the percent is missing, divide the part by the whole, then multiply by 100 to turn the decimal into a percent.',
+        'If the whole is missing, divide the part by the decimal percent: W = A ÷ r.',
+        'Check the answer with the equation you started from, because putting the number back shows at once whether the division was upside down.',
+      ],
       ex: [
-        { t: 'What is 24% of 150?', s: ['r = 24% = 0.24, W = 150', 'A = r × W = 0.24 × 150', 'A = 36'] },
-        { t: '42 is what percent of 56?', s: ['A = 42, W = 56', 'r = A ÷ W = 42 ÷ 56 = 0.75', 'r = 75%'] },
-        { t: '27 is 18% of what number?', s: ['A = 27, r = 0.18', 'W = A ÷ r = 27 ÷ 0.18', 'W = 150. Check: 18% of 150 = 27'] }
+        { t: 'What is 24% of 150?', s: [
+          'The part is missing, so this is a multiply question.',
+          'Write the percent as a decimal: 24% = 0.24.',
+          'Multiply: A = 0.24 × 150.',
+          'A = 36, so 24% of 150 is 36.',
+        ] },
+        { t: '42 is what percent of 56?', s: [
+          'The percent is missing, so this is a divide question.',
+          'Divide the part by the whole: r = 42 ÷ 56 = 0.75.',
+          'Multiply by 100 to write it as a percent: 0.75 × 100 = 75%.',
+          'Check: 75% of 56 = 0.75 × 56 = 42, which is the part we started with.',
+        ] },
+        { t: '27 is 18% of what number?', s: [
+          'The whole is missing, so this is a divide question too, but the other way round.',
+          'Write the percent as a decimal: 18% = 0.18.',
+          'Divide the part by the decimal: W = 27 ÷ 0.18.',
+          'W = 150, so 27 is 18% of 150.',
+          'Check: 18% of 150 = 0.18 × 150 = 27, which is the part we started with.',
+        ] },
       ],
       try: ['Find 8% of 325.', '51 is what percent of 60?', '36 is 45% of what number?'],
       tryAns: ['26', '85%', '80']
@@ -712,7 +782,7 @@
 
   /* ═══════════ 3-4 Solve Percent Change and Percent Error Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l4', code: '3-4', video: 'w1c7SNSLJoQ', title: 'Solve Percent Change and Percent Error Problems',
+    id: 't3l4', code: '3-4', video: 'SL1eXAOOnkM', title: 'Solve Percent Change and Percent Error Problems',
     sub: 'New − old · Divide by the base · Accuracy',
     calc: true,
     hintA: '🧭 Percent change = (change ÷ original) × 100. The change is new − old.',
@@ -726,11 +796,36 @@
         { h: 'PERCENT ERROR', b: '% error = (|measured − exact|/exact) × 100 — always use the exact value as the base' },
         { h: 'BASE RULE', b: 'Always divide by the original (or exact) — never by the new value: 80 → 100 is +25%, not +20%' }
       ],
-      steps: ['Find the change: new − original (or the error |measured − exact|)', 'Divide by the base: the original value (or the exact value for error)', '× 100 and label: increase, decrease, or percent error'],
+      steps: [
+        'Find the change first by subtracting the old value from the new one. The sign tells you which way it moved: positive is an increase, negative is a decrease.',
+        'Decide which number is the base. The base is the original value, the one you started from, never the new value.',
+        'Divide the change by the base. That gives a decimal, which is the change as a fraction of where you started.',
+        'Multiply by 100 to write it as a percent, and say increase or decrease in words.',
+        'For percent error the moves are the same, but the change is the difference between the measured value and the exact value, and the base is always the exact value.',
+        'Check by applying your percent to the base: the original times (1 plus the percent) must give the new value.',
+      ],
       ex: [
-        { t: 'A value changes from 80 to 100. Find the percent of change.', s: ['Change: 100 − 80 = 20 (increase)', 'Divide by the ORIGINAL: 20 ÷ 80 = 0.25', '25% increase. Check: 80 × 1.25 = 100'] },
-        { t: 'A value changes from 45 to 36. Find the percent of change.', s: ['Change: 36 − 45 = −9 (decrease)', 'Divide by the original: 9 ÷ 45 = 0.2', '20% decrease. Check: 45 × 0.8 = 36'] },
-        { t: 'A bag is labeled 250 g. A scale reads 260 g. Find the percent error.', s: ['Error: |260 − 250| = 10 g', 'Divide by the exact value: 10 ÷ 250 = 0.04', '4% error. Check: 4% of 250 = 10'] }
+        { t: 'A value changes from 80 to 100. Find the percent of change.', s: [
+          'Find the change: 100 − 80 = 20, and it is positive, so this is an increase.',
+          'The base is the original value, 80.',
+          'Divide: 20 ÷ 80 = 0.25.',
+          'Multiply by 100: 0.25 × 100 = 25, so the answer is a 25% increase.',
+          'Check: 80 × 1.25 = 100, which is the new value.',
+        ] },
+        { t: 'A value changes from 45 to 36. Find the percent of change.', s: [
+          'Find the change: 36 − 45 = −9, and the minus means a decrease.',
+          'The base is the original value, 45.',
+          'Divide the size of the change by the base: 9 ÷ 45 = 0.2.',
+          'Multiply by 100: 0.2 × 100 = 20, so the answer is a 20% decrease.',
+          'Check: 45 × 0.8 = 36, which is the new value.',
+        ] },
+        { t: 'A bag is labeled 250 g. A scale reads 260 g. Find the percent error.', s: [
+          'Find the error: 260 − 250 = 10 g. The size is what matters, so use 10.',
+          'The base is the exact value on the label, 250 g.',
+          'Divide: 10 ÷ 250 = 0.04.',
+          'Multiply by 100: 0.04 × 100 = 4, so the percent error is 4%.',
+          'Check: 4% of 250 = 0.04 × 250 = 10, which is the error we found.',
+        ] },
       ],
       try: ['Find the percent of change: 50 → 65.', 'Find the percent of change: 200 → 150.', 'Exact 80, measured 84 — find the percent error.'],
       tryAns: ['30% increase', '25% decrease', '5% error']
@@ -945,7 +1040,7 @@
 
   /* ═══════════ 3-5 Solve Markup and Markdown Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l5', code: '3-5', video: 'I0acHRSxTcA', title: 'Solve Markup and Markdown Problems',
+    id: 't3l5', code: '3-5', video: 'mzsyoMWz15g', title: 'Solve Markup and Markdown Problems',
     sub: 'Cost → selling price · Regular → sale price · Profit',
     calc: true,
     hintA: '🧭 Markup percent acts on the COST. Discount percent acts on the REGULAR price. Always ask: percent OF WHAT?',
@@ -959,11 +1054,36 @@
         { h: 'ONE-MULTIPLY SHORTCUT', b: 'Increase → × (1 + r): +25% → × 1.25 · Decrease → × (1 − r): −30% → × 0.7' },
         { h: 'PROFIT', b: 'profit = selling price − cost: sell 208 − cost 160 = profit 48' }
       ],
-      steps: ['Spot the base: cost (for markup) or regular price (for discount)', 'Find the amount: percent × base — or use the × (1 ± r) shortcut', 'Add or subtract — label the final price with EGP'],
+      steps: [
+        'Ask first: percent of what? For a markup the base is the cost the shop paid; for a discount the base is the regular price.',
+        'Find the amount of the change by multiplying the percent, as a decimal, by that base.',
+        'Add the change to the base for a markup, or subtract it for a discount. That gives the price the customer pays.',
+        'Use the one-step shortcut when you are confident: a 25% markup is multiply by 1.25, and a 30% discount is multiply by 0.70.',
+        'If the question gives the two prices and asks for the percent, subtract to find the change, then divide by the base and multiply by 100.',
+        'Check the size of the answer: a markup must be bigger than the cost, and a discount must be smaller than the regular price.',
+      ],
       ex: [
-        { t: 'A shop buys a vase for EGP 200 and marks it up 40%. Find the selling price.', s: ['Base = cost = EGP 200', 'Markup: 0.40 × 200 = EGP 80', 'Selling price = 200 + 80 = EGP 280. Check: 200 × 1.4 = 280'] },
-        { t: 'A jacket\'s regular price is EGP 350 with a 20% discount. Find the sale price.', s: ['Base = regular = EGP 350', 'Discount: 0.20 × 350 = EGP 70', 'Sale price = 350 − 70 = EGP 280. Check: 350 × 0.8 = 280'] },
-        { t: 'A shirt costs EGP 160 and sells for EGP 208. Find the markup percent.', s: ['Markup: 208 − 160 = EGP 48', 'Divide by the cost: 48 ÷ 160 = 0.3', '30% markup. Check: 160 × 1.3 = 208'] }
+        { t: 'A shop buys a vase for EGP 200 and marks it up 40%. Find the selling price.', s: [
+          'The percent acts on the cost, so the base is EGP 200.',
+          'Find the markup: 0.40 × 200 = EGP 80.',
+          'Add it to the cost: 200 + 80 = EGP 280.',
+          'Answer: the selling price is EGP 280.',
+          'Check with the shortcut: 200 × 1.4 = 280, the same answer.',
+        ] },
+        { t: 'A jacket\'s regular price is EGP 350 with a 20% discount. Find the sale price.', s: [
+          'The percent acts on the regular price, so the base is EGP 350.',
+          'Find the discount: 0.20 × 350 = EGP 70.',
+          'Subtract it from the regular price: 350 − 70 = EGP 280.',
+          'Answer: the sale price is EGP 280.',
+          'Check with the shortcut: 350 × 0.8 = 280, the same answer.',
+        ] },
+        { t: 'A shirt costs EGP 160 and sells for EGP 208. Find the markup percent.', s: [
+          'Find the change first: 208 − 160 = EGP 48.',
+          'The base is the cost, EGP 160, because a markup is measured on the cost.',
+          'Divide: 48 ÷ 160 = 0.3.',
+          'Multiply by 100: 0.3 × 100 = 30, so the markup is 30%.',
+          'Check: 160 × 1.3 = 208, which is the selling price.',
+        ] },
       ],
       try: ['Cost EGP 300, markup 25% — find the selling price.', 'Regular EGP 480, discount 25% — find the sale price.', 'Cost EGP 250, selling EGP 300 — find the markup percent.'],
       tryAns: ['EGP 375', 'EGP 360', '20%']
@@ -1151,7 +1271,7 @@
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l6', code: '3-6', video: '-wjWYtb6sME', title: 'Solve Simple Interest Problems',
+    id: 't3l6', code: '3-6', video: 'xbD1kP0R8pg', title: 'Solve Simple Interest Problems',
     sub: 'I = Prt · Principal, rate and time · Total amount',
     calc: true,
     hintA: '🧭 Simple interest pays the same amount every year: I = P × r × t — principal × rate (as a decimal) × time in years.',
@@ -1165,11 +1285,36 @@
         { h: 'FIND r OR t', b: 'r = I ÷ (P × t) · t = I ÷ (P × r): I = 240, P = 1,500, t = 2 → r = 0.08 = 8%' },
         { h: 'SAME EVERY YEAR', b: 'Simple interest adds the same I each year — it does not grow on itself: 100 at 10% → +10, +10, +10…' }
       ],
-      steps: ['List P, r, t — convert r to a decimal and t to years', 'Substitute into I = Prt and multiply carefully', 'Add for the total: A = P + I — label the answer with EGP'],
+      steps: [
+        'Write down the three values and convert before you substitute anything: the rate as a decimal, and the time in years.',
+        'To convert the rate, move the point two places left: 6% becomes 0.06.',
+        'To convert the time, remember that months are fractions of a year: 6 months is 0.5 year and 9 months is 0.75 year.',
+        'Substitute into I = P × r × t and multiply one step at a time, writing down the result after each multiplication.',
+        'If the question asks for the total amount, add the interest to the principal: A = P + I.',
+        'If the interest is given and the rate or the time is missing, rearrange: r = I ÷ (P × t) or t = I ÷ (P × r).',
+      ],
       ex: [
-        { t: 'EGP 2,000 is deposited at 5% simple interest for 3 years. Find the interest and the total amount.', s: ['P = 2,000, r = 5% = 0.05, t = 3', 'I = 2,000 × 0.05 × 3 = EGP 300', 'A = 2,000 + 300 = EGP 2,300'] },
-        { t: 'EGP 4,500 is invested at 4% for 6 months. Find the interest.', s: ['6 months = 1/2 year → t = 0.5', 'I = 4,500 × 0.04 × 0.5', 'I = EGP 90'] },
-        { t: 'EGP 1,500 earns EGP 240 of interest in 2 years. Find the rate.', s: ['r = I ÷ (P × t) = 240 ÷ (1,500 × 2)', 'r = 240 ÷ 3,000 = 0.08', 'r = 8%. Check: 1,500 × 0.08 × 2 = 240'] }
+        { t: 'EGP 2,000 is deposited at 5% simple interest for 3 years. Find the interest and the total amount.', s: [
+          'List what you have: P = 2,000, r = 5% = 0.05, t = 3 years.',
+          'Substitute: I = 2,000 × 0.05 × 3.',
+          'Multiply in steps: 2,000 × 0.05 = 100, then 100 × 3 = 300.',
+          'So the interest is EGP 300.',
+          'The total amount is principal plus interest: 2,000 + 300 = EGP 2,300.',
+        ] },
+        { t: 'EGP 4,500 is invested at 4% for 6 months. Find the interest.', s: [
+          'List what you have: P = 4,500 and r = 4% = 0.04.',
+          'Convert the time: 6 months is half a year, so t = 0.5.',
+          'Substitute: I = 4,500 × 0.04 × 0.5.',
+          'Multiply in steps: 4,500 × 0.04 = 180, then 180 × 0.5 = 90.',
+          'So the interest is EGP 90.',
+        ] },
+        { t: 'EGP 1,500 earns EGP 240 of interest in 2 years. Find the rate.', s: [
+          'The rate is missing, so rearrange the formula: r = I ÷ (P × t).',
+          'Work out the bottom first: P × t = 1,500 × 2 = 3,000.',
+          'Divide: r = 240 ÷ 3,000 = 0.08.',
+          'Turn the decimal into a percent: 0.08 × 100 = 8%.',
+          'Check: 1,500 × 0.08 × 2 = 240, which is the interest we were given.',
+        ] },
       ],
       try: ['P = EGP 800 at 6% for 5 years. Find I.', 'P = EGP 2,000 at 3% for 9 months. Find I.', 'P = EGP 5,000, t = 4 years, I = EGP 800. Find r.'],
       tryAns: ['EGP 240', 'EGP 45', '4%']

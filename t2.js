@@ -71,7 +71,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-1 Connect Ratios, Rates, and Unit Rates ═══════════ */
   T2.lessons.push({
-    id: 't2l1', code: '2-1', video: 'CRX8OESmrTE', title: 'Connect Ratios, Rates, and Unit Rates',
+    id: 't2l1', code: '2-1', video: '16r-xQP23_M', title: 'Connect Ratios, Rates, and Unit Rates',
     sub: 'Ratios · Rates · Unit rates · Better buys',
     calc: true,
     hintA: '🧭 A unit rate tells you the value of ONE unit — divide the top by the bottom.',
@@ -85,11 +85,34 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'UNIT RATE', b: 'Denominator 1. Divide: 150 ÷ 3 = 50 km per hour' },
         { h: '"PER" = FOR EACH ONE', b: 'EGP 12 per kg = EGP 12 for each 1 kg. Smaller cost per unit wins.' }
       ],
-      steps: ['Write the rate: first quantity over the second — match the order of the question', 'Divide: numerator ÷ denominator', 'Label the unit: "per" + the unit of the bottom quantity (EGP/kg, km/h)'],
+      steps: [
+        'Write the two quantities in the order the question asks for, one over the other. The order matters: km per hour is not the same as hours per km.',
+        'Check the units. Different units mean you have a rate; the same units mean you have a plain ratio.',
+        'Divide the top by the bottom. That gives the amount that goes with exactly one of the bottom units.',
+        'Label the answer with per and the unit of the bottom quantity: EGP per notebook, km per hour.',
+        'Check by multiplying back: unit rate × the bottom quantity must give the top quantity.',
+        'To compare two offers, find the unit rate of each one first, then compare those two numbers. The smaller cost for one unit is the better buy.',
+      ],
       ex: [
-        { t: 'EGP 96 for 6 notebooks', s: ['Write the rate: EGP 96 / 6 notebooks', 'Divide: 96 ÷ 6 = 16', 'Label: EGP 16 per notebook. Check: 16 × 6 = 96'] },
-        { t: 'A car travels 234 km in 4 hours. Find the speed.', s: ['Write the rate: 234 km / 4 h', 'Divide: 234 ÷ 4 = 58.5', 'Label: 58.5 km per hour'] },
-        { t: 'Better buy: 3 kg of rice for EGP 84, or 5 kg for EGP 130?', s: ['3-kg bag: 84 ÷ 3 = EGP 28 per kg', '5-kg bag: 130 ÷ 5 = EGP 26 per kg', '26 < 28 → the 5-kg bag is the better buy'] }
+        { t: 'EGP 96 for 6 notebooks', s: [
+          'Write the rate in the order asked: EGP 96 over 6 notebooks.',
+          'Divide the top by the bottom: 96 ÷ 6 = 16.',
+          'Label it: EGP 16 per notebook.',
+          'Check: 16 × 6 = 96, which is the amount we started with.',
+        ] },
+        { t: 'A car travels 234 km in 4 hours. Find the speed.', s: [
+          'Write the rate: 234 km over 4 hours.',
+          'Divide: 234 ÷ 4 = 58.5.',
+          'Label it: 58.5 km per hour.',
+          'Check: 58.5 × 4 = 234 km.',
+        ] },
+        { t: 'Better buy: 3 kg of rice for EGP 84, or 5 kg for EGP 130?', s: [
+          'First bag: 84 ÷ 3 = EGP 28 for each kg.',
+          'Second bag: 130 ÷ 5 = EGP 26 for each kg.',
+          'Both prices are now for 1 kg, so they can be compared directly.',
+          '26 is less than 28, so the 5-kg bag is the better buy.',
+          'Check: 26 × 5 = 130 and 28 × 3 = 84, so both unit rates are right.',
+        ] },
       ],
       try: ['EGP 120 for 4 tickets — find the unit rate.', 'A bike travels 96 km in 3 hours — find the speed.', 'Better buy: 2 L of juice for EGP 36, or 3 L for EGP 51?'],
       tryAns: ['EGP 30 per ticket', '32 km per hour', '3 L for EGP 51 (EGP 17 per L)']
@@ -241,7 +264,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-2 Identify Unit Rates from Ratios of Fractions ═══════════ */
   T2.lessons.push({
-    id: 't2l2', code: '2-2', video: 'IIf4yyolimE', title: 'Identify Unit Rates from Ratios of Fractions',
+    id: 't2l2', code: '2-2', video: 'XJn2q7yd09A', title: 'Identify Unit Rates from Ratios of Fractions',
     sub: 'Complex fractions · Keep–Change–Flip · Reciprocals',
     calc: false,
     hintA: '🧭 The fraction bar means DIVISION. A complex fraction stacked on a fraction is just top ÷ bottom.',
@@ -255,11 +278,35 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'RECIPROCAL', b: 'Swap top and bottom: 3/8 → 8/3. A number × its reciprocal = 1' },
         { h: 'CHECK', b: 'unit rate × second quantity = first quantity — multiply back to test' }
       ],
-      steps: ['Stack it: write the first quantity over the second as a complex fraction', 'Keep – Change – Flip: ÷ becomes × and the second fraction flips', 'Multiply, simplify, and label with "per" + the unit'],
+      steps: [
+        'Write the first quantity over the second as one fraction stacked on another. The middle bar is a division sign, so (1/2) over (1/4) means 1/2 ÷ 1/4.',
+        'Keep the top fraction as it is. Nothing about it changes.',
+        'Change the division sign to multiplication, and flip the bottom fraction upside down. That flipped fraction is the reciprocal.',
+        'Cancel a number on top with a number on the bottom that share a factor, then multiply top by top and bottom by bottom.',
+        'Simplify the answer, and check by multiplying back: unit rate × the second quantity must give the first quantity.',
+      ],
       ex: [
-        { t: 'Find the unit rate: (1/2) ÷ (1/4)', s: ['Keep–Change–Flip: 1/2 × 4/1', 'Multiply: 4/2 = 2', 'Check: 2 × 1/4 = 1/2'] },
-        { t: 'A snail crawls 2/3 km in 1/4 hour. Find the speed in km per hour.', s: ['Write the rate: (2/3) ÷ (1/4)', 'Keep–Change–Flip: 2/3 × 4/1 = 8/3', 'Simplify: 8/3 = 2 2/3 km per hour'] },
-        { t: 'A recipe uses 1/4 cup of oil for every 3/4 cup of vinegar. How much oil per 1 cup of vinegar?', s: ['Write the rate: (1/4) ÷ (3/4)', 'Keep–Change–Flip: 1/4 × 4/3 = 4/12', 'Simplify: 1/3 cup of oil per cup of vinegar'] }
+        { t: 'Find the unit rate: (1/2) ÷ (1/4)', s: [
+          'The stack means 1/2 ÷ 1/4.',
+          'Keep the first: 1/2. Change ÷ to × and flip the second, so 1/4 becomes 4/1.',
+          'Multiply: (1 × 4) over (2 × 1) = 4/2.',
+          'Simplify: 4/2 = 2.',
+          'Check: 2 × 1/4 = 1/2, which is the first quantity.',
+        ] },
+        { t: 'A snail crawls 2/3 km in 1/4 hour. Find the speed in km per hour.', s: [
+          'Write the rate in the order asked: (2/3) over (1/4), which means 2/3 ÷ 1/4.',
+          'Keep the first: 2/3. Change ÷ to × and flip the second, so 1/4 becomes 4/1.',
+          'Multiply: (2 × 4) over (3 × 1) = 8/3.',
+          'Write it as a mixed number: 8/3 = 2 2/3 km per hour.',
+          'Check: 2 2/3 × 1/4 = 2/3, which is the distance we started with.',
+        ] },
+        { t: 'A recipe uses 1/4 cup of oil for every 3/4 cup of vinegar. How much oil per 1 cup of vinegar?', s: [
+          'Write the rate in the order asked, oil over vinegar: (1/4) ÷ (3/4).',
+          'Keep the first: 1/4. Change ÷ to × and flip the second, so 3/4 becomes 4/3.',
+          'Multiply: (1 × 4) over (4 × 3) = 4/12.',
+          'Simplify: divide the top and the bottom by 4, so 4/12 = 1/3.',
+          'Answer: 1/3 cup of oil for each cup of vinegar.',
+        ] },
       ],
       try: ['(2/3) ÷ (1/9) = ?', 'A turtle walks 1/2 km in 1/4 hour. Find the speed in km per hour.', 'Flour 2/3 cup per sugar 1/6 cup — how much flour per 1 cup of sugar?'],
       tryAns: ['6', '2 km per hour', '4 cups']
@@ -440,7 +487,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-3 Understand Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l3', code: '2-3', video: 'o6MXz-xB8jk', title: 'Understand Proportional Relationships',
+    id: 't2l3', code: '2-3', video: 'vkMvgS6-CZQ', title: 'Understand Proportional Relationships',
     sub: 'Equivalent ratios · Proportions · Cross products',
     calc: true,
     hintA: '🧭 Equivalent ratios: multiply or divide BOTH quantities by the same number.',
@@ -454,11 +501,33 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'CROSS PRODUCTS', b: 'a/b = c/d is true exactly when a × d = b × c — the diagonals match' },
         { h: 'CAUTION', b: 'ADDING the same number does NOT keep ratios equivalent: 2 : 3 ≠ 4 : 5' }
       ],
-      steps: ['Simplify each ratio (divide both parts by their GCF)', 'Compare: same simplest form? Or test cross products a × d = b × c', 'Conclude: equal → equivalent (proportional), not equal → not equivalent'],
+      steps: [
+        'Simplify each ratio first. Divide both parts by the number that goes into both, because smaller numbers are easier to compare.',
+        'Put the two simplest forms side by side. If they match, the ratios are equivalent and the relationship is proportional.',
+        'If they do not match, do not give up yet: test with cross products. Multiply the top of one ratio by the bottom of the other, and do the same the other way.',
+        'Compare the two products. Equal products mean the ratios are equal; different products mean they are not.',
+        'When the proportion has a letter in it, the same cross products turn it into a simple equation: 4x = 60, so x = 60 ÷ 4 = 15.',
+        'Check by putting your answer back into the ratio and simplifying, because the check costs one line and catches a slip.',
+      ],
       ex: [
-        { t: 'Are 6 : 9 and 10 : 15 equivalent?', s: ['Simplify: 6 : 9 = 2 : 3 and 10 : 15 = 2 : 3', 'Same simplest form', 'Equivalent — check: 6 × 15 = 90 and 9 × 10 = 90'] },
-        { t: 'Are 4/7 and 12/20 equivalent?', s: ['Cross products: 4 × 20 = 80 and 7 × 12 = 84', '80 ≠ 84', 'Not equivalent'] },
-        { t: 'Solve the proportion 3/4 = x/20', s: ['Cross products: 3 × 20 = 60 and 4 × x = 4x', 'Set equal: 4x = 60', 'x = 60 ÷ 4 = 15. Check: 15/20 = 3/4'] }
+        { t: 'Are 6 : 9 and 10 : 15 equivalent?', s: [
+          'Simplify the first ratio: 6 and 9 both divide by 3, so 6 : 9 = 2 : 3.',
+          'Simplify the second ratio: 10 and 15 both divide by 5, so 10 : 15 = 2 : 3.',
+          'Both simplest forms are 2 : 3, so the ratios are equivalent.',
+          'Check with cross products: 6 × 15 = 90 and 9 × 10 = 90. The two products match.',
+        ] },
+        { t: 'Are 4/7 and 12/20 equivalent?', s: [
+          'Cross products: multiply 4 by 20, which gives 80.',
+          'Multiply the other way: 7 by 12, which gives 84.',
+          '80 is not equal to 84, so the ratios are not equal.',
+          'Answer: not equivalent.',
+        ] },
+        { t: 'Solve the proportion 3/4 = x/20', s: [
+          'Cross products: 3 × 20 = 60, and 4 × x = 4x.',
+          'The two products must be equal, so 4x = 60.',
+          'Divide both sides by 4: x = 60 ÷ 4 = 15.',
+          'Check: 15/20 simplifies to 3/4, which is the ratio we started with.',
+        ] },
       ],
       try: ['Are 5 : 6 and 20 : 24 equivalent?', 'Solve 2/5 = x/45', 'Are 9/12 and 15/20 equivalent?'],
       tryAns: ['Yes — both simplify to 5 : 6', 'x = 18', 'Yes — both simplify to 3/4']
@@ -648,7 +717,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-4 Describe Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l4', code: '2-4', video: 'Yid-_Q8WBUM', title: 'Describe Proportional Relationships',
+    id: 't2l4', code: '2-4', video: 'Vif883GgYYI', title: 'Describe Proportional Relationships',
     sub: 'Constant of proportionality · The equation y = kx · Tables',
     calc: true,
     hintA: '🧭 In a proportional relationship y = kx — pick any row and divide y ÷ x to find k.',
@@ -662,11 +731,34 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'TABLE TEST', b: 'Proportional means y ÷ x is the same in every row: 12 ÷ 3 = 4 and 20 ÷ 5 = 4' },
         { h: 'ORIGIN RULE', b: 'Proportional means x = 0 forces y = 0. Otherwise it is y = kx + b — not proportional' }
       ],
-      steps: ['Pick a pair (x, y) with easy numbers', 'Divide: k = y ÷ x — test one more row, it must give the same k', 'Write the equation y = kx and use it to find any missing value'],
+      steps: [
+        'Pick one row of the table with easy numbers, and divide the second number by the first: k = y ÷ x.',
+        'Test one more row with the same division. If you get the same k, the relationship is proportional.',
+        'If k changes from row to row, stop: the table is not proportional, and no single equation y = kx fits it.',
+        'Write the equation with the k you found: y = kx. Then use it to find any missing value by putting x in and multiplying.',
+        'Check the answer in the table: a proportional table must also give y = 0 when x = 0, because 0 times anything is 0.',
+        'Say what k means in the story, because k is the amount for one unit: EGP per hour, km per litre, and so on.',
+      ],
       ex: [
-        { t: 'x: 2, 5, 9 · y: 6, 15, 27 — find k and write the equation.', s: ['Pick (2, 6): k = 6 ÷ 2 = 3', 'Check (5, 15): 15 ÷ 5 = 3 same k', 'Equation: y = 3x — test x = 9: 3 × 9 = 27'] },
-        { t: 'x (hours): 3, 7 · y (EGP): 40.5, 94.5 — find k. What does k mean?', s: ['k = 40.5 ÷ 3 = 13.5', 'Check: 13.5 × 7 = 94.5', 'Equation y = 13.5x — k means EGP 13.50 per hour'] },
-        { t: 'x: 0, 4, 8 · y: 5, 9, 13 — proportional?', s: ['9 ÷ 4 = 2.25 but 13 ÷ 8 = 1.625 — k changes', 'Also x = 0 gives y = 5, not 0', 'NOT proportional — y grows by adding, not multiplying'] }
+        { t: 'x: 2, 5, 9 · y: 6, 15, 27 — find k and write the equation.', s: [
+          'Pick the first pair (2, 6) and divide: k = 6 ÷ 2 = 3.',
+          'Test the second pair (5, 15): 15 ÷ 5 = 3, the same k.',
+          'Test the third pair (9, 27): 27 ÷ 9 = 3, again the same k, so the table is proportional.',
+          'Write the equation: y = 3x.',
+          'Use it for x = 9: 3 × 9 = 27, which matches the table.',
+        ] },
+        { t: 'x (hours): 3, 7 · y (EGP): 40.5, 94.5 — find k. What does k mean?', s: [
+          'Divide the first pair: k = 40.5 ÷ 3 = 13.5.',
+          'Check the second pair: 94.5 ÷ 7 = 13.5, the same k.',
+          'Write the equation: y = 13.5x.',
+          'Say what k means: y is money in EGP and x is hours, so k is EGP 13.50 for each hour.',
+        ] },
+        { t: 'x: 0, 4, 8 · y: 5, 9, 13 — proportional?', s: [
+          'Test the second pair: 9 ÷ 4 = 2.25.',
+          'Test the third pair: 13 ÷ 8 = 1.625.',
+          'The two results are different, so k is not constant and the table is not proportional.',
+          'One more sign: when x = 0 the table gives y = 5, but a proportional table must give y = 0. Here y grows by adding 4 each time, not by multiplying.',
+        ] },
       ],
       try: ['x: 4, 10 · y: 6, 15 — find k and write the equation.', 'x: 5, 8 · y: 12, 18 — proportional or not?', 'y = 7.5x — find y when x = 6.'],
       tryAns: ['k = 1.5 · y = 1.5x', 'Not proportional (12÷5 ≠ 18÷8)', 'y = 45']
@@ -851,7 +943,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-5 Graph Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l5', code: '2-5', video: 'oOmxOT1vDG8', title: 'Graph Proportional Relationships',
+    id: 't2l5', code: '2-5', video: 'qsPF13JbvgM', title: 'Graph Proportional Relationships',
     sub: 'Straight lines through the origin · Constant of proportionality · Comparing graphs',
     calc: true,
     hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the constant of proportionality.',
@@ -865,11 +957,33 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'k = y ÷ x', b: 'From (0, 0) to (1, k) the line climbs k units in 1 step across: k = 3 → up 3 for each 1 across' },
         { h: 'NOT PROPORTIONAL', b: 'A straight line NOT passing through (0, 0) is y = kx + b with b ≠ 0' }
       ],
-      steps: ['Make a table: x = 0, 1, 2, 3 and compute y = kx', 'Plot the points starting with the origin (0, 0)', 'Connect with a ruler — the line must pass through (0, 0)'],
+      steps: [
+        'Make a table first. Put x = 0, 1, 2, 3 and work out y = kx for each one, because a table of easy points makes the graph accurate.',
+        'Plot the points, and always start with (0, 0). Every proportional graph passes through the origin, because k × 0 = 0.',
+        'Join the points with a ruler. If they do not fall on one straight line, something is wrong with the table.',
+        'Read k off the graph: from the origin, go 1 step across and see how far the line climbs. That climb is k.',
+        'Compare two graphs by their steepness. The bigger k is the steeper line, because y climbs faster for the same step across.',
+        'If a line misses the origin, stop: it is not proportional, and its rule has an extra number added: y = kx + b.',
+      ],
       ex: [
-        { t: 'Graph y = 2x.', s: ['Table: x = 0, 1, 2, 3 → y = 0, 2, 4, 6', 'Plot (0,0), (1,2), (2,4), (3,6)', 'A straight line through the origin'] },
-        { t: 'Which line is steeper: y = 2x or y = ½x?', s: ['Both pass through (0, 0)', 'At x = 4: y = 2x gives 8, y = ½x gives 2', 'k = 2 > ½ → y = 2x is steeper'] },
-        { t: 'A line passes through (0, 0) and (4, 12). Is it proportional? Write its equation.', s: ['Origin test: (0, 0) is on the line', 'k = 12 ÷ 4 = 3', 'y = 3x — proportional. Check: 3 × 4 = 12'] }
+        { t: 'Graph y = 2x.', s: [
+          'Make the table: x = 0 gives y = 0, x = 1 gives y = 2, x = 2 gives y = 4, x = 3 gives y = 6.',
+          'Plot the four points: (0, 0), (1, 2), (2, 4), (3, 6).',
+          'Join them with a ruler. All four sit on one straight line.',
+          'The line passes through the origin, so it is proportional, and it climbs 2 for each 1 across.',
+        ] },
+        { t: 'Which line is steeper: y = 2x or y = ½x?', s: [
+          'Both lines pass through (0, 0), so compare how fast each one climbs.',
+          'At x = 4 the first line gives y = 2 × 4 = 8.',
+          'At x = 4 the second line gives y = ½ × 4 = 2.',
+          '8 is more than 2, so y = 2x is the steeper line, because k = 2 is bigger than k = ½.',
+        ] },
+        { t: 'A line passes through (0, 0) and (4, 12). Is it proportional? Write its equation.', s: [
+          '(0, 0) is on the line, so the origin test passes and the relationship is proportional.',
+          'Find k by dividing: k = 12 ÷ 4 = 3.',
+          'Write the equation: y = 3x.',
+          'Check with the point: 3 × 4 = 12, which is the y we were given.',
+        ] },
       ],
       try: ['Complete the table for y = 3x: x = 0, 1, 2 → y = ?', 'A line passes through (0, 0) and (5, 10). Find k.', 'Which is steeper: y = 4x or y = ¼x?'],
       tryAns: ['y = 0, 3, 6', 'k = 2', 'y = 4x']
@@ -1062,7 +1176,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-6 Apply Proportional Reasoning to Solve Problems ═══════════ */
   T2.lessons.push({
-    id: 't2l6', code: '2-6', video: 'yhW26dJzgtI', title: 'Apply Proportional Reasoning to Solve Problems',
+    id: 't2l6', code: '2-6', video: 'A5QXujtMsic', title: 'Apply Proportional Reasoning to Solve Problems',
     sub: 'Scale up and down · unit rate first · multi-step proportional problems',
     calc: true,
     hintA: '🧭 Find the multiplier first: how many times bigger is the new amount than the old one?',
@@ -1078,10 +1192,28 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'SAME RATIO', b: 'if one quantity doubles, the other doubles' },
         { h: 'CHECK', b: 'the ratio must stay the same' }
       ],
-      steps: ['Write the ratio you know', 'Find the scale factor or the unit rate', 'Apply it to the new amount', 'Check the ratio is unchanged'],
+      steps: [
+        'Write down the pair of numbers you already know, with their units, in the order the question uses them.',
+        'Find the amount for one unit by dividing: the cost of one kg, the distance in one hour. That single number is the unit rate.',
+        'Multiply the unit rate by the new amount. This is where most marks are won, because one multiplication answers the question.',
+        'If the numbers are awkward, use the scale factor instead: divide the new amount by the old one, then multiply everything by that factor.',
+        'Write the answer with its unit, then check that the ratio stayed the same. If the amount doubled, the cost must double too.',
+      ],
       ex: [
-        { t: '4 kg of rice costs EGP 60. Find the cost of 7 kg.', s: ['Unit rate: 60 ÷ 4 = 15 per kg', '7 × 15 = 105', 'EGP 105'] },
-        { t: 'A recipe for 6 people needs 3 cups. How many cups for 10 people?', s: ['Scale factor: 10 ÷ 6', '3 × 10/6 = 5', '5 cups'] }
+        { t: '4 kg of rice costs EGP 60. Find the cost of 7 kg.', s: [
+          'The pair we know is 4 kg for EGP 60.',
+          'Find the unit rate: 60 ÷ 4 = EGP 15 for each kg.',
+          'Multiply by the new amount: 7 × 15 = 105.',
+          'Answer: EGP 105.',
+          'Check the ratio: 60 ÷ 4 = 15 and 105 ÷ 7 = 15, so the ratio did not change.',
+        ] },
+        { t: 'A recipe for 6 people needs 3 cups. How many cups for 10 people?', s: [
+          'The pair we know is 6 people for 3 cups.',
+          'Find the unit rate: 3 ÷ 6 = 1/2 cup for each person.',
+          'Multiply by the new amount: 10 × 1/2 = 5 cups.',
+          'Or use the scale factor: 10 ÷ 6, and 3 × 10/6 = 5, the same answer.',
+          'Check: 5 ÷ 10 = 1/2 and 3 ÷ 6 = 1/2, so the ratio stayed the same.',
+        ] },
       ],
       try: ['5 pens cost EGP 40. Cost of 12 pens?', 'A car goes 120 km in 2 hours. How far in 5 hours?'],
       tryAns: ['EGP 96', '300 km']

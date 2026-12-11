@@ -1,8 +1,10 @@
 /* ============================================================
    AID Mathematics Academy · Grade 7 — games7.js
-   Brain-break games worth playing. The break still fires after every
-   5 questions; the game is the reward.
-   No punishing clock, no lose screen, silent on failure, skip always there.
+   Brain-break games worth playing. The break fires after every 5
+   questions and now runs itself: one game is picked at random, it gets
+   its own countdown, and when the countdown ends (or the game is won)
+   the overlay closes by itself and the questions carry on.
+   Nothing to choose, nothing to press. No lose screen, silent on failure.
    Standalone file: delete it and the break simply does not open.
    ============================================================ */
 (function () {
@@ -14,7 +16,7 @@
     '#gm-ov{position:fixed;inset:0;z-index:9990;background:rgba(8,11,20,.95);display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}' +
     '#gm-ov .gm-panel{width:100%;max-width:430px;background:#141b2c;border:1px solid #2b3550;border-radius:16px;padding:13px 13px 11px;box-shadow:0 18px 50px rgba(0,0,0,.55)}' +
     '#gm-ov .gm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}' +
-    '#gm-ov .gm-title{font:700 15px/1.2 system-ui,sans-serif;color:' + GOLD + '}' +
+    '#gm-ov .gm-title{font:700 15px/1.2 system-ui,sans-serif;color:' + GOLD + ';flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#gm-ov .gm-chip{font:600 11px/1 system-ui,sans-serif;color:' + INK + ';background:rgba(210,164,77,.16);border:1px solid rgba(210,164,77,.45);border-radius:999px;padding:5px 9px;white-space:nowrap}' +
     '#gm-ov .gm-sub{font:400 12px/1.45 system-ui,sans-serif;color:' + MUT + ';margin:0 0 10px}' +
     '#gm-ov .gm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}' +
@@ -27,11 +29,9 @@
     '#gm-ov .gm-btn{flex:1;font:600 13px/1 system-ui,sans-serif;padding:11px 8px;border-radius:10px;border:1px solid #33405f;background:#1b2438;color:' + INK + ';cursor:pointer}' +
     '#gm-ov .gm-btn.pri{background:rgba(210,164,77,.18);border-color:' + GOLD + ';color:' + GOLD + '}' +
     '#gm-ov .gm-btn.sm{flex:0 0 auto;padding:9px 12px;font-size:12px}' +
-    '#gm-ov .gm-menu{display:grid;gap:8px}' +
-    '#gm-ov .gm-card{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid #33405f;background:#1b2438;cursor:pointer}' +
-    '#gm-ov .gm-card b{display:block;font:700 14px/1.2 system-ui,sans-serif;color:' + INK + '}' +
-    '#gm-ov .gm-card span{display:block;font:400 11.5px/1.35 system-ui,sans-serif;color:' + MUT + ';margin-top:2px}' +
-    '#gm-ov .gm-ico{font-size:20px;line-height:1;width:22px;text-align:center}' +
+        '#gm-ov .gm-clock{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:' + GOLD + ';background:rgba(210,164,77,.12);border:1px solid rgba(210,164,77,.38);border-radius:999px;padding:6px 9px;min-width:48px;text-align:center;white-space:nowrap}' +
+    '#gm-ov .gm-clock.low{color:#e08a6a;border-color:rgba(224,138,106,.65);background:rgba(224,138,106,.15)}' +
+    '#gm-ov .gm-note{font:600 12px/1.4 system-ui,sans-serif;color:' + MUT + ';text-align:center;margin-top:9px}' +
     '#gm-ov .c4-top{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}' +
     '#gm-ov .c4-drop{height:26px;border-radius:8px;border:1px solid #33405f;background:#1b2438;color:' + GOLD + ';font:700 15px/1 system-ui;cursor:pointer}' +
     '#gm-ov .c4-b{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#101728;border:1px solid #2b3550;border-radius:10px;padding:4px}' +
@@ -54,14 +54,15 @@
     '@media (max-width:380px){#gm-ov .gm-cell{font-size:30px}#gm-ov .mem-card{min-height:58px;font-size:12px}}';
 
   var GAMES = [
-    { id: 'xo', ico: '✕', title: 'X-O', sub: 'Three in a row against the machine. Beat it and it sharpens up.', open: openXO },
-    { id: 'c4', ico: '▣', title: 'Connect Four', sub: 'Four in a line, any direction. The machine looks ahead.', open: openC4 },
-    { id: 'mem', ico: '❖', title: 'Memory Match', sub: 'Turn two cards: an expression and its value from this lesson.', open: openMem },
-    { id: 'tgt', ico: '✦', title: 'Make the Target', sub: 'Four numbers, one target. Reach it with + − × ÷.', open: openTarget },
-    { id: 'air', ico: '●', title: 'Air Hockey', sub: 'Drag your paddle, first to 3. Quick hands, no clock.', open: openAir }
+    { id: 'xo', ico: '✕', title: 'X-O', sub: 'Three in a row against the machine. Beat it and it sharpens up.', dur: 45, open: openXO },
+    { id: 'c4', ico: '▣', title: 'Connect Four', sub: 'Four in a line, any direction. The machine looks ahead.', dur: 75, open: openC4 },
+    { id: 'mem', ico: '❖', title: 'Memory Match', sub: 'Turn two cards: an expression and its value from this lesson.', dur: 60, open: openMem },
+    { id: 'tgt', ico: '✦', title: 'Make the Target', sub: 'Four numbers, one target. Reach it with + − × ÷.', dur: 60, open: openTarget },
+    { id: 'air', ico: '●', title: 'Air Hockey', sub: 'Drag your paddle, first to 3. Quick hands, no clock.', dur: 60, open: openAir }
   ];
 
   var ov = null, opts = null, earned = 0, cleanup = null;
+  var lastPick = null, clockId = null, clockEnd = 0, overId = null, closing = false;
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function style() {
@@ -76,11 +77,15 @@
 
   function open(o) {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
-    opts = o || {}; earned = 0; style();
+    opts = o || {}; earned = 0; style(); closing = false;
     ov = el('div'); ov.id = 'gm-ov'; document.body.appendChild(ov);
-    menu();
+    launch();
   }
   function close() {
+    if (closing) return;
+    closing = true;
+    stopClock();
+    if (overId) { clearTimeout(overId); overId = null; }
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
     ov = null;
@@ -93,34 +98,60 @@
     var p = el('div', 'gm-panel'), h = el('div', 'gm-head');
     h.appendChild(el('div', 'gm-title', title));
     if (chip) h.appendChild(el('div', 'gm-chip', chip));
+    var ck = el('div', 'gm-clock', '0:00'); ck.id = 'gm-clock';
+    h.appendChild(ck);
     p.appendChild(h); ov.appendChild(p);
     return p;
   }
   function backRow(p, againFn) {
     var row = el('div', 'gm-row');
-    if (againFn) { var a = el('button', 'gm-btn', 'Play again'); a.type = 'button'; a.onclick = againFn; row.appendChild(a); }
-    var b = el('button', 'gm-btn pri', 'Back to the questions →'); b.type = 'button'; b.onclick = close;
+    var b = el('button', 'gm-btn', 'Back to the questions →'); b.type = 'button'; b.onclick = close;
     row.appendChild(b); p.appendChild(row);
   }
-  function menu() {
-    var p = panel('Break · pick a game', '+' + earned + ' ★');
-    p.appendChild(el('div', 'gm-sub', 'You earned this. One short game, then back to the lesson.'));
-    var m = el('div', 'gm-menu');
-    GAMES.forEach(function (g) {
-      var c = el('div', 'gm-card');
-      c.appendChild(el('div', 'gm-ico', g.ico));
-      var box = el('div');
-      box.appendChild(el('b', null, g.title));
-      box.appendChild(el('span', null, g.sub));
-      c.appendChild(box);
-      c.onclick = function () { g.open(); };
-      m.appendChild(c);
-    });
-    p.appendChild(m);
-    var skip = el('button', 'gm-btn', 'Skip · back to the questions');
-    skip.type = 'button'; skip.onclick = close;
-    skip.style.marginTop = '8px';
-    p.appendChild(skip);
+  /* ═══════════════ the break runs itself ═══════════════ */
+  function launch() {
+    var pool = GAMES.filter(function (g) { return g.id !== lastPick; });
+    if (!pool.length) pool = GAMES;
+    var g = pool[Math.floor(Math.random() * pool.length)];
+    lastPick = g.id;
+    g.open();
+    startClock(g.dur || 60);
+  }
+  function clockEl() { return document.getElementById('gm-clock'); }
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function startClock(sec) {
+    stopClock();
+    clockEnd = Date.now() + sec * 1000;
+    var c = clockEl(); if (c) { c.textContent = fmt(sec); c.className = 'gm-clock'; }
+    clockId = setInterval(function () {
+      var left = (clockEnd - Date.now()) / 1000, c2 = clockEl();
+      if (c2) { c2.textContent = fmt(left); c2.className = 'gm-clock' + (left <= 10 ? ' low' : ''); }
+      if (left <= 0) timeUp();
+    }, 200);
+  }
+  function stopClock() { if (clockId) { clearInterval(clockId); clockId = null; } }
+  function note(t) {
+    if (!ov) return;
+    var n = ov.querySelector('.gm-note');
+    if (!n) {
+      n = el('div', 'gm-note');
+      var p = ov.querySelector('.gm-panel');
+      if (p) p.appendChild(n); else return;
+    }
+    n.textContent = t;
+  }
+  /* the game's own clock ran out */
+  function timeUp() {
+    stopClock();
+    var c = clockEl(); if (c) { c.textContent = '0:00'; c.className = 'gm-clock low'; }
+    note('Time is up. Back to the lesson…');
+    if (!overId) overId = setTimeout(close, 1100);
+  }
+  /* the game finished on its own */
+  function gameOver() {
+    stopClock();
+    note('Back to the lesson in a moment…');
+    if (!overId) overId = setTimeout(close, 2400);
   }
 
   /* ═══════════════════ 1) X-O ═══════════════════ */
@@ -200,7 +231,7 @@
         (w.line || []).forEach(function (i) { cells[i].className += ' win'; });
         say.innerHTML = 'The machine found a line. Have another go — it slips sometimes.';
       }
-      save(); paint();
+      save(); paint(); gameOver();
     }
     function machine() {
       busy = true; say.textContent = 'Machine thinking…';
@@ -325,7 +356,7 @@
         say.innerHTML = (Math.min(4, G.c4.wins) > level) ? 'Four in a line. The machine is paying attention now.' : 'Four in a line. Rematch?';
       } else if (w.who === 'D') say.innerHTML = 'The board filled up. Nobody cracked it.';
       else { (w.cells || []).forEach(function (i) { cells[i].className += ' win'; }); say.innerHTML = 'The machine connected four. Go again — it slips sometimes.'; }
-      save();
+      save(); gameOver();
     }
     function machine() {
       busy = true; say.textContent = 'Machine thinking…';
@@ -409,7 +440,7 @@
         done++; earned += 1; sfx('ok');
         say.textContent = done === pairs.length ? 'All matched. Nicely done.' : 'Matched. ' + (pairs.length - done) + ' to go.';
         open1 = open2 = -1;
-        if (done === pairs.length) { earned += 3; sfx('win'); save(); }
+        if (done === pairs.length) { earned += 3; sfx('win'); save(); gameOver(); }
         return;
       }
       lock = true;
@@ -522,6 +553,7 @@
         if (cur[0] === pz.target) {
           G.tgt.solved++; earned += 5; sfx('win'); save();
           say.innerHTML = 'You made <b>' + pz.target + '</b>. Perfect.';
+          gameOver();
         } else {
           say.innerHTML = 'You made <b>' + cur[0] + '</b>, not ' + pz.target + '. Undo a step and try again.';
           over = false;
@@ -599,7 +631,7 @@
       G.air.played = (G.air.played || 0) + 1; earned += 2;
       if (score.you > score.cpu) { G.air.wins++; earned += 5; sfx('win'); say.innerHTML = 'You took it ' + score.you + ' : ' + score.cpu + '. Rematch?'; }
       else say.innerHTML = 'They took this one ' + score.cpu + ' : ' + score.you + '. You were close — rematch?';
-      save();
+      save(); gameOver();
     }
     function step(ts) {
       if (!last) last = ts;

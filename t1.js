@@ -76,7 +76,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-1 Relate Integers and Their Opposites ═══════════ */
   T1.lessons.push({
-    id: 't1la', code: '1-1', video: 'SY1YtSMU6GA', title: 'Relate Integers and Their Opposites',
+    id: 't1la', code: '1-1', video: 'dzHne1aDISw', title: 'Relate Integers and Their Opposites',
     sub: 'Opposites · absolute value · comparing and ordering integers',
     calc: false,
     hintA: '🧭 Two numbers are opposites when they are the same distance from 0 on different sides.',
@@ -91,10 +91,27 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'COMPARING', b: 'further right is greater · −2 > −7' },
         { h: 'DOUBLE NEGATIVE', b: 'the opposite of −8 is 8, written −(−8) = 8' }
       ],
-      steps: ['Find where the number sits on the number line', 'Opposite → same distance, other side of 0', 'Absolute value → distance only, drop the sign', 'To compare, the number further right is greater'],
+      steps: [
+        'Put the number on a number line first. The line shows two things at once: which side of 0 the number is on, and how far away it is.',
+        'For the opposite, start at 0 and move the same distance to the other side. Only the sign changes, so the opposite of −5 is 5.',
+        'For absolute value, keep the distance and drop the sign, because |n| means how far n is from 0. So |−7| = 7.',
+        'If the number is 0, stop there: 0 is its own opposite and |0| = 0.',
+        'To compare two numbers, look for the one further right. On the negative side that is the number closer to 0, so −2 > −7.',
+        'Write the answer, then check it: the number and its opposite must be the same distance from 0.',
+      ],
       ex: [
-        { t: 'Opposite and absolute value of −9', s: ['Opposite: 9', '|−9| = 9', 'Both are 9 — the distance is 9'] },
-        { t: 'Compare −4 and −11', s: ['−11 is further left', '−4 > −11'] }
+        { t: 'Opposite and absolute value of −9', s: [
+          '−9 sits 9 steps to the left of 0, so its distance from 0 is 9.',
+          'The opposite is the same 9 steps on the other side: 9.',
+          'The absolute value keeps the distance and drops the sign: |−9| = 9.',
+          'Check: −9 and 9 are both 9 steps from 0, so both answers fit.',
+        ] },
+        { t: 'Compare −4 and −11', s: [
+          '−4 is 4 steps left of 0. −11 is 11 steps left of 0.',
+          'Further left means smaller, so −11 is the smaller number.',
+          'That leaves −4 as the greater one: −4 > −11.',
+          'Check: −4 is closer to 0, and on the negative side closer to 0 is greater.',
+        ] },
       ],
       try: ['What is the opposite of 6?', 'What is |−15|?', 'Which is greater, −8 or −3?'],
       tryAns: ['−6', '15', '−3']
@@ -247,7 +264,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-2 Understand Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1lb', code: '1-2', video: 'zbI0Y_M7wqE', title: 'Understand Rational Numbers',
+    id: 't1lb', code: '1-2', video: 'FbkZ0hI_QIs', title: 'Understand Rational Numbers',
     sub: 'Fractions and decimals · terminating or repeating · ordering rational numbers',
     calc: true,
     hintA: '🧭 A rational number can be written as a fraction of two integers — including every terminating and every repeating decimal.',
@@ -262,10 +279,27 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'NEGATIVE FRACTIONS', b: '−3/4 = −0.75 · the sign stays in front' },
         { h: 'COMPARE', b: 'same form first, then compare' }
       ],
-      steps: ['Write the number as a fraction if it is not one', 'Divide to get a decimal if you need to compare', 'Keep the sign in front of the answer', 'Check the order on a number line'],
+      steps: [
+        'Ask one question first: can the number be written as a fraction with whole numbers on top and bottom? If it can, it is rational.',
+        'If you are given a fraction, divide the top by the bottom to reach its decimal form. 3 ÷ 4 = 0.75.',
+        'Look at the decimal you get. If it stops, it is terminating. If it repeats forever, it is repeating. Both are rational.',
+        'Keep the sign in front the whole way. Only the digits change when you divide, so −3/4 = −0.75.',
+        'To compare two numbers, write both in the same form first: fractions with fractions, decimals with decimals.',
+        'Then compare on a number line. The number further to the right is the greater one.',
+      ],
       ex: [
-        { t: 'Write −3/4 as a decimal', s: ['3 ÷ 4 = 0.75', 'The sign stays negative', '−0.75'] },
-        { t: 'Is 0.6̅ rational?', s: ['It repeats, so it is a decimal that never stops', 'But it equals 2/3, a fraction of integers', 'Yes, rational'] }
+        { t: 'Write −3/4 as a decimal', s: [
+          'The fraction means 3 divided by 4.',
+          '3 ÷ 4 = 0.75, and the decimal stops there, so it is terminating.',
+          'The fraction is negative, so the decimal is negative too: −0.75.',
+          'Check: 0.75 × 4 = 3, so the division is correct.',
+        ] },
+        { t: 'Is 0.6̅ rational?', s: [
+          'The bar means the 6 repeats forever: 0.666…',
+          'A repeating decimal still has a fraction form. Here it is 2/3, because 2 ÷ 3 = 0.666…',
+          '2 and 3 are whole numbers, so 2/3 is a fraction of two integers.',
+          'Answer: yes, it is rational.',
+        ] },
       ],
       try: ['Write 5/8 as a decimal.', 'Is 0.25 rational?', 'Which is greater, 0.7 or 2/3?'],
       tryAns: ['0.625', 'Yes, 1/4', '0.7']
@@ -425,7 +459,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-3 Add Integers ═══════════ */
   T1.lessons.push({
-    id: 't1lc', code: '1-3', video: 'R2mK7gmFpLU', title: 'Add Integers',
+    id: 't1lc', code: '1-3', video: 'w84vzVRBvko', title: 'Add Integers',
     sub: 'Same and different signs · additive inverses · number-line model',
     calc: false,
     hintA: '🧭 Same signs: add the absolute values and keep the sign. Different signs: subtract the smaller absolute value from the larger and keep the sign of the larger.',
@@ -440,10 +474,26 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'ADDING 0', b: 'n + 0 = n' },
         { h: 'NUMBER LINE', b: 'negative → move left · positive → move right' }
       ],
-      steps: ['Look at the signs', 'Same → add and keep the sign', 'Different → subtract and keep the sign of the larger absolute value', 'Check with a number line'],
+      steps: [
+        'Read the two signs before you calculate anything. The signs decide which rule you use.',
+        'Same signs: add the two distances from 0, then keep that shared sign. (−4) + (−6): 4 + 6 = 10, so −10.',
+        'Different signs: subtract the smaller distance from the larger one, then keep the sign of the number that was further from 0. (−9) + 4: 9 − 4 = 5, and 9 is the larger, so −5.',
+        'If the two numbers are opposites, stop early: they cancel and the answer is 0, because 7 + (−7) = 0.',
+        'Check on a number line. Start at the first number and move right for a positive, left for a negative.',
+      ],
       ex: [
-        { t: '(−7) + 3', s: ['Different signs: 7 − 3 = 4', '7 is larger and negative', 'Answer: −4'] },
-        { t: '(−5) + (−8)', s: ['Same signs: 5 + 8 = 13', 'Both negative', 'Answer: −13'] }
+        { t: '(−7) + 3', s: [
+          'The signs are different, so subtract the distances: 7 − 3 = 4.',
+          '7 is bigger than 3, and the 7 belongs to −7, so the answer takes the minus sign.',
+          'Answer: −4.',
+          'Check on the line: start at −7, move 3 steps right, and you land on −4.',
+        ] },
+        { t: '(−5) + (−8)', s: [
+          'Both signs are minus, so add the distances: 5 + 8 = 13.',
+          'Both numbers are negative, so the answer keeps the minus sign.',
+          'Answer: −13.',
+          'Check on the line: start at −5, move 8 steps left, and you land on −13.',
+        ] },
       ],
       try: ['(−6) + 2', '(−9) + (−4)', '12 + (−12)'],
       tryAns: ['−4', '−13', '0']
@@ -606,7 +656,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-4 Subtract Integers ═══════════ */
   T1.lessons.push({
-    id: 't1ld', code: '1-4', video: 'CX2s52MhdbU', title: 'Subtract Integers',
+    id: 't1ld', code: '1-4', video: 'QQnCrMloxGU', title: 'Subtract Integers',
     sub: 'Subtracting is adding the opposite · distance on the number line',
     calc: false,
     hintA: '🧭 Subtracting an integer is the same as adding its opposite: a − b = a + (−b).',
@@ -621,10 +671,26 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'NEGATIVE MINUS NEGATIVE', b: '(−4) − (−9) = (−4) + 9 = 5' },
         { h: 'CHECK', b: 'answer + the number subtracted = the first number' }
       ],
-      steps: ['Rewrite the subtraction as adding the opposite', 'Use the addition rules', 'Check by adding back'],
+      steps: [
+        'Do not subtract yet. Rewrite the subtraction as adding the opposite, because a − b and a + (−b) are the same number.',
+        'To rewrite, change the minus sign to plus and flip the sign of the second number: 3 − 8 becomes 3 + (−8).',
+        'Now use the addition rules. Different signs: subtract the distances and keep the sign of the larger number.',
+        'Watch the double minus: 5 − (−3) becomes 5 + 3, because the opposite of −3 is 3.',
+        'Check by adding back: your answer plus the number you subtracted must give the first number.',
+      ],
       ex: [
-        { t: '3 − 8', s: ['3 + (−8)', 'Different signs: 8 − 3 = 5, sign negative', '−5'] },
-        { t: '(−4) − (−9)', s: ['(−4) + 9', 'Different signs: 9 − 4 = 5', '5'] }
+        { t: '3 − 8', s: [
+          'Rewrite: 3 − 8 = 3 + (−8). The minus becomes plus and 8 becomes −8.',
+          'The signs are different, so subtract the distances: 8 − 3 = 5.',
+          '8 is bigger and it belongs to −8, so the answer is negative: −5.',
+          'Check: −5 + 8 = 3, which is the number we started with.',
+        ] },
+        { t: '(−4) − (−9)', s: [
+          'Rewrite: (−4) − (−9) = (−4) + 9. The second minus flips −9 to 9.',
+          'The signs are different, so subtract the distances: 9 − 4 = 5.',
+          '9 is bigger and it is positive, so the answer is positive: 5.',
+          'Check: 5 + (−9) = −4, which is the number we started with.',
+        ] },
       ],
       try: ['6 − 9', '(−5) − 3', '(−2) − (−7)'],
       tryAns: ['−3', '−8', '5']
@@ -779,7 +845,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-5 Add and Subtract Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1le', code: '1-5', video: 'VVPVuGemY8k', title: 'Add and Subtract Rational Numbers',
+    id: 't1le', code: '1-5', video: '0pxUcKilFes', title: 'Add and Subtract Rational Numbers',
     sub: 'Fractions and decimals with signs · common denominators',
     calc: true,
     hintA: '🧭 Same signs add and keep the sign. Different signs subtract and keep the sign of the larger absolute value — this works for fractions too.',
@@ -794,10 +860,28 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'DECIMALS', b: 'line up the points, then apply the sign rule' },
         { h: 'SUBTRACT = ADD OPPOSITE', b: 'a − b = a + (−b) works for fractions too' }
       ],
-      steps: ['Get a common denominator if the numbers are fractions', 'Apply the sign rules', 'Simplify the answer', 'Keep the sign in front'],
+      steps: [
+        'First check what kind of number you have. Fractions need a common denominator; decimals only need their points lined up.',
+        'For fractions, make the denominators the same before you touch the tops. Multiply the top and the bottom of a fraction by the same number, because that changes how it looks and not what it is worth.',
+        'For decimals, write one number above the other with the points in a column, then add or subtract the digits.',
+        'Now use the sign rules. Same signs: add the sizes and keep the sign. Different signs: subtract the smaller size from the larger and keep the sign of the larger.',
+        'If the question has a subtraction, turn it into adding the opposite first, because a − b = a + (−b).',
+        'Simplify the answer by dividing the top and the bottom by the same number, and keep the sign in front.',
+      ],
       ex: [
-        { t: '−1/4 + 3/4', s: ['Same denominator: (−1 + 3)/4', '= 2/4', '= 1/2'] },
-        { t: '0.7 + (−1.2)', s: ['Different signs: 1.2 − 0.7 = 0.5', '1.2 is larger and negative', '−0.5'] }
+        { t: '−1/4 + 3/4', s: [
+          'Both denominators are 4, so they already match. Nothing to change.',
+          'Add the tops and keep the bottom: (−1 + 3)/4.',
+          '−1 + 3: different signs, so 3 − 1 = 2, and 3 is larger and positive, so 2.',
+          'The answer is 2/4.',
+          'Simplify: divide the top and the bottom by 2, so 2/4 = 1/2.',
+        ] },
+        { t: '0.7 + (−1.2)', s: [
+          'The signs are different, so the answer takes the sign of the larger size. 1.2 is larger and it is negative.',
+          'Subtract the smaller from the larger: 1.2 − 0.7 = 0.5.',
+          'Keep the minus from the larger number: −0.5.',
+          'Check: −0.5 + 1.2 = 0.7, which is the number we started with.',
+        ] },
       ],
       try: ['−3/5 − 1/5', '0.4 + (−0.9)', '−1/2 + 1/4'],
       tryAns: ['−4/5', '−0.5', '−1/4']
@@ -953,7 +1037,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-6 Multiply Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l1', code: '1-6', video: '6za1HR9t4Fw', title: 'Multiply Integers',
+    id: 't1l1', code: '1-6', video: '4Jx-9-3RPnE', title: 'Multiply Integers',
     sub: 'Sign rules · Multiplying positive and negative integers',
     calc: false,
     hintA: '🧭 Cover the signs with your finger and multiply the two numbers first.',
@@ -966,10 +1050,26 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'COUNT NEGATIVES', b: 'Even number of (−) → positive · Odd number of (−) → negative' },
         { h: 'SPECIAL RULES', b: 'n × 0 = 0 · n × 1 = n · n × (−1) = −n' }
       ],
-      steps: ['Multiply the absolute values (ignore the signs)', 'Choose the sign: same → (+), different → (−)', 'Write the sign in front of the product'],
+      steps: [
+        'Cover the signs with your finger and multiply the two numbers as if they were both positive. 6 × 4 = 24.',
+        'Now decide the sign, and nothing else. Same signs give a positive answer, different signs give a negative answer.',
+        'If there are more than two numbers, count the minus signs: an even count gives positive, an odd count gives negative.',
+        'Put the sign in front of the product and read the whole answer back: (−6) × 4 = −24.',
+        'Check with division: the product divided by one of the numbers must give the other one.',
+      ],
       ex: [
-        { t: '(−6) × 4', s: ['Multiply: 6 × 4 = 24', 'Different signs → negative', '(−6) × 4 = −24'] },
-        { t: '(−7) × (−5)', s: ['Multiply: 7 × 5 = 35', 'Same signs → positive', '(−7) × (−5) = 35'] }
+        { t: '(−6) × 4', s: [
+          'Ignore the signs and multiply: 6 × 4 = 24.',
+          'The signs are different, one minus and one plus, so the answer is negative.',
+          'Put the minus in front: (−6) × 4 = −24.',
+          'Check: −24 ÷ 4 = −6, which is the number we started with.',
+        ] },
+        { t: '(−7) × (−5)', s: [
+          'Ignore the signs and multiply: 7 × 5 = 35.',
+          'Both signs are minus, so the two negatives undo each other and the answer is positive.',
+          'Answer: (−7) × (−5) = 35.',
+          'Check: 35 ÷ (−5) = −7, which is the number we started with.',
+        ] },
       ],
       try: ['(−9) × 3', '(−8) × (−6)', '7 × (−5)'],
       tryAns: ['−27', '48', '−35']
@@ -1101,7 +1201,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-7 Multiply Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l2', code: '1-7', video: 'BRstoXadoAo', title: 'Multiply Rational Numbers',
+    id: 't1l2', code: '1-7', video: 'X8XvZ9f2fDs', title: 'Multiply Rational Numbers',
     sub: 'Fractions, mixed numbers and decimals',
     calc: false,
     hintA: '🧭 Convert everything to fractions first, then multiply Top × Top and Bottom × Bottom.',
@@ -1114,10 +1214,28 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'CONVERT FIRST', b: '1½ = 3/2 · 0.4 = 2/5' },
         { h: 'SIMPLIFY', b: 'Divide top and bottom by the GCF' }
       ],
-      steps: ['Convert mixed numbers and decimals to fractions', 'Decide the sign', 'Cancel common factors, then multiply top × top, bottom × bottom'],
+      steps: [
+        'Change every number into a fraction first. A mixed number becomes top-heavy, and a decimal becomes a fraction over 10 or 100: 1½ = 3/2 and 0.4 = 2/5.',
+        'Decide the sign before you multiply. Same signs give positive, different signs give negative.',
+        'Look for a number on top and a number on the bottom that share a factor, and divide both by it. Cancelling now keeps the numbers small.',
+        'Multiply top by top and bottom by bottom. Nothing else changes.',
+        'Simplify the answer if the top and the bottom still share a factor, and write the sign in front.',
+      ],
       ex: [
-        { t: '(−2/3) × 9/10', s: ['Different signs → negative', 'Cancel: 9 ÷ 3 = 3, 10 ÷ 2 = 5', '(−2×9)/(3×10) = −3/5'] },
-        { t: '(−0.4) × 0.3', s: ['Multiply 4 × 3 = 12', 'Decimal places: 1 + 1 = 2', 'Different signs → −0.12'] }
+        { t: '(−2/3) × 9/10', s: [
+          'Both numbers are already fractions, so nothing to convert.',
+          'One sign is minus and one is plus, so the answer is negative.',
+          'Cancel first: 9 and 3 share 3, so 9 becomes 3 and 3 becomes 1.',
+          'Then 2 and 10 share 2, so 2 becomes 1 and 10 becomes 5.',
+          'Multiply what is left: top 1 × 3 = 3, bottom 1 × 5 = 5.',
+          'Answer with the sign: −3/5.',
+        ] },
+        { t: '(−0.4) × 0.3', s: [
+          'Multiply the digits and forget the points for now: 4 × 3 = 12.',
+          'Count the decimal places: 0.4 has one, 0.3 has one, so the answer needs two.',
+          'Put the point two places in, so 12 becomes 0.12.',
+          'The signs are different, so the answer is negative: −0.12.',
+        ] },
       ],
       try: ['3/4 × (−8/9)', '(−1 1/2) × 4/5', '(−0.5) × (−0.6)'],
       tryAns: ['−2/3', '−6/5', '0.3']
@@ -1294,7 +1412,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-8 Divide Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l3', code: '1-8', video: '_CQL0ZKtlQo', title: 'Divide Integers',
+    id: 't1l3', code: '1-8', video: 'ONj9kfHXfHc', title: 'Divide Integers',
     sub: 'Sign rules · Fact families · Division with zero',
     calc: false,
     hintA: '🧭 Division follows the SAME sign rules as multiplication.',
@@ -1308,10 +1426,26 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'ZERO ÷ n = 0', b: '0 ÷ (−5) = 0' },
         { h: 'n ÷ 0 = UNDEFINED', b: 'You can never divide by zero' }
       ],
-      steps: ['Divide the absolute values', 'Choose the sign: same → (+), different → (−)', 'Check: quotient × divisor = dividend'],
+      steps: [
+        'Divide the two numbers as if both were positive, because the sign is decided separately.',
+        'Choose the sign with the same rule as multiplication: same signs give positive, different signs give negative.',
+        'Write the sign in front of the quotient, then check by multiplying back: quotient × divisor must give the dividend.',
+        'If the top number is 0, the answer is 0, because nothing is being shared out.',
+        'If the bottom number is 0, stop and write undefined. No number times 0 can give the top number, so there is no answer.',
+      ],
       ex: [
-        { t: '(−48) ÷ 6', s: ['Divide: 48 ÷ 6 = 8', 'Different signs → negative', '(−48) ÷ 6 = −8'] },
-        { t: '(−36) ÷ (−9)', s: ['Divide: 36 ÷ 9 = 4', 'Same signs → positive', '(−36) ÷ (−9) = 4'] }
+        { t: '(−48) ÷ 6', s: [
+          'Ignore the signs and divide: 48 ÷ 6 = 8.',
+          'The signs are different, so the answer is negative.',
+          'Answer: (−48) ÷ 6 = −8.',
+          'Check: −8 × 6 = −48, which is the number we started with.',
+        ] },
+        { t: '(−36) ÷ (−9)', s: [
+          'Ignore the signs and divide: 36 ÷ 9 = 4.',
+          'Both signs are minus, so the answer is positive.',
+          'Answer: (−36) ÷ (−9) = 4.',
+          'Check: 4 × (−9) = −36, which is the number we started with.',
+        ] },
       ],
       try: ['(−35) ÷ 5', '(−63) ÷ (−7)', '40 ÷ (−8)'],
       tryAns: ['−7', '9', '−5']
@@ -1448,7 +1582,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-9 Divide Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l4', code: '1-9', video: 'z4gQuxMoC1M', title: 'Divide Rational Numbers',
+    id: 't1l4', code: '1-9', video: '0V22f8j89pg', title: 'Divide Rational Numbers',
     sub: 'Keep – Change – Flip · Reciprocals',
     calc: false,
     hintA: '🧭 Dividing by a fraction = multiplying by its reciprocal. Keep – Change – Flip!',
@@ -1461,10 +1595,30 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: 'FLIP', b: 'the second fraction (swap top and bottom)' },
         { h: 'RECIPROCAL', b: '3/4 ↔ 4/3 · the sign stays' }
       ],
-      steps: ['Keep the first fraction', 'Change ÷ to × and Flip the divisor', 'Multiply and simplify'],
+      steps: [
+        'Leave the first fraction exactly as it is. The number you are dividing by is the only one that changes.',
+        'Turn the division sign into a multiplication sign, because dividing by a number is the same as multiplying by its reciprocal.',
+        'Flip the second fraction upside down. The sign stays with the number, so −9/8 becomes −8/9.',
+        'Now multiply: decide the sign first, then cancel common factors, then top × top and bottom × bottom.',
+        'Simplify the answer, and check by multiplying back: answer × the number you divided by must give the first fraction.',
+      ],
       ex: [
-        { t: '3/4 ÷ (−9/8)', s: ['KCF: 3/4 × (−8/9)', 'Different signs → negative; cancel', '= −2/3'] },
-        { t: '(−5/6) ÷ (−10/3)', s: ['KCF: (−5/6) × (−3/10)', 'Same signs → positive; cancel', '= 1/4'] }
+        { t: '3/4 ÷ (−9/8)', s: [
+          'Keep the first fraction: 3/4.',
+          'Change ÷ to × and flip the second: (−9/8) becomes (−8/9), so the question is 3/4 × (−8/9).',
+          'The signs are different, so the answer will be negative.',
+          'Cancel: 3 and 9 share 3, so 3 becomes 1 and 9 becomes 3. Then 4 and 8 share 4, so 4 becomes 1 and 8 becomes 2.',
+          'Multiply what is left: top 1 × 2 = 2, bottom 1 × 3 = 3.',
+          'Answer with the sign: −2/3.',
+        ] },
+        { t: '(−5/6) ÷ (−10/3)', s: [
+          'Keep the first fraction: −5/6.',
+          'Change ÷ to × and flip the second: (−10/3) becomes (−3/10).',
+          'Both signs are minus, so the answer will be positive.',
+          'Cancel: 5 and 10 share 5, so 5 becomes 1 and 10 becomes 2. Then 3 and 6 share 3, so 3 becomes 1 and 6 becomes 2.',
+          'Multiply: top 1 × 1 = 1, bottom 2 × 2 = 4.',
+          'Answer: 1/4.',
+        ] },
       ],
       try: ['2/5 ÷ 4/15', '(−7/8) ÷ 7/2', '(−4) ÷ (−2/3)'],
       tryAns: ['3/2', '−1/4', '6']
@@ -1618,7 +1772,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-10 Solve Problems with Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l5', code: '1-10', video: 'v5ccGuLEkYA', title: 'Solve Problems Involving Rational Numbers',
+    id: 't1l5', code: '1-10', video: 'OK6hlXfKs3k', title: 'Solve Problems Involving Rational Numbers',
     sub: 'Real-life word problems · Read, Plan, Solve, Check',
     calc: true,
     hintA: '🧭 Read the story and decide: is it multiplication or division? Words like "each ... for ..." mean multiply, "shared equally" means divide.',
@@ -1631,10 +1785,28 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { h: '× KEY WORDS', b: 'each · per · of · groups · every' },
         { h: '÷ KEY WORDS', b: 'shared equally · split · each gets' }
       ],
-      steps: ['READ: what is asked and what is given', 'PLAN: choose the operation and write an expression', 'SOLVE and CHECK: calculate, watch the signs, add units'],
+      steps: [
+        'Read the story twice. The first time for what happens, the second time to underline the numbers and what each one measures.',
+        'Decide the sign each word carries: spending, falling, a drop and a debt are negative; gaining, rising and a deposit are positive.',
+        'Decide the operation from the words: each, per and every mean multiply; shared equally and split mean divide.',
+        'Write one expression with the signs already in place, then solve it with the integer and fraction rules you know.',
+        'Put the unit on the answer and check that it makes sense: a fall in temperature must come out negative, a distance must come out positive.',
+      ],
       ex: [
-        { t: 'Temperature drops 3.5°C every hour for 4 hours', s: ['Plan: (−3.5) × 4', 'Different signs → negative', '= −14°C'] },
-        { t: 'A debt of EGP 135 shared among 5 friends', s: ['A debt is negative', 'Plan: (−135) ÷ 5', '= −EGP 27 each'] }
+        { t: 'Temperature drops 3.5°C every hour for 4 hours', s: [
+          'Drops means the change is negative, so one hour is −3.5°C.',
+          'Every hour for 4 hours means four of those changes, so multiply: (−3.5) × 4.',
+          'Ignore the signs and multiply: 3.5 × 4 = 14.',
+          'The signs are different, so the answer is negative: −14.',
+          'Answer: the temperature changes by −14°C, which means it fell 14°C.',
+        ] },
+        { t: 'A debt of EGP 135 shared among 5 friends', s: [
+          'A debt is money owed, so write it as negative: −135.',
+          'Shared among 5 means divide by 5, so the expression is (−135) ÷ 5.',
+          'Ignore the signs and divide: 135 ÷ 5 = 27.',
+          'The signs are different, so the answer is negative: −27.',
+          'Answer: each friend owes EGP 27, written −EGP 27.',
+        ] },
       ],
       try: ['A diver descends 2.5 m/min for 6 min — change in depth?', '3/4 L of juice split equally into 6 cups'],
       tryAns: ['−15 m', '1/8 L each']

@@ -109,10 +109,29 @@
         { h: 'KEY WORDS', b: 'is / equals / total → = · each / per → × · plus / fee → + · minus / spent → −' },
         { h: 'WATCH OUT', b: '"5 less than x" means x − 5 — it comes FROM the other amount' }
       ],
-      steps: ['Define the variable — let a letter stand for the unknown', 'Find the rate (each / per) — it multiplies the variable', 'Find the fixed amount — add it (fee) or subtract it (spent)', 'Write the equation: rate × variable ± fixed = total'],
+      steps: [
+        'Name the unknown first and write it down with its unit: let m be the number of months, let k be the kilometres. Everything else follows from that.',
+        'Find the rate, the amount that belongs to one unit. Words like each, per and every tell you this number multiplies the variable.',
+        'Find the fixed amount, the one that happens once: a joining fee, a starting amount, a deposit. It does not multiply anything.',
+        'Decide whether the fixed amount is added or taken away. A fee is added to the bill; money already spent is taken from what you had.',
+        'Write the equation in one line: rate times variable, plus or minus the fixed amount, equals the total.',
+        'Read your equation back as a sentence and check it against the story, because a wrong sign shows up at once when you say it in words.',
+      ],
       ex: [
-        { t: 'A gym charges EGP 50 to join plus EGP 20 per month. Mona paid EGP 170 in total (m = months).', s: ['Let m = number of months', 'Rate: 20 each month; fixed: 50', 'Equation: 20m + 50 = 170'] },
-        { t: 'Sara had EGP 90. She bought 3 books at price p and has EGP 24 left.', s: ['3 books cost 3p — that is money spent', 'Start from 90 and subtract the books', '90 − 3p = 24'] }
+        { t: 'A gym charges EGP 50 to join plus EGP 20 per month. Mona paid EGP 170 in total (m = months).', s: [
+          'Name the unknown: m is the number of months, and that is what we are looking for.',
+          'Find the rate: EGP 20 per month, so each month adds 20m.',
+          'Find the fixed amount: the joining fee of EGP 50, paid once.',
+          'The fee is added to the monthly cost, and the total is 170.',
+          'Write it: 20m + 50 = 170.',
+        ] },
+        { t: 'Sara had EGP 90. She bought 3 books at price p and has EGP 24 left.', s: [
+          'Name the unknown: p is the price of one book.',
+          'Find the rate: 3 books at p each cost 3p, and that money leaves her.',
+          'Find the fixed amount: she started with EGP 90.',
+          'Because the books are bought, 3p is subtracted from 90, and what is left is 24.',
+          'Write it: 90 − 3p = 24.',
+        ] },
       ],
       try: ['A taxi charges EGP 8 plus EGP 3 per km. The fare is EGP 29. Write an equation for the km k.', 'Twice a number minus 5 equals 11. Write an equation.', 'Ali had EGP 60 and spent EGP 7 on each of s snacks. He has EGP 25 left. Write an equation.'],
       tryAns: ['8 + 3k = 29', '2n − 5 = 11', '60 − 7s = 25']
@@ -312,10 +331,29 @@
         { h: 'NEGATIVES', b: '−2x = −6 → x = −6 ÷ (−2) = 3' },
         { h: 'ALWAYS CHECK', b: 'substitute back — both sides must match' }
       ],
-      steps: ['Undo + or −: add or subtract on both sides', 'Undo × or ÷: multiply or divide on both sides', 'State the solution clearly', 'Check: substitute back into the original equation'],
+      steps: [
+        'Look at the equation and find the two operations acting on the letter, then plan to undo them in the reverse order.',
+        'Undo the plus or the minus first, because it is the furthest from the letter. Do it on both sides so the two sides stay equal.',
+        'Write what is left underneath, with the letter term on one side and a single number on the other.',
+        'Undo the multiply or the divide next, on both sides, so the letter stands alone.',
+        'If the number in front of the letter is negative, divide by the negative and watch the sign of the answer.',
+        'Check by putting your answer back into the original equation. Both sides must come out the same.',
+      ],
       ex: [
-        { t: '3x + 5 = 20', s: ['Subtract 5: 3x = 15', 'Divide by 3: x = 5', 'Check: 3(5) + 5 = 20 ✓'] },
-        { t: 'x/4 − 2 = 3', s: ['Add 2: x/4 = 5', 'Multiply by 4: x = 20', 'Check: 20/4 − 2 = 3 ✓'] }
+        { t: '3x + 5 = 20', s: [
+          'The letter x has a 3 multiplying it and a 5 added to it, so undo the plus first.',
+          'Subtract 5 from both sides: 3x + 5 − 5 = 20 − 5, which gives 3x = 15.',
+          'Now undo the multiply: divide both sides by 3, so 3x ÷ 3 = 15 ÷ 3, which gives x = 5.',
+          'Answer: x = 5.',
+          'Check: 3(5) + 5 = 15 + 5 = 20, which is the right side we started with.',
+        ] },
+        { t: 'x/4 − 2 = 3', s: [
+          'The letter x is divided by 4 and then 2 is taken away, so undo the minus first.',
+          'Add 2 to both sides: x/4 − 2 + 2 = 3 + 2, which gives x/4 = 5.',
+          'Now undo the divide: multiply both sides by 4, so x = 5 × 4.',
+          'Answer: x = 20.',
+          'Check: 20/4 − 2 = 5 − 2 = 3, which is the right side we started with.',
+        ] },
       ],
       try: ['2x + 3 = 11', '5y − 4 = 16', 'n/3 + 1 = 6'],
       tryAns: ['x = 4', 'y = 4', 'n = 15']
@@ -521,10 +559,31 @@
         { h: 'NEGATIVE OUTSIDE', b: '−2(x − 4) = −2x + 8 — flips both signs' },
         { h: 'DISTRIBUTE TO EVERY TERM', b: '3(x + 4) = 3x + 12, NOT 3x + 4' }
       ],
-      steps: ['Choose a method: distribute first or divide first', 'Remove the parentheses', 'Solve the two-step equation with inverse operations', 'Check by substituting into the ORIGINAL equation'],
+      steps: [
+        'Look at the number outside the bracket and the number on the other side before choosing a method.',
+        'Method one is to distribute: multiply the outside number by every term inside, then solve the equation that is left.',
+        'Method two is to divide both sides by the outside number first. This is quicker when that number divides the other side evenly.',
+        'Whichever method you choose, remove the brackets completely before you start moving numbers across.',
+        'Then solve it like any two-step equation: undo the plus or minus, then undo the multiply or divide.',
+        'Check by putting your answer into the original equation with the brackets still in it, because that catches a distributing slip.',
+      ],
       ex: [
-        { t: '3(x + 2) = 15', s: ['Distribute: 3x + 6 = 15', 'Subtract 6: 3x = 9', 'Divide by 3: x = 3'] },
-        { t: '−2(x − 4) = 6', s: ['Distribute −2: −2x + 8 = 6', 'Subtract 8: −2x = −2', 'Divide by −2: x = 1'] }
+        { t: '3(x + 2) = 15', s: [
+          'The outside number is 3, so distribute it to both terms inside: 3x + 6 = 15.',
+          'The brackets are gone, so undo the plus: subtract 6 from both sides, which gives 3x = 9.',
+          'Undo the multiply: divide both sides by 3, which gives x = 3.',
+          'Answer: x = 3.',
+          'Check in the original: 3(3 + 2) = 3 × 5 = 15, which is the right side.',
+          'The other method gives the same answer: divide both sides by 3 first, so x + 2 = 5, then x = 3.',
+        ] },
+        { t: '−2(x − 4) = 6', s: [
+          'The outside number is −2, and it multiplies both terms inside, so both signs flip.',
+          'Distribute: (−2) × x = −2x, and (−2) × (−4) = +8, so the equation becomes −2x + 8 = 6.',
+          'Undo the plus: subtract 8 from both sides, which gives −2x = −2.',
+          'Undo the multiply: divide both sides by −2, and a minus divided by a minus is a plus, so x = 1.',
+          'Answer: x = 1.',
+          'Check in the original: −2(1 − 4) = −2 × (−3) = 6, which is the right side.',
+        ] },
       ],
       try: ['2(x + 3) = 14', '5(y − 2) = 20', '−3(n + 1) = 9'],
       tryAns: ['x = 4', 'y = 6', 'n = −4']
@@ -729,10 +788,27 @@
         { h: 'SAME SIGN RULE', b: 'add or subtract on both sides → the sign STAYS' },
         { h: 'GRAPH', b: 'shade right for > / ≥ · shade left for < / ≤' }
       ],
-      steps: ['Undo + or −: do the same to both sides (the sign stays)', 'Write the solution with the SAME sign', 'Graph: open or closed circle, then shade', 'Check with one value from the shaded part'],
+      steps: [
+        'Read the inequality as a sentence first: x plus 4 is more than 9, for example. That makes the symbol easier to keep straight.',
+        'Undo the plus or the minus by doing the same thing to both sides, exactly as you would with an equation.',
+        'Leave the inequality sign alone. Adding or subtracting never reverses the order, because both sides move by the same amount.',
+        'Write the solution with the letter on the left and the number on the right, so it reads in the usual direction.',
+        'To graph it, put an open circle for < or > and a closed circle for ≤ or ≥, because a closed circle means the point counts too.',
+        'Shade to the right for greater and to the left for less, then check one number from the shaded part.',
+      ],
       ex: [
-        { t: 'x + 4 > 9', s: ['Subtract 4: x > 5', 'Open circle at 5, shade right', 'Check x = 6: 6 + 4 = 10 > 9 ✓'] },
-        { t: 'n + 7 < 3', s: ['Subtract 7: n < −4', 'Open circle at −4, shade left', 'Check n = −5: −5 + 7 = 2 < 3 ✓'] }
+        { t: 'x + 4 > 9', s: [
+          'Undo the plus: subtract 4 from both sides, so x + 4 − 4 > 9 − 4.',
+          'That gives x > 5, and the sign stays the same because we only subtracted.',
+          'Graph it: an open circle at 5, because 5 is not included, then shade to the right.',
+          'Check with a number from the shaded part: x = 6 gives 6 + 4 = 10, and 10 is more than 9.',
+        ] },
+        { t: 'n + 7 < 3', s: [
+          'Undo the plus: subtract 7 from both sides, so n + 7 − 7 < 3 − 7.',
+          'That gives n < −4, and the sign stays the same.',
+          'Graph it: an open circle at −4, then shade to the left, because the answer is less than −4.',
+          'Check with a number from the shaded part: n = −5 gives −5 + 7 = 2, and 2 is less than 3.',
+        ] },
       ],
       try: ['x + 6 ≥ 10', 'y − 5 < 1', 'n + 8 ≤ 3'],
       tryAns: ['x ≥ 4', 'y < 6', 'n ≤ −5']
@@ -955,10 +1031,29 @@
         { h: 'WHY FLIP?', b: '2 < 5 but (−1)(2) > (−1)(5) — order reverses' },
         { h: 'ALWAYS ASK', b: 'did I multiply or divide by a negative? If yes, FLIP' }
       ],
-      steps: ['Undo × or ÷: do the same to both sides', 'Negative number? FLIP the sign', 'Write the solution', 'Graph and check with one value'],
+      steps: [
+        'Undo the multiply or the divide by doing the same thing to both sides, as you would with an equation.',
+        'Before you write the answer, look at the number you just divided or multiplied by.',
+        'If that number was positive, keep the sign exactly as it is.',
+        'If that number was negative, flip the sign: less than becomes greater than, and greater than becomes less than.',
+        'See why it has to flip: 2 is less than 5, but multiplying both by −1 gives −2 and −5, and −2 is greater than −5.',
+        'Graph the answer and check one number from the shaded part, because the check catches a forgotten flip.',
+      ],
       ex: [
-        { t: '−3x > 12', s: ['Divide by −3 and FLIP', 'x < −4', 'Check x = −5: −3(−5) = 15 > 12 ✓'] },
-        { t: 'x/3 < 2', s: ['Multiply by 3: x < 6', 'Open circle at 6, shade left', 'Check x = 0: 0/3 = 0 < 2 ✓'] }
+        { t: '−3x > 12', s: [
+          'The letter is multiplied by −3, so divide both sides by −3.',
+          'The number you divided by is negative, so the sign flips: > becomes <.',
+          'That gives x < −4.',
+          'Graph it: an open circle at −4, shaded to the left.',
+          'Check with a number from the shaded part: x = −5 gives −3 × (−5) = 15, and 15 is greater than 12.',
+        ] },
+        { t: 'x/3 < 2', s: [
+          'The letter is divided by 3, so multiply both sides by 3.',
+          'The number you multiplied by is positive, so the sign stays as it is.',
+          'That gives x < 6.',
+          'Graph it: an open circle at 6, shaded to the left.',
+          'Check with a number from the shaded part: x = 0 gives 0 ÷ 3 = 0, and 0 is less than 2.',
+        ] },
       ],
       try: ['5x > 30', 'n/2 ≤ 4', '−4y ≥ 16'],
       tryAns: ['x > 6', 'n ≤ 8', 'y ≤ −4']
@@ -1207,10 +1302,29 @@
         { h: 'OPEN / CLOSED', b: '< or > → open circle ○ · ≤ or ≥ → closed circle ●' },
         { h: 'CHECK', b: 'test one value from the shaded part' }
       ],
-      steps: ['Undo + or −: add or subtract on both sides', 'Undo × or ÷: flip the sign if the number is negative', 'Graph: choose open or closed circle, then shade', 'Check with one value from the solution'],
+      steps: [
+        'Read the inequality and find the two operations acting on the letter, exactly as you would in a two-step equation.',
+        'Undo the plus or the minus first, on both sides, because it sits furthest from the letter.',
+        'Write down what is left, then undo the multiply or the divide on both sides.',
+        'Before you write the answer, check the number you divided by. If it was negative, flip the inequality sign.',
+        'To graph, use an open circle for < or > and a closed circle for ≤ or ≥, then shade towards the side that fits.',
+        'Check with one number from the shaded part, because that tells you in one line whether the shading is on the right side.',
+      ],
       ex: [
-        { t: '2x + 3 > 11', s: ['Subtract 3: 2x > 8', 'Divide by 2: x > 4', 'Open circle at 4, shade right'] },
-        { t: '−4x + 5 < 21', s: ['Subtract 5: −4x < 16', 'Divide by −4 and FLIP: x > −4', 'Open circle at −4, shade right'] }
+        { t: '2x + 3 > 11', s: [
+          'Undo the plus first: subtract 3 from both sides, so 2x > 8.',
+          'Now undo the multiply: divide both sides by 2. The 2 is positive, so the sign stays.',
+          'That gives x > 4.',
+          'Graph it: an open circle at 4, shaded to the right.',
+          'Check with x = 5: 2(5) + 3 = 13, and 13 is greater than 11.',
+        ] },
+        { t: '−4x + 5 < 21', s: [
+          'Undo the plus first: subtract 5 from both sides, so −4x < 16.',
+          'Now undo the multiply: divide both sides by −4.',
+          'The number you divided by is negative, so the sign flips: < becomes >. That gives x > −4.',
+          'Graph it: an open circle at −4, shaded to the right.',
+          'Check with x = 0, which is in the shaded part: −4(0) + 5 = 5, and 5 is less than 21.',
+        ] },
       ],
       try: ['3x − 2 ≥ 10', 'y/2 + 4 < 7', '−2n + 3 ≤ 9'],
       tryAns: ['x ≥ 4', 'y < 6', 'n ≥ −3']
@@ -1428,10 +1542,30 @@
         { h: 'THEN SOLVE', b: '3x + 6 > 18 → 3x > 12 → x > 4' },
         { h: 'FLIP IF NEGATIVE', b: '−2x < 2 → x > −1' }
       ],
-      steps: ['Distribute to remove the parentheses', 'Combine like terms on each side', 'Undo + or −, then × or ÷ (flip if negative)', 'Graph and check with one value from the solution'],
+      steps: [
+        'Look at the inequality and count how much tidying it needs. Brackets must be expanded and like terms must be combined before anything else.',
+        'Distribute first: multiply the number outside each bracket by every term inside it, keeping the signs right.',
+        'Combine the like terms on each side, so each side becomes short: a letter term and a number.',
+        'Now solve it like a two-step inequality. Undo the plus or minus on both sides first.',
+        'Then undo the multiply or divide, and flip the sign if the number you use is negative.',
+        'Graph the answer and check one value from the shaded part, because the longer the question, the more the check earns its place.',
+      ],
       ex: [
-        { t: '3(x + 2) > 18', s: ['Distribute: 3x + 6 > 18', 'Subtract 6: 3x > 12', 'Divide by 3: x > 4'] },
-        { t: '−2(x − 3) + 4 < 12', s: ['Distribute: −2x + 6 + 4 < 12', 'Combine: −2x + 10 < 12', '−2x < 2 → divide by −2 and FLIP: x > −1'] }
+        { t: '3(x + 2) > 18', s: [
+          'Start with the bracket: distribute the 3, so 3x + 6 > 18.',
+          'There are no like terms to combine on either side, so go straight to solving.',
+          'Undo the plus: subtract 6 from both sides, so 3x > 12.',
+          'Undo the multiply: divide both sides by 3, and the sign stays because 3 is positive. That gives x > 4.',
+          'Check with x = 5: 3(5 + 2) = 21, and 21 is greater than 18.',
+        ] },
+        { t: '−2(x − 3) + 4 < 12', s: [
+          'Distribute the −2 to both terms inside the bracket: −2 × x = −2x, and −2 × (−3) = +6.',
+          'Now the inequality reads −2x + 6 + 4 < 12.',
+          'Combine the like terms on the left: 6 + 4 = 10, so −2x + 10 < 12.',
+          'Undo the plus: subtract 10 from both sides, so −2x < 2.',
+          'Undo the multiply: divide both sides by −2, and flip the sign because −2 is negative, so x > −1.',
+          'Check with x = 0: −2(0 − 3) + 4 = 6 + 4 = 10, and 10 is less than 12.',
+        ] },
       ],
       try: ['2(x + 4) < 14', '4x − 1 + x ≥ 19', '−3(x − 1) > 12'],
       tryAns: ['x < 3', 'x ≥ 4', 'x < −3']

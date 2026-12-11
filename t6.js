@@ -86,10 +86,28 @@
         { h: 'BIASED = UNFAIR', b: 'Picking from one class, one team or one club — that group is over-represented' },
         { h: 'ESTIMATE FROM A SAMPLE', b: 'part ÷ sample × population' }
       ],
-      steps: ['Name the population (the whole group)', 'Name the sample (the part measured)', 'Check how the sample was chosen: same chance for everyone → random', 'To estimate a count: (part ÷ sample) × population'],
+      steps: [
+        'Ask who the whole group is. The population is everybody the question is about, even the ones nobody asked.',
+        'Ask who was actually measured. The sample is the part that was asked or tested, and it is always smaller than the population.',
+        'Check how the sample was chosen. If every member of the population had the same chance of being picked, the sample is random and can speak for the whole group.',
+        'Look for a group that is over-represented: one class, one team, one club, or people who chose to answer. That is a biased sample, and its results cannot be trusted for the whole population.',
+        'To estimate a count for the whole population, divide the part by the sample size, then multiply by the population size.',
+        'Say which number is which in your answer: the sample size is not the population size.',
+      ],
       ex: [
-        { t: 'A school has 900 students. 60 are asked about homework.', s: ['Population: all 900 students', 'Sample: the 60 students asked', 'The sample is 60 of 900'] },
-        { t: 'In a random sample of 50 students, 12 wear glasses. About how many of 800 wear glasses?', s: ['12 ÷ 50 = 0.24', '0.24 × 800 = 192', 'About 192 students'] }
+        { t: 'A school has 900 students. 60 are asked about homework.', s: [
+          'The whole group is every student in the school, so the population is 900 students.',
+          'The part that was actually asked is 60 students, so the sample is 60.',
+          'The sample is smaller than the population, which is always true, and it is 60 out of 900.',
+          'Nothing here says how the 60 were chosen, so the next question to ask is whether every student had the same chance.',
+        ] },
+        { t: 'In a random sample of 50 students, 12 wear glasses. About how many of 800 wear glasses?', s: [
+          'The sample is 50 students and the population is 800 students.',
+          'Find the part of the sample: 12 ÷ 50 = 0.24, so 24 out of every 100 wear glasses.',
+          'Apply that same share to the whole population: 0.24 × 800.',
+          '0.24 × 800 = 192.',
+          'Answer: about 192 students, and the word about matters because this is an estimate from a sample.',
+        ] },
       ],
       try: ['A lake has fish. 80 are caught, tagged and released. Later 100 are caught and 10 are tagged. Estimate the number of fish.', 'Is asking the members of the chess club about school sports a random sample?'],
       tryAns: ['About 800 fish', 'No — biased']
@@ -254,10 +272,28 @@
         { h: 'RANGE', b: 'Largest − smallest' },
         { h: 'ESTIMATE FROM A SAMPLE', b: 'sample mean × population size, or (part ÷ sample) × population' }
       ],
-      steps: ['Order the data', 'Decide which statistic the question asks for', 'Compute it carefully', 'Say what it means for the population, not just for the sample'],
+      steps: [
+        'Put the data in order from smallest to largest first, because the median and the range both need the order.',
+        'Read the question again to see which statistic it wants, since each one is computed a different way.',
+        'For the mean, add every value and divide by how many values there are.',
+        'For the median, take the middle value of the ordered list. If there is an even number of values, average the two middle ones.',
+        'For the mode, find the value that appears most often. For the range, subtract the smallest from the largest.',
+        'If the question asks about a bigger group, use the sample to estimate: the sample mean times the population size, or the part over the sample times the population.',
+      ],
       ex: [
-        { t: 'Data: 3, 5, 5, 7, 10', s: ['Mean: 30 ÷ 5 = 6', 'Median: the middle value is 5', 'Mode: 5 appears twice', 'Range: 10 − 3 = 7'] },
-        { t: 'A sample of 25 students reads a mean of 4 books. Estimate for 500 students.', s: ['4 × 500 = 2000 books', 'The estimate uses the sample mean for the whole population'] }
+        { t: 'Data: 3, 5, 5, 7, 10', s: [
+          'The data are already in order, so go straight to the statistics.',
+          'Mean: add them, 3 + 5 + 5 + 7 + 10 = 30, then divide by 5 values: 30 ÷ 5 = 6.',
+          'Median: the middle value of five numbers is the third one, which is 5.',
+          'Mode: 5 appears twice and every other value appears once, so the mode is 5.',
+          'Range: largest minus smallest, 10 − 3 = 7.',
+        ] },
+        { t: 'A sample of 25 students reads a mean of 4 books. Estimate for 500 students.', s: [
+          'The sample mean is 4 books for each student, and the population is 500 students.',
+          'Multiply the mean by the population: 4 × 500.',
+          '4 × 500 = 2000.',
+          'Answer: about 2000 books, which is an estimate because it comes from a sample of 25.',
+        ] },
       ],
       try: ['Data: 2, 4, 4, 5, 9 — find the mean, median, mode and range.', 'A sample of 40 students has a mean of 6 hours of sleep. Predict the total for 800 students.'],
       tryAns: ['Mean 4.8 · median 4 · mode 4 · range 7', '4800 hours']
@@ -448,10 +484,27 @@
         { h: 'OVERLAP', b: 'If the two sets overlap a lot, a difference in one statistic is weak evidence' },
         { h: 'SAY IT FULLY', b: '"Group A, because its median is greater" — name the group and the statistic' }
       ],
-      steps: ['Find the same statistic in both samples', 'Compare the numbers', 'Say which group and why, using the statistic'],
+      steps: [
+        'Decide which statistic you are comparing before you touch the numbers: the centre for which group is generally higher, or the spread for which group is more consistent.',
+        'Find that same statistic in both samples, using exactly the same method for each, so the comparison is fair.',
+        'Compare the two numbers and say the direction out loud: the larger median means the group is generally higher.',
+        'If the question asks about consistency, use the range or the spread. The smaller spread means the values stay closer together.',
+        'Look at how much the two sets overlap. If they overlap a lot, one statistic is weak evidence, so say so rather than claiming a big difference.',
+        'Write the answer with the group name and the statistic: group A, because its median is greater.',
+      ],
       ex: [
-        { t: 'Class A median 12, Class B median 9', s: ['Both medians are found the same way', '12 > 9', 'Class A is generally higher'] },
-        { t: 'Set A range 4, Set B range 12', s: ['Same statistic, both ranges', 'Set B is more spread out', 'Set A is more consistent'] }
+        { t: 'Class A median 12, Class B median 9', s: [
+          'Both numbers are medians, so they are the same statistic and can be compared directly.',
+          '12 is greater than 9.',
+          'The median is the middle value, so Class A sits generally higher.',
+          'Answer: Class A is generally higher, because its median is greater.',
+        ] },
+        { t: 'Set A range 4, Set B range 12', s: [
+          'Both numbers are ranges, so they describe spread in the same way.',
+          'The range is largest minus smallest, so it measures how far apart the values are.',
+          'Set B has the larger range, so its values are more spread out.',
+          'Answer: Set A is more consistent, because its range is smaller.',
+        ] },
       ],
       try: ['Sample A: 3, 4, 4, 5 · Sample B: 6, 7, 8, 9. Which has the greater mean?', 'Sample A: 5, 6, 6, 7 · Sample B: 1, 5, 9, 12. Which is more consistent?'],
       tryAns: ['Sample B (7.5 against 4)', 'Sample A — its range is smaller']
@@ -620,10 +673,28 @@
         { h: 'SAME MEAN, DIFFERENT SPREAD', b: 'Compare the MAD, not only the mean' },
         { h: 'WEAK INFERENCE', b: 'If the two data sets overlap a lot, one sample is weak evidence' }
       ],
-      steps: ['Find the mean of each set', 'Find each value\'s distance from its mean', 'Average those distances (MAD)', 'Compare centre AND spread before concluding'],
+      steps: [
+        'Find the mean of the data first, because every distance in the next step is measured from it.',
+        'Subtract the mean from each value and ignore the minus signs, since we only care how far away each value is.',
+        'Write those distances in a row and add them up.',
+        'Divide the total by how many values there are. That answer is the mean absolute deviation.',
+        'Compare the two sets: the smaller deviation means the values sit closer to the mean and the set is more consistent.',
+        'Check that the answer is a distance, so it can never be negative, and that it is smaller than the range.',
+      ],
       ex: [
-        { t: 'Data: 2, 4, 6', s: ['Mean = 4', 'Distances: 2, 0, 2', 'MAD = 4 ÷ 3 ≈ 1.33'] },
-        { t: 'Same mean, different spread', s: ['Set A: 5, 6, 7 → mean 6, MAD ≈ 0.67', 'Set B: 1, 6, 11 → mean 6, MAD ≈ 3.33', 'Set B is more spread out'] }
+        { t: 'Data: 2, 4, 6', s: [
+          'Find the mean: 2 + 4 + 6 = 12, and 12 ÷ 3 = 4.',
+          'Find each distance from 4: 2 is 2 away, 4 is 0 away, 6 is 2 away.',
+          'Add the distances: 2 + 0 + 2 = 4.',
+          'Divide by how many values there are: 4 ÷ 3 = 1.33.',
+          'So the mean absolute deviation is about 1.33, which is a distance and smaller than the range of 4.',
+        ] },
+        { t: 'Same mean, different spread', s: [
+          'Set A is 5, 6, 7. Its mean is 6, and the distances are 1, 0, 1, which add to 2. Divided by 3 that gives about 0.67.',
+          'Set B is 1, 6, 11. Its mean is also 6, but the distances are 5, 0, 5, which add to 10. Divided by 3 that gives about 3.33.',
+          'The two sets have the same mean, so the mean alone cannot tell them apart.',
+          'The deviations differ a lot, so Set B is much more spread out and less predictable.',
+        ] },
       ],
       try: ['Data: 3, 5, 7, 9 — find the MAD.', 'Two classes have the same mean score. One has MAD 1.2 and the other MAD 4.8. Which is more consistent?'],
       tryAns: ['MAD = 2', 'The one with MAD 1.2']

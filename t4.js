@@ -86,7 +86,7 @@
 
   /* ═══════════ 4-1 Write and Evaluate Algebraic Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l1', code: '4-1', video: 'khQ0vTEOyPk', title: 'Write and Evaluate Algebraic Expressions',
+    id: 't4l1', code: '4-1', video: 'VyTPfg69xjI', title: 'Write and Evaluate Algebraic Expressions',
     sub: 'Words to expressions · Substituting values',
     calc: false,
     hintA: '🧭 Translate the words into math symbols step by step, or substitute the value and follow the order of operations.',
@@ -100,10 +100,27 @@
         { h: 'CONSTANT', b: '3x + 5 → the number alone (never changes)' },
         { h: 'WATCH OUT', b: '"5 less than x" means x − 5 (NOT 5 − x)' }
       ],
-      steps: ['Substitute: replace each variable with its value', 'Order of operations: ( ), then × ÷, then + −', 'Write the final value'],
+      steps: [
+        'Read the words one piece at a time and write a symbol for each piece, because a whole sentence written at once is where mistakes come from.',
+        'Turn the multiplication words into a coefficient: twice n becomes 2n, three times a number becomes 3n.',
+        'Turn the comparison words into the right operation and put them in the right order. More than means add on, and less than means take away from the first number.',
+        'To evaluate, copy the expression and put the number in place of the letter, with brackets around it: 3x + 4 with x = 5 becomes 3(5) + 4.',
+        'Work inside brackets first, then multiply, then add or subtract, because that is the order the operations must follow.',
+        'Write the single value at the end, with no letter left in it.',
+      ],
       ex: [
-        { t: '5 more than twice n', s: ['"Twice n" = 2 × n = 2n', '"5 more than" = add 5', 'Expression: 2n + 5'] },
-        { t: '3x + 4 when x = 5', s: ['Substitute: 3(5) + 4', 'Multiply first: 15 + 4', '= 19'] }
+        { t: '5 more than twice n', s: [
+          'Start with the piece that has the multiplication: twice n means 2 × n, so write 2n.',
+          'More than means add on, so the 5 is added after the 2n.',
+          'Write it in order: 2n + 5.',
+          'Check by reading it back: 2n + 5 says twice n, then 5 more. That matches the words.',
+        ] },
+        { t: '3x + 4 when x = 5', s: [
+          'Copy the expression and put the value in place of x, with brackets: 3(5) + 4.',
+          'There are no brackets to work inside, so multiply first: 3 × 5 = 15.',
+          'Now add: 15 + 4 = 19.',
+          'Answer: 3x + 4 = 19 when x = 5.',
+        ] },
       ],
       try: ['Write: 4 less than 3 times n', 'Evaluate 5x − 2 when x = 6', 'Evaluate 2(a − 3) + b when a = 7, b = 4'],
       tryAns: ['3n − 4', '28', '12']
@@ -283,7 +300,7 @@
 
   /* ═══════════ 4-2 Generate Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l2', code: '4-2', video: 'LYdwwcBhNxI', title: 'Generate Equivalent Expressions',
+    id: 't4l2', code: '4-2', video: 'MRfNIAVXec8', title: 'Generate Equivalent Expressions',
     sub: 'Properties of operations · Testing equivalence',
     calc: false,
     hintA: '🧭 Two expressions are equivalent if they have the SAME value for EVERY value of the variable.',
@@ -297,10 +314,28 @@
         { h: 'IDENTITY', b: 'a + 0 = a · a × 1 = a' },
         { h: 'DISTRIBUTIVE', b: 'a(b + c) = ab + ac' }
       ],
-      steps: ['Choose a property (commutative, associative, identity, distributive)', 'Rewrite the expression using it', 'Check by substituting a number into both'],
+      steps: [
+        'Look at the shape of the expression first and name what is happening: is something multiplied by a bracket, or are terms only being swapped or regrouped?',
+        'If a number sits outside a bracket, use the distributive property and multiply it by every term inside, because it applies to each one: 3(x + 2) becomes 3x + 6.',
+        'If the order is only being changed, use the commutative property and swap the terms. The value does not change.',
+        'If only the brackets are moving, use the associative property. Again the value does not change.',
+        'To test whether two expressions are equivalent, put the same number into both. Pick 1 first, then 2, because one match is not enough.',
+        'If they give the same value for both numbers, they are equivalent; if they ever differ, they are not.',
+      ],
       ex: [
-        { t: '3(x + 2) and 3x + 6', s: ['Distribute: 3·x + 3·2', '= 3x + 6', 'Check x = 1: both give 9 ✓'] },
-        { t: '2x + 3 and 5x', s: ['Test x = 1: 5 and 5 — match', 'Test x = 2: 7 and 10 — differ', 'Not equivalent ✗'] }
+        { t: '3(x + 2) and 3x + 6', s: [
+          'The 3 sits outside a bracket, so distribute it to both terms inside.',
+          'Multiply the first term: 3 × x = 3x.',
+          'Multiply the second term: 3 × 2 = 6.',
+          'So 3(x + 2) = 3x + 6, and the two expressions are equivalent.',
+          'Check with x = 1: the first gives 3 × 3 = 9 and the second gives 3 + 6 = 9. They match.',
+        ] },
+        { t: '2x + 3 and 5x', s: [
+          'Test the first number, x = 1: the first gives 2 + 3 = 5 and the second gives 5. They match, but one match proves nothing.',
+          'Test a second number, x = 2: the first gives 4 + 3 = 7 and the second gives 10.',
+          '7 is not 10, so the two expressions do not always agree.',
+          'Answer: they are not equivalent, because equivalence must hold for every value of x.',
+        ] },
       ],
       try: ['Use the distributive property to rewrite 4(x + 5)', 'Use the commutative property to rewrite 7 + 3y', 'Are 2x + 2 and 2(x + 1) equivalent?'],
       tryAns: ['4x + 20', '3y + 7', 'Yes']
@@ -485,7 +520,7 @@
 
   /* ═══════════ 4-3 Simplify Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l3', code: '4-3', video: 'yi4CJl3st3g', title: 'Simplify Expressions',
+    id: 't4l3', code: '4-3', video: 'Ua9KvHaOePw', title: 'Simplify Expressions',
     sub: 'Like terms · Combining coefficients',
     calc: false,
     hintA: '🧭 Only LIKE TERMS combine: same variable part with same variable, or both constants.',
@@ -499,10 +534,31 @@
         { h: 'COEFFICIENT 1', b: 'x = 1x · −x = −1x' },
         { h: 'VARIABLE STAYS', b: '3x + 2x = 5x (never 5x²)' }
       ],
-      steps: ['Find the like terms (same variable part)', 'Group them together, keeping their signs', 'Add or subtract the coefficients only'],
+      steps: [
+        'Underline the terms first, and mark which ones have the same letter part. Only those can be combined.',
+        'Move the like terms next to each other, and carry the sign that sits in front of each one with it.',
+        'Add or subtract the numbers in front of the letters, and leave the letter exactly as it was: 4x + 2x becomes 6x, never 5x squared.',
+        'Do the same for the plain numbers on their own, because they are like terms too.',
+        'Write the answer with the letter terms first and the plain number last, which is the usual order.',
+        'Check with a number: put x = 2 into the original and into your answer. Both must give the same value.',
+      ],
       ex: [
-        { t: '4x + 3 + 2x + 5', s: ['Group: (4x + 2x) + (3 + 5)', '4 + 2 = 6 and 3 + 5 = 8', '= 6x + 8'] },
-        { t: '5x − x + 2', s: ['x means 1x: 5x − 1x', '5 − 1 = 4', '= 4x + 2'] }
+        { t: '4x + 3 + 2x + 5', s: [
+          'Mark the like terms: 4x and 2x have the letter x, and 3 and 5 are plain numbers.',
+          'Group them: (4x + 2x) + (3 + 5).',
+          'Combine the letter terms: 4 + 2 = 6, so 6x.',
+          'Combine the plain numbers: 3 + 5 = 8.',
+          'Answer: 6x + 8.',
+          'Check with x = 2: the original gives 8 + 3 + 4 + 5 = 20, and the answer gives 12 + 8 = 20. They match.',
+        ] },
+        { t: '5x − x + 2', s: [
+          'A letter on its own means one of it, so x is 1x.',
+          'Group the letter terms: (5x − 1x).',
+          'Subtract the numbers in front: 5 − 1 = 4, so 4x.',
+          'The 2 stays as it is, because it has no letter to combine with.',
+          'Answer: 4x + 2.',
+          'Check with x = 3: the original gives 15 − 3 + 2 = 14, and the answer gives 12 + 2 = 14. They match.',
+        ] },
       ],
       try: ['6y + 2 + 3y + 5', '9x − 4 − 5x + 1', '8a + 3b − 2a + b'],
       tryAns: ['9y + 7', '4x − 3', '6a + 4b']
@@ -676,7 +732,7 @@
 
   /* ═══════════ 4-4 Expand Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l4', code: '4-4', video: 'bQTYXq9v72Y', title: 'Expand Expressions',
+    id: 't4l4', code: '4-4', video: '3Jkn97QW2zY', title: 'Expand Expressions',
     sub: 'The distributive property',
     calc: false,
     hintA: '🧭 Multiply the number outside by EVERY term inside the parentheses.',
@@ -690,10 +746,28 @@
         { h: 'NEGATIVE OUTSIDE', b: '−2(x + 3) = −2x − 6 (both flip)' },
         { h: 'MULTIPLY ALL', b: 'every single term inside' }
       ],
-      steps: ['Multiply the outside number by the first term', 'Multiply it by the second term (keep the sign)', 'Join the results'],
+      steps: [
+        'Look at what is outside the bracket. That number has to reach every term inside, not just the first one.',
+        'Multiply the outside number by the first term, and write the result down with its sign.',
+        'Multiply the outside number by the second term, and write that down too, keeping the sign the two numbers give.',
+        'If the outside number is negative, both signs inside flip, because a minus times a plus is a minus and a minus times a minus is a plus.',
+        'Join the two results with plus or minus, and check by putting a number in: the bracket and your answer must give the same value.',
+      ],
       ex: [
-        { t: '5(2y − 3)', s: ['5 × 2y = 10y', '5 × 3 = 15, keep the minus', '= 10y − 15'] },
-        { t: '−2(x + 6)', s: ['(−2) × x = −2x', '(−2) × 6 = −12', '= −2x − 12'] }
+        { t: '5(2y − 3)', s: [
+          'The 5 outside must multiply both terms inside.',
+          'First term: 5 × 2y = 10y.',
+          'Second term: 5 × 3 = 15, and the sign between them is minus, so it stays minus: −15.',
+          'Join them: 10y − 15.',
+          'Check with y = 2: the bracket gives 5 × 1 = 5, and the answer gives 20 − 15 = 5. They match.',
+        ] },
+        { t: '−2(x + 6)', s: [
+          'The −2 outside must multiply both terms inside, and it carries its minus sign with it.',
+          'First term: (−2) × x = −2x.',
+          'Second term: (−2) × 6 = −12, because a minus times a plus is a minus.',
+          'Join them: −2x − 12.',
+          'Check with x = 1: the bracket gives −2 × 7 = −14, and the answer gives −2 − 12 = −14. They match.',
+        ] },
       ],
       try: ['4(x + 7)', '6(3a − 2)', '−3(y + 5)'],
       tryAns: ['4x + 28', '18a − 12', '−3y − 15']
@@ -826,7 +900,7 @@
 
   /* ═══════════ 4-5 Factor Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l5', code: '4-5', video: 'yOASXD5OOss', title: 'Factor Expressions',
+    id: 't4l5', code: '4-5', video: 'sDUPu-aGhkc', title: 'Factor Expressions',
     sub: 'Greatest common factor · Reverse of expanding',
     calc: false,
     hintA: '🧭 Factoring is expanding in reverse: find the GCF of all the terms and take it outside the parentheses.',
@@ -840,10 +914,28 @@
         { h: 'CHECK', b: 'expand your answer — you must get the original' },
         { h: 'REVERSE', b: 'Expanding: 3(x + 4) → 3x + 12 · Factoring: 3x + 12 → 3(x + 4)' }
       ],
-      steps: ['Find the GCF of every term', 'Divide each term by the GCF', 'Write the product: GCF(results) — check by expanding'],
+      steps: [
+        'Factoring is expanding backwards, so start by asking what number divides every term in the expression.',
+        'Find the greatest common factor: the biggest number that goes into all the terms, including the signs.',
+        'Divide each term by that factor, one at a time, and write down what is left.',
+        'Put the factor outside a bracket and the results inside, in the same order as the original terms.',
+        'Check by expanding your answer back out. You must land on the expression you started with.',
+      ],
       ex: [
-        { t: '6x + 12', s: ['GCF of 6 and 12 is 6', '6x ÷ 6 = x and 12 ÷ 6 = 2', '= 6(x + 2)'] },
-        { t: '15y − 20', s: ['GCF of 15 and 20 is 5', '15y ÷ 5 = 3y and 20 ÷ 5 = 4', '= 5(3y − 4)'] }
+        { t: '6x + 12', s: [
+          'Look for the biggest number that divides both 6 and 12. That is 6.',
+          'Divide the first term: 6x ÷ 6 = x.',
+          'Divide the second term: 12 ÷ 6 = 2.',
+          'Put the factor outside: 6(x + 2).',
+          'Check by expanding: 6 × x = 6x and 6 × 2 = 12, which is the expression we started with.',
+        ] },
+        { t: '15y − 20', s: [
+          'The biggest number that divides both 15 and 20 is 5.',
+          'Divide the first term: 15y ÷ 5 = 3y.',
+          'Divide the second term: 20 ÷ 5 = 4, and the sign between them stays minus.',
+          'Put the factor outside: 5(3y − 4).',
+          'Check by expanding: 5 × 3y = 15y and 5 × 4 = 20 with the minus, so we get 15y − 20 back.',
+        ] },
       ],
       try: ['4x + 20', '9y − 6', '10a + 15b'],
       tryAns: ['4(x + 5)', '3(3y − 2)', '5(2a + 3b)']
@@ -996,7 +1088,7 @@
 
   /* ═══════════ 4-6 Add Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l6', code: '4-6', video: '53CaYyFatEI', title: 'Add Expressions',
+    id: 't4l6', code: '4-6', video: 'xlN1AeTP5Bo', title: 'Add Expressions',
     sub: 'Group like terms · Signs stay the same',
     calc: false,
     hintA: '🧭 Adding expressions: just drop the parentheses — no sign changes.',
@@ -1010,10 +1102,31 @@
         { h: 'GROUP', b: '(3x + 2x) + (5 + 4)' },
         { h: 'COMBINE', b: '= 5x + 9' }
       ],
-      steps: ['Remove the parentheses (signs stay the same)', 'Group like terms next to each other', 'Combine the coefficients and the constants'],
+      steps: [
+        'Remove the brackets first. When you are adding, nothing inside changes sign, because adding does not flip anything.',
+        'Write every term in one line, keeping each sign in front of its own term.',
+        'Group the terms with the same letter together, and the plain numbers together.',
+        'Add the numbers in front of the letters, and leave the letter as it is.',
+        'Add the plain numbers, then write the answer with the letter term first.',
+        'Check with a number: put the same value into the original question and into your answer.',
+      ],
       ex: [
-        { t: '(3x + 5) + (2x + 4)', s: ['Drop parentheses: 3x + 5 + 2x + 4', 'Group: (3x + 2x) + (5 + 4)', '= 5x + 9'] },
-        { t: '(4y − 3) + (2y + 7)', s: ['Drop parentheses: 4y − 3 + 2y + 7', 'Group: (4y + 2y) + (−3 + 7)', '= 6y + 4'] }
+        { t: '(3x + 5) + (2x + 4)', s: [
+          'Drop the brackets: 3x + 5 + 2x + 4. Nothing changes sign, because we are adding.',
+          'Group the like terms: (3x + 2x) + (5 + 4).',
+          'Add the numbers in front of x: 3 + 2 = 5, so 5x.',
+          'Add the plain numbers: 5 + 4 = 9.',
+          'Answer: 5x + 9.',
+          'Check with x = 1: the question gives 8 + 6 = 14, and the answer gives 5 + 9 = 14. They match.',
+        ] },
+        { t: '(4y − 3) + (2y + 7)', s: [
+          'Drop the brackets: 4y − 3 + 2y + 7. The minus stays with the 3 and the plus stays with the 7.',
+          'Group the like terms: (4y + 2y) + (−3 + 7).',
+          'Add the numbers in front of y: 4 + 2 = 6, so 6y.',
+          'Add the plain numbers: −3 + 7 = 4.',
+          'Answer: 6y + 4.',
+          'Check with y = 1: the question gives 1 + 9 = 10, and the answer gives 6 + 4 = 10. They match.',
+        ] },
       ],
       try: ['(2x + 3) + (4x + 5)', '(6y − 2) + (3y + 8)', '(7a + b) + (−2a + 4b)'],
       tryAns: ['6x + 8', '9y + 6', '5a + 5b']
@@ -1179,10 +1292,31 @@
         { h: 'COMMON ERROR', b: '8 − (2x + 3) = 8 − 2x − 3 (NOT + 3)' },
         { h: 'THEN COMBINE', b: 'group like terms and simplify' }
       ],
-      steps: ['Write the subtraction with parentheses', 'Change EVERY sign of the 2nd expression', 'Combine like terms'],
+      steps: [
+        'Write the second expression inside a bracket, so you can see everything that is being taken away.',
+        'Change the sign of every term in that second bracket, because subtracting is the same as adding the opposite: plus becomes minus and minus becomes plus.',
+        'Remove the brackets now that the signs are right, and write all the terms on one line.',
+        'Group the like terms and combine the numbers in front of the letters, then the plain numbers.',
+        'Watch the double minus in particular: taking away a negative term makes it positive, because two minuses make a plus.',
+        'Check with a number by putting the same value into the original subtraction and into your answer.',
+      ],
       ex: [
-        { t: '(5x + 8) − (2x + 3)', s: ['Change every sign: 5x + 8 − 2x − 3', 'Group: (5x − 2x) + (8 − 3)', '= 3x + 5'] },
-        { t: '(7y + 2) − (3y − 4)', s: ['Change every sign: 7y + 2 − 3y + 4', '−(−4) = +4 !', '= 4y + 6'] }
+        { t: '(5x + 8) − (2x + 3)', s: [
+          'The second bracket is being taken away, so change the sign of both its terms: −2x and −3.',
+          'Write it out: 5x + 8 − 2x − 3.',
+          'Group the like terms: (5x − 2x) + (8 − 3).',
+          'Combine: 5 − 2 = 3, so 3x, and 8 − 3 = 5.',
+          'Answer: 3x + 5.',
+          'Check with x = 1: the question gives 13 − 5 = 8, and the answer gives 3 + 5 = 8. They match.',
+        ] },
+        { t: '(7y + 2) − (3y − 4)', s: [
+          'Change the sign of both terms in the second bracket: −3y and +4, because taking away −4 is the same as adding 4.',
+          'Write it out: 7y + 2 − 3y + 4.',
+          'Group the like terms: (7y − 3y) + (2 + 4).',
+          'Combine: 7 − 3 = 4, so 4y, and 2 + 4 = 6.',
+          'Answer: 4y + 6.',
+          'Check with y = 1: the question gives 9 − (−1) = 10, and the answer gives 4 + 6 = 10. They match.',
+        ] },
       ],
       try: ['(6x + 9) − (2x + 4)', '(8y − 3) − (3y − 7)', '(5a + 2b) − (a − 3b)'],
       tryAns: ['4x + 5', '5y + 4', '4a + 5b']
@@ -1348,10 +1482,29 @@
         { h: 'MATCHING ONCE', b: 'proves nothing! test again' },
         { h: 'SAME FORM', b: '4(x + 2) = 4x + 8' }
       ],
-      steps: ['Rewrite: expand, factor or combine like terms', 'Compare: do both look the same?', 'Confirm with one or two test values'],
+      steps: [
+        'Put both expressions into the same form first: expand every bracket and combine the like terms in each one.',
+        'Compare the two results term by term. If the letter terms match and the plain numbers match, they are equivalent.',
+        'If they do not match, they are not equivalent, and you can stop there.',
+        'If the forms are awkward to compare, test numbers instead: put x = 1 into both, then x = 2 into both.',
+        'One mismatch is enough to prove they are not equivalent, but one match proves nothing, so always test twice.',
+        'Say your answer in words: equivalent for every value, or not equivalent because they disagree at one value.',
+      ],
       ex: [
-        { t: '2(x + 3) + x and 3x + 6', s: ['Expand: 2x + 6 + x', 'Combine: 3x + 6', 'Same → equivalent ✓'] },
-        { t: '4x + 8 and 4(x + 8)', s: ['Expand: 4(x + 8) = 4x + 32', '4x + 8 ≠ 4x + 32', 'Test x = 1: 12 vs 36 → NOT equivalent'] }
+        { t: '2(x + 3) + x and 3x + 6', s: [
+          'Put the first one in plain form: expand the bracket, so 2 × x = 2x and 2 × 3 = 6, which gives 2x + 6.',
+          'Add the x that is left: 2x + 6 + x = 3x + 6.',
+          'The second expression is already 3x + 6, so both are 3x + 6.',
+          'They are the same in every term, so they are equivalent.',
+          'Check with x = 2: the first gives 10 + 2 = 12 and the second gives 12. They match.',
+        ] },
+        { t: '4x + 8 and 4(x + 8)', s: [
+          'Expand the second one: 4 × x = 4x and 4 × 8 = 32, so it becomes 4x + 32.',
+          'Compare the two: 4x + 8 and 4x + 32. The letter terms match but the numbers do not.',
+          'Test x = 1 to be sure: the first gives 4 + 8 = 12 and the second gives 4 + 32 = 36.',
+          '12 is not 36, so they are not equivalent.',
+          'The mistake to avoid: the 4 multiplies both terms inside the bracket, not just the x.',
+        ] },
       ],
       try: ['Are 5(x + 2) and 5x + 10 equivalent?', 'Are 3x + 2x and 6x equivalent? Test x = 2', 'Are 2(x + 4) − 3 and 2x + 5 equivalent?'],
       tryAns: ['Yes', 'No (10 vs 12)', 'Yes (2x + 5)']

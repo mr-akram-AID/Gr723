@@ -98,7 +98,7 @@
 
   /* ─────────── 8-1 Solve Problems Involving Scale Drawings ─────────── */
   T8.lessons.push({
-    id: 't8l1', code: '8-1', video: '_8QhSM5hIDM', title: 'Solve Problems Involving Scale Drawings',
+    id: 't8l1', code: '8-1', video: 'nMH_WJ0UA9E', title: 'Solve Problems Involving Scale Drawings',
     sub: 'Scale factor · finding actual lengths · choosing a scale',
     calc: true,
     hintA: '🧭 A scale drawing keeps every length in the same ratio. The scale tells you what 1 unit on the drawing stands for.',
@@ -113,10 +113,28 @@
         { h: 'UNITS', b: '1 cm : 2 m means 1 cm on paper = 2 m in real life' },
         { h: 'CHECK', b: 'every length changes by the same factor' }
       ],
-      steps: ['Write the scale as a ratio', 'Multiply (or divide) by the scale factor', 'Keep the units consistent', 'Check the answer is sensible'],
+      steps: [
+        'Write the scale as a sentence first: 1 cm on the drawing stands for 3 m in real life. Say it out loud, because the whole lesson is that one ratio.',
+        'Decide which way you are going. From the drawing to the real object you multiply; from the real object back to the drawing you divide.',
+        'Multiply or divide by the scale number, one step, and write down the number you get.',
+        'Put the unit on the answer and check it matches the scale: if the scale is in metres, the answer is in metres, not centimetres.',
+        'Check the answer is sensible. The real object must be bigger than the drawing, so a real length smaller than the drawing means the wrong operation was used.',
+      ],
       ex: [
-        { t: 'A scale drawing uses 1 cm : 3 m. A wall is 7 cm on the drawing.', s: ['Actual = 7 × 3', '= 21 m'] },
-        { t: 'A 45 m field drawn at 1 cm : 5 m.', s: ['Drawing = 45 ÷ 5', '= 9 cm'] }
+        { t: 'A scale drawing uses 1 cm : 3 m. A wall is 7 cm on the drawing.', s: [
+          'The scale says 1 cm on paper stands for 3 m in real life.',
+          'We are going from the drawing to the real wall, so multiply: 7 × 3.',
+          '7 × 3 = 21.',
+          'Answer: the wall is 21 m long, in metres, because the scale is in metres.',
+          'Check: 21 m is much bigger than 7 cm, which is what we expect for a scale drawing.',
+        ] },
+        { t: 'A 45 m field drawn at 1 cm : 5 m.', s: [
+          'The scale says 1 cm on paper stands for 5 m in real life.',
+          'We are going from the real field to the drawing, so divide: 45 ÷ 5.',
+          '45 ÷ 5 = 9.',
+          'Answer: the field is 9 cm on the drawing.',
+          'Check: 9 cm is much smaller than 45 m, which is what a scale drawing must be.',
+        ] },
       ],
       try: ['Scale 1 cm : 4 m, drawing 6 cm. Actual length?', 'A 60 m building at 1 cm : 10 m. Drawing length?'],
       tryAns: ['24 m', '6 cm']
@@ -217,7 +235,7 @@
 
   /* ─────────── 8-2 Draw Geometric Figures ─────────── */
   T8.lessons.push({
-    id: 't8l2', code: '8-2', video: '1CfT1aXKh10', title: 'Draw Geometric Figures',
+    id: 't8l2', code: '8-2', video: 'P2AyAT7upxE', title: 'Draw Geometric Figures',
     sub: 'Triangles and quadrilaterals from given conditions',
     calc: false,
     hintA: '🧭 A figure is described by its sides and angles. Follow the conditions one at a time.',
@@ -232,10 +250,29 @@
         { h: 'ISOSCELES', b: '2 equal sides, 2 equal angles' },
         { h: 'NOT UNIQUE', b: 'several figures fit the same conditions' }
       ],
-      steps: ['List the given conditions', 'Use the angle sums', 'Sketch the figure', 'Check every condition is met'],
+      steps: [
+        'Write down every condition the figure must meet: each side length and each angle, one under the other.',
+        'Use the angle sums before you draw anything. Three angles of a triangle add to 180, and four angles of a quadrilateral add to 360.',
+        'Find the missing angle by adding the ones you know and subtracting from the total.',
+        'Sketch the figure and mark each condition on it, so you can see whether every one is used.',
+        'If two different sketches both meet every condition, the figure is not unique, and the answer should say so.',
+        'Check the finished figure against the list, because a missed condition is the most common mistake here.',
+      ],
       ex: [
-        { t: 'A triangle has angles 40° and 65°. Find the third.', s: ['40 + 65 = 105', '180 − 105 = 75°'] },
-        { t: 'A quadrilateral has angles 90°, 90°, 120°. Find the fourth.', s: ['90 + 90 + 120 = 300', '360 − 300 = 60°'] }
+        { t: 'A triangle has angles 40° and 65°. Find the third.', s: [
+          'The three angles of a triangle add to 180°.',
+          'Add the two angles we know: 40 + 65 = 105.',
+          'Subtract from 180: 180 − 105 = 75.',
+          'Answer: the third angle is 75°.',
+          'Check: 40 + 65 + 75 = 180, so the three angles fit exactly.',
+        ] },
+        { t: 'A quadrilateral has angles 90°, 90°, 120°. Find the fourth.', s: [
+          'The four angles of a quadrilateral add to 360°.',
+          'Add the three angles we know: 90 + 90 = 180, then 180 + 120 = 300.',
+          'Subtract from 360: 360 − 300 = 60.',
+          'Answer: the fourth angle is 60°.',
+          'Check: 90 + 90 + 120 + 60 = 360, so the four angles fit exactly.',
+        ] },
       ],
       try: ['Triangle with angles 55° and 70° — third angle?', 'Quadrilateral with 100°, 80°, 95° — fourth angle?'],
       tryAns: ['55°', '85°']
@@ -341,7 +378,7 @@
 
   /* ─────────── 8-3 Draw Triangles with Given Conditions ─────────── */
   T8.lessons.push({
-    id: 't8l3', code: '8-3', video: 'KwRRnZGRkf4', title: 'Draw Triangles with Given Conditions',
+    id: 't8l3', code: '8-3', video: 'jcDD-p2Xakg', title: 'Draw Triangles with Given Conditions',
     sub: 'SSS · SAS · ASA · the triangle inequality',
     calc: false,
     hintA: '🧭 Three sides must satisfy the triangle inequality: any two sides together must be longer than the third.',
@@ -356,10 +393,28 @@
         { h: 'ASA', b: 'one triangle' },
         { h: 'NO TRIANGLE', b: 'when the two shorter sides do not reach across the longest' }
       ],
-      steps: ['Order the sides from shortest to longest', 'Add the two shorter sides', 'Compare with the longest side', 'If the sum is greater, a triangle exists'],
+      steps: [
+        'Order the three side lengths from shortest to longest, because the test only needs the two shorter ones.',
+        'Add the two shorter sides together.',
+        'Compare that sum with the longest side. If the sum is greater, a triangle can be drawn; if it is equal or less, no triangle exists.',
+        'Say which case you have and why, using the numbers: 3 + 4 = 7, and 7 is less than 8, so no triangle.',
+        'If a triangle does exist, the three sides fix it completely, so there is exactly one triangle with those lengths.',
+      ],
       ex: [
-        { t: 'Can 3 cm, 4 cm, 8 cm form a triangle?', s: ['3 + 4 = 7', '7 < 8', 'No triangle'] },
-        { t: 'Can 5 cm, 6 cm, 9 cm form a triangle?', s: ['5 + 6 = 11', '11 > 9', 'Yes, one triangle'] }
+        { t: 'Can 3 cm, 4 cm, 8 cm form a triangle?', s: [
+          'Order the sides: 3, 4 and 8, so the longest is 8.',
+          'Add the two shorter sides: 3 + 4 = 7.',
+          'Compare with the longest: 7 is less than 8.',
+          'The two shorter sides cannot reach across the longest one, so no triangle can be drawn.',
+          'Answer: no triangle.',
+        ] },
+        { t: 'Can 5 cm, 6 cm, 9 cm form a triangle?', s: [
+          'Order the sides: 5, 6 and 9, so the longest is 9.',
+          'Add the two shorter sides: 5 + 6 = 11.',
+          'Compare with the longest: 11 is greater than 9.',
+          'The two shorter sides do reach across the longest one, so a triangle can be drawn.',
+          'Answer: yes, and exactly one triangle, because three sides fix the shape completely.',
+        ] },
       ],
       try: ['Can 2 cm, 7 cm, 7 cm form a triangle?', 'Can 4 cm, 5 cm, 9 cm form a triangle?'],
       tryAns: ['Yes (2 + 7 > 7)', 'No (4 + 5 = 9, not greater)']
@@ -458,7 +513,7 @@
 
   /* ─────────── 8-4 Solve Problems Using Angle Relationships ─────────── */
   T8.lessons.push({
-    id: 't8l4', code: '8-4', video: 'YEpJE5DOMik', title: 'Solve Problems Using Angle Relationships',
+    id: 't8l4', code: '8-4', video: 'fmSzJdLkMK4', title: 'Solve Problems Using Angle Relationships',
     sub: 'Complementary · supplementary · vertical · adjacent angles',
     calc: false,
     hintA: '🧭 Complementary angles add to 90°. Supplementary angles add to 180°.',
@@ -473,10 +528,29 @@
         { h: 'ADJACENT', b: 'share a side and a vertex' },
         { h: 'EQUATION', b: 'x + given = 90 (or 180)' }
       ],
-      steps: ['Decide which pair it is', 'Write the equation', 'Solve for x', 'Check the angles add correctly'],
+      steps: [
+        'Look at how the two angles are placed before doing any arithmetic, because the position tells you which rule applies.',
+        'If the two angles sit side by side and make a right angle, they are complementary and they add to 90.',
+        'If they sit side by side and make a straight line, they are supplementary and they add to 180.',
+        'If they are opposite each other where two lines cross, they are vertical, so they are equal and there is nothing to subtract.',
+        'Write it as an equation with the unknown: x + 35 = 90, then subtract to find x.',
+        'Check by adding your answer to the angle you were given: the total must be 90 or 180.',
+      ],
       ex: [
-        { t: 'Two angles are complementary. One is 35°.', s: ['x + 35 = 90', 'x = 55°'] },
-        { t: 'Two lines cross. One angle is 120°.', s: ['Vertical angle is also 120°', 'The other two are 180 − 120 = 60°'] }
+        { t: 'Two angles are complementary. One is 35°.', s: [
+          'Complementary means the two angles sit together and make a right angle, so they add to 90°.',
+          'Write the equation with the unknown angle: x + 35 = 90.',
+          'Subtract 35 from both sides: x = 90 − 35.',
+          'x = 55, so the other angle is 55°.',
+          'Check: 55 + 35 = 90, which is a right angle.',
+        ] },
+        { t: 'Two lines cross. One angle is 120°.', s: [
+          'When two lines cross, the angles opposite each other are vertical, so they are equal.',
+          'The angle opposite the 120° angle is also 120°.',
+          'The other two angles sit next to the 120° angle on a straight line, so each is 180 − 120.',
+          '180 − 120 = 60, so those two angles are 60° each.',
+          'Check: 120 + 60 = 180, and the four angles add to 120 + 60 + 120 + 60 = 360, which is a full turn.',
+        ] },
       ],
       try: ['Complement of 62°?', 'Supplement of 115°?'],
       tryAns: ['28°', '65°']
@@ -579,7 +653,7 @@
 
   /* ─────────── 8-5 Solve Problems Involving Circumference ─────────── */
   T8.lessons.push({
-    id: 't8l5', code: '8-5', video: 'nhjHHmbL1lE', title: 'Solve Problems Involving Circumference',
+    id: 't8l5', code: '8-5', video: 'VUaSuCy9VvQ', title: 'Solve Problems Involving Circumference',
     sub: 'C = πd = 2πr · using 3.14',
     calc: true,
     hintA: '🧭 Circumference = π × diameter, or 2 × π × radius.',
@@ -594,10 +668,29 @@
         { h: 'π', b: 'about 3.14' },
         { h: 'AREA (do not mix)', b: 'A = πr²' }
       ],
-      steps: ['Find the radius or diameter', 'Choose C = πd or C = 2πr', 'Multiply', 'Round if asked'],
+      steps: [
+        'Decide what you are given: the radius or the diameter. Read the question twice, because using the wrong one is the most common slip.',
+        'If you are given the radius and want to use C = πd, double it first to get the diameter. If you are given the diameter, halve it to get the radius for C = 2πr.',
+        'Write the formula you are using, then put the numbers in: C = 3.14 × 10.',
+        'Multiply one step at a time: 3.14 × 10 = 31.4.',
+        'Put the unit on the answer, and remember it is a length, so it is cm or m, never cm squared.',
+        'Check the size: the circumference must be a little more than 3 times the diameter, because π is a little more than 3.',
+      ],
       ex: [
-        { t: 'A circle has diameter 10 cm. Find the circumference.', s: ['C = 3.14 × 10', '= 31.4 cm'] },
-        { t: 'A circle has radius 4 m. Find the circumference.', s: ['C = 2 × 3.14 × 4', '= 25.12 m'] }
+        { t: 'A circle has diameter 10 cm. Find the circumference.', s: [
+          'We are given the diameter, which is 10 cm, so the formula C = πd fits straight away.',
+          'Write it with the numbers in: C = 3.14 × 10.',
+          'Multiply: 3.14 × 10 = 31.4.',
+          'Answer: the circumference is 31.4 cm, a length, not squared.',
+          'Check the size: 31.4 is a little more than 3 × 10 = 30, which is what π just above 3 predicts.',
+        ] },
+        { t: 'A circle has radius 4 m. Find the circumference.', s: [
+          'We are given the radius, which is 4 m, so use C = 2πr.',
+          'Write it with the numbers in: C = 2 × 3.14 × 4.',
+          'Multiply in steps: 2 × 3.14 = 6.28, then 6.28 × 4 = 25.12.',
+          'Answer: the circumference is 25.12 m.',
+          'Check the size: the diameter is 8 m, and 25.12 is a little more than 3 × 8 = 24, which fits.',
+        ] },
       ],
       try: ['Diameter 7 cm — circumference?', 'Radius 5 m — circumference?'],
       tryAns: ['21.98 cm', '31.4 m']
@@ -702,7 +795,7 @@
 
   /* ─────────── 8-6 Solve Problems Involving Area of a Circle ─────────── */
   T8.lessons.push({
-    id: 't8l6', code: '8-6', video: 'UikaiPaKCpU', title: 'Solve Problems Involving Area of a Circle',
+    id: 't8l6', code: '8-6', video: 't0gfmQwHvMs', title: 'Solve Problems Involving Area of a Circle',
     sub: 'A = πr² · radius from diameter · half circles',
     calc: true,
     hintA: '🧭 Area of a circle = π × radius × radius, written A = πr².',
@@ -717,10 +810,29 @@
         { h: 'UNITS', b: 'cm², m² — always squared' },
         { h: 'HALF CIRCLE', b: 'half of πr²' }
       ],
-      steps: ['Find the radius (halve the diameter if needed)', 'Square it', 'Multiply by 3.14', 'Write the square units'],
+      steps: [
+        'Find the radius first. If the question gives the diameter, halve it, because the formula needs the radius and nothing else.',
+        'Write the formula: A = πr².',
+        'Square the radius before multiplying by π, because the square applies only to the radius: 5 squared is 25.',
+        'Multiply by 3.14, one step, and write the number down.',
+        'Put square units on the answer, because area is measured in squares: cm² or m².',
+        'Check the size against the circumference if you know it, since the area number is always larger than the circumference number for the same circle.',
+      ],
       ex: [
-        { t: 'A circle has radius 5 cm. Find the area.', s: ['A = 3.14 × 5²', '= 3.14 × 25', '= 78.5 cm²'] },
-        { t: 'A circle has diameter 10 m. Find the area.', s: ['r = 10 ÷ 2 = 5 m', 'A = 3.14 × 25', '= 78.5 m²'] }
+        { t: 'A circle has radius 5 cm. Find the area.', s: [
+          'The radius is given as 5 cm, so nothing needs converting.',
+          'Square the radius first: 5 × 5 = 25.',
+          'Multiply by 3.14: 3.14 × 25 = 78.5.',
+          'Answer: the area is 78.5 cm², in square units.',
+          'Check the order of operations: squaring first gives 78.5, while multiplying first would give a wrong and much smaller number.',
+        ] },
+        { t: 'A circle has diameter 10 m. Find the area.', s: [
+          'The formula needs the radius, so halve the diameter: 10 ÷ 2 = 5 m.',
+          'Square the radius: 5 × 5 = 25.',
+          'Multiply by 3.14: 3.14 × 25 = 78.5.',
+          'Answer: the area is 78.5 m², in square units.',
+          'Check: the same circle with a radius of 5 has the same area whether the radius was given or found from the diameter.',
+        ] },
       ],
       try: ['Radius 4 cm — area?', 'Diameter 6 m — area?'],
       tryAns: ['50.24 cm²', '28.26 m²']
@@ -827,7 +939,7 @@
 
   /* ─────────── 8-7 Describe Cross Sections ─────────── */
   T8.lessons.push({
-    id: 't8l7', code: '8-7', video: 'HgI-aya3BTA', title: 'Describe Cross Sections',
+    id: 't8l7', code: '8-7', video: 'IcDdPzXEYz8', title: 'Describe Cross Sections',
     sub: 'Slicing prisms, pyramids and cylinders',
     calc: false,
     hintA: '🧭 A cross section is the flat shape you see when a solid is sliced by a plane.',
@@ -842,10 +954,26 @@
         { h: 'PYRAMID', b: 'parallel slice → smaller copy of the base' },
         { h: 'CONE', b: 'parallel slice → circle' }
       ],
-      steps: ['Name the solid', 'Decide the direction of the slice', 'Match it to the base or the sides', 'Name the shape of the cut'],
+      steps: [
+        'Name the solid first, because the shape of the cut depends on the solid you are slicing.',
+        'Decide the direction of the slice: across the solid, parallel to the base, or straight down through it.',
+        'A slice parallel to the base copies the base, so the cut has the same shape as the base, only smaller if the solid narrows.',
+        'A slice straight down through the top cuts through the sides, and the cut face is a rectangle.',
+        'Picture the cut surface on its own, not the whole solid, and name its shape in one word.',
+      ],
       ex: [
-        { t: 'A cylinder is sliced parallel to its base.', s: ['The base is a circle', 'The slice is a circle'] },
-        { t: 'A rectangular prism is sliced straight down.', s: ['The cut face is a rectangle'] }
+        { t: 'A cylinder is sliced parallel to its base.', s: [
+          'The solid is a cylinder, so the base is a circle.',
+          'The slice runs parallel to that base, which means it copies it.',
+          'So the cut surface is a circle, the same size as the base.',
+          'Answer: a circle.',
+        ] },
+        { t: 'A rectangular prism is sliced straight down.', s: [
+          'The solid is a rectangular prism, so its faces are rectangles.',
+          'A slice straight down passes through the top face and cuts the sides.',
+          'The cut face has the height of the prism and the width of the cut, and both are straight.',
+          'Answer: a rectangle.',
+        ] },
       ],
       try: ['A cube sliced parallel to a face — what shape?', 'A cone sliced parallel to its base — what shape?'],
       tryAns: ['A square', 'A circle']
@@ -936,7 +1064,7 @@
 
   /* ─────────── 8-8 Solve Problems Involving Surface Area ─────────── */
   T8.lessons.push({
-    id: 't8l8', code: '8-8', video: 'lMcFm6rOmKE', title: 'Solve Problems Involving Surface Area',
+    id: 't8l8', code: '8-8', video: 'hAROWsKZHjA', title: 'Solve Problems Involving Surface Area',
     sub: 'Nets · prisms · pyramids',
     calc: true,
     hintA: '🧭 Surface area is the total area of every face. Unfold the solid into a net and add the faces.',
@@ -951,10 +1079,29 @@
         { h: 'UNITS', b: 'square units' },
         { h: 'NET', b: 'every face exactly once' }
       ],
-      steps: ['List every face', 'Find each area', 'Add them', 'Write square units'],
+      steps: [
+        'Unfold the solid in your head, or draw its net, so that every face is visible and none is forgotten.',
+        'List the faces and group the ones that match: a rectangular prism has three pairs of equal faces.',
+        'Find the area of each different face by multiplying its two side lengths.',
+        'Add the areas of all the faces, counting each pair twice, because the faces you cannot see still need covering.',
+        'Write the answer in square units, since surface area covers an outside and outside is measured in squares.',
+        'Check the size: surface area is always larger than the area of a single face.',
+      ],
       ex: [
-        { t: 'A cube with edges 4 cm.', s: ['One face: 4 × 4 = 16', 'Six faces: 16 × 6', '= 96 cm²'] },
-        { t: 'A prism 5 by 3 by 2 m.', s: ['2(5·3 + 5·2 + 3·2)', '2(15 + 10 + 6) = 2(31)', '= 62 m²'] }
+        { t: 'A cube with edges 4 cm.', s: [
+          'A cube has six faces, and all six are equal squares.',
+          'Find one face: 4 × 4 = 16 cm².',
+          'Multiply by 6, because there are six of them: 16 × 6.',
+          '16 × 6 = 96.',
+          'Answer: the surface area is 96 cm², in square units.',
+        ] },
+        { t: 'A prism 5 by 3 by 2 m.', s: [
+          'A rectangular prism has three pairs of matching faces: top and bottom, front and back, and the two ends.',
+          'Top and bottom: 5 × 3 = 15 each, so 30 together.',
+          'Front and back: 5 × 2 = 10 each, so 20 together.',
+          'The two ends: 3 × 2 = 6 each, so 12 together.',
+          'Add them all: 30 + 20 + 12 = 62, so the surface area is 62 m².',
+        ] },
       ],
       try: ['Cube with edges 3 cm — surface area?', 'Prism 4 by 3 by 2 cm — surface area?'],
       tryAns: ['54 cm²', '52 cm²']
@@ -1073,10 +1220,29 @@
         { h: 'CYLINDER', b: 'V = πr²h' },
         { h: 'UNITS', b: 'cubic units' }
       ],
-      steps: ['Find the area of the base', 'Multiply by the height', 'For a pyramid, divide by 3', 'Write cubic units'],
+      steps: [
+        'Find the area of the base first, because every volume formula in this lesson starts with it.',
+        'Write down the height, measured straight up from the base, not along a slanted side.',
+        'For a prism or a cylinder, multiply the base area by the height: V = Bh.',
+        'For a pyramid or a cone, do the same multiplication and then divide by 3, because it holds a third as much.',
+        'Write the answer in cubic units, since volume is space and space is measured in cubes.',
+        'Check the size: a pyramid with the same base and height must come out as one third of the prism.',
+      ],
       ex: [
-        { t: 'A prism with base area 12 cm² and height 5 cm.', s: ['V = 12 × 5', '= 60 cm³'] },
-        { t: 'A pyramid with base area 18 m² and height 6 m.', s: ['V = ⅓ × 18 × 6', '= 36 m³'] }
+        { t: 'A prism with base area 12 cm² and height 5 cm.', s: [
+          'The base area is given as 12 cm², so nothing needs working out there.',
+          'The height is 5 cm.',
+          'Multiply: V = 12 × 5.',
+          '12 × 5 = 60.',
+          'Answer: the volume is 60 cm³, in cubic units.',
+        ] },
+        { t: 'A pyramid with base area 18 m² and height 6 m.', s: [
+          'The base area is 18 m² and the height is 6 m.',
+          'Multiply them first: 18 × 6 = 108.',
+          'Divide by 3, because it is a pyramid: 108 ÷ 3 = 36.',
+          'Answer: the volume is 36 m³.',
+          'Check: the prism with the same base and height would hold 108 m³, and 36 is exactly a third of it.',
+        ] },
       ],
       try: ['Prism base area 9 cm², height 4 cm — volume?', 'Pyramid base area 27 m², height 3 m — volume?'],
       tryAns: ['36 cm³', '27 m³']

@@ -67,10 +67,26 @@
         { h: 'LIKELIHOOD WORDS', b: 'unlikely (below 0.5) · likely (above 0.5) · certain · impossible' },
         { h: 'COMPLEMENT', b: 'P(not A) = 1 − P(A)' }
       ],
-      steps: ['Decide where the event sits on the 0 to 1 scale', 'Use the words: impossible, unlikely, even chance, likely, certain', 'For a complement, subtract from 1'],
+      steps: [
+        'Ask what could happen. Probability is a number from 0 to 1 that measures how likely an event is, and both ends of that scale have names.',
+        'Put the event on the scale: 0 means it cannot happen at all, 1 means it must happen, and 0.5 means an even chance either way.',
+        'Turn the number into a word, because questions often ask for the word: below 0.5 is unlikely, above 0.5 is likely, and exactly 0.5 is an even chance.',
+        'If the question gives the probability of the event and asks about the opposite, subtract from 1, because the two together cover everything that can happen.',
+        'Write the answer with the word and the number, and check that it sits between 0 and 1, since nothing outside that range is a probability.',
+      ],
       ex: [
-        { t: 'P(rain) = 0.35. Find P(no rain).', s: ['P(no rain) = 1 − 0.35', '= 0.65', 'Likely, since 0.65 > 0.5'] },
-        { t: 'A bag has 3 red and 7 blue. Describe P(red).', s: ['P(red) = 3/10 = 0.3', '0.3 is below 0.5', 'Unlikely'] }
+        { t: 'P(rain) = 0.35. Find P(no rain).', s: [
+          'Rain and no rain are the only two things that can happen, so their probabilities add to 1.',
+          'Subtract the rain from 1: 1 − 0.35.',
+          '1 − 0.35 = 0.65, so P(no rain) = 0.65.',
+          'Describe it in words: 0.65 is more than 0.5, so no rain is likely.',
+        ] },
+        { t: 'A bag has 3 red and 7 blue. Describe P(red).', s: [
+          'Count the balls in the bag: 3 red and 7 blue makes 10 altogether.',
+          'The probability of red is the red ones over the total: 3/10.',
+          'Write it as a decimal: 3 ÷ 10 = 0.3.',
+          'Describe it: 0.3 is less than 0.5, so pulling a red is unlikely.',
+        ] },
       ],
       try: ['P(win) = 1/8. Find P(not win).', 'Which is more likely: P = 0.7 or P = 0.55?'],
       tryAns: ['7/8', 'P = 0.7']
@@ -197,10 +213,28 @@
         { h: 'EQUAL SECTIONS', b: 'A spinner with 8 equal sections: P(one section) = 1/8' },
         { h: 'SIMPLIFY', b: '3/6 = 1/2 · 2/8 = 1/4' }
       ],
-      steps: ['List the sample space (all outcomes)', 'Count the favourable outcomes', 'Write favourable ÷ total', 'Simplify the fraction'],
+      steps: [
+        'Write the sample space first: every single outcome that could happen, with nothing left out.',
+        'Count how many outcomes are in that list. That number is the bottom of the fraction.',
+        'Count only the outcomes that fit what the question asks for. That number is the top of the fraction.',
+        'Write the probability as favourable over total, then simplify by dividing the top and the bottom by the same number.',
+        'Check the answer makes sense: it must be between 0 and 1, and a fraction with the top bigger than the bottom is a mistake.',
+      ],
       ex: [
-        { t: 'P(a number greater than 4) on a number cube', s: ['Sample space: 1, 2, 3, 4, 5, 6 → 6 outcomes', 'Favourable: 5, 6 → 2 outcomes', 'P = 2/6 = 1/3'] },
-        { t: 'P(blue) on a spinner with 4 blue and 4 gold equal sections', s: ['Total sections: 8', 'Blue: 4', 'P = 4/8 = 1/2'] }
+        { t: 'P(a number greater than 4) on a number cube', s: [
+          'Write the sample space: 1, 2, 3, 4, 5, 6, which is 6 outcomes.',
+          'Count the ones greater than 4: 5 and 6, which is 2 outcomes.',
+          'Write favourable over total: 2/6.',
+          'Simplify by dividing the top and bottom by 2: 2/6 = 1/3.',
+          'Check: 1/3 is between 0 and 1, and the top is smaller than the bottom.',
+        ] },
+        { t: 'P(blue) on a spinner with 4 blue and 4 gold equal sections', s: [
+          'Write the sample space: the spinner has 8 equal sections altogether, so there are 8 outcomes.',
+          'Count the blue ones: 4 outcomes.',
+          'Write favourable over total: 4/8.',
+          'Simplify by dividing the top and bottom by 4: 4/8 = 1/2.',
+          'Check: half the spinner is blue, and 1/2 is exactly an even chance.',
+        ] },
       ],
       try: ['P(an odd number) on a number cube', 'A bag has 5 green and 3 yellow. P(yellow)?'],
       tryAns: ['1/2', '3/8']
@@ -312,10 +346,29 @@
         { h: 'PREDICT', b: 'experimental probability × number of trials' },
         { h: 'NOT EXACT', b: 'They are rarely equal — that is not an error' }
       ],
-      steps: ['Count the successes', 'Count the trials', 'Divide', 'Compare with the theoretical value and explain any gap'],
+      steps: [
+        'Find the number of successes first: how many times the outcome you want actually happened in the experiment.',
+        'Find the number of trials: how many times the experiment was run in total, which includes the failures.',
+        'Divide the successes by the trials, because experimental probability is what really happened, not what should happen.',
+        'Write the answer as a fraction or a decimal, and simplify the fraction if it simplifies.',
+        'Compare it with the theoretical probability and say why they differ: chance makes them close but rarely equal, and more trials bring them closer.',
+        'If the question asks you to predict, multiply the experimental probability by the new number of trials.',
+      ],
       ex: [
-        { t: 'A coin lands heads 18 times in 30 flips.', s: ['Experimental P(heads) = 18/30', '= 0.6', 'Theoretical is 0.5 — close, and different because of chance'] },
-        { t: 'A spinner lands on red 12 times in 60 spins. Predict reds in 200 spins.', s: ['Experimental P(red) = 12/60 = 0.2', '0.2 × 200 = 40', 'About 40 reds'] }
+        { t: 'A coin lands heads 18 times in 30 flips.', s: [
+          'Count the successes: heads came up 18 times.',
+          'Count the trials: the coin was flipped 30 times.',
+          'Divide: 18 ÷ 30 = 0.6, so the experimental probability of heads is 0.6.',
+          'Compare with the theory: a coin should give 0.5, and 0.6 is close to it.',
+          'Say why they differ: chance makes the two rarely equal, and more flips would bring 0.6 closer to 0.5.',
+        ] },
+        { t: 'A spinner lands on red 12 times in 60 spins. Predict reds in 200 spins.', s: [
+          'Count the successes: red came up 12 times.',
+          'Count the trials: there were 60 spins.',
+          'Divide: 12 ÷ 60 = 0.2, so red comes up about 0.2 of the time.',
+          'Multiply by the new number of spins: 0.2 × 200 = 40.',
+          'Answer: about 40 reds, and about matters because this is a prediction from an experiment.',
+        ] },
       ],
       try: ['A cube lands on 4 in 9 of 50 rolls. Find the experimental probability.', 'P(red) is 0.2. Predict reds in 200 spins.'],
       tryAns: ['9/50 = 0.18', '40']
@@ -431,10 +484,26 @@
         { h: 'CHECK A MODEL', b: 'Do the probabilities add to 1? Does the data match it?' },
         { h: 'UNFAIR SPINNER', b: 'A bigger section has a bigger probability' }
       ],
-      steps: ['Write the outcomes and their probabilities', 'Check they add to 1', 'Multiply by the number of trials to predict', 'Compare the prediction with real data'],
+      steps: [
+        'Write the model out as a list of outcomes with a probability next to each one, so you can see the whole thing at once.',
+        'Add the probabilities up. They must come to exactly 1, because something has to happen, and if they do not, the model is wrong.',
+        'Decide whether it is fair by looking at the probabilities: fair means every outcome has the same probability.',
+        'To predict a count, multiply the probability of the outcome by the number of trials.',
+        'Compare the prediction with the real data, because a model that keeps missing the data is not a good model.',
+      ],
       ex: [
-        { t: 'A model says P(red) = 0.3. Predict reds in 250 spins.', s: ['0.3 × 250 = 75', 'About 75 reds'] },
-        { t: 'Is a spinner with sections 1/4, 1/4, 1/2 fair?', s: ['A fair spinner needs equal sections', '1/2 ≠ 1/4', 'Not fair'] }
+        { t: 'A model says P(red) = 0.3. Predict reds in 250 spins.', s: [
+          'The model gives the probability of red: 0.3.',
+          'Multiply it by the number of spins: 0.3 × 250.',
+          '0.3 × 250 = 75, so predict about 75 reds.',
+          'The word about matters, because a prediction from a model is not an exact count.',
+        ] },
+        { t: 'Is a spinner with sections 1/4, 1/4, 1/2 fair?', s: [
+          'Check the total first: 1/4 + 1/4 + 1/2 = 1, so the model adds up correctly.',
+          'Now compare the sections with each other, because fair means equal.',
+          '1/2 is bigger than 1/4, so one outcome is twice as likely as the others.',
+          'Answer: not fair, because the sections are not equal, and the spinner will land on the big one more often.',
+        ] },
       ],
       try: ['A model has P(A) = 0.45 and P(B) = 0.3. What is P(C)?', 'P(gold) = 0.35. Predict golds in 200 spins.'],
       tryAns: ['0.25', '70']
@@ -553,10 +622,27 @@
         { h: 'OUTFITS', b: '3 shirts × 4 pairs of pants = 12 outfits' },
         { h: 'TABLE', b: 'Rows = one event, columns = the other' }
       ],
-      steps: ['Identify the two events', 'Count the outcomes of each', 'Multiply (or list them in a table or tree)', 'Check the list has no repeats'],
+      steps: [
+        'Identify the two things happening together, because a compound event always combines two or more separate events.',
+        'Count the outcomes of the first event and write the number down.',
+        'Count the outcomes of the second event and write that number down too.',
+        'Multiply the two numbers, because every outcome of the first event can pair with every outcome of the second.',
+        'If you need to list them, use a table or a tree diagram: rows for one event, columns or branches for the other.',
+        'Check the list for repeats and for missing pairs, because a sample space must have every combination exactly once.',
+      ],
       ex: [
-        { t: 'A coin is flipped and a cube is rolled.', s: ['Coin: 2 outcomes', 'Cube: 6 outcomes', '2 × 6 = 12 outcomes'] },
-        { t: 'Two coins are flipped. List the sample space.', s: ['HH, HT, TH, TT', '4 outcomes'] }
+        { t: 'A coin is flipped and a cube is rolled.', s: [
+          'The first event is the coin, which has 2 outcomes: heads and tails.',
+          'The second event is the cube, which has 6 outcomes: 1, 2, 3, 4, 5, 6.',
+          'Multiply them, because each coin result pairs with each cube result: 2 × 6 = 12.',
+          'Answer: there are 12 outcomes in the sample space.',
+        ] },
+        { t: 'Two coins are flipped. List the sample space.', s: [
+          'Each coin has 2 outcomes, so the count is 2 × 2 = 4.',
+          'List them in order and keep the coins separate: heads-heads, heads-tails, tails-heads, tails-tails.',
+          'Heads-tails and tails-heads are two different outcomes, because the two coins are different objects.',
+          'Answer: 4 outcomes, and the list has no repeats.',
+        ] },
       ],
       try: ['3 shirts and 4 pairs of pants — how many outfits?', 'A spinner with 4 sections and a cube — how many outcomes?'],
       tryAns: ['12', '24']
@@ -668,10 +754,27 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         { h: 'TWO CUBES', b: '36 outcomes · P(sum 7) = 6/36 = 1/6' },
         { h: 'SAMPLE SPACE', b: 'favourable ÷ all outcomes also works' }
       ],
-      steps: ['Decide whether the events are independent', 'Write each probability', 'Multiply', 'Simplify'],
+      steps: [
+        'Decide first whether the two events affect each other. If one result cannot change the other, they are independent, and that is what allows multiplying.',
+        'Write the probability of each event on its own, as a fraction with the favourable outcomes on top.',
+        'Multiply the two fractions: top times top, bottom times bottom. The word and in the question is the signal to multiply.',
+        'Simplify the answer by dividing the top and the bottom by the same number, and check that it is between 0 and 1.',
+        'If the question is about two dice or two spinners, you can also list the sample space, count the outcomes you want and divide by the total, which gives the same answer.',
+      ],
       ex: [
-        { t: 'P(heads and a 3)', s: ['P(H) = 1/2, P(3) = 1/6', '1/2 × 1/6 = 1/12'] },
-        { t: 'P(sum of 7) with two cubes', s: ['6 favourable outcomes out of 36', '6/36 = 1/6'] }
+        { t: 'P(heads and a 3)', s: [
+          'The coin and the cube do not affect each other, so the events are independent and the probabilities multiply.',
+          'P(heads) = 1/2 and P(3) = 1/6.',
+          'Multiply: (1 × 1) over (2 × 6) = 1/12.',
+          'Answer: 1/12, which is already as simple as it gets.',
+        ] },
+        { t: 'P(sum of 7) with two cubes', s: [
+          'Two cubes give 6 × 6 = 36 equally likely outcomes, so list the pairs that add to 7.',
+          'They are 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, 6 and 1, which is 6 outcomes.',
+          'Write favourable over total: 6/36.',
+          'Simplify by dividing the top and the bottom by 6: 6/36 = 1/6.',
+          'Check: 1/6 is between 0 and 1, and 6 of the 36 pairs really do add to 7.',
+        ] },
       ],
       try: ['P(two tails) with two coins', 'P(red then red) when P(red) = 1/4 each time'],
       tryAns: ['1/4', '1/16']
@@ -797,10 +900,29 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         { h: 'MANY TRIALS', b: 'the estimate gets closer to the real probability' },
         { h: 'ESTIMATE', b: 'successes ÷ trials' }
       ],
-      steps: ['Match the model to the real probabilities', 'Decide what counts as a success', 'Run many trials', 'Divide successes by trials'],
+      steps: [
+        'Read the real situation and write down the probability you need to model, as a fraction or a percent.',
+        'Choose something easy to repeat that has the same probability: a coin for a half, a cube for one in six, the digits 0 to 9 for tenths.',
+        'Decide exactly what counts as a success in your model, and write the rule down so the counting is not guesswork.',
+        'Run many trials, and keep them all, because a handful of trials gives a wild estimate.',
+        'Count the successes and divide by the number of trials. That fraction is your estimate of the real probability.',
+        'Say that it is an estimate, and explain that more trials would bring it closer to the real value.',
+      ],
       ex: [
-        { t: 'Model a free throw with 60% success.', s: ['Digits 0-9: success = 0, 1, 2, 3, 4, 5', 'That is 6 of 10 digits = 60%'] },
-        { t: '12 successes in 40 trials.', s: ['12/40 = 0.3', 'Estimated probability 0.3'] }
+        { t: 'Model a free throw with 60% success.', s: [
+          'The probability to model is 60%, which is 6 out of 10.',
+          'The digits 0 to 9 give ten equally likely results, which fits tenths perfectly.',
+          'Decide the success rule: the digits 0, 1, 2, 3, 4 and 5 count as a score, which is 6 of the 10 digits.',
+          'Each trial is one random digit, and the digits 6 to 9 count as a miss.',
+          'Run many trials, then divide the successes by the trials to estimate the free throw rate.',
+        ] },
+        { t: '12 successes in 40 trials.', s: [
+          'Count the successes: 12.',
+          'Count the trials: 40.',
+          'Divide: 12 ÷ 40 = 0.3.',
+          'Answer: the estimated probability is 0.3, which is 30%.',
+          'Say it as an estimate, because a simulation gives a value close to the real probability, not the exact one.',
+        ] },
       ],
       try: ['Model a 1-in-6 event with digits.', 'Estimate the probability from 15 successes in 50 trials.'],
       tryAns: ['Success = one digit, e.g. 5 (1 of 10 is 10%, so use a cube instead)', '0.3']
