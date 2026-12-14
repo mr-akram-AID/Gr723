@@ -17,6 +17,10 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function s(v) { return String(v).replace('-', '−'); }
   function n1(v) { return Math.round(v * 100) / 100; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
   /* adapter: t8 lesson specs → the real G7Fig signatures */
   function fig(o) {
     if (!window.G7Fig) return '';
@@ -914,7 +918,7 @@
               { t: Math.ceil(a / 10) + ' bags', d: 'Divide the area by 20 m² per bag.' },
               { t: Math.ceil(3.14 * d * d / 20) + ' bags', d: 'Halve the diameter first: r = ' + rr + ' m.' }
             ], function () { return { t: (Math.ceil(a / 20) + 1) + ' bags', d: 'Area = 3.14 × ' + rr + '² = ' + a + ' m², so ' + Math.ceil(a / 20) + ' bags.' }; }),
-            steps: ['r = ' + d + ' ÷ 2 = ' + rr + ' m', 'Area = 3.14 × ' + rr + '² = ' + a + ' m²', a + ' ÷ 20 = ' + n1(a / 20), 'Round up: ' + Math.ceil(a / 20) + ' bags'],
+            steps: ['r = ' + d + ' ÷ 2 = ' + rr + ' m', 'Area = 3.14 × ' + rr + '² ' + eqs(3.14 * rr * rr) + ' m²', a + ' ÷ 20 ' + eqs(a / 20), 'Round up: ' + Math.ceil(a / 20) + ' bags'],
             fig: fig({ k: 'circle', a: { d: d, filled: true } })
           };
         }
@@ -1542,7 +1546,8 @@
   /* 8-5 circumference */
   function t8l5A(hard) {
     var r = pick([3, 5, 7, 9]);
-    var ok = String(Math.round(2 * 3.14 * r * 100) / 100);
+    var one = Math.round(2 * 3.14 * r * 100) / 100;
+    var ok = String(Math.round(4 * 3.14 * r * 100) / 100);
     return {
       idea: 't8l5-twoRings',
       q: 'A circular pool has a radius of <b>' + r + ' m</b>. Use π ≈ 3.14.<br>A rope is wrapped <b>twice</b> around the edge.<br><b>How much rope is used?</b>',
@@ -1550,9 +1555,9 @@
       wrong: fill3(ok + ' m', [
         { t: String(Math.round(3.14 * r * 100) / 100) + ' m', d: 'That is half of one ring. C = 2 × π × r.' },
         { t: String(Math.round(3.14 * r * r * 100) / 100) + ' m', d: 'That is the area inside the pool, not the distance around it.' },
-        { t: String(Math.round(3.14 * 2 * r * 100) / 100) + ' m', d: 'That is one ring only. The rope goes round twice.' }
-      ], function () { return { t: String(Math.round(3.14 * 2 * r * 100) / 100 + 10) + ' m', d: 'One ring is 2 × 3.14 × ' + r + ' = ' + Math.round(2 * 3.14 * r * 100) / 100 + ' m, and there are two rings.' }; }),
-      steps: ['One ring = C = 2 × 3.14 × ' + r + ' = ' + (Math.round(2 * 3.14 * r * 100) / 100) + ' m', 'Two rings = 2 × that', 'Rope = ' + ok + ' m']
+        { t: String(one) + ' m', d: 'That is one ring only. The rope goes round twice, so double it.' }
+      ], function () { return { t: String(one + 10) + ' m', d: 'One ring is 2 × 3.14 × ' + r + ' = ' + one + ' m, and there are two rings: ' + one + ' × 2 = ' + ok + ' m.' }; }),
+      steps: ['One ring = C = 2 × 3.14 × ' + r + ' = ' + one + ' m', 'Two rings = 2 × ' + one + ' = ' + ok + ' m', 'Rope = ' + ok + ' m']
     };
   }
   function t8l5B(hard) {

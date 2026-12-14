@@ -34,6 +34,10 @@
     return sum(a.map(function (v) { return Math.abs(v - m); })) / a.length;
   }
   function n1(v) { return Math.round(v * 10) / 10; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
   function s(v) { return String(v).replace('-', '−'); }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
@@ -141,7 +145,7 @@
               { t: s(pop2 - est) + ' students', d: 'You found the ones who do NOT walk. The question asks how many DO walk.' },
               { t: s(Math.round(part / n * pop2) + n) + ' students', d: 'Multiply the fraction by the population, do not add the sample size.' }
             ], function () { return { t: s(est + ri(2, 6) * 10) + ' students', d: 'Use the proportion: ' + part + '/' + n + ' of the school walks.' }; }),
-            steps: ['Fraction of the sample: ' + part + ' ÷ ' + n + ' ≈ ' + n1(part / n), 'Multiply by the population: ' + n1(part / n) + ' × ' + pop2 + ' ≈ ' + est, 'About ' + est + ' students'],
+            steps: ['Fraction of the sample: ' + part + ' ÷ ' + n + ' ' + eqs(part / n), 'Multiply by the population: ' + part + '/' + n + ' × ' + pop2 + ' ≈ ' + est, 'About ' + est + ' students'],
             fig: fig({ k: 'table', a: { head: ['Sample', 'Walk'], rows: [['' + n, '' + part]] } })
           };
         }
@@ -341,7 +345,7 @@
             { t: s(pop - est) + ' students', d: 'That is the ones who do not take the bus.' },
             { t: s(est * 2) + ' students', d: 'Multiply by the proportion ' + part + '/' + n + ', not by 2.' }
           ], function () { return { t: s(est + ri(1, 4) * 25) + ' students', d: 'Use ' + part + '/' + n + ' of the population.' }; }),
-          steps: ['Proportion: ' + part + ' ÷ ' + n + ' = ' + n1(part / n), 'Multiply by the population: ' + n1(part / n) + ' × ' + pop + ' = ' + est, 'About ' + est + ' students'],
+          steps: ['Proportion: ' + part + ' ÷ ' + n + ' ' + eqs(part / n), 'Multiply by the population: ' + dx(part / n) + ' × ' + pop + (Math.abs(est - part / n * pop) < 1e-9 ? ' = ' : ' \u2248 ') + est, 'About ' + est + ' students'],
           fig: fig({ k: 'table', a: { head: ['Sample', 'Take the bus'], rows: [['' + n, '' + part]] } })
         };
       },
@@ -553,7 +557,7 @@
             { t: 'They are the same', d: 'Compare the totals: A = ' + sum(a) + ', B = ' + sum(b) + '. They are not equal.' },
             { t: 'You cannot compare the two samples', d: 'Two samples of the same size can always be compared with the same statistic.' }
           ],
-          steps: ['Class A total ' + sum(a) + ' ÷ ' + a.length + ' = ' + n1(ma), 'Class B total ' + sum(b) + ' ÷ ' + b.length + ' = ' + n1(mb), hi + ' has the greater mean'],
+          steps: ['Class A total ' + sum(a) + ' ÷ ' + a.length + ' ' + eqs(ma), 'Class B total ' + sum(b) + ' ÷ ' + b.length + ' ' + eqs(mb), hi + ' has the greater mean'],
           fig: two(fig({ k: 'dotPlot', a: { values: a, min: 0, max: 11 } }), fig({ k: 'dotPlot', a: { values: b, min: 0, max: 11 } }))
         };
       },
@@ -715,7 +719,7 @@
               { t: s(range(d)), d: 'That is the range (max − min), not the average distance from the mean.' },
               { t: s(n1(mv * 2)), d: 'Add the three distances and divide by 3 — do not double them.' }
             ], function () { return { t: s(n1(mv + 1)), d: 'Mean = ' + n1(m) + '; average the distances from it.' }; }),
-            steps: ['Mean = (' + d.join(' + ') + ') ÷ 3 = ' + n1(m), 'Distances: ' + d.map(function (v) { return n1(Math.abs(v - m)); }).join(', '), 'MAD = ' + n1(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 3 = ' + mv]
+            steps: ['Mean = (' + d.join(' + ') + ') ÷ 3 ' + eqs(m), 'Distances: ' + d.map(function (v) { return dx(Math.abs(v - m)); }).join(', '), 'MAD = ' + dx(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 3 ' + eqs(mad(d)) + (Math.abs(mad(d) - mv) < 1e-9 ? '' : ' ≈ ' + mv)]
           };
         }
         if (kind === 2) {
@@ -759,7 +763,7 @@
               { t: s(range(d)), d: 'That is the range. The MAD is an average distance, so it is smaller than the range.' },
               { t: s(n1(mv / 2)), d: 'Divide by the number of values (' + d.length + '), not by 2.' }
             ], function () { return { t: s(n1(mv + 0.5)), d: 'Four distances, added and divided by 4.' }; }),
-            steps: ['Mean = ' + sum(d) + ' ÷ 4 = ' + n1(m), 'Distances: ' + d.map(function (v) { return n1(Math.abs(v - m)); }).join(', '), 'MAD = ' + n1(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 4 = ' + mv]
+            steps: ['Mean = ' + sum(d) + ' ÷ 4 ' + eqs(m), 'Distances: ' + d.map(function (v) { return dx(Math.abs(v - m)); }).join(', '), 'MAD = ' + dx(sum(d.map(function (v) { return Math.abs(v - m); }))) + ' ÷ 4 ' + eqs(mad(d)) + (Math.abs(mad(d) - mv) < 1e-9 ? '' : ' ≈ ' + mv)]
           };
         }
         if (kind === 2) {

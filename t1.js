@@ -58,6 +58,10 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function n1(v) { return Math.round(v * 100) / 100; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
   /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
@@ -399,7 +403,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
             { t: 'equal to', d: n1(av) + ' and ' + bv + ' are different numbers.' },
             { t: 'It cannot be compared', d: 'Write the fraction as a decimal, then compare.' }
           ], function () { return { t: 'equal to', d: a[0] + '/' + a[1] + ' = ' + n1(av) + ', compare with ' + bv + '.' }; }),
-          steps: [a[0] + ' ÷ ' + a[1] + ' = ' + n1(av), 'Compare ' + n1(av) + ' with ' + bv, a[0] + '/' + a[1] + ' is ' + ok3 + ' ' + bv]
+          steps: [a[0] + ' ÷ ' + a[1] + ' ' + eqs(av), 'Compare ' + dx(av) + ' with ' + bv, a[0] + '/' + a[1] + ' is ' + ok3 + ' ' + bv]
         };
       }
     }
@@ -452,7 +456,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { t: 'They are equal', d: n1(fv) + ' is not ' + dec + '.' },
         { t: 'You cannot compare a fraction with a decimal', d: 'Write both in the same form: ' + frac(n, dd) + ' = ' + n1(fv) + '.' }
       ], function () { return { t: frac(n + 1, dd), d: frac(n, dd) + ' = ' + n1(fv) + ', and ' + n1(fv) + ' vs ' + dec + '.' }; }),
-      steps: ['Write the fraction as a decimal: ' + frac(n, dd) + ' = ' + n1(fv), 'Compare ' + n1(fv) + ' with ' + dec, 'Both are negative — the one nearer 0 is greater']
+      steps: ['Write the fraction as a decimal: ' + frac(n, dd) + ' ' + eqs(fv), 'Compare ' + dx(fv) + ' with ' + dec, 'Both are negative — the one nearer 0 is greater']
     };
   }
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l2A, t1l2B, t1l2C]);
@@ -1014,7 +1018,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         { t: String(n1(dec * fr[0] / fr[1])), d: 'The sign is +, so add — do not multiply.' },
         { t: String(n1(dec - fr[0] / fr[1])), d: 'This is addition: ' + dec + ' + ' + n1(fr[0] / fr[1]) + '.' }
       ], function () { return { t: String(n1(val + 0.25)), d: frac(fr[0], fr[1]) + ' = ' + n1(fr[0] / fr[1]) + ', and ' + dec + ' + ' + n1(fr[0] / fr[1]) + ' = ' + val + '.' }; }),
-      steps: ['Write the fraction as a decimal: ' + frac(fr[0], fr[1]) + ' = ' + n1(fr[0] / fr[1]), dec + ' + ' + n1(fr[0] / fr[1]), '= ' + val]
+      steps: ['Write the fraction as a decimal: ' + frac(fr[0], fr[1]) + (Math.abs(fr[0] / fr[1] - n1(fr[0] / fr[1])) < 1e-9 ? ' = ' : ' \u2248 ') + n1(fr[0] / fr[1]), dec + ' + ' + n1(fr[0] / fr[1]), '= ' + val]
     };
   }
   function t1l5C(hard) {
@@ -1336,7 +1340,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
           ],
           steps: [
             'Convert: ' + mix + ' = ' + (s < 0 ? '−' : '') + (w * dd + n) + '/' + dd,
-            'Multiply: ' + (s < 0 ? '−' : '') + (w * dd + n) + ' × ' + p + ' = ' + Math.abs(num) + ' tops, ' + dd + ' × ' + q + ' = ' + den + ' bottoms',
+            'Multiply: ' + (s < 0 ? '−' : '') + (w * dd + n) + ' × ' + p + ' = ' + (num < 0 ? '−' : '') + Math.abs(num) + ' tops, ' + dd + ' × ' + q + ' = ' + den + ' bottoms',
             'Simplify: ' + ans
           ]
         };

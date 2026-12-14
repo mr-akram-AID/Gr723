@@ -28,6 +28,10 @@
   /* ─── drawn figures: every table and diagram is real SVG from fig.js ─── */
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
   function r2(v) { return Math.round(v * 100) / 100; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
 
   /* فكرة إضافية للدرس: تتكتب مرة واحدة وتخدم easy و medium (f(0) / f(1)) */
   function addIdeas(G, fns) {
@@ -70,6 +74,7 @@
     calc: true,
     hintA: '🧭 Percent means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole.',
     hintB: '👣 Write the percent as a decimal first (move the point two places left), then multiply — or use the 10% / 25% / 50% benchmarks.',
+    hintC: '🗺️ Turn the percent into a decimal (25% = 0.25) and multiply by the whole. Quick benchmarks: 10% is ÷ 10, 50% is ÷ 2, 25% is ÷ 4.',
     guide: {
       key: 'A percent always means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole. Benchmarks like 50%, 25% and 10% turn hard problems into mental math — and into fast checks.',
       fig: fig({k:'pctBar', a:{segs:[{pct:50,value:'÷ 2'},{pct:25,value:'÷ 4'},{pct:10,value:'÷ 10'}], light:true}}),
@@ -315,6 +320,7 @@
     calc: true,
     hintA: '🧭 Every percent statement hides a proportion: part/whole = n/100 — the percent always sits over 100.',
     hintB: '👣 Label first: the number after "is" is the part, the number after "of" is the whole. Then cross multiply.',
+    hintC: '🗺️ part/whole = n/100. The number after "is" is the part, the number after "of" is the whole, then cross multiply.',
     guide: {
       key: 'Every percent statement hides a proportion: part over whole equals percent over 100. Cross products then solve all three question types — find the part, find the percent, or find the whole.',
       fig: fig({k:'table', a:{head:['proportion','cross products'], rows:[['15/60 = p/100','15 × 100 = 60 × p'],['1500 = 60p','p = 25']], colw:150, light:true}}),
@@ -554,6 +560,7 @@
     calc: true,
     hintA: '🧭 The proportion collapses into one equation: A = r × W — A is the part, r the percent as a decimal, W the whole.',
     hintB: '👣 Decide which value is missing: A = r × W, or r = A ÷ W, or W = A ÷ r. If r is the unknown, × 100 at the end.',
+    hintC: '🗺️ A = r × W, with r as a decimal. Percent missing → r = A ÷ W, then × 100. Whole missing → W = A ÷ r.',
     guide: {
       key: 'The proportion collapses into one powerful equation: Part = percent × whole, written A = r × W, with the percent as a decimal. Rearrange it to find whichever value is missing.',
       fig: fig({k:'doubleLine', a:{whole:80, pct:35, value:28, light:true}}),
@@ -787,6 +794,7 @@
     calc: true,
     hintA: '🧭 Percent change = (change ÷ original) × 100. The change is new − old.',
     hintB: '👣 Chant it: "New on top, old on the bottom." Always divide by the ORIGINAL — never by the new value.',
+    hintC: '🗺️ Change ÷ ORIGINAL × 100. The original is the value you started from, never the new one: 80 → 100 is 20 ÷ 80 = 25%.',
     guide: {
       key: 'Percent change measures how much a value changed compared to the ORIGINAL. Percent error measures how far a measurement is from the EXACT value. In both, divide the change by the base — then multiply by 100.',
       fig: fig({k:'table', a:{head:['change','original','% change'], rows:[['+12','60','+20%']], colw:120, hi:['0,2'], light:true}}),
@@ -1033,7 +1041,7 @@
         { t: 'Decrease of ' + Math.abs(r2((newv - oldv) / newv * 100)) + '%', d: 'Divide by the ORIGINAL amount ' + oldv + ', not the new one.' },
         { t: 'Decrease of ' + Math.abs(newv - oldv) + '%', d: 'That is the amount of change. Divide it by ' + oldv + ' and multiply by 100.' }
       ], function () { return { t: 'Decrease of ' + (Math.abs(pct) + 5) + '%', d: 'Change = ' + (newv - oldv) + ', ÷ ' + oldv + ' × 100 = ' + Math.abs(pct) + '%.' }; }),
-      steps: ['Change = ' + newv + ' − ' + oldv + ' = ' + (newv - oldv), 'It went down → decrease', Math.abs(newv - oldv) + ' ÷ ' + oldv + ' × 100 = ' + Math.abs(pct) + '%']
+      steps: ['Change = ' + newv + ' − ' + oldv + ' = ' + (newv - oldv), 'It went down → decrease', Math.abs(newv - oldv) + ' ÷ ' + oldv + ' × 100 ' + eqs(Math.abs(newv - oldv) / oldv * 100) + '%']
     };
   }
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l4A, t3l4B, t3l4C]);
@@ -1045,6 +1053,7 @@
     calc: true,
     hintA: '🧭 Markup percent acts on the COST. Discount percent acts on the REGULAR price. Always ask: percent OF WHAT?',
     hintB: '👣 One-multiply shortcut: increase → × (1 + r), decrease → × (1 − r). Selling = cost + markup · Sale = regular − discount.',
+    hintC: '🗺️ A markup adds to the cost; a discount comes off the regular price. Shortcut: +25% → × 1.25, −20% → × 0.8.',
     guide: {
       key: 'A markup lifts the cost up to a selling price; a markdown (discount) cuts the regular price down to a sale price. Each percent acts on its own base: markup percent on the cost, discount percent on the regular price.',
       fig: fig({k:'tape', a:{parts:[{label:'cost', value:'40', w:4},{label:'markup 25%', value:'10', w:1}], totalLabel:'selling price = 50', caption:'the markup percent acts on the cost', light:true}}),
@@ -1276,6 +1285,7 @@
     calc: true,
     hintA: '🧭 Simple interest pays the same amount every year: I = P × r × t — principal × rate (as a decimal) × time in years.',
     hintB: '👣 Convert BEFORE substituting: 6% → 0.06, and 9 months → 0.75 year. Then I = Prt and A = P + I.',
+    hintC: '🗺️ I = P × r × t. Turn the percent into a decimal and the months into a fraction of a year (6 months = 0.5) before you multiply.',
     guide: {
       key: 'Simple interest pays the same amount every year: I = P × r × t — the principal times the annual rate (as a decimal) times the time in years. Add the interest to the principal for the total amount.',
       fig: fig({k:'table', a:{head:['P','r','t','I = P·r·t'], rows:[['500','0.04','3','60']], colw:92, hi:['0,3'], light:true}}),

@@ -91,6 +91,7 @@
     calc: false,
     hintA: '🧭 Translate the words into math symbols step by step, or substitute the value and follow the order of operations.',
     hintB: '👣 Multiply before you add or subtract: first × and ÷, then + and −. And remember x means 1x.',
+    hintC: '🗺️ Read the words in the order the operations happen: "5 more than twice n" is 2n + 5, not 5 + 2n written backwards.',
     guide: {
       key: 'An algebraic expression is a mix of numbers, variables and operations. To write one, translate the words. To evaluate one, substitute the value and follow the order of operations.',
       fig: fig({k:'table', a:{head:['words','expression'], rows:[['5 more than n','n + 5'],['3 times a number','3n']], colw:150, light:true}}),
@@ -305,6 +306,7 @@
     calc: false,
     hintA: '🧭 Two expressions are equivalent if they have the SAME value for EVERY value of the variable.',
     hintB: '👣 Commutative = swap order · Associative = move parentheses · Identity = +0 or ×1 · Distributive = multiply every term inside.',
+    hintC: '🗺️ Name the property first: distributing multiplies every term inside; commutative only swaps the order; associative only moves the brackets.',
     guide: {
       key: 'Equivalent expressions have the same value for every value of the variable. We can generate them with the properties of operations.',
       fig: fig({k:'areaModel', a:{cols:['x','2'], rows:[{label:'3', cells:['3x','6']}], caption:'3(x + 2) = 3x + 6', light:true}}),
@@ -525,6 +527,7 @@
     calc: false,
     hintA: '🧭 Only LIKE TERMS combine: same variable part with same variable, or both constants.',
     hintB: '👣 Group the x-terms together and the constants together, then add/subtract the coefficients only. The variable stays the same!',
+    hintC: '🗺️ Only terms with the same letter combine. Add the numbers in front and leave the letter alone: 4x + 2x = 6x, never 5x².',
     guide: {
       key: 'To simplify an expression, combine like terms: terms with the same variable part. Constants are also like terms. Add or subtract only the coefficients.',
       fig: fig({k:'tiles', a:{x:3, unit:2, caption:'3x + 2 — count the x-tiles, then the 1-tiles', light:true}}),
@@ -737,6 +740,7 @@
     calc: false,
     hintA: '🧭 Multiply the number outside by EVERY term inside the parentheses.',
     hintB: '👣 Outside × first term, then outside × second term. Keep each sign — a negative outside flips both terms!',
+    hintC: '🗺️ The number outside reaches EVERY term inside: 5(2y − 3) = 10y − 15.',
     guide: {
       key: 'To expand an expression, use the distributive property to remove the parentheses: multiply the number outside by every term inside.',
       fig: fig({k:'areaModel', a:{cols:['x','4'], rows:[{label:'2', cells:['2x','8']}], caption:'2(x + 4) = 2x + 8 — multiply every term inside', light:true}}),
@@ -905,6 +909,7 @@
     calc: false,
     hintA: '🧭 Factoring is expanding in reverse: find the GCF of all the terms and take it outside the parentheses.',
     hintB: '👣 Find the GCF, divide EACH term by it, write GCF(outside)(results inside). Check by expanding back!',
+    hintC: '🗺️ Find the GCF of the numbers, put it outside, and divide each term by it: 6x + 12 = 6(x + 2).',
     guide: {
       key: 'Factoring rewrites a sum as a product. Find the greatest common factor (GCF) of all the terms, then write it outside the parentheses.',
       fig: fig({k:'areaModel', a:{cols:['x','3'], rows:[{label:'4', cells:['4x','12']}], unknown:['0,0','0,1'], caption:'4x + 12 = 4(x + 3) — the GCF 4 comes out', light:true}}),
@@ -1093,6 +1098,7 @@
     calc: false,
     hintA: '🧭 Adding expressions: just drop the parentheses — no sign changes.',
     hintB: '👣 Drop the parentheses, group the x-terms and the numbers, then combine. Adding never flips a sign!',
+    hintC: '🗺️ Adding changes no signs: drop the brackets, then combine like terms: (3x + 5) + (2x + 4) = 5x + 9.',
     guide: {
       key: 'To add expressions, combine their like terms. Because you are adding, the signs do not change when you remove the parentheses.',
       fig: fig({k:'table', a:{head:['step','result'], rows:[['(2x + 3) + (3x − 1)','x-terms: 2x + 3x'],['constants: 3 + (−1)','2'],['answer','5x + 2']], colw:180, hi:['2,1'], light:true}}),
@@ -1283,6 +1289,7 @@
     calc: false,
     hintA: '🧭 Subtracting = adding the opposite: change the sign of EVERY term in the second expression.',
     hintB: '👣 Distribute the minus: −(x + 3) = −x − 3 and −(x − 3) = −x + 3. Then combine like terms.',
+    hintC: '🗺️ Flip EVERY sign in the second bracket, then combine: (5x + 8) − (2x + 3) = 5x + 8 − 2x − 3 = 3x + 5.',
     guide: {
       key: 'To subtract expressions, add the opposite: change the sign of every term in the second expression, then combine like terms.',
       fig: fig({k:'table', a:{head:['step','result'], rows:[['(4x + 5) − (2x − 3)','add the opposite'],['(4x + 5) + (−2x + 3)','signs of the 2nd change'],['answer','2x + 8']], colw:180, hi:['2,1'], light:true}}),
@@ -1473,6 +1480,7 @@
     calc: false,
     hintA: '🧭 Same value for EVERY x → equivalent. Different for ANY x → not equivalent.',
     hintB: '👣 Method 1: simplify both. Method 2: test x = 1 AND x = 2. One mismatch kills it!',
+    hintC: '🗺️ Put both in the same form, or test x = 1 and x = 2. One match proves nothing; one mismatch proves they are not equivalent.',
     guide: {
       key: 'Two expressions are equivalent if they have the same value for every value of the variable. Rewrite them in the same form or test values.',
       fig: fig({k:'table', a:{head:['x','2x + 3','2(x + 1) + 1'], rows:[['1','5','5'],['2','7','7'],['5','13','13']], colw:110, hi:['2,1','2,2'], light:true}}),

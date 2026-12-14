@@ -17,6 +17,11 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function s(v) { return String(v).replace('-', '−'); }
   function n1(v) { return Math.round(v * 100) / 100; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function apx(v, key) { return (Math.abs(v - key) < 1e-9 ? '= ' + String(key) : '\u2248 ' + String(key)); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
   function frac(n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
@@ -163,10 +168,9 @@
           var a = ri(2, 5), at = ri(6, 10), c = ri(2, 5), ct = ri(6, 10);
           if (a >= at) a = at - 1;
           if (c >= ct) c = ct - 1;
-          var pa = a / at, pc = c / ct;
+          var pa = a / at, pc = c / ct, guard = 0;
+          while (Math.abs(pa - pc) < 1e-9 && guard < 50) { guard++; c = ri(2, 5); ct = ri(6, 10); if (c >= ct) c = ct - 1; pc = c / ct; }
           var more = pa > pc ? 'Bag A' : 'Bag B';
-          if (pa === pc) pc = pc - 0.05;
-          more = pa > pc ? 'Bag A' : 'Bag B';
           return {
             q: 'The table shows two bags of marbles.<br><b>From which bag is a red marble more likely?</b>',
             fig: fig({ k: 'table', a: { head: ['Bag', 'Red', 'Total'], rows: [['A', a, at], ['B', c, ct]], colw: 80 } }),
@@ -176,7 +180,7 @@
               { t: 'The bag with more red marbles', d: 'Counting red marbles alone ignores the other marbles. Compare the probabilities.' },
               { t: 'They are equally likely', d: 'The two probabilities are different: ' + n1(pa) + ' and ' + n1(pc) + '.' }
             ], function () { return { t: 'You cannot tell from the information', d: 'You have both counts, so divide red by total in each bag.' }; }),
-            steps: ['Bag A: ' + a + ' ÷ ' + at + ' ≈ ' + n1(pa), 'Bag B: ' + c + ' ÷ ' + ct + ' ≈ ' + n1(pc), more + ' has the greater probability']
+            steps: ['Bag A: ' + a + ' ÷ ' + at + ' ' + eqs(pa), 'Bag B: ' + c + ' ÷ ' + ct + ' ' + eqs(pc), more + ' has the greater probability']
           };
         }
         var d = pick([4, 5, 8, 10]), n = ri(1, d - 1);
@@ -387,7 +391,7 @@
               { t: s(hit), d: 'That is the count of heads, not the probability. Divide by the number of flips.' },
               { t: s(n1((trials - hit) / trials)), d: 'That is the experimental probability of TAILS.' }
             ], function () { return { t: s(n1(p + 0.1)), d: 'heads ÷ flips = ' + hit + ' ÷ ' + trials + '.' }; }),
-            steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Experimental P = ' + hit + '/' + trials + ' = ' + p],
+            steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Experimental P = ' + hit + '/' + trials + ' ' + apx(hit / trials, p)],
             fig: fig({ k: 'table', a: { head: ['Heads', 'Flips'], rows: [['' + hit, '' + trials]] } })
           };
         }
@@ -449,7 +453,7 @@
               { t: 'The theoretical probability is wrong', d: 'Theoretical probability comes from the equal sections; it does not change because of one experiment.' },
               { t: 'The experimental probability should be exactly ' + theo, d: 'It gets close with many trials, but it is rarely exactly equal.' }
             ],
-            steps: ['Experimental P = ' + hit + '/' + n + ' = ' + exp, 'Theoretical P = ' + theo + ' (about ' + th + ' golds in ' + n + ' spins)', 'A gap this size is normal variation']
+            steps: ['Experimental P = ' + hit + '/' + n + ' ' + apx(hit / n, exp), 'Theoretical P = ' + theo + ' (about ' + th + ' golds in ' + n + ' spins)', 'A gap this size is normal variation']
           };
         }
         var ok3 = 'Repeat the experiment with many more trials';
@@ -599,7 +603,7 @@
             { t: 'Not fair — the large section has probability 1/' + n, d: 'That is the probability of one equal section, not of the doubled one.' },
             { t: 'Fair — every section has probability 1/' + (n + 1), d: 'The large section is twice as likely, so the probabilities are not equal.' }
           ],
-          steps: ['The large section counts double', 'Total weight: ' + n + ' + 2 = ' + (n + 2), 'P(large) = 2/' + (n + 2) + ' = ' + pb, 'Not fair, because the probabilities are not equal']
+          steps: ['The large section counts double', 'Total weight: ' + n + ' + 2 = ' + (n + 2), 'P(large) = 2/' + (n + 2) + ' \u2248 ' + pb, 'Not fair, because the probabilities are not equal']
         };
       }
     }
@@ -969,7 +973,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
             { t: s(n1((trials - hit) / trials)), d: 'That estimates the FAILURES.' },
             { t: s(n1(hit / 10)), d: 'Divide by the number of trials (' + trials + '), not by 10.' }
           ], function () { return { t: s(n1(p + 0.1)), d: 'successes ÷ trials = ' + hit + ' ÷ ' + trials + '.' }; }),
-          steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Estimate = ' + hit + '/' + trials + ' = ' + p]
+          steps: ['Successes: ' + hit, 'Trials: ' + trials, 'Estimate = ' + hit + '/' + trials + ' ' + apx(hit / trials, p)]
         };
       },
       medium: function () {

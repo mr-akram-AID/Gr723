@@ -30,6 +30,10 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   }
   function money(n) { return 'EGP ' + n; }
   function n1(v) { return Math.round(v * 100) / 100; }
+  /* exact-on-screen helpers: print enough decimals that the printed arithmetic is true */
+  function dx(v) { return String(Math.round(v * 10000) / 10000); }
+  function eqs(v) { var r = Math.round(v * 10000) / 10000; return (Math.abs(v - r) < 1e-9 ? '= ' : '\u2248 ') + String(r); }
+
   /* معامل 1 يُكتب x، ومعامل −1 يُكتب −x */
   function co(c, v) { return c === 1 ? v : (c === -1 ? '-' + v : c + v); }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
@@ -865,7 +869,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
               { t: 'Proportional — every table is', d: 'Only tables where y ÷ x never changes are proportional.' },
               { t: 'Not proportional — x and y in a table', d: 'Test the rows: divide y ÷ x in every row and compare.' }
             ], function () { return prop ? { t: 'Not proportional', d: 'All rows give k = ' + kk + ' — that is the definition of proportional.' } : { t: 'Proportional', d: ya + ' ÷ ' + xa + ' ≠ ' + yb + ' ÷ ' + xb + ' — k changes.' }; }),
-            steps: ['Row (' + xa + ', ' + ya + '): ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100), 'Row (' + xb + ', ' + yb + '): ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100), (prop ? 'Same k every row → proportional (y = ' + kk + 'x)' : 'k changes → not proportional')]
+            steps: ['Row (' + xa + ', ' + ya + '): ' + ya + ' ÷ ' + xa + ' ' + eqs(ya / xa), 'Row (' + xb + ', ' + yb + '): ' + yb + ' ÷ ' + xb + ' ' + eqs(yb / xb), (prop ? 'Same k every row → proportional (y = ' + kk + 'x)' : 'k changes → not proportional')]
           };
         }
         /* word problem: write the equation */
