@@ -924,8 +924,8 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
           'Say it as an estimate, because a simulation gives a value close to the real probability, not the exact one.',
         ] },
       ],
-      try: ['Model a 1-in-6 event with digits.', 'Estimate the probability from 15 successes in 50 trials.'],
-      tryAns: ['Success = one digit, e.g. 5 (1 of 10 is 10%, so use a cube instead)', '0.3']
+      try: ['Model a 1-in-6 event.', 'Estimate the probability from 15 successes in 50 trials.'],
+      tryAns: ['Roll a number cube — one face counts as success (1 of 6)', '0.3']
     },
     gen: {
       easy: function () {
@@ -1080,7 +1080,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* 7-2 theoretical probability */
   function t7l2A(hard) {
-    var f = pick([[1, 6], [2, 6], [3, 6]]);
+    var f = pick([[1, 6], [3, 6], [4, 6]]);
     var ok = frac(f[0], f[1]);
     return {
       idea: 't7l2-simple',

@@ -1042,6 +1042,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     calc: false,
     hintA: '🧭 Cover the signs with your finger and multiply the two numbers first.',
     hintB: '👣 Same signs → the answer is positive (+). Different signs → the answer is negative (−).',
+    hintC: '🗺️ Multiply the numbers first: 6 × 4 = 24. Then count the minus signs — an even count gives +, an odd count gives −. So (−6) × 4 = −24.',
     guide: {
       key: 'To multiply integers, multiply their absolute values first, then use the sign rule to decide if the product is positive or negative.',
       rules: [
@@ -1206,6 +1207,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     calc: false,
     hintA: '🧭 Convert everything to fractions first, then multiply Top × Top and Bottom × Bottom.',
     hintB: '👣 Decide the sign (same → +, different → −), cancel common factors, then multiply tops and bottoms.',
+    hintC: '🗺️ Top × top and bottom × bottom, then decide the sign: same signs give +, different signs give −. Simplify at the end.',
     guide: {
       key: 'A rational number can be written as a fraction a/b. Multiply fractions with Top × Top and Bottom × Bottom, and use the integer sign rules.',
       rules: [
@@ -1346,7 +1348,10 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function t1l7A(hard) {
     var a = pick([4, 6, 8]), b = pick([9, 12]), c = pick([3, 2]), d = pick([8, 10]);
     var g1 = gcd(a, d), g2 = gcd(c, b);
-    var ok = 'Divide ' + a + ' and ' + d + ' by ' + g1 + ', and ' + c + ' and ' + b + ' by ' + g2;
+    var parts = [];
+    if (g1 > 1) parts.push('divide ' + a + ' and ' + d + ' by ' + g1);
+    if (g2 > 1) parts.push('divide ' + c + ' and ' + b + ' by ' + g2);
+    var ok = parts.length ? 'Cross-cancel first: ' + parts.join(', and ') : 'Multiply straight across — nothing cancels';
     return {
       idea: 't1l7-simplify-first',
       q: 'What is the <b>best first step</b> for <b>(' + a + '/' + b + ') × (' + c + '/' + d + ')</b>?',
@@ -1394,6 +1399,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   }
   function t1l7D(hard) {
     var n = pick([1, 2, 3]), d = n + pick([2, 3]), w = pick([2, 3]);
+    var g0 = gcd(n, d); n = n / g0; d = d / g0;
     var val = n / d * w;
     var ok = frac(n * w, d) + ' cup';
     return {
@@ -1587,6 +1593,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     calc: false,
     hintA: '🧭 Dividing by a fraction = multiplying by its reciprocal. Keep – Change – Flip!',
     hintB: '👣 Keep the first fraction, change ÷ to ×, flip the SECOND fraction, then multiply.',
+    hintC: '🗺️ Keep the first fraction, change ÷ to ×, flip the second: 3/4 ÷ (−9/8) = 3/4 × (−8/9). Then multiply and fix the sign.',
     guide: {
       key: 'Dividing by a fraction is the same as multiplying by its reciprocal: Keep – Change – Flip, then follow the multiplication and sign rules.',
       rules: [
@@ -1777,6 +1784,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     calc: true,
     hintA: '🧭 Read the story and decide: is it multiplication or division? Words like "each ... for ..." mean multiply, "shared equally" means divide.',
     hintB: '👣 Write the plan as an expression with the right signs (drop = negative), then calculate and check if the answer makes sense.',
+    hintC: '🗺️ Name the sign first: spend, fall, drop and debt are negative; gain, rise and deposit are positive. Then write one expression and solve it.',
     guide: {
       key: 'Real-life problems use positive and negative rational numbers (money, temperature, elevation). Translate the story into an expression, then solve.',
       rules: [

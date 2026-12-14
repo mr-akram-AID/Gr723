@@ -100,6 +100,7 @@
     calc: false,
     hintA: '🧭 Name the variable, find the RATE (each / per — it multiplies the variable), find the FIXED amount (fee / spent), then set them equal to the TOTAL.',
     hintB: '👣 Key words: is / equals / total → = · each / per → × · plus / fee → + · minus / spent → −. Write rate × variable ± fixed = total.',
+    hintC: '🗺️ Rate × variable + fixed amount = total: EGP 20 per month plus EGP 50 to join, total 170 → 20m + 50 = 170.',
     guide: {
       key: 'A two-step equation uses two operations. To write one, name the variable, find the rate (each / per) and the fixed amount, then set them equal to the total.',
       fig: fig({k:'tape', a:{parts:[{label:'30 per ticket', value:'30t', w:3},{label:'fee', value:'15', w:1}], totalLabel:'total = 150', caption:'rate × number + fixed = total', light:true}}),
@@ -322,6 +323,7 @@
     calc: false,
     hintA: '🧭 Undo in the REVERSE order of operations: first undo + or −, then undo × or ÷ — and do the same to both sides.',
     hintB: '👣 After each move check the balance. Example: 3x + 5 = 20 → subtract 5 → 3x = 15 → divide by 3 → x = 5. Check: 3(5) + 5 = 20 ✓',
+    hintC: '🗺️ Undo the + or − first, then the × or ÷: 3x + 5 = 20 → 3x = 15 → x = 5.',
     guide: {
       key: 'To solve a two-step equation, use inverse operations to get the variable alone: undo + or − first, then undo × or ÷, and do the same to both sides.',
       fig: fig({k:'balance', a:{left:'2x + 3', right:'11', op:'=', light:true}}),
@@ -550,6 +552,7 @@
     calc: false,
     hintA: '🧭 With parentheses you have two ways: distribute the outside number to every term inside, OR divide both sides by it first — then finish like a two-step equation.',
     hintB: '👣 Quickest when the outside number divides the right side evenly? Divide first. And a negative outside flips BOTH signs: −2(x − 4) = −2x + 8.',
+    hintC: '🗺️ Either distribute first (3x + 6 = 15) or divide both sides by the outside number (x + 2 = 5). Both give x = 3.',
     guide: {
       key: 'When an equation has parentheses, either distribute first or divide both sides by the outside number. Then finish with the two-step equation steps.',
       fig: fig({k:'balance', a:{left:'3(x + 2)', right:'18', op:'=', light:true}}),
@@ -779,6 +782,7 @@
     calc: false,
     hintA: '🧭 Solve it like an equation: add or subtract the same number on both sides — the sign STAYS the same.',
     hintB: '👣 < and > get an OPEN circle ○ · ≤ and ≥ get a CLOSED circle ●. Shade right for > / ≥, left for < / ≤.',
+    hintC: '🗺️ Add or subtract on both sides and the sign stays: x + 4 > 9 → x > 5, open circle at 5, shade right.',
     guide: {
       key: 'An inequality compares quantities with <, >, ≤ or ≥. Solve it like an equation: adding or subtracting the same number on both sides does not change the sign.',
       fig: fig({k:'ineqLine', a:{min:-4, max:8, at:2, dir:'right', closed:false, label:'x > 2', caption:'adding or subtracting never flips the sign', light:true}}),
@@ -1022,6 +1026,7 @@
     calc: false,
     hintA: '🧭 Multiply or divide both sides by the same number. If that number is NEGATIVE, you must FLIP the inequality sign.',
     hintB: '👣 Why flip? 2 < 5, but (−1)(2) > (−1)(5) — multiplying by a negative reverses the order. Always ask: did I touch a negative?',
+    hintC: '🗺️ Divide both sides, then ask: was the number negative? If yes, flip the sign: −3x > 12 → x < −4.',
     guide: {
       key: 'To solve with multiplication or division, do the same to both sides. If you multiply or divide by a negative number, you must flip the inequality sign.',
       fig: fig({k:'table', a:{head:['multiply / divide by','sign'], rows:[['positive number','stays the same'],['negative number','flips']], colw:160, hi:['1,1'], light:true}}),
@@ -1253,18 +1258,22 @@
     };
   }
   function t5l5B(hard) {
-    var v = -ri(2, hard ? 12 : 8);
-    var ok = 'To the right of ' + n2s(v) + ', closed circle';
+    var v = ri(-12, 12);
+    if (v === 0) v = 4;
+    var S = pick(['<', '>', '≤', '≥']);
+    var right = (S === '>' || S === '≥');
+    var closed = (S === '≥' || S === '≤');
+    var ok = 'To the ' + (right ? 'right' : 'left') + ' of ' + n2s(v) + ', ' + (closed ? 'closed' : 'open') + ' circle';
     return {
       idea: 't5l5-graph',
-      q: 'The solution is <b>x ≥ ' + n2s(v) + '</b>.<br><b>How is it graphed on a number line?</b>',
+      q: 'The solution is <b>x ' + S + ' ' + n2s(v) + '</b>.<br><b>How is it graphed on a number line?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'To the left of ' + n2s(v) + ', closed circle', d: 'x ≥ ' + n2s(v) + ' means the numbers BIGGER than ' + n2s(v) + ' → shade right.' },
-        { t: 'To the right of ' + n2s(v) + ', open circle', d: '≥ includes the endpoint, so the circle is closed.' },
+        { t: 'To the ' + (right ? 'left' : 'right') + ' of ' + n2s(v) + ', ' + (closed ? 'closed' : 'open') + ' circle', d: 'x ' + S + ' ' + n2s(v) + ' covers the numbers ' + (right ? 'BIGGER' : 'SMALLER') + ' than ' + n2s(v) + ', so shade ' + (right ? 'right' : 'left') + '.' },
+        { t: 'To the ' + (right ? 'right' : 'left') + ' of ' + n2s(v) + ', ' + (closed ? 'open' : 'closed') + ' circle', d: (closed ? 'The sign ' + S + ' INCLUDES ' + n2s(v) + ', so the circle is closed.' : 'The sign ' + S + ' does NOT include ' + n2s(v) + ', so the circle is open.') },
         { t: 'Only the point ' + n2s(v), d: 'An inequality covers a whole range, not a single point.' }
-      ], function () { return { t: 'To the left of ' + n2s(v) + ', open circle', d: 'Greater than or equal → shade right with a closed circle at ' + n2s(v) + '.' }; }),
-      steps: ['≥ means greater than or equal', 'Greater → shade to the right', 'Equal → closed circle at ' + n2s(v)]
+      ], function () { return { t: 'To the ' + (right ? 'right' : 'left') + ' of ' + n2s(v) + ', ' + (closed ? 'closed' : 'open') + ' circle', d: 'Shade ' + (right ? 'right' : 'left') + ' with a ' + (closed ? 'closed' : 'open') + ' circle at ' + n2s(v) + '.' }; }),
+      steps: [S + ' means ' + (right ? 'greater' : 'less') + (closed ? ' than or equal' : ' than'), (right ? 'Greater' : 'Less') + ' → shade to the ' + (right ? 'right' : 'left'), (closed ? 'The endpoint is included → closed circle' : 'The endpoint is not included → open circle') + ' at ' + n2s(v)]
     };
   }
   function t5l5C(hard) {
@@ -1284,7 +1293,42 @@
       steps: ['Divide both sides by ' + (neg ? '−' : '') + a, neg ? 'Dividing by a negative flips the sign' : 'Dividing by a positive keeps the sign', 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol)]
     };
   }
-  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l5A, t5l5B, t5l5C]);
+  function t5l5D(hard) {
+    var a = ri(2, 9), v = ri(-9, 9);
+    if (v === 0) v = 3;
+    var S = pick(['<', '>', '≤', '≥']);
+    var c = a * ri(2, hard ? 9 : 6);
+    var lhs = a * v;
+    var test = (S === '<') ? (lhs < c) : (S === '>') ? (lhs > c) : (S === '≤') ? (lhs <= c) : (lhs >= c);
+    var okTxt = (test ? 'Yes' : 'No') + ' — ' + a + ' × ' + n2s(v) + ' = ' + n2s(lhs) + ', and ' + n2s(lhs) + ' ' + S + ' ' + c + ' is ' + (test ? 'true' : 'false');
+    return {
+      idea: 't5l5-check',
+      q: 'Is <b>x = ' + n2s(v) + '</b> a solution of <b>' + a + 'x ' + S + ' ' + c + '</b>?',
+      ok: okTxt,
+      wrong: fill3(okTxt, [
+        { t: (test ? 'No' : 'Yes') + ' — that is what solving the inequality gives', d: 'Solving gives a whole range of solutions. This question only asks whether one value fits, so substitute it and compare.' },
+        { t: 'You cannot tell without solving the inequality first', d: 'A single value is easy to test: substitute it and compare.' },
+        { t: (test ? 'No' : 'Yes') + ' — because ' + a + ' and ' + n2s(v) + ' have different signs', d: 'The signs do not decide it; only the comparison of ' + n2s(lhs) + ' with ' + c + ' does.' }
+      ], function () { return { t: (test ? 'No' : 'Yes'), d: 'Substitute: ' + a + ' × ' + n2s(v) + ' = ' + n2s(lhs) + '.' }; }),
+      steps: ['Substitute x = ' + n2s(v) + ': ' + a + ' × ' + n2s(v) + ' = ' + n2s(lhs), 'Compare ' + n2s(lhs) + ' with ' + c, n2s(lhs) + ' ' + S + ' ' + c + ' is ' + (test ? 'true' : 'false') + ', so x = ' + n2s(v) + ' is ' + (test ? 'a' : 'not a') + ' solution']
+    };
+  }
+  function t5l5E(hard) {
+    var a = ri(2, 9), c = a * ri(2, hard ? 12 : 8);
+    var ok = a + 'n ≤ ' + c;
+    return {
+      idea: 't5l5-write',
+      q: 'A box holds at most <b>' + c + ' pens</b>. Each pack adds <b>' + a + ' pens</b>.<br><b>Which inequality gives the number of packs n that still fit?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'n ≥ ' + c, d: '"At most" is a maximum, so the total must stay below ' + c + ': use ≤.' },
+        { t: 'n + ' + a + ' ≤ ' + c, d: 'Each pack adds ' + a + ' pens, so ' + a + ' multiplies n: ' + a + 'n.' },
+        { t: a + 'n < ' + c, d: 'Filling the box exactly to ' + c + ' pens is allowed, so the sign is ≤, not <.' }
+      ], function () { return { t: a + 'n ≤ ' + (c + a), d: 'The most pens is ' + c + ', and each pack is ' + a + ' pens: ' + a + 'n ≤ ' + c + '.' }; }),
+      steps: ['Each pack adds ' + a + ' pens, so n packs give ' + a + 'n pens', '"At most ' + c + '" means the total cannot pass ' + c + ', and may equal it', 'Inequality: ' + a + 'n ≤ ' + c, 'Divide by ' + a + ': n ≤ ' + (c / a) + ' packs']
+    };
+  }
+  addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l5A, t5l5B, t5l5C, t5l5D, t5l5E]);
 
   /* ═══════════ 5-6 Solve Two-Step Inequalities ═══════════ */
   T5.lessons.push({
@@ -1293,6 +1337,7 @@
     calc: false,
     hintA: '🧭 Solve it exactly like a two-step EQUATION: undo + or − first, then × or ÷ — but if you divide or multiply by a negative, FLIP the sign.',
     hintB: '👣 < or > → open circle ○ · ≤ or ≥ → closed circle ●. Test one value from your solution to check which way the shading goes.',
+    hintC: '🗺️ 2x + 3 > 11 → 2x > 8 → x > 4. Only flip the sign if you divide or multiply by a negative.',
     guide: {
       key: 'A two-step inequality is solved just like a two-step equation: undo + or − first, then × or ÷. Flip the sign if you multiply or divide by a negative number.',
       fig: fig({k:'balance', a:{left:'2x + 1', right:'9', op:'<', light:true}}),
@@ -1533,6 +1578,7 @@
     calc: false,
     hintA: '🧭 Simplify FIRST: distribute to remove parentheses and combine like terms. Then solve like a two-step inequality — flip the sign if you divide by a negative.',
     hintB: '👣 Order: 1 Distribute → 2 Combine like terms → 3 Undo + / − → 4 Undo × / ÷ (flip if negative). Check with a value from your solution.',
+    hintC: '🗺️ Distribute, combine like terms, then solve: 3(x + 2) > 18 → 3x + 6 > 18 → 3x > 12 → x > 4.',
     guide: {
       key: 'A multi-step inequality may need the distributive property and combining like terms before you solve. Then use inverse operations, and flip the sign when dividing or multiplying by a negative.',
       fig: fig({k:'ineqLine', a:{min:-6, max:6, at:-2, dir:'right', closed:true, label:'x ≥ −2', caption:'flip only when you × or ÷ by a negative', light:true}}),
@@ -1775,18 +1821,20 @@
     };
   }
   function t5l7C(hard) {
-    var a = ri(2, 5), b = ri(1, 5), k = ri(2, 6);
-    var ok = 'x ≤ ' + k;
+    var a = ri(5, 9), c = ri(1, 3), b = ri(2, 9), k = ri(2, 6);
+    var A = a - c;
+    var d = A * k + b;
+    var ok = 'x > ' + k;
     return {
-      idea: 't5l7-solve',
-      q: 'Solve <b>' + a + '(x + ' + b + ') ≤ ' + (a * (k + b)) + '</b>',
+      idea: 't5l7-collect',
+      q: 'Solve <b>' + a + 'x + ' + b + ' − ' + c + 'x > ' + d + '</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'x ≤ ' + (k + b), d: 'Divide by ' + a + ' first: x + ' + b + ' ≤ ' + (k + b) + ', then subtract ' + b + '.' },
-        { t: 'x ≥ ' + k, d: 'You divided by a positive number, so the symbol does not flip.' },
-        { t: 'x ≤ ' + (k * a), d: 'Divide both sides by ' + a + ': the right side becomes ' + (k + b) + ', then subtract ' + b + '.' }
-      ], function () { return { t: 'x ≤ ' + (k + 1), d: 'Divide by ' + a + ': x + ' + b + ' ≤ ' + (k + b) + ', so x ≤ ' + k + '.' }; }),
-      steps: ['Divide by ' + a + ': x + ' + b + ' ≤ ' + (k + b), 'Subtract ' + b + ': x ≤ ' + k, 'Answer: ' + ok]
+        { t: 'x > ' + (d / A), d: 'Move the ' + b + ' first: ' + a + 'x − ' + c + 'x > ' + d + ' − ' + b + ', then divide by ' + A + '.' },
+        { t: 'x < ' + k, d: 'You divided by the positive ' + A + ', so the symbol does not flip.' },
+        { t: 'x > ' + (k + b), d: 'Combine the x-terms: ' + a + 'x − ' + c + 'x = ' + A + 'x, then subtract ' + b + '.' }
+      ], function () { return { t: 'x > ' + (k + 1), d: 'Collect: ' + A + 'x + ' + b + ' > ' + d + ', so ' + A + 'x > ' + (A * k) + ' and x > ' + k + '.' }; }),
+      steps: ['Collect the like terms: ' + a + 'x − ' + c + 'x = ' + A + 'x', 'Subtract ' + b + ' from both sides: ' + A + 'x > ' + (A * k), 'Divide by the positive ' + A + ' (symbol stays): x > ' + k]
     };
   }
   addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l7A, t5l7B, t5l7C]);

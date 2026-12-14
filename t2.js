@@ -76,6 +76,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     calc: true,
     hintA: '🧭 A unit rate tells you the value of ONE unit — divide the top by the bottom.',
     hintB: '👣 Write the rate matching the order of the question, then divide. "per" means "for each one".',
+    hintC: '🗺️ Unit rate = the top quantity ÷ the bottom quantity. The answer carries "per" and the unit of the bottom quantity: EGP 96 ÷ 6 = EGP 16 per notebook.',
     guide: {
       key: 'A ratio compares two quantities. A rate is a ratio with different units. A unit rate is a rate with a denominator of 1 — it lets you compare prices, speeds and offers fairly.',
       fig: fig({k:'table', a:{head:['Rate','Divide','Unit rate'], rows:[['EGP 96','÷ 6','EGP 16'],['150 km','÷ 3','50 km/h'],['EGP 130','÷ 5','EGP 26']], hi:['0,2','1,2','2,2'], colw:104, light:true}}),
@@ -269,6 +270,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     calc: false,
     hintA: '🧭 The fraction bar means DIVISION. A complex fraction stacked on a fraction is just top ÷ bottom.',
     hintB: '👣 Keep the first fraction, change ÷ to ×, flip the SECOND fraction — then cancel before multiplying.',
+    hintC: '🗺️ The stack means divide: (2/3)/(1/4) means 2/3 ÷ 1/4. Flip the bottom fraction and multiply: 2/3 × 4/1.',
     guide: {
       key: 'When both quantities are fractions the rate becomes a complex fraction — a fraction stacked on a fraction. The middle bar means division, so finding the unit rate means dividing fractions: Keep – Change – Flip.',
       fig: fig({k:'tape', a:{parts:[{label:'1/4 h'},{label:'1/4 h'}], totalLabel:'1/2 ÷ 1/4 = 2', caption:'keep – change – flip: 1/2 × 4/1 = 2 miles per hour', light:true}}),
@@ -333,7 +335,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         }
         /* shape 3: how many fraction-sized servings fit */
         if (rr < 0.7) {
-          var d0 = pick([2, 3, 4]), n0 = ri(2, 5);
+          var d0 = pick([3, 4, 5, 6]), n0 = pick([2, 3, 4, 5].filter(function (x) { return x < d0 && gcd(x, d0) === 1; }));
           var whole = n0 / d0;
           var okS = String(n0) + ' servings';
           return {
@@ -492,6 +494,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     calc: true,
     hintA: '🧭 Equivalent ratios: multiply or divide BOTH quantities by the same number.',
     hintB: '👣 Test with cross products: a/b = c/d is true exactly when a × d = b × c.',
+    hintC: '🗺️ Cross products: multiply top × bottom each way. 4/7 and 12/20 → 4 × 20 = 80 and 7 × 12 = 84, so they are not equal.',
     guide: {
       key: 'Two ratios are equivalent if you can get from one to the other by multiplying or dividing both quantities by the same number. Equivalent ratios form a proportional relationship. A proportion is an equation stating two ratios are equal.',
       fig: fig({k:'table', a:{head:['x','2','5','8'], rows:[['y','6','15','24'],['y ÷ x','3','3','3']], hi:['1,1','1,2','1,3','2,1','2,2','2,3'], light:true}}),
@@ -722,6 +725,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     calc: true,
     hintA: '🧭 In a proportional relationship y = kx — pick any row and divide y ÷ x to find k.',
     hintB: '👣 Test one more row: every row must give the SAME k. If it changes, the table is not proportional.',
+    hintC: '🗺️ k = y ÷ x. Divide one row, then check a second row: the same k means the table is proportional.',
     guide: {
       key: 'A proportional relationship can always be written as the equation y = kx, where k is the constant of proportionality — the unit rate of y to x. Divide any pair y ÷ x and you always get the same number k.',
       fig: fig({k:'table', a:{head:['x','y','y ÷ x'], rows:[['2','8','4'],['5','20','4'],['9','36','4']], hi:['0,2','1,2','2,2'], light:true}}),
@@ -948,6 +952,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     calc: true,
     hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the constant of proportionality.',
     hintB: '👣 From (0, 0) to (x, y): k = y ÷ x. A bigger k makes a steeper line.',
+    hintC: '🗺️ A proportional line always passes through (0, 0), and k is how far it climbs for 1 step across. From (4, 12): k = 12 ÷ 4 = 3.',
     guide: {
       key: 'The graph of y = kx is a straight line through the origin (0, 0). The constant of proportionality k tells how far y climbs for each 1 step of x. A bigger k makes a steeper line.',
       fig: fig({k:'grid', a:{xmin:0, xmax:8, ymin:0, ymax:24, step:2, w:360, h:300, lines:[{m:3, b:0, label:'y = 3x'}], points:[{x:2, y:6, label:'(2, 6)'}], light:true}}),
