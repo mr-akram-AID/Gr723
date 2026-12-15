@@ -491,13 +491,21 @@ var G7 = (function () {
       last = k;
       out.push(finalizeQ(q2));
     }
-    /* top up if the ideas ran dry — keeps a full set */
+    /* top up if the ideas ran dry — keeps a full set, and never repeats an item
+       already in the set: a repeated question in a quiz is worse than a short set */
+    var usedK = {};
+    for (i = 0; i < out.length; i++) usedK[out[i].q + '|' + (out[i].fig || '')] = 1;
     guard = 0;
-    while (out.length < n && guard < n * 20) {
+    var fresh = 0;
+    while (out.length < n && guard < n * 80) {
       guard++;
       var q3 = drawOne(fns, guard + out.length);
       if (!q3) continue;
+      var k3 = q3.q + '|' + (q3.fig || '');
+      if (usedK[k3]) continue;
+      usedK[k3] = 1;
       out.push(finalizeQ(q3));
+      fresh++;
     }
     return out;
   }

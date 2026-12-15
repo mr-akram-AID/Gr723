@@ -1971,5 +1971,298 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l10A, t1l10B, t1l10C]);
 
 
+  /* ═══════════ extra ideas for the thin levels (16 Dec 2026) ═══════════
+     Real questions on the lesson's own topic, chosen to be different KINDS of
+     thinking (reason about the sign, spot the error, read a story, compare),
+     not the same drill with new numbers. */
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function LbyCode(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+  function sn(n) { return (n < 0 ? '\u2212' + Math.abs(n) : String(n)); }
+  function gcf(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function fr(p, q) {
+    if (q < 0) { p = -p; q = -q; }
+    var g = gcf(p, q); p = p / g; q = q / g;
+    if (q === 1) return sn(p);
+    return (p < 0 ? '\u2212' : '') + Math.abs(p) + '/' + q;
+  }
+  function wrongPick(okTxt, cands) {
+    var seen = {}, out = [], i;
+    seen[String(okTxt)] = 1;
+    for (i = 0; i < cands.length && out.length < 3; i++) {
+      if (!cands[i] || cands[i].t == null) continue;
+      var t = String(cands[i].t);
+      if (seen[t]) continue;
+      seen[t] = 1;
+      out.push(cands[i]);
+    }
+    return out;
+  }
+
+  /* ---- 1-4 Subtract Integers ---- */
+  function t1x4A() {                       /* read a story: how much did it change */
+    var night = -ri(2, 12), noon = ri(1, 12), ch = noon - night;
+    var okTxt = sn(ch) + '\u00b0C';
+    return {
+      idea: 't1x4-change',
+      q: 'The temperature was <b>' + sn(night) + '\u00b0C</b> at night and <b>' + sn(noon) + '\u00b0C</b> by noon.<br><b>How much did the temperature change?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: sn(-ch) + '\u00b0C', d: 'The change is new temperature minus old: ' + sn(noon) + ' \u2212 (' + sn(night) + ').' },
+        { t: sn(noon + night) + '\u00b0C', d: 'That adds the two readings. Change means subtract.' },
+        { t: sn(Math.abs(night)) + '\u00b0C', d: 'That is the size of the starting reading, not the change.' },
+        { t: sn(noon) + '\u00b0C', d: 'That is the noon reading on its own.' },
+        { t: sn(ch + 1) + '\u00b0C', d: 'Subtract carefully: ' + sn(noon) + ' \u2212 (' + sn(night) + ').' }
+      ]),
+      steps: ['Change = noon \u2212 night = ' + sn(noon) + ' \u2212 (' + sn(night) + ')',
+              'Subtracting a negative is adding: ' + sn(noon) + ' + ' + Math.abs(night),
+              'Change = ' + okTxt]
+    };
+  }
+  function t1x4B() {                       /* spot the error */
+    var a = ri(3, 12), b = -ri(2, 9), right = a - b, wrong = a + b;
+    var okTxt = 'They subtracted ' + Math.abs(b) + ' instead of adding it';
+    return {
+      idea: 't1x4-error',
+      q: 'A student wrote <b>' + a + ' \u2212 (' + sn(b) + ') = ' + wrong + '</b>.<br><b>What went wrong?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'They added ' + Math.abs(b) + ' instead of subtracting it', d: 'The number being subtracted is negative, so ' + a + ' \u2212 (' + sn(b) + ') = ' + a + ' + ' + Math.abs(b) + ' = ' + right + '.' },
+        { t: 'Nothing — the answer is correct', d: 'Check it: ' + a + ' \u2212 (' + sn(b) + ') = ' + a + ' + ' + Math.abs(b) + ' = ' + right + ', not ' + wrong + '.' },
+        { t: 'They made a mistake with the order of operations', d: 'There is only one operation here. The slip is in the sign.' },
+        { t: 'They forgot to keep the answer negative', d: 'The size is wrong too, not only the sign.' }
+      ]),
+      steps: ['Subtracting a negative adds its size: ' + a + ' \u2212 (' + sn(b) + ') = ' + a + ' + ' + Math.abs(b),
+              'That gives ' + right + ', but the student wrote ' + wrong,
+              'The student subtracted the ' + Math.abs(b) + ' instead of adding it']
+    };
+  }
+  function t1x4C() {                       /* reason about the sign, no computing */
+    var a = ri(2, 15), b = -ri(2, 15), v = a - b;
+    var okTxt = v > 0 ? 'Positive' : 'Negative';
+    return {
+      idea: 't1x4-sign',
+      q: 'Without working out the number, is <b>' + a + ' \u2212 (' + sn(b) + ')</b> positive or negative?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: v > 0 ? 'Negative' : 'Positive', d: 'Subtracting a negative is adding: ' + a + ' + ' + Math.abs(b) + ', and that is ' + okTxt.toLowerCase() + '.' },
+        { t: 'Zero', d: 'The two distances from 0 do not cancel: ' + a + ' + ' + Math.abs(b) + ' is not 0.' },
+        { t: 'It could be either', d: 'Both numbers are known, so the sign is known: ' + a + ' + ' + Math.abs(b) + '.' }
+      ]),
+      steps: ['Subtracting a negative is the same as adding: ' + a + ' + ' + Math.abs(b),
+              'Two positive amounts add up, so the result is ' + okTxt.toLowerCase(),
+              'Answer: ' + okTxt]
+    };
+  }
+  function t1x4D() {                       /* which subtraction is greater */
+    var a = ri(3, 12), b = ri(2, 9), withNeg = a - (-b), plain = a - b;
+    var okTxt = a + ' \u2212 (\u2212' + b + ')';
+    return {
+      idea: 't1x4-compare',
+      q: 'Which is <b>greater</b>: <b>' + a + ' \u2212 (\u2212' + b + ')</b> or <b>' + a + ' \u2212 ' + b + '</b>?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: a + ' \u2212 ' + b, d: 'The first one adds ' + b + ' (' + withNeg + '), the second subtracts it (' + plain + ').' },
+        { t: 'They are equal', d: 'One adds ' + b + ' and the other subtracts it, so they differ by ' + (2 * b) + '.' },
+        { t: 'You cannot compare them', d: 'Work both out: ' + withNeg + ' and ' + plain + '.' }
+      ]),
+      steps: [a + ' \u2212 (\u2212' + b + ') = ' + a + ' + ' + b + ' = ' + withNeg,
+              a + ' \u2212 ' + b + ' = ' + plain,
+              withNeg + ' is greater, so the answer is ' + okTxt]
+    };
+  }
+  moreIdeas(LbyCode(T1, '1-4').gen, [t1x4A, t1x4B, t1x4C, t1x4D]);
+
+  /* ---- 1-5 Add and Subtract Rational Numbers ---- */
+  function t1x5A() {                       /* sign reasoning with fractions */
+    var den = pick([4, 5, 8, 10]), p = ri(1, den - 1), q = ri(1, den - 1);
+    if (p === q) q = (q % (den - 1)) + 1;
+    var val = (p - q) / den;
+    if (val === 0) q = q + 1;
+    var okTxt = val > 0 ? 'Positive' : 'Negative';
+    return {
+      idea: 't1x5-sign',
+      q: 'Without working it out, is <b>' + fr(p, den) + ' \u2212 ' + fr(q, den) + '</b> positive or negative?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: val > 0 ? 'Negative' : 'Positive', d: 'Compare the numerators over the same denominator ' + den + ': ' + p + ' \u2212 ' + q + ' = ' + (p - q) + '.' },
+        { t: 'Zero', d: 'The numerators are different: ' + p + ' \u2212 ' + q + ' = ' + (p - q) + '.' },
+        { t: 'It could be either', d: 'Same denominator, so just compare ' + p + ' and ' + q + '.' }
+      ]),
+      steps: ['Same denominator ' + den + ', so compare the numerators: ' + p + ' \u2212 ' + q + ' = ' + (p - q),
+              (p - q) + ' is ' + (p - q > 0 ? 'positive' : 'negative'),
+              'Answer: ' + okTxt]
+    };
+  }
+  function t1x5B() {                       /* which expression matches the story */
+    var start = pick([2.5, 3.5, 4.25, 5.5]), drop = pick([4.5, 5.25, 6.5]);
+    var end = n1(start - drop);
+    var okTxt = end + ' \u2212 ' + start;
+    return {
+      idea: 't1x5-story',
+      q: 'The temperature was <b>' + start + '\u00b0C</b> and is now <b>' + end + '\u00b0C</b>.<br><b>Which expression gives the change in temperature?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: start + ' \u2212 ' + end, d: 'Change = new \u2212 old = ' + end + ' \u2212 ' + start + '; that gives ' + n1(end - start) + '.' },
+        { t: start + ' + ' + end, d: 'Adding the two readings does not give a change.' },
+        { t: drop + ' \u2212 ' + start, d: 'Use the two readings in the question: ' + end + ' and ' + start + '.' },
+        { t: end + ' + ' + start, d: 'Change means subtract the old reading from the new one.' }
+      ]),
+      steps: ['Change = new temperature \u2212 old temperature',
+              'New = ' + end + ', old = ' + start,
+              'So the expression is ' + okTxt + ' = ' + n1(end - start)]
+    };
+  }
+  function t1x5C() {                       /* compare two negative fractions */
+    var den = pick([4, 5, 8, 10]), p = ri(1, den - 1), q = ri(1, den - 1);
+    if (p === q) q = (q % (den - 1)) + 1;
+    var x = -p / den, y = -q / den;
+    var bigger = x > y ? fr(-p, den) : fr(-q, den);
+    var smaller = x > y ? fr(-q, den) : fr(-p, den);
+    return {
+      idea: 't1x5-negCompare',
+      q: 'Which is <b>greater</b>: <b>' + fr(-p, den) + '</b> or <b>' + fr(-q, den) + '</b>?',
+      ok: bigger,
+      wrong: wrongPick(bigger, [
+        { t: smaller, d: 'On the left of 0 the number closer to 0 is greater. Sizes: ' + dx(Math.abs(x)) + ' and ' + dx(Math.abs(y)) + '.' },
+        { t: 'They are equal', d: 'The two sizes are different: ' + dx(Math.abs(x)) + ' and ' + dx(Math.abs(y)) + '.' },
+        { t: 'You cannot compare two negative fractions', d: 'Any two numbers can be compared on the number line.' },
+        { t: fr(-(p + q), den), d: 'Compare the two fractions given, do not combine them.' }
+      ]),
+      steps: ['Both are negative, so the one nearer 0 is greater',
+              'Sizes: ' + dx(Math.abs(x)) + ' and ' + dx(Math.abs(y)),
+              'Answer: ' + bigger]
+    };
+  }
+  moreIdeas(LbyCode(T1, '1-5').gen, [t1x5A, t1x5B, t1x5C]);
+
+  /* ---- 1-6 Multiply Integers ---- */
+  function t1x6A() {                       /* three factors */
+    var a = ri(2, 9), b = ri(2, 9), c = ri(2, 9);
+    var pat = pick([[-1, 1, -1], [1, -1, -1], [-1, -1, 1], [1, 1, -1], [-1, -1, -1], [1, -1, 1]]);
+    var parts = [a * pat[0], b * pat[1], c * pat[2]];
+    var val = parts[0] * parts[1] * parts[2];
+    var negs = pat.filter(function (x) { return x < 0; }).length;
+    var okTxt = sn(val);
+    return {
+      idea: 't1x6-three',
+      q: 'Compute <b>(' + sn(parts[0]) + ') \u00d7 (' + sn(parts[1]) + ') \u00d7 (' + sn(parts[2]) + ')</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: sn(-val), d: negs + ' negative sign' + (negs === 1 ? '' : 's') + ' gives a ' + (negs % 2 ? 'negative' : 'positive') + ' product.' },
+        { t: sn(parts[0] + parts[1] + parts[2]), d: 'Multiply the three numbers, do not add them.' },
+        { t: sn(val * 2), d: 'Multiply all three: ' + Math.abs(parts[0]) + ' \u00d7 ' + Math.abs(parts[1]) + ' \u00d7 ' + Math.abs(parts[2]) + '.' },
+        { t: sn(Math.abs(val) + 1), d: 'Multiply the sizes, then fix the sign.' },
+        { t: sn(-Math.abs(val) - 1), d: 'Multiply the sizes, then fix the sign.' }
+      ]),
+      steps: ['Count the negative signs: ' + negs + ' \u2192 ' + (negs % 2 ? 'negative product' : 'positive product'),
+              'Multiply the sizes: ' + Math.abs(parts[0]) + ' \u00d7 ' + Math.abs(parts[1]) + ' \u00d7 ' + Math.abs(parts[2]) + ' = ' + Math.abs(val),
+              'Answer: ' + okTxt]
+    };
+  }
+  function t1x6B() {                       /* spot the error */
+    var a = ri(2, 9), b = ri(2, 9);
+    var okTxt = 'Two negatives give a positive product';
+    return {
+      idea: 't1x6-error',
+      q: 'A student wrote <b>(' + sn(-a) + ') \u00d7 (' + sn(-b) + ') = ' + sn(-a * b) + '</b>.<br><b>What went wrong?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'They multiplied the numbers wrongly', d: a + ' \u00d7 ' + b + ' = ' + a * b + ' is right; only the sign is wrong.' },
+        { t: 'Nothing — the answer is correct', d: 'A negative times a negative is positive: (' + sn(-a) + ') \u00d7 (' + sn(-b) + ') = ' + a * b + '.' },
+        { t: 'They forgot to add the numbers first', d: 'This question multiplies; there is nothing to add.' },
+        { t: 'They used the wrong power of ten', d: 'These are whole numbers, so no place value is involved.' }
+      ]),
+      steps: ['Same signs multiply to a positive: (' + sn(-a) + ') \u00d7 (' + sn(-b) + ') = +' + (a * b),
+              'The student wrote ' + sn(-a * b) + ', keeping a minus that should not be there',
+              'Answer: ' + okTxt]
+    };
+  }
+  function t1x6C() {                       /* powers */
+    var a = ri(2, 9), sq = a * a, cube = a * a * a, askCube = pick([0, 1]) === 1;
+    var okTxt = askCube ? sn(-cube) : sn(sq);
+    return {
+      idea: 't1x6-power',
+      q: askCube ? ('What is <b>(' + sn(-a) + ')\u00b3</b>?') : ('What is <b>(' + sn(-a) + ')\u00b2</b>?'),
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: askCube ? sn(cube) : sn(-sq), d: 'A negative number to an ' + (askCube ? 'odd' : 'even') + ' power is ' + (askCube ? 'negative' : 'positive') + '.' },
+        { t: sn(askCube ? -a * 3 : -a * 2), d: 'A power is repeated multiplication, not multiplication by 2 or 3.' },
+        { t: sn(askCube ? a * 3 : a * 2), d: 'Multiply ' + sn(-a) + ' by itself' + (askCube ? ' three times' : ' twice') + '.' },
+        { t: sn(askCube ? -(sq) : -cube), d: 'Check the power: ' + (askCube ? 'cube' : 'square') + ' of ' + Math.abs(a) + '.' },
+        { t: sn(askCube ? sq : cube), d: 'Check which power the question asks for.' }
+      ]),
+      steps: [askCube ? 'Write it out: (' + sn(-a) + ') \u00d7 (' + sn(-a) + ') \u00d7 (' + sn(-a) + ')' : 'Write it out: (' + sn(-a) + ') \u00d7 (' + sn(-a) + ')',
+              askCube ? 'Two negatives make a positive, and the third makes it negative' : 'A negative times a negative is positive',
+              'Answer: ' + okTxt]
+    };
+  }
+  moreIdeas(LbyCode(T1, '1-6').gen, [t1x6A, t1x6B, t1x6C]);
+
+  /* ---- 1-8 Divide Integers (medium) ---- */
+  function t1x8A() {
+    var per = ri(2, 15), mins = ri(2, 10), total = -per * mins;
+    var okTxt = sn(-per) + ' m';
+    return {
+      idea: 't1x8-rate',
+      q: 'A diver\u2019s depth changed by <b>' + sn(total) + ' m</b> over <b>' + mins + ' minutes</b> at a steady rate.<br><b>What was the change each minute?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: sn(per) + ' m', d: 'The total change is negative and the minutes are positive, so the rate is negative.' },
+        { t: sn(total) + ' m', d: 'That is the whole change over ' + mins + ' minutes. Divide by the minutes.' },
+        { t: sn(-(per * mins)) + ' m', d: 'Divide: ' + sn(total) + ' \u00f7 ' + mins + ' = ' + sn(-per) + '.' },
+        { t: sn(total + mins) + ' m', d: 'Divide the change by the number of minutes.' },
+        { t: sn(-per - 1) + ' m', d: 'Divide exactly: ' + Math.abs(total) + ' \u00f7 ' + mins + '.' }
+      ]),
+      steps: ['Rate = total change \u00f7 minutes = ' + sn(total) + ' \u00f7 ' + mins,
+              'Different signs give a negative quotient: ' + Math.abs(total) + ' \u00f7 ' + mins + ' = ' + per,
+              'Change each minute = ' + okTxt]
+    };
+  }
+  function t1x8B() {
+    var n = pick([2, 3, 4, 5, 6, 8, 10]), q = ri(2, 12) * (pick([0, 1]) ? 1 : -1), blank = n * q;
+    var okTxt = sn(n);
+    return {
+      idea: 't1x8-blankDivisor',
+      q: 'Fill the blank: <b>' + sn(blank) + ' \u00f7 ___ = ' + sn(q) + '</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: sn(-n), d: 'The two numbers in the question have the same sign, so the missing number is positive.' },
+        { t: sn(blank), d: 'That is the number being divided, not the divisor.' },
+        { t: sn(q), d: 'Divide the number by the quotient: ' + sn(blank) + ' \u00f7 ' + sn(q) + '.' },
+        { t: sn(blank + n), d: 'Divide: ' + sn(blank) + ' \u00f7 ' + sn(q) + '.' },
+        { t: sn(n + 1), d: 'Divide exactly: ' + Math.abs(blank) + ' \u00f7 ' + Math.abs(q) + '.' }
+      ]),
+      steps: ['The divisor = number \u00f7 quotient',
+              sn(blank) + ' \u00f7 ' + sn(q) + ' = ' + n,
+              'Blank = ' + okTxt]
+    };
+  }
+  function t1x8C() {
+    var a = ri(2, 9), b = ri(2, 9), c = pick([2, 3, 4, 5, 6]);
+    var okTxt = sn((a * b) / c);
+    return {
+      idea: 't1x8-twoStep',
+      q: 'Compute <b>(' + sn(-a) + ' \u00d7 ' + b + ') \u00f7 (' + sn(-c) + ')</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: sn(-(a * b) / c), d: 'A negative divided by a negative is positive.' },
+        { t: sn(a * b * c), d: 'Do the multiplication first, then divide by ' + c + '.' },
+        { t: sn(-a * b * c), d: 'The two negatives cancel: (' + sn(-a * b) + ') \u00f7 (' + sn(-c) + ').' },
+        { t: sn(a * b - c), d: 'Divide, do not subtract.' },
+        { t: sn(-(a * b) / c - 1), d: 'Divide exactly: ' + Math.abs(a * b) + ' \u00f7 ' + c + '.' }
+      ]),
+      steps: ['Multiply first: (' + sn(-a) + ') \u00d7 ' + b + ' = ' + sn(-a * b),
+              'Divide: ' + sn(-a * b) + ' \u00f7 (' + sn(-c) + ') \u2014 same signs give a positive',
+              'Answer: ' + okTxt]
+    };
+  }
+  moreIdeas(LbyCode(T1, '1-8').gen, [t1x8A, t1x8B, t1x8C]);
+
   hook();
 })();

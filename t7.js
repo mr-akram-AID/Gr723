@@ -1366,5 +1366,89 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
   addIdeas(T7.lessons[6].gen, [t7l7A, t7l7B, t7l7C]);
 
 
+  /* ═══════════ extra ideas for the thin levels (16 Dec 2026) ═══════════ */
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function LbyCode(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+  function wrongPick(okTxt, cands) {
+    var seen = {}, out = [], i;
+    seen[String(okTxt)] = 1;
+    for (i = 0; i < cands.length && out.length < 3; i++) {
+      if (!cands[i] || cands[i].t == null) continue;
+      var t = String(cands[i].t);
+      if (seen[t]) continue;
+      seen[t] = 1;
+      out.push(cands[i]);
+    }
+    return out;
+  }
+
+  /* ---- 7-5 Determine Outcomes of Compound Events: counting principle, spinner + cube, dice sums ---- */
+  function t7x5A() {
+    var breads = ri(2, 6), fills = ri(3, 9), cheese = pick([0, 0, 2, 3]);
+    var total = breads * fills * (cheese ? cheese : 1);
+    var okTxt = String(total);
+    return {
+      idea: 't7x5-menu',
+      q: 'A sandwich shop offers <b>' + breads + ' breads</b> and <b>' + fills + ' fillings</b>' +
+         (cheese ? (' and <b>' + cheese + ' cheeses</b>') : '') +
+         '.<br><b>How many different sandwiches can be made with one of each?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(breads + fills + (cheese || 0)), d: 'Add the choices only to count a list; the counting principle multiplies them.' },
+        { t: String(breads * fills), d: cheese ? ('The ' + cheese + ' cheeses multiply in as well: ' + breads + ' \u00d7 ' + fills + ' \u00d7 ' + cheese + '.') : 'Multiply the two choices.' },
+        { t: String(total + breads), d: 'Multiply: ' + breads + (cheese ? ' \u00d7 ' + fills + ' \u00d7 ' + cheese : ' \u00d7 ' + fills) + '.' },
+        { t: String(total * 2), d: 'Count each choice once: ' + breads + (cheese ? ' \u00d7 ' + fills + ' \u00d7 ' + cheese : ' \u00d7 ' + fills) + '.' }
+      ]),
+      steps: ['Every bread pairs with every filling' + (cheese ? ' and every cheese' : ''),
+              'Multiply the choices: ' + breads + ' \u00d7 ' + fills + (cheese ? ' \u00d7 ' + cheese : '') + ' = ' + total,
+              'Answer: ' + okTxt + ' sandwiches']
+    };
+  }
+  function t7x5B() {
+    var s = ri(2, 8), total = 6 * s;
+    var okTxt = String(total);
+    return {
+      idea: 't7x5-spinnerCube',
+      q: 'A spinner has <b>' + s + ' equal sections</b> and a number cube is rolled.<br><b>How many outcomes are in the sample space?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(s + 6), d: 'Add only lists the outcomes; the counting principle multiplies them.' },
+        { t: String(s), d: 'That counts the spinner alone. Each of the 6 cube faces pairs with it.' },
+        { t: String(6), d: 'That counts the cube alone. Each of the ' + s + ' sections pairs with it.' },
+        { t: String(total + 6), d: 'Multiply: ' + s + ' \u00d7 6.' }
+      ]),
+      steps: ['The spinner has ' + s + ' outcomes, the cube has 6',
+              'Multiply: ' + s + ' \u00d7 6 = ' + total,
+              'Answer: ' + okTxt + ' outcomes']
+    };
+  }
+  function t7x5C() {
+    var k = ri(2, 12);
+    var counts = [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]; /* sums 2..12 */
+    var n = counts[k - 2];
+    var okTxt = String(n);
+    return {
+      idea: 't7x5-diceSum',
+      q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes give a sum of ' + k + '?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(n + 1), d: 'Count the pairs that add to ' + k + ' in a 6 by 6 table.' },
+        { t: String(Math.max(1, n - 1)), d: 'Count the pairs that add to ' + k + ' in a 6 by 6 table.' },
+        { t: String(k), d: 'The sum is not the count of outcomes; list the pairs.' },
+        { t: String(36 - n), d: 'That is how many outcomes do NOT give ' + k + '.' }
+      ]),
+      steps: ['List the pairs of faces that add to ' + k,
+              'Count them: there ' + (n === 1 ? 'is 1 pair' : 'are ' + n + ' pairs'),
+              'Answer: ' + okTxt + ' of the 36 outcomes']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-5').gen, [t7x5A, t7x5B, t7x5C]);
+
   hook();
 })();

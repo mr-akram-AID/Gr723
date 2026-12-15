@@ -1840,5 +1840,216 @@
   addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l7A, t5l7B, t5l7C]);
 
 
+  /* ═══════════ extra ideas for the thin levels (16 Dec 2026) ═══════════
+     Different KINDS of thinking on the same lesson: read the story, spot the
+     error, reason about the symbol, check a value — not the same drill again. */
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function LbyCode(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+  function wrongPick(okTxt, cands) {
+    var seen = {}, out = [], i;
+    seen[String(okTxt)] = 1;
+    for (i = 0; i < cands.length && out.length < 3; i++) {
+      if (!cands[i] || cands[i].t == null) continue;
+      var t = String(cands[i].t);
+      if (seen[t]) continue;
+      seen[t] = 1;
+      out.push(cands[i]);
+    }
+    return out;
+  }
+
+  /* ---- 5-2 Solve Two-Step Equations ---- */
+  function t5x2A() {                       /* check a value */
+    var a = ri(2, 9), b = ri(1, 12), v = ri(1, 9), right = a * v + b;
+    var isYes = pick([0, 1]) === 1;
+    var c = isYes ? right : right + pick([-3, -2, -1, 1, 2, 3, 5]);
+    var okTxt = isYes ? 'Yes' : 'No';
+    return {
+      idea: 't5x2-check',
+      q: 'Is <b>x = ' + v + '</b> a solution of <b>' + a + 'x + ' + b + ' = ' + c + '</b>?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: isYes ? 'No' : 'Yes', d: 'Substitute: ' + a + ' \u00d7 ' + v + ' + ' + b + ' = ' + right + ', which is ' + (right === c ? 'equal to ' : 'not ') + c + '.' },
+        { t: 'Only if you subtract first', d: 'Substituting decides it; the order of steps does not change whether it is a solution.' },
+        { t: 'You cannot tell without solving', d: 'Substituting the value is enough: ' + a + ' \u00d7 ' + v + ' + ' + b + ' = ' + right + '.' },
+        { t: 'Yes, but only when ' + a + ' is even', d: 'Nothing depends on ' + a + ' being even; substitute and compare.' }
+      ]),
+      steps: ['Substitute x = ' + v + ': ' + a + ' \u00d7 ' + v + ' + ' + b,
+              'That gives ' + right + ', and the equation says ' + c,
+              right === c ? 'They are equal, so it is a solution' : 'They are different, so it is not a solution']
+    };
+  }
+  function t5x2B() {                       /* read the story */
+    var a = ri(2, 9), b = ri(1, 15), v = ri(1, 9), c = a * v + b;
+    var okTxt = a + 'x + ' + b + ' = ' + c;
+    return {
+      idea: 't5x2-model',
+      q: 'Which equation says: <b>' + b + ' more than ' + a + ' times a number is ' + c + '</b>?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: a + '(x + ' + b + ') = ' + c, d: 'That multiplies the ' + b + ' by ' + a + ' as well.' },
+        { t: a + 'x \u2212 ' + b + ' = ' + c, d: '"More than" means add ' + b + ', not subtract it.' },
+        { t: a + ' + ' + b + 'x = ' + c, d: 'The ' + a + ' multiplies the number, so it goes with x.' },
+        { t: b + 'x + ' + a + ' = ' + c, d: 'Keep the multiplier on the number: ' + a + 'x.' }
+      ]),
+      steps: ['"' + a + ' times a number" is ' + a + 'x',
+              '"' + b + ' more than" adds ' + b + ': ' + a + 'x + ' + b,
+              'Set it equal to ' + c + ': ' + okTxt]
+    };
+  }
+  function t5x2C() {                       /* the x/a form */
+    var a = ri(2, 6), b = ri(1, 9), k = ri(2, 10), c = k + b, x = a * k;
+    var okTxt = 'x = ' + x;
+    return {
+      idea: 't5x2-fracForm',
+      q: 'Solve <b>x/' + a + ' + ' + b + ' = ' + c + '</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'x = ' + (c - b), d: 'After subtracting ' + b + ' you have x/' + a + ' = ' + k + '. Multiply by ' + a + ' as well.' },
+        { t: 'x = ' + (c + b), d: 'Undo the +' + b + ' by subtracting it first.' },
+        { t: 'x = ' + (x + a), d: 'Multiply ' + k + ' by ' + a + ', do not add it.' },
+        { t: 'x = ' + (c * a), d: 'Subtract ' + b + ' before multiplying by ' + a + '.' },
+        { t: 'x = ' + (x + 1), d: 'Subtract ' + b + ', then multiply by ' + a + '.' },
+        { t: 'x = ' + (x - 1), d: 'Subtract ' + b + ', then multiply by ' + a + '.' }
+      ]),
+      steps: ['Subtract ' + b + ' from both sides: x/' + a + ' = ' + k,
+              'Multiply both sides by ' + a + ': x = ' + a + ' \u00d7 ' + k,
+              'Answer: ' + okTxt]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-2').gen, [t5x2A, t5x2B, t5x2C]);
+
+  /* ---- 5-3 Distributive Property equations ---- */
+  function t5x3A() {
+    var a = pick([2, 3, 4, 5]), b = ri(1, 8), c = ri(1, 9), x = ri(1, 9), d = a * (x + b) + c;
+    var okTxt = 'x = ' + x;
+    return {
+      idea: 't5x3-plusOutside',
+      q: 'Solve <b>' + a + '(x + ' + b + ') + ' + c + ' = ' + d + '</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'x = ' + (x + b), d: 'Subtract ' + c + ' first, then divide by ' + a + ', then undo the +' + b + '.' },
+        { t: 'x = ' + (x - b), d: 'After dividing you have x + ' + b + ' = ' + (x + b) + ', so subtract ' + b + '.' },
+        { t: 'x = ' + (d - c), d: 'Divide by ' + a + ' as well: ' + (d - c) + ' \u00f7 ' + a + ' = ' + (x + b) + '.' },
+        { t: 'x = ' + (x + c), d: 'Subtract the ' + c + ' that sits outside the brackets.' }
+      ]),
+      steps: ['Subtract ' + c + ' from both sides: ' + a + '(x + ' + b + ') = ' + (d - c),
+              'Divide both sides by ' + a + ': x + ' + b + ' = ' + (x + b),
+              'Subtract ' + b + ': ' + okTxt]
+    };
+  }
+  function t5x3B() {                       /* spot the distribution error */
+    var a = pick([2, 3, 4, 5]), b = ri(2, 9), c = ri(2, 9);
+    var okTxt = 'They multiplied only the x by ' + a + ', not the ' + b;
+    return {
+      idea: 't5x3-error',
+      q: 'A student wrote <b>' + a + '(x + ' + b + ') = ' + a + 'x + ' + b + '</b>.<br><b>What went wrong?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'They multiplied both parts by ' + a + ' twice', d: 'The right side has ' + a + 'x + ' + b + '; the ' + b + ' was never multiplied.' },
+        { t: 'Nothing — the two sides are equal', d: 'Try x = 1: the left side is ' + (a * (1 + b)) + ' and the right side is ' + (a + b) + '.' },
+        { t: 'They added ' + a + ' instead of multiplying', d: 'The ' + a + ' was multiplied onto the x, but not onto the ' + b + '.' },
+        { t: 'They should have divided by ' + a + ' first', d: 'The error is in the distributing itself, not in the order of steps.' }
+      ]),
+      steps: ['Distribute: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b),
+              'The student wrote ' + a + 'x + ' + b + ', so the ' + b + ' was left alone',
+              'Answer: ' + okTxt]
+    };
+  }
+  function t5x3C() {
+    var a = pick([2, 3, 4]), b = ri(2, 9), x = ri(2, 9), c = -a * (x - b);
+    var okTxt = 'x = ' + x;
+    return {
+      idea: 't5x3-negative',
+      q: 'Solve <b>\u2212' + a + '(x \u2212 ' + b + ') = ' + c + '</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'x = ' + (b - (x - b)), d: 'Divide by \u2212' + a + ' first: x \u2212 ' + b + ' = ' + (x - b) + ', then add ' + b + '.' },
+        { t: 'x = ' + (-x), d: 'After dividing you have x \u2212 ' + b + ' = ' + (x - b) + '; add ' + b + ' to both sides.' },
+        { t: 'x = ' + (x + b), d: 'The bracket already subtracts ' + b + ', so undo it by adding ' + b + ' once.' },
+        { t: 'x = ' + (x + a), d: 'Divide by \u2212' + a + ', do not subtract it.' },
+        { t: 'x = ' + (x + 1), d: 'Divide by \u2212' + a + ', then add ' + b + '.' },
+        { t: 'x = ' + b, d: 'That is the number inside the bracket, not x.' }
+      ]),
+      steps: ['Divide both sides by \u2212' + a + ': x \u2212 ' + b + ' = ' + (x - b),
+              'Add ' + b + ' to both sides',
+              'Answer: ' + okTxt]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-3').gen, [t5x3A, t5x3B, t5x3C]);
+
+  /* ---- 5-6 Two-Step Inequalities ---- */
+  function t5x6A() {                       /* what happens to the symbol */
+    var a = ri(2, 9), b = ri(1, 15), sym = pick(['<', '>', '\u2264', '\u2265']);
+    var flip = { '<': '>', '>': '<', '\u2264': '\u2265', '\u2265': '\u2264' }[sym];
+    var okTxt = 'It flips: ' + sym + ' becomes ' + flip;
+    return {
+      idea: 't5x6-flipRule',
+      q: 'You divide both sides of <b>\u2212' + a + 'x + ' + b + ' ' + sym + ' ' + (b - a * 3) + '</b> by <b>\u2212' + a + '</b>.<br><b>What happens to the inequality symbol?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'Nothing: it stays ' + sym, d: 'Dividing by a negative number always flips the symbol.' },
+        { t: 'It becomes =', d: 'The inequality stays an inequality; only its direction changes.' },
+        { t: 'It flips: ' + sym + ' becomes =', d: 'It flips to the opposite inequality, ' + flip + '.' },
+        { t: 'It depends on the value of x', d: 'The rule is about the division by a negative, not about x.' }
+      ]),
+      steps: ['You are dividing by \u2212' + a + ', which is negative',
+              'Dividing by a negative flips the inequality symbol',
+              'So ' + sym + ' becomes ' + flip]
+    };
+  }
+  function t5x6B() {                       /* solve with a flip */
+    var a = ri(2, 9), b = ri(1, 12), k = ri(1, 9), c = -a * k + b;
+    var sym = pick(['\u2264', '\u2265']);
+    var flip = sym === '\u2264' ? '\u2265' : '\u2264';
+    var okTxt = 'x ' + flip + ' ' + k;
+    return {
+      idea: 't5x6-flip',
+      q: 'Solve <b>\u2212' + a + 'x + ' + b + ' ' + sym + ' ' + c + '</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'x ' + sym + ' ' + k, d: 'You divided by \u2212' + a + ', a negative number, so the symbol flips.' },
+        { t: 'x ' + flip + ' ' + (b - k), d: 'Subtract ' + b + ' first: \u2212' + a + 'x ' + sym + ' ' + (c - b) + ', then divide.' },
+        { t: 'x ' + flip + ' ' + (-k), d: 'Dividing ' + (c - b) + ' by \u2212' + a + ' gives ' + k + ', which is positive.' },
+        { t: 'x = ' + k, d: 'An inequality keeps its symbol, not an equals sign.' }
+      ]),
+      steps: ['Subtract ' + b + ' from both sides: \u2212' + a + 'x ' + sym + ' ' + (c - b),
+              'Divide both sides by \u2212' + a + ': the symbol flips, so x ' + flip + ' ' + k,
+              'Answer: ' + okTxt]
+    };
+  }
+  function t5x6C() {                       /* which value satisfies it */
+    var a = ri(2, 6), b = ri(1, 10), k = ri(2, 8), sym = pick(['<', '>']);
+    var c = a * k + b;
+    var good = sym === '<' ? k - 1 : k + 1;
+    if (good < 0) good = k + 2;
+    var okTxt = 'x = ' + good;
+    return {
+      idea: 't5x6-whichValue',
+      q: 'Which value of x satisfies <b>' + a + 'x + ' + b + ' ' + sym + ' ' + c + '</b>?',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: 'x = ' + k, d: 'At x = ' + k + ' the left side is exactly ' + c + ', so the inequality is not ' + (sym === '<' ? 'true' : 'true') + ' (it is an edge value).' },
+        { t: 'x = ' + (sym === '<' ? k + 2 : k - 2), d: 'That is on the wrong side: solve ' + a + 'x ' + sym + ' ' + (c - b) + ' first.' },
+        { t: 'x = ' + (good + 3), d: 'Check by substituting: ' + a + ' \u00d7 ' + (good + 3) + ' + ' + b + ' = ' + (a * (good + 3) + b) + '.' },
+        { t: 'x = ' + (c - b), d: 'Divide ' + (c - b) + ' by ' + a + ' before choosing a value.' },
+        { t: 'x = ' + (good + 1), d: 'Substitute and compare: ' + a + ' \u00d7 ' + (good + 1) + ' + ' + b + ' = ' + (a * (good + 1) + b) + '.' },
+        { t: 'x = ' + (good + 2), d: 'Substitute and compare: ' + a + ' \u00d7 ' + (good + 2) + ' + ' + b + ' = ' + (a * (good + 2) + b) + '.' },
+        { t: 'x = ' + (k + 3), d: 'Solve the inequality first: x ' + sym + ' ' + k + '.' },
+        { t: 'x = ' + (good + 5), d: 'Solve the inequality first: x ' + sym + ' ' + k + '.' }
+      ]),
+      steps: ['Subtract ' + b + ': ' + a + 'x ' + sym + ' ' + (c - b),
+              'Divide by ' + a + ': x ' + sym + ' ' + k,
+              'x = ' + good + ' is ' + sym + ' ' + k + ', so it satisfies the inequality']
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-6').gen, [t5x6A, t5x6B, t5x6C]);
+
   hook();
 })();
