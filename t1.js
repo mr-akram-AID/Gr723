@@ -254,7 +254,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     var ok = n2s(-v) + ' and ' + v;
     return {
       idea: 't1l1-pair',
-      q: 'Which pair of numbers are <b>opposites</b>?',
+      q: 'Which pair of numbers are <b>opposites</b>?<br>One of the numbers in the pair is <b>' + n2s(-v) + '</b>.',
       ok: ok,
       wrong: fill3(ok, [
         { t: n2s(-v) + ' and ' + n2s(-v), d: 'Opposites have different signs and the same distance from 0.' },
@@ -411,18 +411,53 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ─── 1-2 أفكار إضافية ─── */
   function t1l2A(hard) {
-    var f = pick(hard ? [[1, 6], [5, 12], [7, 9], [2, 11], [5, 6]] : [[1, 6], [1, 3], [2, 9], [1, 7]]);
-    var ok = 'Repeat — the digits go on forever';
+    /* decide which fraction terminates from the denominator alone: different thinking from dividing */
+    var S = [
+      { ok: '3/8', w: ['1/3', '2/9', '5/6'], why: '8 = 2 x 2 x 2, so 3/8 terminates' },
+      { ok: '7/20', w: ['1/6', '5/12', '2/7'], why: '20 = 2 x 2 x 5, so 7/20 terminates' },
+      { ok: '9/25', w: ['1/3', '7/12', '5/9'], why: '25 = 5 x 5, so 9/25 terminates' },
+      { ok: '11/16', w: ['2/3', '5/6', '4/15'], why: '16 = 2 x 2 x 2 x 2, so 11/16 terminates' },
+      { ok: '13/50', w: ['1/7', '5/18', '3/14'], why: '50 = 2 x 5 x 5, so 13/50 terminates' },
+      { ok: '5/4', w: ['1/9', '2/15', '7/6'], why: '4 = 2 x 2, so 5/4 terminates' },
+      { ok: '21/40', w: ['2/7', '3/11', '5/14'], why: '40 = 2 x 2 x 2 x 5, so 21/40 terminates' },
+      { ok: '15/32', w: ['1/6', '4/9', '7/15'], why: '32 = 2 x 2 x 2 x 2 x 2, so 15/32 terminates' }
+    ];
+    var row = pick(S);
+    var opts = [row.ok].concat(row.w);
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
     return {
-      idea: 't1l2-term',
-      q: 'When you write <b>' + f[0] + '/' + f[1] + '</b> as a decimal, what happens?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Terminate — the decimal stops', d: 'A fraction terminates only when the denominator is built from 2s and 5s. ' + f[1] + ' has another prime factor.' },
-        { t: 'It is not a rational number', d: 'Every fraction of two integers is rational, whether it repeats or stops.' },
-        { t: 'The decimal is exactly ' + (Math.round(f[0] / f[1] * 100) / 100), d: 'That is a rounded value. Dividing ' + f[0] + ' by ' + f[1] + ' never stops.' }
-      ], function () { return { t: 'It terminates after one digit', d: 'Divide ' + f[0] + ' ÷ ' + f[1] + ': the remainder keeps coming back, so the digits repeat.' }; }),
-      steps: ['Divide the numerator by the denominator', f[0] + ' ÷ ' + f[1] + ' never gives remainder 0', 'A repeating decimal is still rational']
+      idea: 't1l2-terminates',
+      q: 'Which of these fractions has a decimal that <b>terminates</b> (stops)?<br><b>' + opts.join('</b> &nbsp; <b>') + '</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (t) { return { t: t, d: 'That denominator has a prime factor other than 2 or 5, so its decimal repeats.' }; }),
+        function () { return { t: 'Every fraction terminates', d: 'Only fractions whose denominator is built from 2s and 5s terminate.' }; }),
+      steps: ['Write each denominator in prime factors',
+              'A decimal terminates only when the denominator uses 2s and 5s and nothing else',
+              row.why, 'Answer: ' + row.ok]
+    };
+  }
+  function t1l2D(hard) {
+    /* ordering a mixed list of fractions and decimals: different thinking from converting one */
+    var S = [
+      { list: ['3/4', '0.6', '7/10'], ok: '0.6, 7/10, 3/4', why: '0.6 = 0.60, 7/10 = 0.70, 3/4 = 0.75' },
+      { list: ['1/2', '0.45', '3/5'], ok: '0.45, 1/2, 3/5', why: '0.45, 0.50, 0.60' },
+      { list: ['2/3', '0.7', '5/8'], ok: '5/8, 2/3, 0.7', why: '0.625, 0.666..., 0.70' },
+      { list: ['4/5', '0.75', '7/8'], ok: '0.75, 4/5, 7/8', why: '0.75, 0.80, 0.875' },
+      { list: ['1/4', '0.3', '2/7'], ok: '1/4, 2/7, 0.3', why: '0.25, 0.2857..., 0.30' },
+      { list: ['5/6', '0.8', '9/10'], ok: '0.8, 5/6, 9/10', why: '0.80, 0.833..., 0.90' }
+    ];
+    var row = pick(S);
+    var wrongs = [
+      { t: row.list.slice().reverse().join(', '), d: 'That is the reverse order. Write each number as a decimal first.' },
+      { t: row.list.join(', '), d: 'That is the order given in the question, not least to greatest.' },
+      { t: row.list[1] + ', ' + row.list[0] + ', ' + row.list[2], d: 'Compare all three as decimals before ordering them.' }
+    ];
+    return {
+      idea: 't1l2-order',
+      q: 'Put these in order from <b>least to greatest</b>: <b>' + row.list.join('</b> &nbsp; <b>') + '</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, wrongs, function () { return { t: row.list[2] + ', ' + row.list[0] + ', ' + row.list[1], d: 'Write each one as a decimal, then order.' }; }),
+      steps: ['Write every number as a decimal', row.why, 'Order them from smallest to largest', 'Answer: ' + row.ok]
     };
   }
   function t1l2B(hard) {
@@ -459,7 +494,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       steps: ['Write the fraction as a decimal: ' + frac(n, dd) + ' ' + eqs(fv), 'Compare ' + dx(fv) + ' with ' + dec, 'Both are negative — the one nearer 0 is greater']
     };
   }
-  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l2A, t1l2B, t1l2C]);
+  addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l2A, t1l2B, t1l2C, t1l2D]);
 
   /* ═══════════ 1-3 Add Integers ═══════════ */
   T1.lessons.push({
@@ -2225,22 +2260,27 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1x8B() {
-    var n = pick([2, 3, 4, 5, 6, 8, 10]), q = ri(2, 12) * (pick([0, 1]) ? 1 : -1), blank = n * q;
-    var okTxt = sn(n);
+    /* estimating a quotient: different thinking from computing it or filling a blank */
+    var d = pick([6, 7, 8, 9, 11, 12]), q = pick([10, 20, 30, 40, 50, 60, 70, 80]);
+    var off = pick([-3, -2, -1, 1, 2, 3]);
+    var n = d * q + off;
+    var neg = pick([0, 1]);
+    var top = neg ? -n : n;
+    var ok = 'About ' + (neg ? -q : q);
     return {
-      idea: 't1x8-blankDivisor',
-      q: 'Fill the blank: <b>' + sn(blank) + ' \u00f7 ___ = ' + sn(q) + '</b>',
-      ok: okTxt,
-      wrong: wrongPick(okTxt, [
-        { t: sn(-n), d: 'The two numbers in the question have the same sign, so the missing number is positive.' },
-        { t: sn(blank), d: 'That is the number being divided, not the divisor.' },
-        { t: sn(q), d: 'Divide the number by the quotient: ' + sn(blank) + ' \u00f7 ' + sn(q) + '.' },
-        { t: sn(blank + n), d: 'Divide: ' + sn(blank) + ' \u00f7 ' + sn(q) + '.' },
-        { t: sn(n + 1), d: 'Divide exactly: ' + Math.abs(blank) + ' \u00f7 ' + Math.abs(q) + '.' }
+      idea: 't1x8-estimate',
+      q: 'Estimate the quotient: <b>' + sn(top) + ' \u00f7 ' + d + '</b>',
+      ok: ok,
+      wrong: wrongPick(ok, [
+        { t: 'About ' + (neg ? -q : q) * 10, d: 'That is ten times too big. ' + Math.abs(top) + ' is close to ' + (d * q) + '.' },
+        { t: 'About ' + (neg ? -off : off), d: 'That is the difference between ' + Math.abs(top) + ' and the nearest multiple of ' + d + ', not the quotient.' },
+        { t: 'About ' + (neg ? -q : q) + ' remainder ' + Math.abs(off), d: 'An estimate gives one number, not a remainder.' },
+        { t: 'About ' + (neg ? -(q + 5) : (q + 5)), d: 'Round ' + Math.abs(top) + ' to ' + (d * q) + ', then divide by ' + d + '.' }
       ]),
-      steps: ['The divisor = number \u00f7 quotient',
-              sn(blank) + ' \u00f7 ' + sn(q) + ' = ' + n,
-              'Blank = ' + okTxt]
+      steps: ['Round ' + Math.abs(top) + ' to the nearest multiple of ' + d + ', which is ' + (d * q),
+              'Divide: ' + (d * q) + ' \u00f7 ' + d + ' = ' + q,
+              neg ? 'Both numbers have different signs, so the quotient is negative' : 'Both numbers are positive, so the quotient is positive',
+              'Answer: ' + ok]
     };
   }
   function t1x8C() {

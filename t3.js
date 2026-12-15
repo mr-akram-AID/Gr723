@@ -279,7 +279,8 @@
     };
   }
   function t3l1B(hard) {
-    var w = pick(hard ? [400, 800, 600] : [200, 400]), p = pick(hard ? [51, 49, 26] : [49, 51]);
+    var w = pick(hard ? [400, 600, 800, 1200] : [200, 300, 400, 600]),
+        p = pick(hard ? [26, 32, 38, 42, 49, 51, 58, 63, 68, 74, 87] : [11, 19, 23, 26, 32, 38, 49, 51, 68, 74]);
     var benches = [10, 25, 50, 75], near = 50, bd = 999, bi;
     for (bi = 0; bi < benches.length; bi++) { var bdiff = Math.abs(p - benches[bi]); if (bdiff < bd) { bd = bdiff; near = benches[bi]; } }
     var ok = 'About ' + (near * w / 100);
@@ -742,21 +743,37 @@
 
   /* ─── 3-3 أفكار إضافية ─── */
   function t3l3A(hard) {
-    var ok = 'r = A ÷ W';
+    /* which form of the percent equation, depending on which quantity is missing */
+    var S = [
+      { q: 'You know the <b>part A</b> and the <b>whole W</b> and need the <b>percent r</b>.', ok: 'r = A \u00f7 W',
+        w: [['A = r \u00d7 W', 'That form finds the PART. To find r, divide: r = A \u00f7 W.'],
+            ['W = A \u00f7 r', 'That form finds the WHOLE. Here the whole is known.'],
+            ['r = W \u00f7 A', 'Divide the part by the whole, not the other way round.']] },
+      { q: 'You know the <b>percent r</b> and the <b>whole W</b> and need the <b>part A</b>.', ok: 'A = r \u00d7 W',
+        w: [['r = A \u00f7 W', 'That form finds the PERCENT. The percent is already known.'],
+            ['W = A \u00f7 r', 'That form finds the WHOLE. Here the whole is known.'],
+            ['A = W \u00f7 r', 'The part is the percent TIMES the whole, not the whole divided by it.']] },
+      { q: 'You know the <b>part A</b> and the <b>percent r</b> and need the <b>whole W</b>.', ok: 'W = A \u00f7 r',
+        w: [['A = r \u00d7 W', 'That form finds the PART. The part is already known.'],
+            ['r = A \u00f7 W', 'That form finds the PERCENT. The percent is already known.'],
+            ['W = A \u00d7 r', 'Divide the part by the percent, do not multiply.']] },
+      { q: 'You know the <b>whole W</b> and the <b>percent r</b> and want the <b>amount of the increase</b>.', ok: 'increase = r \u00d7 W',
+        w: [['increase = W \u00f7 r', 'The increase is the percent times the whole, not the whole divided by the percent.'],
+            ['increase = W \u2212 r', 'You cannot subtract a percent from an amount.'],
+            ['increase = r \u00f7 W', 'Multiply the percent by the whole to get the increase.']] }
+    ];
+    var row = pick(S);
     return {
       idea: 't3l3-which-equation',
-      q: 'You know the <b>part A</b> and the <b>whole W</b> and need the <b>percent r</b>.<br><b>Which form of the percent equation do you use?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'A = r × W', d: 'That form finds the PART. To find r, divide: r = A ÷ W.' },
-        { t: 'W = A ÷ r', d: 'That form finds the WHOLE. Here the whole is known.' },
-        { t: 'r = W ÷ A', d: 'Divide the part by the whole, not the other way round.' }
-      ], function () { return { t: 'A = W ÷ r', d: 'The percent is the part divided by the whole: r = A ÷ W.' }; }),
-      steps: ['A = r × W', 'Solve for r by dividing both sides by W', 'r = A ÷ W']
+      q: row.q + '<br><b>Which form of the percent equation do you use?</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (w) { return { t: w[0], d: w[1] }; }),
+        function () { return { t: 'W = A \u00d7 r', d: 'Match the form to the quantity that is missing.' }; }),
+      steps: ['The percent equation is A = r \u00d7 W', 'Solve it for the quantity you need', 'Answer: ' + row.ok]
     };
   }
   function t3l3B(hard) {
-    var p = pick(hard ? [6, 7.5, 12.5, 3.5] : [6, 15, 25, 40]);
+    var p = pick(hard ? [3.5, 6, 7.5, 8.4, 12.5, 17.5, 22.4, 33.3] : [5, 6, 12, 15, 20, 25, 30, 40, 75, 90]);
     var ok = String(p / 100);
     return {
       idea: 't3l3-decimal',
@@ -1498,21 +1515,37 @@
   });
   /* ─── 3-6 أفكار إضافية ─── */
   function t3l6A(hard) {
-    var ok = 'Time in years';
+    /* name the part of I = P r t that a letter stands for */
+    var S = [
+      { L: 't', ok: 'Time in years',
+        w: [['The total amount paid back', 'The total is P + I. t is the time in years.'],
+            ['The interest rate as a percent', 'The rate is r. t is the time.'],
+            ['The principal', 'The principal is P. t is the time in years.']] },
+      { L: 'P', ok: 'The principal (the money at the start)',
+        w: [['The interest earned', 'Interest is I. P is the money you start with.'],
+            ['The percent rate', 'The rate is r. P is the principal.'],
+            ['The time in years', 'Time is t. P is the principal.']] },
+      { L: 'r', ok: 'The interest rate as a decimal',
+        w: [['The principal', 'The principal is P. r is the rate.'],
+            ['The interest earned', 'Interest is I. r is the rate.'],
+            ['The total amount paid back', 'The total is P + I. r is the rate.']] },
+      { L: 'I', ok: 'The interest earned',
+        w: [['The principal', 'The principal is P. I is the interest.'],
+            ['The time in years', 'Time is t. I is the interest.'],
+            ['The interest rate', 'The rate is r. I is the interest.']] }
+    ];
+    var row = pick(S);
     return {
       idea: 't3l6-parts',
-      q: 'In the simple interest formula <b>I = P r t</b>, what does <b>t</b> stand for?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'The total amount paid back', d: 'The total is P + I. t is the time in years.' },
-        { t: 'The interest rate as a percent', d: 'The rate is r. t is the time.' },
-        { t: 'The principal', d: 'The principal is P. t is the time in years.' }
-      ], function () { return { t: 'The interest earned', d: 'Interest is I. t is the time in years.' }; }),
-      steps: ['I = interest, P = principal, r = rate, t = time', 't is measured in years', 'So t = time in years']
+      q: 'In the simple interest formula <b>I = P r t</b>, what does <b>' + row.L + '</b> stand for?',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (w) { return { t: w[0], d: w[1] }; }),
+        function () { return { t: 'The total amount paid back', d: 'The total is P + I. Match the letter to its part.' }; }),
+      steps: ['I = interest, P = principal, r = rate, t = time', row.L + ' is ' + row.ok]
     };
   }
   function t3l6B(hard) {
-    var m = pick([3, 6, 9, 18]);
+    var m = pick([2, 3, 4, 6, 8, 9, 10, 15, 18, 20, 21, 24]);
     var ok = String(r2(m / 12)) + ' years';
     return {
       idea: 't3l6-months',

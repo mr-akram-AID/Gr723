@@ -486,21 +486,18 @@
     };
   }
   function t4l2B(hard) {
-    var a = ri(2, 6), b = ri(2, 9), c = ri(1, 5);
-    var left = a + '(x + ' + b + ')', right = a + 'x + ' + (b + c);
-    var x = ri(2, 4);
-    var lv = a * (x + b), rv = a * x + b + c;
-    var ok = (lv === rv ? 'Yes — they are equivalent' : 'No — they give different values');
+    var a = ri(2, hard ? 9 : 6), b = ri(2, 9);
+    var ok = 'Sara — she multiplied both terms by ' + a;
     return {
-      idea: 't4l2-test',
-      q: 'Are <b>' + left + '</b> and <b>' + right + '</b> equivalent?<br>Test with <b>x = ' + x + '</b>.',
+      idea: 't4l2-rewrite-check',
+      q: 'Two students rewrote <b>' + a + '(x + ' + b + ')</b>.<br>Ali wrote <b>' + a + 'x + ' + b + '</b> and Sara wrote <b>' + a + 'x + ' + (a * b) + '</b>.<br><b>Whose rewrite is equivalent?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (lv === rv ? 'No — they give different values' : 'Yes — they are equivalent'), d: 'Test x = ' + x + ': ' + left + ' = ' + lv + ' but ' + right + ' = ' + rv + '.' },
-        { t: 'You cannot tell from one value', d: 'One different value is enough to prove they are NOT equivalent; equal values here do not prove they are.' },
-        { t: 'They are equivalent because both have ' + a + 'x', d: 'The other terms differ: ' + (a * b) + ' vs ' + (b + c) + '.' }
-      ], function () { return { t: lv === rv ? 'No — one test is not enough' : 'Yes — they are equivalent', d: 'x = ' + x + ': ' + lv + ' vs ' + rv + '.' }; }),
-      steps: ['Substitute x = ' + x + ' into the first: ' + lv, 'Into the second: ' + rv, lv === rv ? 'Equal → possibly equivalent (expand to be sure)' : 'Different → NOT equivalent']
+        { t: 'Ali — the number outside only multiplies the x', d: 'The ' + a + ' outside multiplies EVERY term inside: ' + a + ' × x = ' + a + 'x and ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: 'Both — the two rewrites have the same value', d: 'Test x = 1: ' + a + '(1 + ' + b + ') = ' + (a * (1 + b)) + ' but ' + a + ' + ' + b + ' = ' + (a + b) + '. They do not agree.' },
+        { t: 'Neither — a bracket cannot be rewritten', d: 'The distributive property rewrites it: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' }
+      ], function () { return { t: 'Ali — the second term stays ' + b, d: 'Both terms are multiplied by ' + a + ': ' + a + ' × ' + b + ' = ' + (a * b) + ', not ' + b + '.' }; }),
+      steps: ['Distribute ' + a + ' to both terms inside', a + ' × x = ' + a + 'x · ' + a + ' × ' + b + ' = ' + (a * b), 'So ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + ' — Sara is right']
     };
   }
   function t4l2C(hard) {
@@ -1045,18 +1042,26 @@
 
   /* ─── 4-5 أفكار إضافية ─── */
   function t4l5A(hard) {
-    var g = ri(2, hard ? 9 : 6), b = ri(2, 6);
-    var ok = g + '(x + ' + b + ')';
+    var Gs = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+    var gA = pick(Gs), gB = pick(Gs);
+    while (gB === gA) { gB = pick(Gs); }
+    var mA = ri(2, 6), nA = ri(2, 6);
+    if (gcd(mA, nA) !== 1) { nA = mA + 1; }
+    var mB = ri(2, 6), nB = ri(2, 6);
+    if (gcd(mB, nB) !== 1) { nB = mB + 1; }
+    var A = (gA * mA) + 'x + ' + (gA * nA), B = (gB * mB) + 'x + ' + (gB * nB);
+    var big = gA > gB ? 'A' : 'B', bigG = Math.max(gA, gB), smG = Math.min(gA, gB), sm = big === 'A' ? 'B' : 'A';
+    var ok = big + ' — its GCF is ' + bigG;
     return {
-      idea: 't4l5-var',
-      q: 'Factor completely: <b>' + g + 'x + ' + (g * b) + '</b>',
+      idea: 't4l5-compare',
+      q: 'Which expression has the <b>greater</b> GCF?<br><b>A:</b> ' + A + '<br><b>B:</b> ' + B,
       ok: ok,
       wrong: fill3(ok, [
-        { t: g + '(x + ' + (g * b) + ')', d: 'Multiply back: ' + g + ' × ' + (g * b) + ' = ' + (g * g * b) + ', too big.' },
-        { t: '1(' + g + 'x + ' + (g * b) + ')', d: '1 is a factor of everything but not the GREATEST one: ' + g + ' divides both terms.' },
-        { t: b + '(x + ' + g + ')', d: 'Check: ' + b + 'x + ' + (g * b) + ' — the x-coefficient is wrong.' }
-      ], function () { return { t: g + '(x + ' + (b + 1) + ')', d: 'GCF = ' + g + ', so ' + g + '(x + ' + b + ').' }; }),
-      steps: ['GCF of ' + g + 'x and ' + (g * b) + ' is ' + g, 'Divide each term: x and ' + b, 'Answer: ' + ok]
+        { t: sm + ' — its GCF is ' + smG, d: sm + ' has GCF ' + smG + ' and ' + big + ' has ' + bigG + ', so ' + big + ' is greater.' },
+        { t: 'They have the same GCF', d: 'The GCF of ' + A + ' is ' + gA + '; the GCF of ' + B + ' is ' + gB + '.' },
+        { t: 'Neither — a GCF needs a single number', d: 'Each expression has two terms with a common factor: ' + A + ' has ' + gA + ', ' + B + ' has ' + gB + '.' }
+      ], function () { return { t: big + ' — its GCF is ' + (bigG + 1), d: 'The GCF of ' + (big === 'A' ? A : B) + ' is ' + bigG + '.' }; }),
+      steps: ['A: GCF of ' + (gA * mA) + ' and ' + (gA * nA) + ' is ' + gA, 'B: GCF of ' + (gB * mB) + ' and ' + (gB * nB) + ' is ' + gB, bigG + ' is the greater one, so ' + big]
     };
   }
   function t4l5B(hard) {
@@ -1266,18 +1271,20 @@
     };
   }
   function t4l6C(hard) {
-    var a = ri(1, 4), b = ri(1, 4), c = ri(1, 4);
-    var ok = (a + b + c) + 'x + ' + (2 + 3 - 1);
+    var a = ri(2, 6), b = ri(2, 6);
+    var add = ri(2, 7), addc = ri(2, 8);
+    var T = a + add, C = b + addc;
+    var ok = lin(add, 'x', addc);
     return {
-      idea: 't4l6-three',
-      q: 'Add: <b>(' + co(a, 'x') + ' + 2) + (' + co(b, 'x') + ' + 3) + (' + co(c, 'x') + ' − 1)</b>',
+      idea: 't4l6-missing',
+      q: 'What must be <b>added</b> to <b>(' + a + 'x + ' + b + ')</b> to get <b>(' + T + 'x + ' + C + ')</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (a + b + c) + 'x + ' + (2 + 3 + 1), d: 'The last constant is −1, so the sum is 2 + 3 − 1.' },
-        { t: (a + b + c) + 'x + 6', d: 'Add the constants with their signs: 2 + 3 − 1 = 4.' },
-        { t: co(a * b * c, 'x') + ' + 4', d: 'Add the x-coefficients, do not multiply them.' }
-      ], function () { return { t: (a + b + c) + 'x + 5', d: 'x-terms: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c) + '; constants: 2 + 3 − 1 = 4.' }; }),
-      steps: ['x-terms: ' + a + ' + ' + b + ' + ' + c + ' = ' + (a + b + c), 'Constants: 2 + 3 − 1 = 4', 'Answer: ' + ok]
+        { t: lin(T + a, 'x', addc), d: 'The x-part is ' + T + ' − ' + a + ' = ' + add + ', not ' + (T + a) + '.' },
+        { t: lin(add, 'x', C + b), d: 'The constant is ' + C + ' − ' + b + ' = ' + addc + '.' },
+        { t: '(' + a + 'x + ' + b + ')', d: 'That is the expression you already have — the missing part is what the total still lacks.' }
+      ], function () { return { t: lin(add + 1, 'x', addc), d: 'Missing x-part: ' + T + ' − ' + a + ' = ' + add + '.' }; }),
+      steps: ['Missing part = total − what you have', 'x: ' + T + ' − ' + a + ' = ' + add, 'constant: ' + C + ' − ' + b + ' = ' + addc + ' → ' + ok]
     };
   }
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l6A, t4l6B, t4l6C]);
@@ -1457,18 +1464,18 @@
     };
   }
   function t4l7C(hard) {
-    var a = ri(2, 8), b = ri(2, 9), k = ri(10, hard ? 30 : 20);
-    var ok = (k - b) + ' − ' + a + 'x';
+    var a = ri(2, 7), b = ri(2, 9), c = ri(2, 7), d = ri(2, 8);
+    var ok = lin(a + c, 'x', b + d);
     return {
-      idea: 't4l7-from-constant',
-      q: 'Subtract <b>(' + a + 'x + ' + b + ')</b> from <b>' + k + '</b>.',
+      idea: 't4l7-missing-start',
+      q: 'You subtract <b>(' + a + 'x + ' + b + ')</b> from an expression and the result is <b>(' + c + 'x + ' + d + ')</b>.<br><b>What was the expression you started with?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (k - b) + ' + ' + a + 'x', d: 'Subtracting changes the sign of ' + a + 'x too: it becomes −' + a + 'x.' },
-        { t: (k + b) + ' − ' + a + 'x', d: 'The constant ' + b + ' is subtracted: ' + k + ' − ' + b + ' = ' + (k - b) + '.' },
-        { t: a + 'x + ' + (k - b), d: 'You subtracted the wrong way round: ' + k + ' − (' + a + 'x + ' + b + ').' }
-      ], function () { return { t: (k - b) + ' − ' + (a + 1) + 'x', d: k + ' − ' + a + 'x − ' + b + ' = ' + ok + '.' }; }),
-      steps: [k + ' − (' + a + 'x + ' + b + ')', '= ' + k + ' − ' + a + 'x − ' + b, '= ' + ok]
+        { t: '(' + c + 'x + ' + d + ')', d: 'That is the result, not the expression you started with. Work backwards: add (' + a + 'x + ' + b + ') back to it.' },
+        { t: lin(a + c, 'x', Math.abs(d - b)), d: 'The constant adds back too: ' + d + ' + ' + b + ' = ' + (d + b) + '.' },
+        { t: lin(c - a, 'x', d - b), d: 'Add, do not subtract: ' + c + ' + ' + a + ' = ' + (a + c) + ' and ' + d + ' + ' + b + ' = ' + (d + b) + '.' }
+      ], function () { return { t: lin(a + c, 'x', d + b + 1), d: 'Start = result + what you took away: ' + c + ' + ' + a + ' = ' + (a + c) + ', ' + d + ' + ' + b + ' = ' + (d + b) + '.' }; }),
+      steps: ['Start − (' + a + 'x + ' + b + ') = ' + c + 'x + ' + d, 'Start = (' + c + 'x + ' + d + ') + (' + a + 'x + ' + b + ')', 'x: ' + c + ' + ' + a + ' = ' + (a + c) + ' · constant: ' + d + ' + ' + b + ' = ' + (d + b) + ' → ' + ok]
     };
   }
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l7A, t4l7B, t4l7C]);
@@ -1604,46 +1611,49 @@
   }
   /* ─── 4-8 أفكار إضافية ─── */
   function t4l8A(hard) {
-    var a = ri(2, 8), b = ri(2, 9), x = ri(2, 5);
-    var ok = 'Yes — both give ' + (a * (x + b));
+    var a = ri(2, 7), b = ri(2, 9), x = ri(2, 5);
+    var diff = b * (a - 1);
+    var ok = 'The first — by ' + diff;
     return {
-      idea: 't4l8-yes',
-      q: 'Are <b>' + a + '(x + ' + b + ')</b> and <b>' + a + 'x + ' + (a * b) + '</b> equivalent?<br>Test with <b>x = ' + x + '</b>.',
+      idea: 't4l8-which-larger',
+      q: 'When <b>x = ' + x + '</b>, which is <b>larger</b>: <b>' + a + '(x + ' + b + ')</b> or <b>' + a + 'x + ' + b + '</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'No — the second one is different', d: 'Substitute: ' + a + '(' + x + ' + ' + b + ') = ' + (a * (x + b)) + ' and ' + a + 'x + ' + (a * b) + ' = ' + (a * x + a * b) + '.' },
-        { t: 'Yes — but only for x = ' + x, d: 'They are equal for every value, which is what equivalent means.' },
-        { t: 'You cannot tell from one value', d: 'Expanding shows it: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' }
-      ], function () { return { t: 'No — one test is not enough', d: 'Both give ' + (a * (x + b)) + ' at x = ' + x + '.' }; }),
-      steps: ['Substitute x = ' + x + ' into both', a + '(' + x + ' + ' + b + ') = ' + (a * (x + b)) + ' and ' + a + 'x + ' + (a * b) + ' = ' + (a * x + a * b), 'Equal → the expressions are equivalent']
+        { t: 'The second — by ' + diff, d: 'At x = ' + x + ': ' + a + '(' + x + ' + ' + b + ') = ' + (a * (x + b)) + ' and ' + a + 'x + ' + b + ' = ' + (a * x + b) + '.' },
+        { t: 'They are equal', d: 'The bracket multiplies BOTH terms, so the first carries an extra ' + diff + '.' },
+        { t: 'The first — by ' + (a * b), d: 'The second already has + ' + b + ' in it, so the gap is ' + (a * b) + ' − ' + b + ' = ' + diff + '.' }
+      ], function () { return { t: 'The second — by ' + (a * b), d: 'Expand: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + ', which is ' + diff + ' more than ' + a + 'x + ' + b + '.' }; }),
+      steps: ['Expand the first: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), 'Compare with ' + a + 'x + ' + b, 'The first is larger by ' + (a * b) + ' − ' + b + ' = ' + diff]
     };
   }
   function t4l8B(hard) {
-    var a = ri(2, 7), b = ri(2, 9);
-    var ok = a + '(x + ' + b + ')';
+    var a = ri(2, 6), b = ri(2, 8);
+    var fee = a * b;
+    var ok = a + 'x + ' + fee;
     return {
-      idea: 't4l8-not',
-      q: 'Which expression is <b>NOT</b> equivalent to <b>' + (a * 2) + 'x + ' + (a * b * 2) + '</b>?',
+      idea: 't4l8-story',
+      q: 'A club pays a one-time fee of <b>$' + fee + '</b> plus <b>$' + a + '</b> for each of <b>x</b> shirts.<br><b>Which expression gives the total cost?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (a * 2) + '(x + ' + b + ')', d: 'Expand it: ' + (a * 2) + 'x + ' + (a * 2 * b) + ' — that IS equivalent.' },
-        { t: (a * 2) + 'x + ' + (a * b * 2), d: 'That is the original expression, so it is equivalent to itself.' },
-        { t: (a * 2) + 'x + ' + (a * b) + ' + ' + (a * b), d: 'Adding ' + (a * b) + ' twice gives ' + (a * b * 2) + ' — equivalent.' }
-      ], function () { return { t: a + 'x + ' + (a * b), d: a + '(x + ' + b + ') expands to ' + (a * 2) + 'x + ' + (a * b * 2) + ', so it IS equivalent. Look for the odd one out.' }; }),
-      steps: ['Expand each candidate', 'Equivalent forms give ' + (a * 2) + 'x + ' + (a * b * 2), 'The odd one out is ' + ok]
+        { t: a + '(x + ' + fee + ')', d: 'That charges $' + a + ' for every one of the ' + fee + ' dollars as well. Only the shirts are multiplied.' },
+        { t: fee + 'x + ' + a, d: 'The $' + a + ' is paid for each shirt and the $' + fee + ' is paid once — you swapped them.' },
+        { t: a + 'x + ' + b, d: 'The one-time fee is $' + fee + ', not $' + b + '.' }
+      ], function () { return { t: a + 'x + ' + (fee + a), d: 'Cost = ' + a + ' per shirt × x, plus ' + fee + ' once → ' + ok + '.' }; }),
+      steps: ['Shirts: ' + a + ' × x = ' + a + 'x', 'One-time fee: ' + fee, 'Total: ' + ok]
     };
   }
   function t4l8C(hard) {
+    var x = ri(2, 6), v = ri(8, 40);
     var ok = 'No — one value can match by accident';
     return {
       idea: 't4l8-one-value',
-      q: 'Two expressions give the <b>same value</b> at x = 2.<br><b>Does that prove they are equivalent?</b>',
+      q: 'Two different expressions both give <b>' + v + '</b> when <b>x = ' + x + '</b>.<br><b>Does that prove they are equivalent?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — same value means equivalent', d: 'Equivalent means equal for EVERY value of x, not just one.' },
-        { t: 'Yes, if the value is not zero', d: 'One test value is never enough — check by simplifying or testing another value.' },
-        { t: 'No — you need at least 100 values', d: 'You do not test values: simplify both expressions and compare their forms.' }
-      ], function () { return { t: 'Yes — two expressions are always equivalent', d: 'e.g. 2x and x + 2 agree at x = 2 but not at x = 5.' }; }),
+        { t: 'Yes — same value means equivalent', d: 'Equivalent means equal for EVERY value of x, not just x = ' + x + '.' },
+        { t: 'Yes, if the value is not zero', d: 'One test value is never enough — simplify both expressions and compare their forms.' },
+        { t: 'No — you need at least 100 values', d: 'You do not test values one at a time: simplify both expressions and compare their forms.' }
+      ], function () { return { t: 'Yes — two expressions are always equivalent', d: 'e.g. ' + x + 'x and x + ' + (x * (x - 1)) + ' agree at x = ' + x + ' but not at x = 1.' }; }),
       steps: ['Equivalent = equal for every value of x', 'One matching value can happen by accident', 'Simplify both expressions to be sure']
     };
   }
