@@ -802,6 +802,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
           var face = ri(1, 6), side = pick(['heads', 'tails']);
           var okTxt = '1/12';
           return {
+idea: 't7l6-multiply',
             q: 'A coin is flipped and a number cube is rolled.<br><b>What is P(' + side + ' and a ' + face + ')?</b>',
             ok: okTxt,
             wrong: [
@@ -814,6 +815,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         }
         if (kind === 2) {
           return {
+idea: 't7l6-multiply',
             q: 'Two coins are flipped.<br><b>What is P(two heads)?</b>',
             ok: '1/4',
             wrong: [
@@ -846,6 +848,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
           extra++;
         }
         return {
+idea: 't7l6-multiply',
           q: 'Two independent events: P(A) = ' + frac(p1[0], p1[1]) + ' and P(B) = ' + frac(p2[0], p2[1]) + '.<br><b>What is P(A and B)?</b>',
           ok: ok3,
           wrong: wrongs,
@@ -1426,6 +1429,29 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
   }
 
   /* 7-7 simulate compound events */
+  function t7l6D(hard) {
+    /* counting how many outcomes fit is different thinking from multiplying two probabilities */
+    var S = [
+      { q: 'A coin is flipped three times.', want: 'exactly two heads', num: 3, den: 8, steps: ['The 8 outcomes are HHH, HHT, HTH, THH, HTT, THT, TTH, TTT', 'Exactly two heads: HHT, HTH, THH, which is 3 outcomes', 'P = 3/8'] },
+      { q: 'A coin is flipped twice.', want: 'exactly one head', num: 2, den: 4, steps: ['The 4 outcomes are HH, HT, TH, TT', 'Exactly one head: HT and TH, which is 2 outcomes', 'P = 2/4 = 1/2'] },
+      { q: 'A coin is flipped four times.', want: 'exactly one head', num: 4, den: 16, steps: ['There are 2 × 2 × 2 × 2 = 16 outcomes', 'Exactly one head: the head can be in any of the 4 flips, so 4 outcomes', 'P = 4/16 = 1/4'] },
+      { q: 'A coin is flipped three times.', want: 'exactly one head', num: 3, den: 8, steps: ['The 8 outcomes are HHH, HHT, HTH, THH, HTT, THT, TTH, TTT', 'Exactly one head: HTT, THT, TTH, which is 3 outcomes', 'P = 3/8'] },
+      { q: 'A number cube is rolled twice.', want: 'exactly one 6', num: 10, den: 36, steps: ['There are 6 × 6 = 36 outcomes', 'A 6 on the first roll only: 5 outcomes; a 6 on the second only: 5 outcomes', 'So 10 outcomes fit', 'P = 10/36 = 5/18'] },
+      { q: 'Two coins are flipped.', want: 'exactly one tail', num: 2, den: 4, steps: ['The 4 outcomes are HH, HT, TH, TT', 'Exactly one tail: HT and TH, which is 2 outcomes', 'P = 2/4 = 1/2'] }
+    ];
+    var row = pick(S), ok = frac(row.num, row.den);
+    return {
+      idea: 't7l6-exactly',
+      q: row.q + '<br><b>What is the probability of ' + row.want + '?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: frac(1, row.den), d: 'That counts only ONE of the outcomes that fit. Count them all.' },
+        { t: frac(row.den - row.num, row.den), d: 'That is everything else. Count the outcomes that DO fit.' },
+        { t: frac(row.num, row.den + 1), d: 'The bottom is the whole sample space: ' + row.den + '.' }
+      ], function () { return { t: frac(1, 2), d: 'Count the outcomes that fit, then divide by all ' + row.den + ' outcomes.' }; }),
+      steps: row.steps.concat(['Answer: ' + ok])
+    };
+  }
   function t7l7A(hard) {
     /* choosing a simulation that fits the situation */
     var S = [
@@ -1517,7 +1543,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
   addIdeas(T7.lessons[2].gen, [t7l3A, t7l3B, t7l3C]);
   addIdeas(T7.lessons[3].gen, [t7l4A, t7l4B, t7l4C]);
   addIdeas(T7.lessons[4].gen, [t7l5A, t7l5B, t7l5C, t7l5D]);
-  addIdeas(T7.lessons[5].gen, [t7l6A, t7l6B, t7l6C]);
+  addIdeas(T7.lessons[5].gen, [t7l6A, t7l6B, t7l6C, t7l6D]);
   addIdeas(T7.lessons[6].gen, [t7l7A, t7l7B, t7l7C, t7l7D]);
   function LbyCode(T, code) {
     for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
