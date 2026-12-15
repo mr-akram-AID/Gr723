@@ -336,7 +336,8 @@
         if (kind === 1) {
           var m = mean(d);
           return {
-            q: 'The dot plot shows the number of books read by a sample of students.<br><b>What is the mean number of books?</b>',
+            idea: 't6l2-dotplot',
+            q: 'A dot plot of ' + pick(['books read', 'pages read', 'questions answered', 'minutes of homework', 'words spelled', 'laps swum', 'texts sent']) + ' for ' + d.length + ' students.<br><b>What is the mean?</b>',
             ok: s(n1(m)),
             wrong: fill3(s(n1(m)), [
               { t: s(n1(median(d))), d: 'That is the median — the middle value. The mean adds every value and divides by how many there are.' },
@@ -351,7 +352,8 @@
           var med = median(d), rg = range(d), mo = mode(d);
           var okTxt = s(med);
           return {
-            q: 'The dot plot shows the number of books read by a sample of students.<br><b>What is the median number of books?</b>',
+            idea: 't6l2-dotplot',
+            q: 'A dot plot of ' + pick(['books read', 'pages read', 'questions answered', 'minutes of homework', 'words spelled', 'laps swum', 'texts sent']) + ' for ' + d.length + ' students.<br><b>What is the median?</b>',
             ok: okTxt,
             wrong: fill3(okTxt, [
               { t: s(n1(mean(d))), d: 'That is the mean. The median is the middle value after you order the data.' },
@@ -365,6 +367,7 @@
         var n = pick([20, 25, 40, 50]), part = ri(4, 12), pop = pick([300, 400, 500, 600]);
         var est = Math.round(part / n * pop);
         return {
+          idea: 't6l2-predict',
           q: 'In a random sample of ' + n + ' students, ' + part + ' take the bus.<br>Predict how many of the ' + pop + ' students in the school take the bus.',
           ok: s(est) + ' students',
           wrong: fill3(s(est) + ' students', [
@@ -382,6 +385,7 @@
         if (kind === 1) {
           var q1 = sortN(d)[1], q3 = sortN(d)[5], iqr = q3 - q1;
           return {
+            idea: 't6l2-iqr',
             q: 'The box plot shows the daily minutes students spend reading.<br><b>What is the interquartile range (IQR)?</b>',
             ok: s(iqr) + ' minutes',
             wrong: fill3(s(iqr) + ' minutes', [
@@ -397,6 +401,7 @@
           var base = dataSet(6, 6, 9), out = base.concat([ri(18, 22)]);
           var okTxt = 'The median — an outlier pulls the mean up';
           return {
+            idea: 't6l2-outlier',
             q: 'A sample of sleep hours is ' + out.join(', ') + '.<br><b>Which measure describes a typical student better, and why?</b>',
             ok: okTxt,
             wrong: [
@@ -411,6 +416,7 @@
           var ok3 = 'The estimate is reasonable — the sample is random and large';
           var sm = ri(4, 7);
           return {
+            idea: 't6l2-support',
             q: 'A random sample of 120 students has a mean of ' + sm + ' hours of screen time a day.<br>A student says: "So the mean for all 1500 students is about ' + sm + ' hours."<br><b>Is that inference supported?</b>',
             ok: ok3,
             wrong: [
@@ -423,6 +429,7 @@
         }
         var q1b = sortN(d)[1], q3b = sortN(d)[5];
         return {
+          idea: 't6l2-percent',
           q: 'Box plot of daily reading minutes.<br><b>About what percent read more than Q3?</b>',
           ok: 'About 25%',
           wrong: [
@@ -455,7 +462,8 @@
     var ok = String(best);
     return {
       idea: 't6l2-mode',
-      q: 'The dot plot shows a sample of daily minutes spent reading.<br><b>What is the mode?</b>',
+      idea: 't6l2-dotplot',
+      q: 'A dot plot of ' + pick(['daily reading minutes', 'hours of sleep', 'minutes of exercise', 'pages read', 'minutes of screen time', 'questions answered']) + ' for ' + vals.length + ' students.<br><b>What is the mode?</b>',
       fig: fig({ k: 'dotPlot', a: { values: vals } }),
       ok: ok,
       wrong: fill3(ok, [
@@ -473,7 +481,8 @@
     var ok = String(range);
     return {
       idea: 't6l2-range',
-      q: 'The dot plot shows a sample of hours of sleep.<br><b>What is the range?</b>',
+      idea: 't6l2-dotplot',
+      q: 'A dot plot of ' + pick(['daily reading minutes', 'hours of sleep', 'minutes of exercise', 'pages read', 'minutes of screen time', 'questions answered']) + ' for ' + vals.length + ' students.<br><b>What is the range?</b>',
       fig: fig({ k: 'dotPlot', a: { values: vals } }),
       ok: ok,
       wrong: fill3(ok, [
@@ -482,6 +491,46 @@
         { t: String(Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length * 10) / 10), d: 'That is the mean. Range measures the spread.' }
       ], function () { return { t: String(range + 1), d: Math.max.apply(null, vals) + ' − ' + Math.min.apply(null, vals) + ' = ' + range + '.' }; }),
       steps: ['Greatest = ' + Math.max.apply(null, vals), 'Least = ' + Math.min.apply(null, vals), 'Range = ' + range]
+    };
+  }
+  function t6l2D(hard) {
+    var S = [
+      { s: 'A shoe shop wants to know which size to <b>stock the most of</b>.', ok: 'The mode', why: 'The mode is the value that appears most often.' },
+      { s: 'A teacher wants the score that sits in the <b>middle</b> of the class list.', ok: 'The median', why: 'The median is the middle value once the scores are ordered.' },
+      { s: 'A coach wants to <b>share the total points equally</b> across the players.', ok: 'The mean', why: 'The mean shares the total equally: total ÷ how many values.' },
+      { s: 'A shop wants the <b>gap between its smallest and largest sale</b> of the day.', ok: 'The range', why: 'The range is largest − smallest.' },
+      { s: 'A doctor wants the <b>most frequent</b> waiting time in the clinic.', ok: 'The mode', why: 'The mode is the most frequent value.' }
+    ];
+    var r = pick(S);
+    return {
+      idea: 't6l2-best',
+      q: r.s + '<br><b>Which statistic should they use?</b>',
+      ok: r.ok,
+      wrong: fill3(r.ok, [
+        { t: r.ok === 'The mode' ? 'The median' : 'The mode', d: r.why + ' That is not what this question asks for.' },
+        { t: r.ok === 'The range' ? 'The mean' : 'The range', d: r.why },
+        { t: 'No statistic can answer that', d: r.why }
+      ], function () { return { t: 'The mean, because it uses every value', d: r.why }; }),
+      steps: ['Read what the question asks for', r.why, 'Answer: ' + r.ok]
+    };
+  }
+  function t6l2E(hard) {
+    var d = pick([[4, 6, 6, 8], [5, 5, 7, 9], [10, 12, 12, 14], [3, 4, 5, 8], [6, 8, 9, 9]]);
+    var tot = 0, i;
+    for (i = 0; i < d.length; i++) tot += d[i];
+    var real = Math.round(tot / d.length * 100) / 100;
+    var badDiv = d.length - 1;
+    var ok = 'He divided by ' + badDiv + ' instead of ' + d.length + ' — the mean is ' + real;
+    return {
+      idea: 't6l2-error',
+      q: 'FIND THE ERROR — Ali found the mean of <b>' + d.join(', ') + '</b>: he added them to get <b>' + tot + '</b>, then divided by <b>' + badDiv + '</b>.<br><b>What went wrong, and what is the correct mean?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'He added them wrong — the total is ' + (tot + 1), d: 'The total is right: ' + d.join(' + ') + ' = ' + tot + '. The divisor is the mistake.' },
+        { t: 'Nothing — that is the correct mean', d: 'There are ' + d.length + ' values, so divide by ' + d.length + ', not ' + badDiv + '.' },
+        { t: 'He should not divide at all', d: 'A mean is the total divided by how many values there are.' }
+      ], function () { return { t: 'He should have divided by ' + d.length + ' and got ' + Math.round(tot / badDiv * 100) / 100, d: 'Divide the total by the number of values: ' + tot + ' ÷ ' + d.length + ' = ' + real + '.' }; }),
+      steps: ['Total = ' + d.join(' + ') + ' = ' + tot, 'There are ' + d.length + ' values, not ' + badDiv, 'Mean = ' + tot + ' ÷ ' + d.length + ' = ' + real]
     };
   }
   function t6l2C(hard) {
@@ -511,7 +560,7 @@
               'The median stays around ' + medianBefore + ' either way', 'Answer: ' + ok]
     };
   }
-  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C]);
+  addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C, t6l2D, t6l2E]);
 
   T6.lessons.push({
     id: 't6l3', code: '6-3', video: 'vlHkaWLXK1Y', title: 'Make Comparative Inferences About Populations',
@@ -560,6 +609,7 @@
           var mA = ri(10, 20), mB = mA + ri(3, 9);
           var okA = 'Population B likely has the greater mean';
           return {
+            idea: 't6l3-meaninfer',
             q: 'Two samples from similar populations.<br>Mean A = <b>' + mA + '</b> · Mean B = <b>' + mB + '</b><br><b>What can you infer?</b>',
             ok: okA,
             wrong: fill3(okA, [
@@ -575,6 +625,7 @@
           var cA = ri(60, 80), cB = cA + ri(4, 12);
           var okB = 'Class B typically scored higher';
           return {
+            idea: 't6l3-median',
             q: 'Class A: median score <b>' + cA + '</b> · Class B: median score <b>' + cB + '</b><br>Both classes took the same test.<br><b>What can you infer?</b>',
             ok: okB,
             wrong: fill3(okB, [
@@ -590,6 +641,7 @@
         var ma = mean(a), mb = mean(b);
         var hi = ma > mb ? 'Class A' : 'Class B';
         return {
+          idea: 't6l3-dotmean',
           q: 'The two dot plots show quiz scores for Class A and Class B.<br><b>Which class has the greater mean score?</b>',
           ok: hi,
           wrong: [
@@ -608,6 +660,7 @@
           var ra = range(a), rb = range(b);
           var more = ra > rb ? 'Class A' : 'Class B';
           return {
+            idea: 't6l3-range',
             q: 'The two dot plots show the number of minutes two classes exercised.<br><b>Which class has the greater range?</b>',
             ok: more,
             wrong: [
@@ -623,6 +676,7 @@
           var ia = sortN(a)[5] - sortN(a)[1], ib = sortN(b)[5] - sortN(b)[1];
           var moreC = ia < ib ? 'Class A' : 'Class B';
           return {
+            idea: 't6l3-consistency',
             q: 'The two box plots show daily screen time for two classes.<br><b>Which class is more consistent?</b>',
             ok: moreC,
             wrong: [
@@ -638,6 +692,7 @@
         var medA = median(a), medB = median(b);
         var okTxt = medA === medB ? 'The medians are equal' : (medA > medB ? 'Class A' : 'Class B');
         return {
+          idea: 't6l3-median',
           q: 'Box plots: plant heights grown by Class A and Class B.<br><b>Which class has the greater median?</b>',
           ok: okTxt,
           wrong: fill3(okTxt, [
@@ -656,18 +711,18 @@
   /* ─────────── 6-4 Make More Comparative Inferences ─────────── */
   /* ─── 6-3 أفكار إضافية ─── */
   function t6l3A(hard) {
-    var mA = ri(60, 75), mB = mA + ri(4, 12);
-    var ok = 'Class B — its median is higher';
+    var mA = ri(60, 78), rA = ri(14, 26), rB = ri(4, 9);
+    var ok = 'A bigger range means more spread, so Class B is the steadier class';
     return {
-      idea: 't6l3-median',
-      q: 'Class A: median score <b>' + mA + '</b>.<br>Class B: median score <b>' + mB + '</b>.<br>Both classes took the same quiz.<br><b>What can you conclude?</b>',
+      idea: 't6l3-error',
+      q: 'Class A: median <b>' + mA + '</b>, range <b>' + rA + '</b>.<br>Class B: median <b>' + mA + '</b>, range <b>' + rB + '</b>.<br>A student says: "Class A is better because its range is bigger."<br><b>What is wrong with that reasoning?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Class A is better', d: 'The higher median is Class B: ' + mB + ' > ' + mA + '.' },
-        { t: 'Every student in Class B scored higher', d: 'A median compares the middle scores, not every student.' },
-        { t: 'Nothing — medians cannot be compared', d: 'Medians of the same measure can be compared directly.' }
-      ], function () { return { t: 'Class B by ' + (mB - mA) + ' points, and every student improved', d: 'Only the middle scores are compared: ' + mB + ' vs ' + mA + '.' }; }),
-      steps: ['Compare the two medians', mB + ' > ' + mA, 'Class B has the higher typical score']
+        { t: 'Nothing — a bigger range means better scores', d: 'A bigger range means the scores are spread further apart, so the results are less steady.' },
+        { t: 'The medians are different, so the ranges do not matter', d: 'The medians are both ' + mA + ' — they are equal.' },
+        { t: 'Ranges from two classes cannot be compared', d: 'Ranges measure the same thing in both classes, so they compare directly: ' + rA + ' vs ' + rB + '.' }
+      ], function () { return { t: 'Class A is better because ' + rA + ' > ' + rB, d: 'A larger range is more spread out, not a better typical score.' }; }),
+      steps: ['Both classes have median ' + mA, 'Class A range ' + rA + ', Class B range ' + rB, 'The smaller range is the steadier class, so the reasoning is backwards']
     };
   }
   function t6l3B(hard) {

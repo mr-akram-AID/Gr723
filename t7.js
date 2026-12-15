@@ -1151,7 +1151,7 @@ idea: 't7l6-multiply',
 
   /* 7-2 theoretical probability */
   function t7l2A(hard) {
-    var f = pick([[1, 6], [3, 6], [4, 6]]);
+    var f = pick([[1, 6], [2, 6], [3, 6], [4, 6], [5, 6]]);
     var ok = frac(f[0], f[1]);
     return {
       idea: 't7l2-simple',
@@ -1166,7 +1166,7 @@ idea: 't7l6-multiply',
     };
   }
   function t7l2B(hard) {
-    var p = pick([[1, 5], [2, 7], [3, 8], [1, 4]]);
+    var d0 = ri(4, 10), p = [ri(1, d0 - 1), d0];
     var comp = frac(p[1] - p[0], p[1]);
     return {
       idea: 't7l2-complement',
@@ -1183,7 +1183,14 @@ idea: 't7l6-multiply',
   function t7l2C(hard) {
     var s = pick([['A spinner has 5 equal sections numbered 1 to 5. It lands on 1', 1, 5],
       ['A bag has 4 red and 6 blue marbles. You pick red', 4, 10],
-      ['A letter is picked from the word LEVEL. It is an L', 2, 5]]);
+      ['A letter is picked from the word LEVEL. It is an L', 2, 5],
+      ['A bag has 3 green and 5 yellow counters. You pick green', 3, 8],
+      ['A spinner has 8 equal sections numbered 1 to 8. It lands on an even number', 4, 8],
+      ['A letter is picked from the word BANANA. It is an A', 3, 6],
+      ['A bag has 2 red, 3 blue and 5 white marbles. You pick white', 5, 10],
+      ['A spinner has 6 equal sections: 2 red, 3 blue and 1 green. It lands on blue', 3, 6],
+      ['A letter is picked from the word SUCCESS. It is an S', 3, 7],
+      ['A bag has 7 red and 3 blue marbles. You pick blue', 3, 10]]);
     var ok = frac(s[1], s[2]);
     return {
       idea: 't7l2-context',
@@ -1230,17 +1237,19 @@ idea: 't7l6-multiply',
     };
   }
   function t7l3C(hard) {
+    var n1 = pick([10, 15, 20, 25, 30]), h1 = ri(2, 6);
+    var n2 = pick([300, 400, 600, 900]);
     var ok = 'Experimental probability gets closer to the theoretical probability';
     return {
       idea: 't7l3-moreTrials',
-      q: 'You roll a number cube 20 times and get 6 five times. Then you roll it 600 times.<br><b>What happens to the experimental probability of rolling a 6 as the number of trials increases?</b>',
+      q: 'You roll a number cube <b>' + n1 + ' times</b> and get a 6 <b>' + h1 + ' times</b>. Then you roll it <b>' + n2 + ' times</b>.<br><b>What happens to the experimental probability of rolling a 6 as the number of trials increases?</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: 'It stays exactly the same', d: 'With more trials the result settles near the theoretical value, so it changes and then settles.' },
         { t: 'It always goes up', d: 'It can move either way. It settles near the theoretical probability.' },
         { t: 'It becomes 0', d: 'A 6 keeps appearing, so its experimental probability does not fall to 0.' }
       ], function () { return { t: 'It moves further from the theoretical probability', d: 'More trials pull the experimental probability TOWARDS the theoretical one.' }; }),
-      steps: ['Theoretical probability of a 6 is 1/6', 'Few trials give results that jump around', 'Many trials settle near 1/6']
+      steps: ['Theoretical probability of a 6 is 1/6', n1 + ' rolls gave ' + h1 + ' sixes, which can be far from 1/6', 'With ' + n2 + ' rolls the experimental probability settles near 1/6']
     };
   }
 
@@ -1261,31 +1270,50 @@ idea: 't7l6-multiply',
     };
   }
   function t7l4B(hard) {
+    var k = pick([3, 4, 5, 6, 7]);
+    var tr = pick([100, 150, 200, 300]);
+    var pred = Math.round(tr * k / 10);
+    var got = Math.round(pred * pick([0.25, 0.3, 0.4]));
     var ok = 'The model is not a good fit, because the results are far from the predicted ones';
     return {
       idea: 't7l4-fit',
-      q: 'A model says a spinner lands on blue with probability <b>1/2</b>. In 200 spins blue came up <b>38</b> times.<br><b>What does this tell you about the model?</b>',
+      q: 'A model says a spinner lands on blue with probability <b>' + frac(k, 10) + '</b>. In <b>' + tr + ' spins</b> blue came up <b>' + got + '</b> times.<br><b>What does this tell you about the model?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The model is a good fit', d: 'The model predicts about 100 blues. Getting 38 is far from that.' },
-        { t: 'The spinner must be fair', d: 'A fair spinner would give about 100 blues in 200 spins.' },
-        { t: 'You need more spins before the model can be checked', d: '200 spins is already many trials, and the gap is large.' }
-      ], function () { return { t: 'The model is wrong because 38 is not 1/2', d: 'Compare 38 with the predicted 100 out of 200.' }; }),
-      steps: ['Predicted blues = 1/2 × 200 = 100', 'Observed blues = 38', '38 is far from 100, so the model does not fit']
+        { t: 'The model is a good fit', d: 'The model predicts about ' + pred + ' blues. Getting ' + got + ' is far from that.' },
+        { t: 'The spinner must be fair', d: 'A spinner matching the model would give about ' + pred + ' blues in ' + tr + ' spins.' },
+        { t: 'You need more spins before the model can be checked', d: tr + ' spins is already many trials, and the gap is large.' }
+      ], function () { return { t: 'The model is wrong because ' + got + ' is not exactly ' + pred, d: 'Compare ' + got + ' with the predicted ' + pred + ' out of ' + tr + '.' }; }),
+      steps: ['Predicted blues = ' + frac(k, 10) + ' × ' + tr + ' = ' + pred, 'Observed blues = ' + got, got + ' is far from ' + pred + ', so the model does not fit']
     };
   }
   function t7l4C(hard) {
-    var ok = 'Not a valid model, because the probabilities do not add to 1';
+    var sets = [
+      { p: [0.4, 0.4, 0.3] }, { p: [0.5, 0.2, 0.3] }, { p: [0.2, 0.2, 0.2] },
+      { p: [0.25, 0.25, 0.5] }, { p: [0.6, 0.3, 0.2] }, { p: [0.1, 0.4, 0.5] },
+      { p: [0.7, 0.2, 0.2] }, { p: [0.3, 0.3, 0.4] }, { p: [0.45, 0.45, 0.2] },
+      { p: [0.35, 0.35, 0.35] }
+    ];
+    var row = pick(sets);
+    var tot = Math.round((row.p[0] + row.p[1] + row.p[2]) * 100) / 100;
+    var valid = tot === 1;
+    var ok = valid ? 'Valid — the three probabilities add to exactly 1'
+                   : 'Not a valid model, because the probabilities add to ' + tot + ', not 1';
+    var wrong = valid ? [
+      { t: 'Not a valid model, because the probabilities do not add to 1', d: 'Add them: ' + row.p[0] + ' + ' + row.p[1] + ' + ' + row.p[2] + ' = 1 exactly.' },
+      { t: 'Valid, but only because there are three outcomes', d: 'The number of outcomes is not the test. The total of the probabilities is, and here it is 1.' },
+      { t: 'Not valid, because one probability is larger than the others', d: 'Unequal probabilities are allowed. The total is what must be 1.' }
+    ] : [
+      { t: 'Valid, because every probability is between 0 and 1', d: 'Each one is fine, but the total must also be exactly 1. Here it is ' + tot + '.' },
+      { t: 'Valid, because there are three outcomes', d: 'Three outcomes is not the test. The total of the probabilities is, and it is ' + tot + '.' },
+      { t: 'Not valid, because two outcomes have the same probability', d: 'Equal probabilities are allowed. The problem is the total, ' + tot + '.' }
+    ];
     return {
       idea: 't7l4-valid',
-      q: 'A model for a spinner gives P(red) = <b>0.4</b>, P(blue) = <b>0.4</b>, P(green) = <b>0.3</b>.<br><b>Is this a valid probability model?</b>',
+      q: 'A model for a spinner gives P(red) = <b>' + row.p[0] + '</b>, P(blue) = <b>' + row.p[1] + '</b>, P(green) = <b>' + row.p[2] + '</b>.<br><b>Is this a valid probability model?</b>',
       ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Valid, because every probability is between 0 and 1', d: 'Each one is fine, but the total must also be exactly 1.' },
-        { t: 'Valid, because there are three outcomes', d: 'Three outcomes is not the test. The total of the probabilities is.' },
-        { t: 'Not valid, because two outcomes have the same probability', d: 'Equal probabilities are allowed. The problem is the total.' }
-      ], function () { return { t: 'Valid, because 1.1 is close enough to 1', d: 'A model must total exactly 1, not close to it.' }; }),
-      steps: ['0.4 + 0.4 + 0.3 = 1.1', 'A valid model must total exactly 1', 'So the model is not valid']
+      wrong: fill3(ok, wrong, function () { return { t: valid ? 'Not valid, because the probabilities are not equal' : 'Valid, because the probabilities are all below 1', d: 'Add the probabilities: they must total exactly 1. Here they total ' + tot + '.' }; }),
+      steps: [row.p[0] + ' + ' + row.p[1] + ' + ' + row.p[2] + ' = ' + tot, 'A valid model must total exactly 1', valid ? 'It does, so the model is valid' : 'It does not, so the model is not valid']
     };
   }
 

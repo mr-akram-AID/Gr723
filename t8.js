@@ -1279,6 +1279,7 @@
           var l = ri(2, 8), w = ri(2, 6), h = ri(2, 5);
           var v = l * w * h;
           return {
+            idea: 't8l9-volume',
             q: 'A rectangular prism measures <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its volume?</b>',
             ok: v + ' cm³',
             wrong: fill3(v + ' cm³', [
@@ -1294,6 +1295,7 @@
           var e = ri(2, 7);
           var v2 = e * e * e;
           return {
+            idea: 't8l9-volume',
             q: 'A cube has edges of <b>' + e + ' cm</b>.<br><b>What is its volume?</b>',
             ok: v2 + ' cm³',
             wrong: fill3(v2 + ' cm³', [
@@ -1308,6 +1310,7 @@
         var b = ri(6, 20), h = ri(3, 9);
         var v3 = b * h;
         return {
+          idea: 't8l9-volume',
           q: 'A prism has a <b>base area of ' + b + ' cm²</b> and a <b>height of ' + h + ' cm</b>.<br><b>What is its volume?</b>',
           ok: v3 + ' cm³',
           wrong: fill3(v3 + ' cm³', [
@@ -1325,6 +1328,7 @@
           var base = b * b;
           var v = base * h;
           return {
+            idea: 't8l9-volume',
             q: 'A square prism has a base edge of <b>' + b + ' cm</b> and a height of <b>' + h + ' cm</b>.<br><b>What is its volume?</b>',
             ok: v + ' cm³',
             wrong: fill3(v + ' cm³', [
@@ -1341,6 +1345,7 @@
           var base2 = b2;
           var v2 = base2 * h2 / 3;
           return {
+            idea: 't8l9-volume',
             q: 'A pyramid has a <b>base area of ' + b2 + ' cm²</b> and a <b>height of ' + h2 + ' cm</b>.<br><b>What is its volume?</b>',
             ok: n1(v2) + ' cm³',
             wrong: fill3(n1(v2) + ' cm³', [
@@ -1355,6 +1360,7 @@
         var r = pick([2, 3, 4]), hh = pick([5, 10]);
         var vol = n1(3.14 * r * r * hh);
         return {
+          idea: 't8l9-volume',
           q: 'A cylinder has a <b>radius of ' + r + ' cm</b> and a <b>height of ' + hh + ' cm</b>.<br><b>What is its volume? Use π ≈ 3.14.</b>',
           ok: vol + ' cm³',
           wrong: fill3(vol + ' cm³', [
@@ -2043,11 +2049,80 @@
   }
 
   /* 8-9 volume */
+  function t8l9D(hard) {
+    var b = pick([12, 15, 20, 24, 30]), h = pick([4, 5, 6, 8]);
+    var V = b * h;
+    var ok = h + ' cm';
+    return {
+      idea: 't8l9-missing',
+      q: 'A prism has a volume of <b>' + V + ' cm³</b> and a base area of <b>' + b + ' cm²</b>.<br><b>What is its height?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: V + ' cm', d: 'That is the volume itself. V = B × h, so height = volume ÷ base area.' },
+        { t: (V - b) + ' cm', d: 'Subtracting undoes adding, not multiplying: divide ' + V + ' by ' + b + '.' },
+        { t: (Math.round(b / h * 100) / 100) + ' cm', d: 'You divided the wrong way round: ' + V + ' ÷ ' + b + ' = ' + h + '.' }
+      ], function () { return { t: (h + 1) + ' cm', d: 'h = V ÷ B = ' + V + ' ÷ ' + b + ' = ' + h + '.' }; }),
+      steps: ['V = B × h', 'h = V ÷ B = ' + V + ' ÷ ' + b, 'h = ' + h + ' cm']
+    };
+  }
+  function t8l9E(hard) {
+    var l1 = pick([4, 5, 6]), w1 = pick([3, 4]), h1 = pick([5, 6, 8]);
+    var l2 = pick([3, 4]), w2 = pick([5, 6]), h2 = pick([4, 5, 7]);
+    var v1 = l1 * w1 * h1, v2 = l2 * w2 * h2;
+    while (v1 === v2) { w2 = w2 + 1; v2 = l2 * w2 * h2; }
+    var big = v1 > v2 ? 'A' : 'B';
+    var ok = 'Box ' + big + ' — by ' + Math.abs(v1 - v2) + ' cm³';
+    var small = big === 'A' ? 'B' : 'A';
+    return {
+      idea: 't8l9-compare',
+      q: 'Two boxes:<br><b>A:</b> ' + l1 + ' cm × ' + w1 + ' cm × ' + h1 + ' cm<br><b>B:</b> ' + l2 + ' cm × ' + w2 + ' cm × ' + h2 + ' cm<br><b>Which box holds more, and by how much?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Box ' + small + ' — by ' + Math.abs(v1 - v2) + ' cm³', d: 'Box A holds ' + v1 + ' cm³ and Box B holds ' + v2 + ' cm³.' },
+        { t: 'They hold the same', d: 'A = ' + v1 + ' cm³, B = ' + v2 + ' cm³ — not equal.' },
+        { t: 'Box ' + big + ' — by ' + (l1 * w1 + l1 * h1 + w1 * h1) + ' cm³', d: 'That is a surface area, not a volume. Multiply the three dimensions.' }
+      ], function () { return { t: 'Box ' + big + ' — by ' + (Math.abs(v1 - v2) + 2) + ' cm³', d: 'A = ' + v1 + ' cm³, B = ' + v2 + ' cm³, so the difference is ' + Math.abs(v1 - v2) + ' cm³.' }; }),
+      steps: ['A = ' + l1 + ' × ' + w1 + ' × ' + h1 + ' = ' + v1 + ' cm³', 'B = ' + l2 + ' × ' + w2 + ' × ' + h2 + ' = ' + v2 + ' cm³', 'Difference = ' + Math.abs(v1 - v2) + ' cm³, so Box ' + big + ' holds more']
+    };
+  }
+  function t8l9F(hard) {
+    var r = pick([2, 3, 5]), h = pick([6, 9, 12]);
+    var cyl = Math.round(3.14 * r * r * h * 100) / 100;
+    var cone = Math.round(3.14 * r * r * h / 3 * 100) / 100;
+    var ok = 'He left out the one third — the cone is ' + cone + ' cm³';
+    return {
+      idea: 't8l9-error',
+      q: 'FIND THE ERROR — Ali worked out the volume of a <b>cone</b> with radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b> and wrote <b>' + cyl + ' cm³</b>.<br><b>What went wrong, and what is the correct volume?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Nothing — that is the volume of the cone', d: 'A cone is one third of the cylinder with the same base and height.' },
+        { t: 'He used the wrong value of π', d: 'π ≈ 3.14 is fine here. The missing step is the one third.' },
+        { t: 'He used the diameter instead of the radius', d: 'The radius ' + r + ' cm is used correctly. The one third is missing.' }
+      ], function () { return { t: 'He divided by 2 — the volume is ' + (Math.round(3.14 * r * r * h / 2 * 100) / 100) + ' cm³', d: 'A cone is one third of the cylinder: ' + cyl + ' ÷ 3 = ' + cone + ' cm³.' }; }),
+      steps: ['Cylinder with the same base and height: ' + cyl + ' cm³', 'A cone is one third of that cylinder', 'V = ' + cyl + ' ÷ 3 = ' + cone + ' cm³']
+    };
+  }
+  function t8l9G(hard) {
+    var s2 = 2, l = pick([4, 6, 8]), w = pick([4, 6]), h = pick([4, 6]);
+    var n = (l / s2) * (w / s2) * (h / s2);
+    var ok = n + ' cubes';
+    return {
+      idea: 't8l9-packing',
+      q: 'A box is <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>How many cubes with edges of 2 cm fit inside it?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (l * w * h) + ' cubes', d: 'That is the volume in cm³, not the number of cubes. Each cube takes 2 × 2 × 2 = 8 cm³.' },
+        { t: ((l / s2) * (w / s2) + (h / s2)) + ' cubes', d: 'Multiply the three counts, do not add the third one.' },
+        { t: ((l / s2) + (w / s2) + (h / s2)) + ' cubes', d: 'Adding the counts is not packing. Along, across and up multiply.' }
+      ], function () { return { t: (n + 2) + ' cubes', d: 'Along: ' + (l / s2) + ', across: ' + (w / s2) + ', up: ' + (h / s2) + ', so ' + n + ' cubes.' }; }),
+      steps: ['Along: ' + l + ' ÷ 2 = ' + (l / s2), 'Across: ' + w + ' ÷ 2 = ' + (w / s2), 'Up: ' + h + ' ÷ 2 = ' + (h / s2), 'Total = ' + n + ' cubes']
+    };
+  }
   function t8l9A(hard) {
     var l = pick([4, 6, 8]), w = pick([2, 3, 5]), h = pick([3, 5, 7]);
     var ok = String(l * w * h);
     return {
-      idea: 't8l9-prism',
+      idea: 't8l9-volume',
       q: 'A rectangular prism is <b>' + l + ' cm by ' + w + ' cm by ' + h + ' cm</b>.<br><b>What is its volume?</b>',
       ok: ok + ' cm³',
       wrong: fill3(ok + ' cm³', [
@@ -2062,7 +2137,7 @@
     var r = pick([2, 3, 5]), h = pick([5, 8, 10]);
     var ok = String(Math.round(3.14 * r * r * h * 100) / 100);
     return {
-      idea: 't8l9-cylinder',
+      idea: 't8l9-volume',
       q: 'A cylinder has radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b>. Use π ≈ 3.14.<br><b>What is its volume?</b>',
       ok: ok + ' cm³',
       wrong: fill3(ok + ' cm³', [
@@ -2077,7 +2152,7 @@
     var r = pick([2, 4, 6]), h = pick([6, 10, 12]);
     var ok = String(Math.round(3.14 * r * r * h / 3 * 100) / 100);
     return {
-      idea: 't8l9-cone',
+      idea: 't8l9-volume',
       q: 'A cone has radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b>. Use π ≈ 3.14.<br><b>What is its volume?</b>',
       ok: ok + ' cm³',
       wrong: fill3(ok + ' cm³', [
@@ -2097,7 +2172,7 @@
   addIdeas(T8.lessons[5].gen, [t8l6A, t8l6B, t8l6C]);
   addIdeas(T8.lessons[6].gen, [t8l7A, t8l7B, t8l7C]);
   addIdeas(T8.lessons[7].gen, [t8l8A, t8l8B, t8l8C]);
-  addIdeas(T8.lessons[8].gen, [t8l9A, t8l9B, t8l9C]);
+  addIdeas(T8.lessons[8].gen, [t8l9A, t8l9B, t8l9C, t8l9D, t8l9E, t8l9F, t8l9G]);
 
 
   hook();
