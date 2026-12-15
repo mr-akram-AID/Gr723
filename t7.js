@@ -1302,23 +1302,53 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     };
   }
   function t7l5B(hard) {
-    var ok = 'H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6';
+    /* write out a whole sample space: a different task from counting the combinations */
+    var S = [
+      { q: 'A coin is flipped and a number cube is rolled.', ok: 'H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6',
+        w: [['H1, H2, H3, T1, T2, T3', 'That leaves out the results 4, 5 and 6 on the cube.'],
+            ['H, T, 1, 2, 3, 4, 5, 6', 'These are the separate results, not the pairs. The sample space lists the PAIRS.'],
+            ['H1, T6', 'That lists only two of the twelve pairs.']],
+        steps: ['Each outcome is a pair: coin result then cube result', '2 coin results × 6 cube results = 12 pairs', 'List all 12 pairs'] },
+      { q: 'Two coins are flipped.', ok: 'HH, HT, TH, TT',
+        w: [['HH, TT', 'HT and TH are also possible, so the list needs all four.'],
+            ['H, T', 'Those are the results of ONE coin. Two coins give pairs.'],
+            ['HH, HT, TT', 'TH is missing: the second coin can land heads while the first is tails.']],
+        steps: ['Each outcome is a pair of results', '2 × 2 = 4 pairs', 'List all 4 pairs'] },
+      { q: 'A spinner with 3 equal sections numbered 1, 2, 3 is spun and a coin is flipped.', ok: '1H, 1T, 2H, 2T, 3H, 3T',
+        w: [['1H, 2H, 3H', 'That leaves out the tails results.'],
+            ['1, 2, 3, H, T', 'Those are the separate results, not the pairs.'],
+            ['1H, 2T, 3H', 'Every section can land with either side of the coin, so there are 6 pairs.']],
+        steps: ['Each outcome is a pair: section then coin side', '3 sections × 2 sides = 6 pairs', 'List all 6 pairs'] },
+      { q: 'A spinner with 2 equal sections numbered 1 and 2 is spun twice.', ok: '11, 12, 21, 22',
+        w: [['11, 22', '12 and 21 are also possible, so the list needs all four.'],
+            ['1, 2', 'That is one spin. Two spins give pairs.'],
+            ['11, 12, 22', '21 is missing: the first spin can be 2 while the second is 1.']],
+        steps: ['Each outcome is a pair of spins', '2 × 2 = 4 pairs', 'List all 4 pairs'] },
+      { q: 'A number cube is rolled and a coin is flipped.', ok: '1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T',
+        w: [['1H, 2H, 3H, 4H, 5H, 6H', 'That leaves out every tails result.'],
+            ['H, T, 1, 2, 3, 4, 5, 6', 'Those are the separate results, not the pairs.'],
+            ['1H, 6T', 'That lists only two of the twelve pairs.']],
+        steps: ['Each outcome is a pair: cube result then coin side', '6 cube results × 2 sides = 12 pairs', 'List all 12 pairs'] },
+      { q: 'A bag holds one red and one blue marble, and one is drawn and put back, then another is drawn.', ok: 'RR, RB, BR, BB',
+        w: [['RR, BB', 'RB and BR are also possible, so the list needs all four.'],
+            ['R, B', 'That is one draw. Two draws give pairs.'],
+            ['RR, RB, BB', 'BR is missing: the first draw can be blue while the second is red.']],
+        steps: ['Each outcome is a pair of colours', '2 × 2 = 4 pairs', 'List all 4 pairs'] }
+    ];
+    var row = pick(S);
     return {
       idea: 't7l5-list',
-      q: 'A coin is flipped and a number cube is rolled.<br><b>Which list shows the full sample space?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'H1, H2, H3, T1, T2, T3', d: 'That leaves out the results 4, 5 and 6 on the cube.' },
-        { t: 'H, T, 1, 2, 3, 4, 5, 6', d: 'These are the separate results, not the pairs. The sample space lists the PAIRS.' },
-        { t: 'H1, T6', d: 'That lists only two of the twelve pairs.' }
-      ], function () { return { t: 'H, T', d: 'You need the pairs of a coin result and a cube result.' }; }),
-      steps: ['Each outcome is a pair: coin result then cube result', '2 coin results × 6 cube results = 12 pairs', 'List all 12 pairs']
+      q: row.q + '<br><b>Which list shows the full sample space?</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (w) { return { t: w[0], d: w[1] }; }),
+        function () { return { t: 'There is no way to list it', d: 'Every pair of results is one outcome, and they can all be written down.' }; }),
+      steps: row.steps.concat(['Answer: ' + row.ok])
     };
   }
   function t7l5C(hard) {
     var ok = '8';
     return {
-      idea: 't7l5-tree',
+      idea: 't7l5-count',
       q: 'A sandwich shop offers <b>2 breads</b> and <b>4 fillings</b>.<br><b>How many different sandwiches can you make, using one bread and one filling?</b>',
       ok: ok,
       wrong: fill3(ok, [
@@ -1332,17 +1362,32 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* 7-6 probabilities of compound events */
   function t7l6A(hard) {
-    var ok = frac(1, 4);
+    /* at least one: the complement way round, which is different thinking from multiplying */
+    var S = [
+      { q: 'A coin is flipped twice.', want: 'at least one head', miss: frac(1, 4), ok: frac(3, 4),
+        steps: ['P(no heads on both flips) = 1/2 × 1/2 = 1/4', 'At least one head is the complement', '1 − 1/4 = 3/4'] },
+      { q: 'A coin is flipped three times.', want: 'at least one head', miss: frac(1, 8), ok: frac(7, 8),
+        steps: ['P(no heads at all) = 1/2 × 1/2 × 1/2 = 1/8', 'At least one head is the complement', '1 − 1/8 = 7/8'] },
+      { q: 'A number cube is rolled twice.', want: 'at least one 6', miss: frac(25, 36), ok: frac(11, 36),
+        steps: ['P(not a 6) on one roll = 5/6', 'P(no 6 in two rolls) = 5/6 × 5/6 = 25/36', 'At least one 6 = 1 − 25/36 = 11/36'] },
+      { q: 'A number cube is rolled twice.', want: 'at least one even number', miss: frac(1, 4), ok: frac(3, 4),
+        steps: ['P(odd) on one roll = 1/2', 'P(odd both times) = 1/2 × 1/2 = 1/4', 'At least one even = 1 − 1/4 = 3/4'] },
+      { q: 'A spinner with 4 equal sections has one red section and is spun twice.', want: 'at least one red', miss: frac(9, 16), ok: frac(7, 16),
+        steps: ['P(not red) on one spin = 3/4', 'P(no red in two spins) = 3/4 × 3/4 = 9/16', 'At least one red = 1 − 9/16 = 7/16'] },
+      { q: 'A bag holds 2 gold and 3 silver marbles. One is drawn, put back, then another is drawn.', want: 'at least one gold', miss: frac(9, 25), ok: frac(16, 25),
+        steps: ['P(silver) on one draw = 3/5', 'P(silver both times) = 3/5 × 3/5 = 9/25', 'At least one gold = 1 − 9/25 = 16/25'] }
+    ];
+    var row = pick(S);
     return {
-      idea: 't7l6-twoCoins',
-      q: 'A coin is flipped twice.<br><b>What is the probability of heads both times?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: '1/2', d: 'That is the chance for ONE flip. Two flips multiply.' },
-        { t: '1/3', d: 'Count the pairs: HH, HT, TH, TT. That is 4 pairs, not 3.' },
-        { t: '2/4', d: 'That simplifies to 1/2, the chance of one heads.' }
-      ], function () { return { t: '3/4', d: 'Multiply the chance of heads on the first flip by the chance on the second.' }; }),
-      steps: ['P(H) on one flip = 1/2', 'The flips are independent, so multiply', '1/2 × 1/2 = 1/4']
+      idea: 't7l6-atleast',
+      q: row.q + '<br><b>What is the probability of ' + row.want + '?</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, [
+        { t: row.miss, d: 'That is the chance of NONE at all. At least one is everything else.' },
+        { t: '1/2', d: 'Half is only right when there are two equally likely single results. Work it out from the complement.' },
+        { t: frac(1, 2) === row.ok ? '1/4' : '1/2', d: 'Use 1 minus the probability that it never happens.' }
+      ], function () { return { t: row.miss, d: 'Find the chance of none, then subtract from 1.' }; }),
+      steps: row.steps.concat(['Answer: ' + row.ok])
     };
   }
   function t7l6B(hard) {
@@ -1355,86 +1400,125 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
       wrong: fill3(ok, [
         { t: frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]), d: 'That is P(A or B) for mutually exclusive events. For independent events you multiply.' },
         { t: frac(a[0], a[1]) + ' + ' + frac(b[0], b[1]), d: 'That is adding. Independent events multiply.' },
-        { t: frac(a[0] + b[0], a[1] + b[1]), d: 'Add numerators and denominators is not a rule for probability.' }
+        { t: frac(a[0] + b[0], a[1] + b[1]), d: 'Adding numerators and denominators is not a rule for probability.' }
       ], function () { return { t: frac(b[0], b[1]), d: 'Multiply the two probabilities together.' }; }),
       steps: ['Independent events: P(A and B) = P(A) × P(B)', frac(a[0], a[1]) + ' × ' + frac(b[0], b[1]) + ' = ' + ok]
     };
   }
   function t7l6C(hard) {
-    var ok = '1/4';
+    /* without replacement: the second probability changes */
+    var S = [[2, 3], [3, 2], [1, 4], [4, 1], [2, 5], [5, 2], [3, 4], [4, 3]];
+    var pr = pick(S), gold = pr[0], silver = pr[1], tot = gold + silver;
+    var ok = frac(gold * (gold - 1), tot * (tot - 1));
     return {
-      idea: 't7l6-cubeEven',
-      q: 'A number cube is rolled twice.<br><b>What is the probability of an even number both times?</b>',
+      idea: 't7l6-replace',
+      q: 'A bag holds <b>' + gold + ' gold</b> and <b>' + silver + ' silver</b> marbles. One is drawn and <b>not put back</b>, then another is drawn.<br><b>What is P(gold then gold)?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '1/2', d: 'That is the chance of an even number on ONE roll.' },
-        { t: '1/4', d: 'Count the even results: 2, 4, 6 means the chance is 3/6 = 1/2, not 1/2 × 1/2 of something else.' },
-        { t: '1/3', d: 'Multiply the two single-roll probabilities together.' }
-      ], function () { return { t: '1/12', d: 'The chance of even on one roll is 1/2, so multiply 1/2 by 1/2.' }; }),
-      steps: ['P(even) on one roll = 3/6 = 1/2', 'Rolls are independent, so multiply', '1/2 × 1/2 = 1/4']
+        { t: frac(gold * gold, tot * tot), d: 'That is the WITH-replacement answer. Without replacement the bag holds one fewer marble and one fewer gold on the second draw.' },
+        { t: frac(gold, tot), d: 'That is the chance of gold on the first draw only.' },
+        { t: frac(gold - 1, tot - 1), d: 'That is only the second draw. Multiply it by the first.' }
+      ], function () { return { t: frac(gold, tot) + ' × ' + frac(gold, tot), d: 'The second draw has one fewer gold and one fewer marble in all.' }; }),
+      steps: ['First draw: ' + gold + ' of ' + tot + ' gold, so ' + frac(gold, tot),
+              'Second draw: ' + (gold - 1) + ' of ' + (tot - 1) + ' gold, so ' + frac(gold - 1, tot - 1),
+              'Multiply: ' + frac(gold, tot) + ' × ' + frac(gold - 1, tot - 1) + ' = ' + ok]
     };
   }
 
   /* 7-7 simulate compound events */
   function t7l7A(hard) {
-    var ok = 'Roll two number cubes and count the rolls where both show 6';
+    /* choosing a simulation that fits the situation */
+    var S = [
+      { want: 'getting two 6s when two number cubes are rolled', ok: 'Roll two number cubes and check for 6 on both',
+        w: ['Roll one number cube and check for 6', 'Roll two number cubes and add the numbers', 'Flip a coin twice and count the heads'],
+        d: ['One cube cannot show two 6s.', 'Adding the numbers gives a sum, not two separate 6s.', 'A coin has two sides, not six faces.'] },
+      { want: 'a family with 2 children both being girls, if boys and girls are equally likely', ok: 'Flip a coin twice, calling heads a girl',
+        w: ['Flip a coin once', 'Roll a number cube twice', 'Roll one number cube once'],
+        d: ['One flip models one child only.', 'A cube has six faces, not two equally likely results.', 'That models one child with six possible results.'] },
+      { want: 'picking a red marble from a bag of 3 red and 7 blue, with replacement', ok: 'Use a spinner with 3 red and 7 blue equal sections',
+        w: ['Use a spinner with 1 red and 1 blue section', 'Flip a coin', 'Roll a number cube once'],
+        d: ['That gives 1 in 2, not 3 in 10.', 'A coin gives two equally likely results, not 3 in 10.', 'A cube has six faces, not ten outcomes.'] },
+      { want: 'a number cube landing on a number greater than 4', ok: 'Use a spinner with 2 winning and 4 losing equal sections',
+        w: ['Use a spinner with 1 winning and 5 losing sections', 'Flip two coins', 'Roll two number cubes and add them'],
+        d: ['That gives 1 in 6, not 2 in 6.', 'Two coins give four outcomes, not six equally likely ones.', 'That models a sum, not a single roll.'] },
+      { want: 'a basketball player scoring 3 times in a row if she scores 40% of the time', ok: 'Use a spinner that lands on score 40% of the time, and spin it three times',
+        w: ['Spin a spinner that lands on score 40% of the time once', 'Flip three coins', 'Roll a number cube three times'],
+        d: ['One spin models one shot, not three.', 'Coins are 50-50, not 40%.', 'A cube gives six results, not a 40% chance.'] }
+    ];
+    var row = pick(S);
     return {
       idea: 't7l7-design',
-      q: 'You want to simulate the probability of getting <b>two 6s</b> when two number cubes are rolled.<br><b>Which simulation fits?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Roll one number cube and count the 6s', d: 'You need TWO cubes to model two independent results.' },
-        { t: 'Flip a coin twice and count two heads', d: 'A coin has 2 results, but the event involves 6 possible results on each cube.' },
-        { t: 'Roll two number cubes and count the rolls where the total is 12', d: 'A total of 12 means 6 and 6, but counting totals hides which cube showed what.' }
-      ], function () { return { t: 'Roll two number cubes and add the numbers', d: 'Model each cube with one cube and check for 6 on both.' }; }),
-      steps: ['Each cube has 6 equally likely results', 'The event is a 6 on the first AND a 6 on the second', 'So roll two cubes and count the double 6s']
+      q: 'You want to simulate the probability of <b>' + row.want + '</b>.<br><b>Which simulation fits?</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (t, i) { return { t: t, d: row.d[i] }; }),
+        function () { return { t: 'Roll a number cube once', d: 'The model must have the same number of equally likely results as the real situation.' }; }),
+      steps: ['Write down the real situation and its equally likely results', 'Choose a model with the same results, in the same proportion',
+              'Answer: ' + row.ok]
     };
   }
   function t7l7B(hard) {
-    var tr = pick([40, 50, 100]), hit = pick([8, 10, 15]);
+    var tr = pick([20, 25, 40, 50, 80, 100]), hit = 0, i;
+    do { hit = ri(1, tr - 1); } while (Math.abs(hit / tr - 0.5) < 0.02);
     var ok = frac(hit, tr);
     return {
       idea: 't7l7-fromSim',
-      q: 'A simulation of <b>' + tr + ' trials</b> gave the event <b>' + hit + '</b> times.<br><b>What probability does the simulation suggest?</b>',
+      q: 'A simulation of <b>' + tr + ' trials</b> gave the event <b>' + hit + ' times</b>.<br><b>What probability does the simulation suggest?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: frac(tr - hit, tr), d: 'That is the simulated probability of the event NOT happening.' },
-        { t: frac(hit, tr - hit), d: 'Divide by all the trials, not by the trials where it did not happen.' },
-        { t: String(hit), d: 'A probability is a fraction of the trials.' }
-      ], function () { return { t: frac(tr, hit), d: 'It is successes ÷ trials, so the value is below 1.' }; }),
-      steps: ['Simulated probability = successes ÷ trials', hit + '/' + tr + ' = ' + ok]
+        { t: frac(tr - hit, tr), d: 'That is the chance the event does NOT happen. Use the number of times it did.' },
+        { t: String(hit), d: 'That is a count, not a probability. Divide by the number of trials.' },
+        { t: frac(tr, hit), d: 'A probability cannot be greater than 1. Put the successes on top.' }
+      ], function () { return { t: frac(1, 2), d: 'Divide the successes by the trials: ' + hit + ' ÷ ' + tr + '.' }; }),
+      steps: ['Simulated probability = successes ÷ trials', hit + ' ÷ ' + tr + ' = ' + ok]
     };
   }
   function t7l7C(hard) {
-    var tr = pick([50, 100]), hit = pick([10, 20]);
-    var expect = Math.round(hit / tr * 400);
+    var tr = pick([20, 40, 50, 100]), hit = pick([6, 8, 10, 12, 15, 20]);
+    if (hit >= tr) hit = tr - 5;
+    var target = pick([200, 400, 500]);
+    var ok = String(Math.round(hit / tr * target));
     return {
       idea: 't7l7-predict',
-      q: 'A simulation gave the event <b>' + hit + ' times in ' + tr + ' trials</b>.<br><b>About how many times would you expect it in 400 trials?</b>',
-      ok: String(expect),
-      wrong: fill3(String(expect), [
-        { t: String(hit), d: 'Scale the result up to 400 trials.' },
-        { t: String(400 - expect), d: 'That is the number of times you expect it NOT to happen.' },
-        { t: String(expect * 2), d: 'The probability is ' + frac(hit, tr) + ', so multiply 400 by that.' }
-      ], function () { return { t: String(400), d: 'Not every trial gives the event. Multiply 400 by the simulated probability.' }; }),
-      steps: ['Simulated probability = ' + hit + '/' + tr + ' = ' + frac(hit, tr), 'Multiply by 400', 'About ' + expect + ' times']
+      q: 'A simulation gave the event <b>' + hit + ' times in ' + tr + ' trials</b>.<br><b>About how many times would you expect it in ' + target + ' trials?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(target - Math.round(hit / tr * target)), d: 'That is the number of times you expect it NOT to happen.' },
+        { t: String(hit), d: 'That is the count in the smaller run. Scale it up.' },
+        { t: String(target), d: 'Not every trial gives the event. Multiply by the simulated probability.' }
+      ], function () { return { t: String(target), d: 'Multiply ' + target + ' by ' + frac(hit, tr) + '.' }; }),
+      steps: ['Simulated probability = ' + hit + ' ÷ ' + tr + ' = ' + frac(hit, tr),
+              'Multiply by the new number of trials: ' + target + ' × ' + frac(hit, tr), 'About ' + ok + ' times']
+    };
+  }
+  function t7l7D(hard) {
+    /* counting successes in a string of random digits */
+    var cut = pick([2, 3, 4, 5]), n = pick([10, 15, 20, 25]);
+    var digits = [], i, hit = 0;
+    for (i = 0; i < n; i++) { var d0 = ri(0, 9); if (d0 < cut) hit++; digits.push(d0); }
+    return {
+      idea: 't7l7-digits',
+      q: 'A simulation uses random digits, and a digit below <b>' + cut + '</b> counts as a success.<br>Digits: <b>' + digits.join(' ') + '</b><br><b>How many of the ' + n + ' trials were successes?</b>',
+      ok: String(hit),
+      wrong: fill3(String(hit), [
+        { t: String(n - hit), d: 'Those are the trials that were NOT successes. Count the digits below ' + cut + '.' },
+        { t: String(hit + 1), d: 'Count again: only the digits 0 to ' + (cut - 1) + ' count.' },
+        { t: String(cut), d: 'That is the cut-off number, not how many digits were below it.' }
+      ], function () { return { t: String(n), d: 'A success is a digit 0 to ' + (cut - 1) + '. Count them.' }; }),
+      steps: ['A success is a digit 0 to ' + (cut - 1), 'Count them in the list: ' + hit, 'Answer: ' + hit + ' successes out of ' + n]
     };
   }
 
-  addIdeas(T7.lessons[0].gen, [t7l1A, t7l1B, t7l1C]);
-  addIdeas(T7.lessons[1].gen, [t7l2A, t7l2B, t7l2C]);
-  addIdeas(T7.lessons[2].gen, [t7l3A, t7l3B, t7l3C]);
-  addIdeas(T7.lessons[3].gen, [t7l4A, t7l4B, t7l4C]);
-  addIdeas(T7.lessons[4].gen, [t7l5A, t7l5B, t7l5C]);
-  addIdeas(T7.lessons[5].gen, [t7l6A, t7l6B, t7l6C]);
-  addIdeas(T7.lessons[6].gen, [t7l7A, t7l7B, t7l7C]);
-
-
-  /* ═══════════ extra ideas for the thin levels (16 Dec 2026) ═══════════ */
   function moreIdeas(G, fns) {
     G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
     G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
   }
+  addIdeas(T7.lessons[0].gen, [t7l1A, t7l1B, t7l1C]);
+  addIdeas(T7.lessons[1].gen, [t7l2A, t7l2B, t7l2C]);
+  addIdeas(T7.lessons[2].gen, [t7l3A, t7l3B, t7l3C]);
+  addIdeas(T7.lessons[3].gen, [t7l4A, t7l4B, t7l4C]);
+  addIdeas(T7.lessons[4].gen, [t7l5A, t7l5B, t7l5C, t7l5D]);
+  addIdeas(T7.lessons[5].gen, [t7l6A, t7l6B, t7l6C]);
+  addIdeas(T7.lessons[6].gen, [t7l7A, t7l7B, t7l7C, t7l7D]);
   function LbyCode(T, code) {
     for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
     return null;
@@ -1520,6 +1604,27 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
      as three different ideas when they are one task: multiply the choices.
      They now carry the same label as the labelled generators, so the builder
      spreads the tasks apart instead of spreading one task across wordings. */
+  function t7l5D(hard) {
+    /* comparing two sums is different thinking from counting the outcomes of one */
+    var W = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
+    var pr = pick([[7, 12], [6, 10], [8, 4], [9, 5], [7, 2], [5, 11], [10, 4], [12, 3]]);
+    var a = pr[0], b = pr[1];
+    var ok = W[a] === W[b] ? 'They are equally likely' : (W[a] > W[b] ? 'A sum of ' + a : 'A sum of ' + b);
+    return {
+      idea: 't7l5-compare',
+      q: 'Two number cubes are rolled.<br><b>Which is more likely: a sum of ' + a + ' or a sum of ' + b + '?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A sum of ' + a, d: 'A sum of ' + a + ' comes up ' + W[a] + ' time(s) out of 36; a sum of ' + b + ' comes up ' + W[b] + '.' },
+        { t: 'A sum of ' + b, d: 'A sum of ' + b + ' comes up ' + W[b] + ' time(s) out of 36; a sum of ' + a + ' comes up ' + W[a] + '.' },
+        { t: 'They are equally likely', d: 'Count the pairs: ' + a + ' has ' + W[a] + ' and ' + b + ' has ' + W[b] + ', so they are not equal.' }
+      ], function () { return { t: 'You cannot tell without rolling', d: 'Count the pairs that give each sum: ' + a + ' gives ' + W[a] + ', ' + b + ' gives ' + W[b] + '.' }; }),
+      steps: ['Count the pairs that give ' + a + ': ' + W[a] + ' of the 36 outcomes',
+              'Count the pairs that give ' + b + ': ' + W[b] + ' of the 36 outcomes',
+              W[a] === W[b] ? 'Both counts are the same, so neither is more likely' : 'The bigger count is more likely',
+              'Answer: ' + ok]
+    };
+  }
   function mediumIdeas(G, fns) {
     G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
   }
@@ -1544,7 +1649,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     var n = DICECOUNT[k - 2], rest = 36 - n;
     var okTxt = String(rest);
     return {
-      idea: 't7l5-complement',
+      idea: 't7l5-dice',
       q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes do NOT give a sum of ' + k + '?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
@@ -1566,7 +1671,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     else { n = 6; label = 'the same number on both cubes'; }
     var okTxt = String(n);
     return {
-      idea: 't7l5-property',
+      idea: 't7l5-dice',
       q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes give ' + label + '?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
@@ -1609,7 +1714,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     var tot = g + s;
     var okTxt = frac(g * s, tot * tot);
     return {
-      idea: 't7l6-replace',
+      idea: 't7l6-multiply',
       q: 'A bag holds <b>' + g + ' gold</b> and <b>' + s + ' silver</b> marbles. One is drawn, put back, then another is drawn.<br><b>What is P(gold then silver)?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
