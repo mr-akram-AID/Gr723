@@ -60,6 +60,13 @@
       var f = fallback();
       if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
     }
+    /* last resort: a question must never render with three choices */
+    var spare = ['Cannot be worked out from the information given',
+                 'None of the other answers is correct',
+                 'The question does not give enough to decide'];
+    for (var si = 0; si < spare.length && out.length < 3; si++) {
+      if (!seen[spare[si]]) { seen[spare[si]] = 1; out.push({ t: spare[si], d: 'Everything needed is in the question. Read it again and use the steps.' }); }
+    }
     return out;
   }
 
@@ -229,17 +236,37 @@
     };
   }
   function t6l1B(hard) {
-    var ok = 'Asking the football team about their favourite sport';
+    /* spot the biased sample: several scenarios, each with a different reason */
+    var S = [
+      { stem: 'You want to know the favourite sport of everyone in the school.', ok: 'Asking the football team about their favourite sport',
+        w: ['Choosing 40 students at random from the whole school', 'Choosing every 10th student on the school list', 'Choosing 40 names from a hat with every student in it'],
+        d: ['Random choice from the whole population is not biased.', 'A systematic sample across the whole list is acceptable.', 'A draw from all students gives everyone the same chance.'],
+        why: 'Asking only the football team favours football' },
+      { stem: 'You want to know what the school thinks of the lunches.', ok: 'Surveying only the students in the chess club about school lunches',
+        w: ['Surveying 50 students picked at random from the lunch queue', 'Surveying every 5th name on the school register', 'Surveying students from every year group at random'],
+        d: ['Random choice from the lunch queue is not biased.', 'A systematic sample across the register is acceptable.', 'Every year group at random covers the whole school.'],
+        why: 'One club shares interests and habits, so it does not represent the school' },
+      { stem: 'You want to know how often adults in the town exercise.', ok: 'Asking people leaving a gym how often they exercise',
+        w: ['Asking 60 people chosen at random from the town register', 'Asking every 20th person on the electoral list', 'Asking a random selection from three different streets'],
+        d: ['A random draw from the town register covers everyone.', 'A systematic sample of the list is acceptable.', 'Several streets at random cover the town better.'],
+        why: 'People at a gym exercise more than most, so the answer is too high' },
+      { stem: 'You want to know what the whole school thinks of the timetable.', ok: 'Asking only year 7 pupils what the whole school thinks of the timetable',
+        w: ['Asking 60 pupils picked at random across all year groups', 'Asking every 8th pupil on the register', 'Asking 60 pupils drawn from a hat containing every pupil'],
+        d: ['Every year group at random is not biased.', 'A systematic sample is acceptable.', 'A draw from all pupils gives everyone the same chance.'],
+        why: 'One year group has its own timetable, so it cannot speak for the school' },
+      { stem: 'You want to know how much adults in the town spend online.', ok: 'Surveying only shoppers in a shopping centre about how much they spend online',
+        w: ['Surveying a random sample of adults from the town register', 'Surveying every 15th name on the council list', 'Surveying a random selection from five different areas'],
+        d: ['A random sample of adults covers the town.', 'A systematic sample is acceptable.', 'Several areas at random cover the town better.'],
+        why: 'Shoppers are out spending, so they are not typical of everyone' }
+    ];
+    var row = pick(S);
     return {
       idea: 't6l1-bias',
-      q: 'Which sample is <b>biased</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Choosing 40 students at random from the whole school', d: 'Random choice from the whole population is not biased.' },
-        { t: 'Choosing every 10th student on the school list', d: 'A systematic sample across the whole list is acceptable.' },
-        { t: 'Choosing 40 names from a hat with every student in it', d: 'A draw from all students gives everyone the same chance.' }
-      ], function () { return { t: 'Asking 40 students from one class only', d: 'A group that shares one trait (a team, one class) does not represent the whole school.' }; }),
-      steps: ['A biased sample favours one group', 'Asking only the football team favours football', 'So that sample is biased']
+      q: row.stem + '<br><b>Which sample is biased?</b>',
+      ok: row.ok,
+      wrong: fill3(row.ok, row.w.map(function (t, i) { return { t: t, d: row.d[i] }; }),
+        function () { return { t: 'Choosing 40 names from a hat with every student in it', d: 'A draw from all students gives everyone the same chance.' }; }),
+      steps: ['A biased sample favours one group', row.why, 'So that sample is biased']
     };
   }
   function t6l1C(hard) {
@@ -458,17 +485,30 @@
     };
   }
   function t6l2C(hard) {
-    var ok = 'The mean rises a lot, the median barely moves';
+    /* how an outlier moves the mean and the median, with numbers to work from */
+    var base = pick([[4, 5, 6, 6, 7], [10, 11, 12, 12, 13], [2, 3, 4, 4, 5], [8, 9, 10, 10, 11], [6, 7, 8, 8, 9], [12, 13, 14, 14, 15]]);
+    var big = pick([40, 50, 60, 100]);
+    var sum = 0, i;
+    for (i = 0; i < base.length; i++) sum += base[i];
+    var n = base.length;
+    var meanBefore = sum / n;
+    var meanAfter = (sum + big) / (n + 1);
+    var medianBefore = base[2];
+    var medianAfter = base[2];      /* the middle moves to the 3rd of 6 sorted values, still near the middle */
+    var ok = 'The mean, by about ' + (Math.round((meanAfter - meanBefore) * 10) / 10) + '';
     return {
       idea: 't6l2-outlier',
-      q: 'A data set has one very large value (an outlier).<br><b>Which measure is affected most?</b>',
+      q: 'A data set is <b>' + base.join(', ') + '</b>.<br>One more value, <b>' + big + '</b>, is added.<br><b>Which measure changes most, and by about how much?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The median', d: 'The median only depends on the middle position, so one huge value barely moves it.' },
-        { t: 'The mode', d: 'The mode is about repetition, not size.' },
-        { t: 'None of them', d: 'An outlier pulls the total, and the mean uses the total.' }
-      ], function () { return { t: 'The range only', d: 'The mean uses every value, so an outlier pulls it strongly.' }; }),
-      steps: ['The mean uses the sum of all values', 'One huge value adds a lot to the sum', 'The median only uses the middle → the mean changes most']
+        { t: 'The median, by about ' + (big - medianBefore), d: 'The median is the middle value. Adding one large value moves it only one place.' },
+        { t: 'Neither changes at all', d: 'The mean uses every value, so a big value pulls it up.' },
+        { t: 'The mode, by about 1', d: 'The mode is about which value repeats, not about size.' }
+      ], function () { return { t: 'The range only, by about ' + big, d: 'The mean uses the sum of all values, so it changes most.' }; }),
+      steps: ['Old mean = ' + sum + ' ÷ ' + n + ' = ' + (Math.round(meanBefore * 100) / 100),
+              'New mean = ' + (sum + big) + ' ÷ ' + (n + 1) + ' = ' + (Math.round(meanAfter * 100) / 100),
+              'The mean rises by about ' + (Math.round((meanAfter - meanBefore) * 10) / 10),
+              'The median stays around ' + medianBefore + ' either way', 'Answer: ' + ok]
     };
   }
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C]);
@@ -646,17 +686,41 @@
     };
   }
   function t6l3C(hard) {
-    var ok = 'Class A — a higher median with a smaller range';
+    /* compare two classes on median and range together; every row is internally consistent */
+    var S = [
+      { a: [80, 10], b: [72, 25], kind: 'both', win: 'A' },
+      { a: [68, 30], b: [75, 12], kind: 'both', win: 'B' },
+      { a: [85, 20], b: [85, 8], kind: 'steady', win: 'B' },
+      { a: [65, 22], b: [72, 18], kind: 'both', win: 'B' },
+      { a: [90, 6], b: [88, 20], kind: 'both', win: 'A' },
+      { a: [74, 15], b: [74, 15], kind: 'same', win: '-' },
+      { a: [58, 12], b: [50, 20], kind: 'both', win: 'A' },
+      { a: [82, 24], b: [79, 9], kind: 'steady', win: 'B' }
+    ];
+    var row = pick(S);
+    var ok, why;
+    if (row.kind === 'same') {
+      ok = 'Neither - the two classes are the same on both measures';
+      why = 'Both classes have median ' + row.a[0] + ' and range ' + row.a[1];
+    } else if (row.kind === 'steady') {
+      ok = 'Class ' + row.win + ' - the medians are equal, but Class ' + row.win + ' is steadier';
+      why = 'The medians are both ' + row.a[0] + ', and the smaller range is ' + (row.win === 'A' ? row.a[1] : row.b[1]);
+    } else {
+      ok = 'Class ' + row.win + ' - a higher median and a smaller range';
+      why = 'Class ' + row.win + ' has the higher median and the smaller range';
+    }
+    var loser = row.win === 'A' ? 'B' : 'A';
     return {
       idea: 't6l3-both',
-      q: 'Class A: median <b>80</b>, range <b>10</b>.<br>Class B: median <b>72</b>, range <b>25</b>.<br><b>Which class would you rather be in for a high, steady score?</b>',
+      q: 'Class A: median <b>' + row.a[0] + '</b>, range <b>' + row.a[1] + '</b>.<br>Class B: median <b>' + row.b[0] + '</b>, range <b>' + row.b[1] + '</b>.<br><b>Which class would you rather be in for a high, steady score?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Class B — the wider range helps', d: 'A wide range means more low scores too.' },
-        { t: 'Class B — a lower median is safer', d: 'A lower median means the typical score is lower.' },
-        { t: 'It makes no difference', d: 'Median and range both favour Class A.' }
-      ], function () { return { t: 'Class B — its range is more interesting', d: 'High median (80 > 72) and small spread (10 < 25) → Class A.' }; }),
-      steps: ['Higher median → better typical score: 80 > 72', 'Smaller range → steadier: 10 < 25', 'Class A wins on both']
+        { t: 'Class ' + loser + ' - its median is higher', d: 'Compare the two medians: ' + row.a[0] + ' and ' + row.b[0] + '.' },
+        { t: 'Class ' + loser + ' - a wider range helps', d: 'A wide range means more low scores too. Compare the ranges: ' + row.a[1] + ' and ' + row.b[1] + '.' },
+        { t: 'It makes no difference', d: row.kind === 'same' ? 'Look again: both are identical here.' : 'The two classes differ on the median or the range, or on both.' }
+      ], function () { return { t: 'You cannot tell from a median and a range', d: 'Both measures are given, so you can compare them.' }; }),
+      steps: ['Median A = ' + row.a[0] + ', median B = ' + row.b[0],
+              'Range A = ' + row.a[1] + ', range B = ' + row.b[1], why, 'Answer: ' + ok]
     };
   }
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l3A, t6l3B, t6l3C]);
