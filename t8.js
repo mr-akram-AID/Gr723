@@ -430,6 +430,7 @@
           var works = (a + b) > c;
           var ok = works ? 'Yes — a triangle is possible' : 'No — no triangle is possible';
           return {
+            idea: 't8l3-ineq',
             q: 'Can a triangle have sides <b>' + a + ' cm, ' + b + ' cm and ' + c + ' cm</b>?',
             ok: ok,
             wrong: fill3(ok, [
@@ -442,21 +443,25 @@
           };
         }
         if (kind === 2) {
+          var sg = pick([[5, 7, 50], [4, 6, 40], [6, 8, 35], [3, 7, 60], [5, 9, 45], [8, 10, 30], [7, 11, 25], [6, 9, 55]]);
+          var s1 = sg[0], s2 = sg[1], ang = sg[2];
           return {
-            q: 'Two sides <b>5 cm</b> and <b>7 cm</b>, with <b>50°</b> between them.<br><b>How many different triangles fit?</b>',
+            idea: 't8l3-sas-count',
+            q: 'Two sides <b>' + s1 + ' cm</b> and <b>' + s2 + ' cm</b>, with <b>' + ang + '°</b> between them.<br><b>How many different triangles fit?</b>',
             ok: 'Exactly one',
             wrong: [
               { t: 'Two', d: 'Two sides and the INCLUDED angle (SAS) fix one triangle.' },
-              { t: 'None', d: '5 + 7 > the third side, so a triangle exists.' },
+              { t: 'None', d: s1 + ' + ' + s2 + ' is greater than any third side these two can close, so a triangle exists.' },
               { t: 'Infinitely many', d: 'The included angle is fixed, so the third side is fixed too.' }
             ],
             steps: ['Two sides and the angle between them is SAS', 'SAS fixes exactly one triangle', 'Answer: exactly one'],
-            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: ['5 cm', '7 cm', '50°'] } })
+            fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: [s1 + ' cm', s2 + ' cm', ang + '°'] } })
           };
         }
         var p = ri(3, 6), q = ri(4, 8);
         var ok3 = 'Any length between ' + Math.abs(p - q) + ' and ' + (p + q);
         return {
+          idea: 't8l3-range',
           q: 'Two sides of a triangle are <b>' + p + ' cm</b> and <b>' + q + ' cm</b>.<br><b>What lengths can the third side have?</b>',
           ok: ok3,
           wrong: fill3(ok3, [
@@ -474,6 +479,7 @@
           var c = a + b;
           var ok = 'No — ' + a + ' + ' + b + ' = ' + c + ', which is not greater';
           return {
+            idea: 't8l3-flat',
             q: 'A student tries to draw a triangle with sides <b>' + a + ' cm, ' + b + ' cm and ' + c + ' cm</b>.<br><b>What happens?</b>',
             ok: ok,
             wrong: fill3(ok, [
@@ -486,21 +492,37 @@
           };
         }
         if (kind === 2) {
-          var ok2 = 'ASA — two angles and the side between them';
+          var which = ri(1, 3), cond, qtxt;
+          if (which === 1) {
+            var a1 = pick([35, 40, 45, 50, 55]), a2 = pick([55, 60, 65, 70]), sd = ri(4, 9);
+            cond = 'ASA — two angles and the side between them';
+            qtxt = 'A triangle has angles <b>' + a1 + '°</b> and <b>' + a2 + '°</b> with the <b>' + sd + ' cm</b> side between them.';
+          } else if (which === 2) {
+            var p1 = ri(5, 9), p2 = ri(6, 11), ag = pick([30, 35, 40, 45, 50, 60]);
+            cond = 'SAS — two sides and the included angle';
+            qtxt = 'A triangle has sides <b>' + p1 + ' cm</b> and <b>' + p2 + ' cm</b> with the <b>' + ag + '°</b> angle between them.';
+          } else {
+            var x1 = ri(3, 6), y1 = ri(4, 7), z1 = ri(5, 9);
+            cond = 'SSS — three sides';
+            qtxt = 'A triangle has sides <b>' + x1 + ' cm</b>, <b>' + y1 + ' cm</b> and <b>' + z1 + ' cm</b>.';
+          }
           return {
-            q: 'A triangle has angles <b>40°</b> and <b>65°</b> with the <b>6 cm</b> side between them.<br><b>Which condition is given?</b>',
-            ok: ok2,
+            idea: 't8l3-identify',
+            q: qtxt + '<br><b>Which condition is given?</b>',
+            ok: cond,
             wrong: [
-              { t: 'SSS — three sides', d: 'Only one side is given.' },
-              { t: 'SAS — two sides and the included angle', d: 'Only one side is given, and the angles are at its ends.' },
-              { t: 'SSA — two sides and a non-included angle', d: 'There is only one side here.' }
+              { t: 'SSS — three sides', d: 'SSS needs all three sides given.' },
+              { t: 'SAS — two sides and the included angle', d: 'SAS needs two sides and the angle between them.' },
+              { t: 'ASA — two angles and the side between them', d: 'ASA needs two angles and the side joining them.' },
+              { t: 'SSA — two sides and a non-included angle', d: 'In SSA the angle is not between the two given sides.' }
             ],
-            steps: ['Angle, side, angle in order', 'That is ASA', 'ASA fixes one triangle']
+            steps: ['The parts given are ' + cond, 'The name of a condition lists the parts that are given', 'Answer: ' + cond]
           };
         }
         var x = ri(3, 8);
         var ok3 = 'Between 0 cm and ' + (2 * x) + ' cm';
         return {
+          idea: 't8l3-isosceles-range',
           q: 'Two sides of a triangle are both <b>' + x + ' cm</b>.<br><b>What lengths can the third side have?</b>',
           ok: ok3,
           wrong: fill3(ok3, [
@@ -1453,45 +1475,107 @@
 
   /* 8-3 triangles with given conditions */
   function t8l3A(hard) {
-    var ok = 'No triangle';
+    /* three sets of sides: easy has exactly one that works, medium exactly one that fails */
+    function badSet() {
+      var a = ri(2, 5), b = ri(3, 7), c = a + b + ri(0, 2);
+      return [a, b, c].sort(function (x, y) { return x - y; });
+    }
+    function goodSet() {
+      var a = ri(3, 6), b = ri(4, 8), lo = Math.abs(a - b) + 1, hi = a + b - 1;
+      if (lo > hi) return [4, 5, 6];
+      return [a, b, ri(lo, hi)].sort(function (x, y) { return x - y; });
+    }
+    var sets = [], seen = {}, tries = 0, wantGood = hard ? 2 : 1, i, j, tmp;
+    while (sets.length < 3 && tries < 300) {
+      tries++;
+      var cand = (sets.length < wantGood) ? goodSet() : badSet();
+      var key = cand.join('-');
+      if (seen[key]) continue;
+      seen[key] = 1;
+      sets.push(cand);
+    }
+    for (i = sets.length - 1; i > 0; i--) {          /* mix the three sets up */
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = sets[i]; sets[i] = sets[j]; sets[j] = tmp;
+    }
+    var letters = ['A', 'B', 'C'], answerAt = -1, lines = [], sums = [];
+    for (i = 0; i < 3; i++) {
+      var st = sets[i], okSet = (st[0] + st[1]) > st[2];
+      var want = hard ? !okSet : okSet;
+      if (want) answerAt = i;
+      lines.push('<b>' + letters[i] + ':</b> ' + st[0] + ' cm, ' + st[1] + ' cm, ' + st[2] + ' cm');
+      sums.push(letters[i] + ': ' + st[0] + ' + ' + st[1] + ' = ' + (st[0] + st[1]) +
+        (okSet ? ' > ' : ' ≤ ') + st[2] + (okSet ? ' (a triangle)' : ' (no triangle)'));
+    }
+    var ok = 'Set ' + letters[answerAt];
     return {
-      idea: 't8l3-none',
-      q: 'You are asked to draw a triangle with sides <b>2 cm, 3 cm and 7 cm</b>.<br><b>How many triangles can you draw?</b>',
+      idea: 't8l3-pick',
+      q: 'Three sets of side lengths are shown.<br>' + lines.join('<br>') +
+         '<br><b>Which set ' + (hard ? 'CANNOT make' : 'CAN make') + ' a triangle?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Exactly one triangle', d: 'The two shorter sides must add to more than the longest.' },
-        { t: 'Infinitely many triangles', d: 'The sides do not even meet, so there is no triangle at all.' },
-        { t: 'Exactly two triangles', d: 'If the sides cannot close up, there is no triangle.' }
-      ], function () { return { t: 'As many as you like', d: 'Check 2 + 3 against 7.' }; }),
-      steps: ['2 + 3 = 5', '5 is not greater than 7', 'So no triangle can be drawn']
+        { t: 'Set ' + letters[(answerAt + 1) % 3], d: 'Add the two shorter sides of that set and compare with the longest.' },
+        { t: 'Set ' + letters[(answerAt + 2) % 3], d: 'Add the two shorter sides of that set and compare with the longest.' },
+        { t: 'All three sets', d: 'Only one set answers the question; test each with the triangle inequality.' }
+      ], function () { return { t: 'None of them', d: 'Test each set: two shorter sides must add to more than the longest.' }; }),
+      steps: sums.concat(['The answer is ' + ok]),
+      fig: fig({ k: 'table', a: { head: ['Set', 'Side 1', 'Side 2', 'Side 3'],
+        rows: [['A', sets[0][0], sets[0][1], sets[0][2]], ['B', sets[1][0], sets[1][1], sets[1][2]],
+               ['C', sets[2][0], sets[2][1], sets[2][2]]], colw: 64 } })
     };
   }
   function t8l3B(hard) {
     var ok = 'Infinitely many triangles';
+    if (!hard) {
+      var a1 = pick([25, 30, 35, 40, 45, 50, 55]), a2 = pick([55, 60, 65, 70, 75]);
+      if (a1 + a2 >= 180) a2 = 60;
+      var a3 = 180 - a1 - a2;
+      return {
+        idea: 't8l3-many',
+        q: 'You are given two angles of a triangle: <b>' + a1 + '°</b> and <b>' + a2 + '°</b>.<br><b>How many different triangles can you draw?</b>',
+        ok: ok,
+        wrong: fill3(ok, [
+          { t: 'Exactly one triangle', d: 'Angles fix the shape but not the size. Any size works.' },
+          { t: 'No triangle', d: a1 + ' + ' + a2 + ' = ' + (a1 + a2) + '°, so a third angle of ' + a3 + '° is possible.' },
+          { t: 'Exactly two triangles', d: 'You can draw the same shape larger or smaller as many times as you like.' }
+        ], function () { return { t: 'Three triangles', d: 'The angles fix the shape, and any side length gives a bigger or smaller copy.' }; }),
+        steps: ['The third angle is 180 − ' + a1 + ' − ' + a2 + ' = ' + a3 + '°',
+                'The angles fix the shape but not the size', 'So there are ' + ok]
+      };
+    }
+    var ang = pick([30, 35, 40, 45, 50, 60]), sd = pick([4, 5, 6, 8, 9, 10]);
     return {
       idea: 't8l3-many',
-      q: 'You are given two angles of a triangle: <b>50°</b> and <b>60°</b>.<br><b>How many different triangles can you draw?</b>',
+      q: 'You are given one angle of <b>' + ang + '°</b> and one side of <b>' + sd + ' cm</b>.<br><b>How many different triangles can you draw?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Exactly one triangle', d: 'Angles fix the shape but not the size. Any size works.' },
-        { t: 'No triangle', d: '50° + 60° = 110°, so a third angle of 70° is possible.' },
-        { t: 'Exactly two triangles', d: 'You can draw the same shape larger or smaller as many times as you like.' }
-      ], function () { return { t: 'Three triangles', d: 'The angles fix the shape, and any side length gives a bigger or smaller copy.' }; }),
-      steps: ['The third angle is 180 − 50 − 60 = 70°', 'The angles fix the shape but not the size', 'So there are infinitely many sizes']
+        { t: 'Exactly one triangle', d: 'One angle and one side leave the other two sides free.' },
+        { t: 'No triangle', d: 'A triangle with a ' + ang + '° angle and a ' + sd + ' cm side can be drawn.' },
+        { t: 'Exactly two triangles', d: 'Nothing limits the other two sides to one or two lengths.' }
+      ], function () { return { t: 'None, a side is missing', d: 'Nothing stops a triangle: only one side and one angle are fixed.' }; }),
+      steps: ['One angle and one side do not fix the other two sides',
+              'Those sides can take any lengths that close the shape', 'So there are ' + ok]
     };
   }
   function t8l3C(hard) {
-    var ok = 'One unique triangle';
+    /* SSA: the side opposite the given angle lies between the height and the side
+       beside the angle, so it cuts in two places and two triangles fit */
+    var tb = pick([[30, 6, 4], [30, 8, 5], [30, 10, 6], [45, 6, 5], [45, 8, 6], [45, 10, 8]]);
+    var ang = tb[0], beside = tb[1], opposite = tb[2];
+    var ok = 'Two triangles';
     return {
-      idea: 't8l3-sas',
-      q: 'You are given two sides of <b>4 cm</b> and <b>6 cm</b> and the <b>90°</b> angle between them.<br><b>How many triangles can you draw?</b>',
+      idea: 't8l3-ssa',
+      q: 'A triangle has an angle of <b>' + ang + '°</b>. The side next to that angle is <b>' + beside +
+         ' cm</b> and the side opposite it is <b>' + opposite + ' cm</b>.<br><b>How many triangles fit these conditions?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Infinitely many triangles', d: 'The angle between the two given sides locks the shape.' },
-        { t: 'No triangle', d: 'These conditions can be drawn.' },
-        { t: 'Exactly two triangles', d: 'The included angle fixes the third side, so only one triangle fits.' }
-      ], function () { return { t: 'It depends on which side is longest', d: 'Two sides and the angle between them fix the triangle.' }; }),
-      steps: ['Two sides and the included angle fix the third side', 'So exactly one triangle fits']
+        { t: 'Exactly one triangle', d: 'The angle is not between the two sides, so the far side can swing to two places.' },
+        { t: 'No triangle', d: 'The ' + opposite + ' cm side is long enough to reach the ' + beside + ' cm side.' },
+        { t: 'Infinitely many triangles', d: 'Only two positions of the far side work, not infinitely many.' }
+      ], function () { return { t: 'Three triangles', d: 'Draw the ' + ang + '° angle and the ' + beside + ' cm side, then swing the ' + opposite + ' cm side: it meets in two places.' }; }),
+      steps: ['The ' + ang + '° angle is not between the two given sides, so this is SSA',
+              'The ' + opposite + ' cm side is longer than the height and shorter than the ' + beside + ' cm side',
+              'It cuts in two places, so ' + ok.toLowerCase() + ' fit']
     };
   }
 

@@ -104,6 +104,7 @@
           var v2 = pick([0.55, 0.6, 0.75, 0.9, 0.95]), word2 = 'Likely';
           var use = Math.random() < 0.5 ? v : v2, ans = use === v ? word : word2;
           return {
+            idea: 't7l1-word',
             q: 'The probability of an event is <b>' + use + '</b>.<br><b>Which word best describes it?</b>',
             ok: ans,
             wrong: fill3(ans, [
@@ -120,6 +121,7 @@
           if (r >= b) r = b - 1;
           var p = n1(r / (r + b));
           return {
+            idea: 't7l1-bag-p',
             q: 'A bag holds ' + r + ' red and ' + b + ' blue marbles. One is picked at random.<br><b>What is P(red)?</b>',
             ok: s(p),
             wrong: fill3(s(p), [
@@ -134,6 +136,7 @@
         var pr = pick([0.2, 0.35, 0.4, 0.65, 0.8]);
         var comp = n1(1 - pr);
         return {
+          idea: 't7l1-complement',
           q: 'The probability that it rains tomorrow is <b>' + pr + '</b>.<br><b>What is the probability that it does not rain?</b>',
           ok: s(comp),
           wrong: fill3(s(comp), [
@@ -152,6 +155,7 @@
           var r = bag[0], b = bag[1];
           var p = r / (r + b);
           return {
+            idea: 't7l1-numline',
             q: 'A bag holds ' + r + ' red and ' + b + ' blue marbles. One marble is picked at random.<br><b>Drag the marker to P(red).</b>',
             ok: s(p),
             wrong: [
@@ -172,6 +176,7 @@
           while (Math.abs(pa - pc) < 1e-9 && guard < 50) { guard++; c = ri(2, 5); ct = ri(6, 10); if (c >= ct) c = ct - 1; pc = c / ct; }
           var more = pa > pc ? 'Bag A' : 'Bag B';
           return {
+            idea: 't7l1-table-compare',
             q: 'The table shows two bags of marbles.<br><b>From which bag is a red marble more likely?</b>',
             fig: fig({ k: 'table', a: { head: ['Bag', 'Red', 'Total'], rows: [['A', a, at], ['B', c, ct]], colw: 80 } }),
             ok: more,
@@ -186,6 +191,7 @@
         var d = pick([4, 5, 8, 10]), n = ri(1, d - 1);
         var okTxt = (d - n) + '/' + d;
         return {
+          idea: 't7l1-spinner-comp',
           q: 'A spinner has ' + d + ' equal sections and ' + n + ' of them are gold.<br><b>What is P(not gold)?</b>',
           ok: okTxt,
           wrong: fill3(okTxt, [
@@ -658,6 +664,7 @@
           var a = pick([2, 3, 4]), b = pick([2, 3, 5, 6]);
           var okTxt = String(a * b);
           return {
+            idea: 't7l5-count',
             q: 'A spinner has ' + a + ' sections, a cube ' + b + ' faces.<br><b>How many outcomes for one spin and roll?</b>',
             ok: okTxt,
             wrong: fill3(okTxt, [
@@ -671,6 +678,7 @@
         }
         if (kind === 2) {
           return {
+            idea: 't7l5-space',
             q: 'Two coins are flipped.<br><b>How many outcomes are in the sample space?</b>',
             ok: '4',
             wrong: [
@@ -685,6 +693,7 @@
         var sh = ri(2, 4), pa = ri(2, 5);
         var ok3 = String(sh * pa);
         return {
+          idea: 't7l5-count',
           q: 'A student has ' + sh + ' shirts and ' + pa + ' pairs of pants.<br><b>How many different outfits can be made?</b>',
           ok: ok3,
           wrong: fill3(ok3, [
@@ -700,6 +709,7 @@
         if (kind === 1) {
           var okTxt = '6';
           return {
+            idea: 't7l5-dice',
             q: 'Two number cubes are rolled and their sums are recorded.<br><b>How many of the outcomes give a sum of 7?</b>',
             ok: okTxt,
             wrong: [
@@ -715,6 +725,7 @@
           var n1v = pick([2, 3, 4]), n2v = pick([3, 4, 5]);
           var ok3 = String(n1v * n2v);
           return {
+            idea: 't7l5-count',
             q: 'A deli has ' + n1v + ' breads and ' + n2v + ' fillings.<br><b>How many sandwiches, one of each?</b>',
             ok: ok3,
             wrong: fill3(ok3, [
@@ -728,6 +739,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         }
         var okTxt2 = '12';
         return {
+          idea: 't7l5-count',
           q: 'Flip a coin, spin a 4-section spinner, roll a cube.<br><b>How many outcomes in all?</b>',
           ok: '48',
           wrong: [
@@ -1031,54 +1043,106 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* 7-1 likelihood */
   function t7l1A(hard) {
-    var ev = pick(['rolling a 6 on a number cube', 'picking a red card from a standard deck',
-      'a coin landing on heads', 'rolling a number greater than 4 on a number cube']);
-    var half = (ev === 'a coin landing on heads' || ev === 'picking a red card from a standard deck');
-    var ok = half ? 'Equally likely as not' : 'Possible but not certain';
+    /* name the likelihood of an event; the word follows from its probability */
+    var easyList = [
+      ['rolling a 6 on a number cube', 'Unlikely'],
+      ['rolling a number greater than 4 on a number cube', 'Unlikely'],
+      ['picking a heart from a standard deck of cards', 'Unlikely'],
+      ['a coin landing on heads', 'Equally likely as not'],
+      ['picking a red card from a standard deck of cards', 'Equally likely as not'],
+      ['rolling an even number on a number cube', 'Equally likely as not'],
+      ['rolling a number greater than 1 on a number cube', 'Likely'],
+      ['picking a card that is not a heart from a standard deck', 'Likely'],
+      ['rolling a number less than 7 on a number cube', 'Certain'],
+      ['rolling a 7 on a number cube', 'Impossible']
+    ];
+    var medList = [
+      ['picking a vowel from the word MATHEMATICS', 'Unlikely'],
+      ['picking the letter T from the word MATHEMATICS', 'Unlikely'],
+      ['picking a diamond from a standard deck of cards', 'Unlikely'],
+      ['rolling a number less than 5 on a number cube', 'Likely'],
+      ['picking a card that is not a spade from a standard deck', 'Likely'],
+      ['picking a blue marble from a bag that holds only red marbles', 'Impossible'],
+      ['rolling a number greater than 6 on a number cube', 'Impossible'],
+      ['picking a marble from a bag that holds only marbles', 'Certain'],
+      ['rolling a number that is either even or odd on a number cube', 'Certain']
+    ];
+    var row = pick(hard ? medList : easyList), ev = row[0], ok = row[1];
     return {
       idea: 't7l1-likelyword',
       q: 'Describe the likelihood of <b>' + ev + '</b>.',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Certain', d: 'Certain means it must happen every time. Other results are possible here.' },
-        { t: 'Impossible', d: 'Impossible means it can never happen. This result can happen.' },
-        { t: 'Equally likely as not', d: 'Equally likely as not means a probability of 1/2. This event has a different chance.' },
-        { t: 'Possible but not certain', d: 'This event is exactly as likely to happen as not, so it has its own name: equally likely as not.' }
-      ], function () { return { t: 'Likely', d: 'There is more than one possible result, so this event is possible but not certain.' }; }),
-      steps: half
-        ? ['Half of the results fit: a coin has 2 sides, a deck has 26 red of 52', 'So it is as likely to happen as not', 'Answer: equally likely as not']
-        : ['The event can happen, so it is not impossible', 'Other results can happen, so it is not certain', 'So it is possible but not certain']
+        { t: 'Certain', d: 'Certain means it must happen every time, so the probability is 1. Here other results are possible.' },
+        { t: 'Impossible', d: 'Impossible means it can never happen, so the probability is 0. This result can happen.' },
+        { t: 'Equally likely as not', d: 'Equally likely as not means a probability of exactly 1/2. This event does not sit at 1/2.' },
+        { t: 'Likely', d: 'Likely means the probability is more than 1/2. Count how many results fit.' },
+        { t: 'Unlikely', d: 'Unlikely means the probability is less than 1/2. Count how many results fit.' }
+      ], function () { return { t: 'Likely', d: 'Count the results that fit and compare with all the results.' }; }),
+      steps: ['Compare how many results fit with how many results there are',
+              'Below 1/2 is unlikely, exactly 1/2 is an even chance, above 1/2 is likely',
+              'Answer: ' + ok]
     };
   }
   function t7l1B(hard) {
-    var p = pick([0, 1]);
-    var ok = p === 0 ? '0' : '1';
-    var ev = p === 0 ? 'rolling a 7 on a number cube' : 'rolling a number less than 7 on a number cube';
+    var easyList = [
+      ['rolling a 7 on a number cube', '0'],
+      ['rolling a number less than 7 on a number cube', '1'],
+      ['picking a green ball from a bag that holds only red balls', '0'],
+      ['picking a red ball from a bag that holds only red balls', '1'],
+      ['spinning an 8 on a spinner numbered 1 to 6', '0'],
+      ['spinning a number from 1 to 6 on a spinner numbered 1 to 6', '1'],
+      ['rolling a number less than 1 on a number cube', '0'],
+      ['picking a letter from the word CAT that is not in the alphabet', '0']
+    ];
+    var medList = [
+      ['picking a marble that is red or blue from a bag of 5 red and 5 blue marbles', '1'],
+      ['rolling a number greater than 6 on a number cube', '0'],
+      ['picking a day of the week that starts with the letter Q', '0'],
+      ['picking a day of the week from Monday to Sunday', '1'],
+      ['picking a card that is neither red nor black from a standard deck', '0'],
+      ['picking a card that is red or black from a standard deck', '1']
+    ];
+    var row = pick(hard ? medList : easyList), ev = row[0], ok = row[1];
     return {
       idea: 't7l1-zeroone',
       q: 'What is the probability of <b>' + ev + '</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '1/6', d: 'A probability of 1/6 means one of six equally likely results. Count how many results fit.' },
-        { t: '6', d: 'Probability is never greater than 1. Count the results that fit and divide by all results.' },
-        { t: '1/2', d: '1/2 is the chance when exactly half the results fit. Count them here.' }
-      ], function () { return { t: p === 0 ? '1/7' : '7/6', d: 'A number cube has only 6 results. Compare the results that fit with 6.' }; }),
-      steps: ['Count the results that fit: ' + (p === 0 ? 0 : 6), 'There are 6 equally likely results', 'Probability = ' + (p === 0 ? '0/6 = 0' : '6/6 = 1')]
+        { t: '1/6', d: 'A probability of 1/6 means exactly one of six equally likely results fits. Count how many fit here.' },
+        { t: '6', d: 'Probability is never greater than 1.' },
+        { t: '1/2', d: '1/2 is the chance when exactly half the results fit.' }
+      ], function () { return { t: ok === '0' ? '1/7' : '7/6', d: 'Compare the results that fit with all the results.' }; }),
+      steps: [ok === '0' ? 'No result fits this event' : 'Every possible result fits this event',
+              'A probability of 0 means impossible, and 1 means certain',
+              'Answer: ' + ok]
     };
   }
   function t7l1C(hard) {
-    var a = pick(['rolling an even number on a number cube', 'picking a consonant from the word MATH']);
-    var b = pick(['rolling a 2 on a number cube', 'picking the letter M from the word MATH']);
-    var ok = a;
+    var pairs = [
+      ['rolling an even number on a number cube', 'rolling a 2 on a number cube', 'A'],
+      ['picking a consonant from the word MATH', 'picking the letter M from the word MATH', 'A'],
+      ['rolling a number greater than 4 on a number cube', 'rolling a 6 on a number cube', 'A'],
+      ['picking a red card from a deck', 'picking the ace of spades from a deck', 'A'],
+      ['picking a face card from a deck', 'picking a king from a deck', 'A'],
+      ['rolling an odd number on a number cube', 'rolling a number greater than 4 on a number cube', 'A'],
+      ['picking a vowel from the word MATHEMATICS', 'picking the letter T from the word MATHEMATICS', 'A'],
+      ['picking a heart from a deck', 'picking a spade from a deck', 'They are equally likely'],
+      ['rolling a number less than 3 on a number cube', 'rolling a number greater than 4 on a number cube', 'They are equally likely'],
+      ['picking a queen from a deck', 'picking a club from a deck', 'B']
+    ];
+    var row = pick(pairs), evA = row[0], evB = row[1], ok = row[2];
     return {
       idea: 't7l1-compare',
-      q: 'Which event is <b>more likely</b>?',
+      q: 'Which event is <b>more likely</b>?<br><b>A:</b> ' + evA + '<br><b>B:</b> ' + evB,
       ok: ok,
       wrong: fill3(ok, [
-        { t: b, d: 'Count the results that fit each event. The one with more results is more likely.' },
+        { t: 'A', d: 'Count how many results fit each event. The one with more of them is more likely.' },
+        { t: 'B', d: 'Count how many results fit each event. The one with more of them is more likely.' },
         { t: 'They are equally likely', d: 'The two events do not fit the same number of results.' }
-      ], function () { return { t: 'Neither, both are impossible', d: 'Both events can happen, so one must be more likely.' }; }),
-      steps: ['Event 1 fits more of the possible results', 'More results that fit means a greater probability', 'So event 1 is more likely']
+      ], function () { return { t: 'Neither, both are impossible', d: 'Both events can happen, so compare how many results fit each one.' }; }),
+      steps: ['Count the results that fit event A', 'Count the results that fit event B',
+              'The event with more results that fit is more likely', 'Answer: ' + ok]
     };
   }
 
@@ -1394,7 +1458,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     var total = breads * fills * (cheese ? cheese : 1);
     var okTxt = String(total);
     return {
-      idea: 't7x5-menu',
+      idea: 't7l5-count',
       q: 'A sandwich shop offers <b>' + breads + ' breads</b> and <b>' + fills + ' fillings</b>' +
          (cheese ? (' and <b>' + cheese + ' cheeses</b>') : '') +
          '.<br><b>How many different sandwiches can be made with one of each?</b>',
@@ -1414,7 +1478,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     var s = ri(2, 8), total = 6 * s;
     var okTxt = String(total);
     return {
-      idea: 't7x5-spinnerCube',
+      idea: 't7l5-count',
       q: 'A spinner has <b>' + s + ' equal sections</b> and a number cube is rolled.<br><b>How many outcomes are in the sample space?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
@@ -1434,7 +1498,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     var n = counts[k - 2];
     var okTxt = String(n);
     return {
-      idea: 't7x5-diceSum',
+      idea: 't7l5-dice',
       q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes give a sum of ' + k + '?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
@@ -1449,6 +1513,195 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     };
   }
   moreIdeas(LbyCode(T7, '7-5').gen, [t7x5A, t7x5B, t7x5C]);
+
+  /* ═══════════ task labels + extra tasks (15 Dec 2026, pack 2) ═══════════
+     The old 7-5 generators had no idea label, so the quiz builder treated
+     "a deli has…", "a sandwich shop offers…" and "flip a coin, spin, roll"
+     as three different ideas when they are one task: multiply the choices.
+     They now carry the same label as the labelled generators, so the builder
+     spreads the tasks apart instead of spreading one task across wordings. */
+  function mediumIdeas(G, fns) {
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function wrongPick(okTxt, cands) {
+    var seen = {}, out = [], i;
+    seen[String(okTxt)] = 1;
+    for (i = 0; i < cands.length && out.length < 3; i++) {
+      if (!cands[i] || cands[i].t == null) continue;
+      var t = String(cands[i].t);
+      if (seen[t]) continue;
+      seen[t] = 1;
+      out.push(cands[i]);
+    }
+    return out;
+  }
+  function sn2(n) { return (n < 0 ? '\u2212' + Math.abs(n) : String(n)); }
+
+  /* ---- 7-5: two more tasks (complement counting, counting by property) ---- */
+  var DICECOUNT = [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]; /* sums 2..12 */
+  function t7y5A() {                       /* complement */
+    var k = pick([4, 5, 6, 7, 8, 9, 10]);
+    var n = DICECOUNT[k - 2], rest = 36 - n;
+    var okTxt = String(rest);
+    return {
+      idea: 't7l5-complement',
+      q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes do NOT give a sum of ' + k + '?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(n), d: 'That is how many DO give ' + k + '. The question asks for the rest: 36 \u2212 ' + n + '.' },
+        { t: String(36), d: 'Some outcomes do give ' + k + ', so the answer is less than 36.' },
+        { t: String(36 - n + 1), d: 'Subtract from 36: 36 \u2212 ' + n + ' = ' + rest + '.' },
+        { t: String(n + 6), d: 'Count the ' + k + ' outcomes first, then subtract from 36.' }
+      ]),
+      steps: ['Count the outcomes that give ' + k + ': ' + n,
+              'The whole sample space has 36 outcomes',
+              'Not ' + k + ' = 36 \u2212 ' + n + ' = ' + okTxt]
+    };
+  }
+  function t7y5B() {                       /* count by a property */
+    var mode = pick(['even', 'greater', 'same']);
+    var n, label;
+    if (mode === 'even') { n = 18; label = 'an even sum'; }
+    else if (mode === 'greater') { var k = pick([8, 9, 10]); n = 36 - (k - 1) * (k - 2) / 2; label = 'a sum greater than ' + k; }
+    else { n = 6; label = 'the same number on both cubes'; }
+    var okTxt = String(n);
+    return {
+      idea: 't7l5-property',
+      q: 'Two number cubes are rolled.<br><b>How many of the 36 outcomes give ' + label + '?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(36 - n), d: 'That is the opposite count. The question asks for the ones that do give ' + label + '.' },
+        { t: String(n + 2), d: 'List the pairs in the 6 by 6 table that give ' + label + '.' },
+        { t: String(Math.max(1, n - 2)), d: 'List the pairs in the 6 by 6 table that give ' + label + '.' },
+        { t: String(n * 2), d: 'The sample space only has 36 outcomes in total.' }
+      ]),
+      steps: ['List the pairs in the 6 by 6 table that give ' + label,
+              'Count them: ' + n,
+              'Answer: ' + okTxt + ' of the 36 outcomes']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-5').gen, [t7y5A, t7y5B]);
+
+  /* ---- 7-6 medium: three more tasks ---- */
+  function t7y6A() {                       /* complement probability */
+    var a = ri(1, 5), b = ri(1, 6), den = a + b;
+    if (a === b) b = (b % 6) + 1;
+    den = a + b;
+    var okTxt = frac(b, den);
+    return {
+      idea: 't7l6-not',
+      q: 'A bag holds <b>' + a + ' gold</b> and <b>' + b + ' silver</b> marbles. One is picked.<br><b>What is P(not gold)?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: frac(a, den), d: 'That is P(gold). P(not gold) = 1 \u2212 ' + frac(a, den) + '.' },
+        { t: frac(a, den) === frac(b, den) ? frac(a, den + 1) : frac(a, den), d: 'The two probabilities add to 1, so subtract from 1.' },
+        { t: frac(b, a), d: 'The bottom is the total number of marbles: ' + den + '.' },
+        { t: frac(a + b, den), d: 'A probability cannot be more than 1.' }
+      ]),
+      steps: ['P(gold) = ' + a + '/' + den,
+              'P(not gold) = 1 \u2212 ' + a + '/' + den,
+              'Answer: ' + okTxt]
+    };
+  }
+  function t7y6B() {                       /* draw, replace, draw */
+    var g = ri(1, 4), s = ri(2, 6);
+    if (g === s) s = s + 1;
+    var tot = g + s;
+    var okTxt = frac(g * s, tot * tot);
+    return {
+      idea: 't7l6-replace',
+      q: 'A bag holds <b>' + g + ' gold</b> and <b>' + s + ' silver</b> marbles. One is drawn, put back, then another is drawn.<br><b>What is P(gold then silver)?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: frac(g * s, tot * (tot - 1)), d: 'The marble is put back, so the second draw still has ' + tot + ' marbles.' },
+        { t: frac(g + s, tot * 2), d: 'Multiply the two probabilities: ' + frac(g, tot) + ' \u00d7 ' + frac(s, tot) + '.' },
+        { t: frac(s, tot), d: 'That is only the second draw. Multiply by the first.' },
+        { t: frac(g, tot), d: 'That is only the first draw. Multiply by the second.' }
+      ]),
+      steps: ['P(gold) = ' + g + '/' + tot,
+              'With replacement, P(silver) = ' + s + '/' + tot,
+              'Multiply: ' + okTxt]
+    };
+  }
+  function t7y6C() {                       /* three independent events */
+    var side = pick([4, 5, 6, 8]);
+    var okTxt = frac(1, 2 * 6 * side);
+    return {
+      idea: 't7l6-three',
+      q: 'A coin is flipped, a number cube is rolled, and a spinner with <b>' + side + ' equal sections</b> is spun.<br><b>What is P(heads, then a 6, then the first section)?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: frac(1, 2 + 6 + side), d: 'Independent events multiply, they do not add: 1/2 \u00d7 1/6 \u00d7 1/' + side + '.' },
+        { t: frac(1, 6 * side), d: 'That leaves out the coin: 1/2 \u00d7 1/6 \u00d7 1/' + side + '.' },
+        { t: frac(1, 2 * side), d: 'That leaves out the cube: 1/2 \u00d7 1/6 \u00d7 1/' + side + '.' },
+        { t: frac(1, 2 * 6), d: 'That leaves out the spinner: 1/2 \u00d7 1/6 \u00d7 1/' + side + '.' }
+      ]),
+      steps: ['P(heads) = 1/2, P(6) = 1/6, P(first section) = 1/' + side,
+              'Independent events multiply: 1/2 \u00d7 1/6 \u00d7 1/' + side + ' = 1/' + (2 * 6 * side),
+              'Answer: ' + okTxt]
+    };
+  }
+  mediumIdeas(LbyCode(T7, '7-6').gen, [t7y6A, t7y6B, t7y6C]);
+
+  /* ---- 7-7 medium: three more tasks ---- */
+  function t7y7A() {                       /* read a simulation result */
+    var trials = pick([20, 25, 40, 50]), hits = ri(4, trials - 4);
+    var okTxt = frac(hits, trials);
+    return {
+      idea: 't7l7-result',
+      q: 'A simulation ran <b>' + trials + ' trials</b> and the event happened <b>' + hits + ' times</b>.<br><b>What probability does the simulation estimate?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: frac(trials - hits, trials), d: 'That estimates the event NOT happening. Use the times it happened.' },
+        { t: frac(hits, trials - hits), d: 'Divide by the number of trials (' + trials + '), not by the failures.' },
+        { t: frac(trials, hits), d: 'A probability is at most 1, so the smaller number goes on top.' },
+        { t: frac(1, trials), d: 'Count the successes: ' + hits + ' out of ' + trials + '.' }
+      ]),
+      steps: ['Estimated probability = successes \u00f7 trials',
+              hits + ' \u00f7 ' + trials + ' = ' + okTxt,
+              'Answer: ' + okTxt]
+    };
+  }
+  function t7y7B() {                       /* count successes in random digits */
+    var trials = pick([10, 20, 25]), success = ri(1, 4), digits = [];
+    var hits = 0;
+    for (var i = 0; i < trials; i++) { var d = ri(0, 9); digits.push(d); if (d < success) hits++; }
+    if (hits === 0) { digits[0] = 0; hits = 1; }
+    var okTxt = String(hits);
+    return {
+      idea: 't7l7-digits',
+      q: 'A simulation uses random digits, and a digit below <b>' + success + '</b> counts as a success.<br>Digits: <b>' + digits.join(' ') + '</b><br><b>How many of the ' + trials + ' trials were successes?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: String(trials - hits), d: 'Count the digits that are below ' + success + ', not the ones above.' },
+        { t: String(hits + 1), d: 'Count carefully: only the digits 0 to ' + (success - 1) + ' count.' },
+        { t: String(Math.max(1, hits - 1)), d: 'Count carefully: only the digits 0 to ' + (success - 1) + ' count.' },
+        { t: String(trials), d: 'Not every digit is below ' + success + '.' }
+      ]),
+      steps: ['A success is a digit 0 to ' + (success - 1),
+              'Count them in the list: ' + hits,
+              'Answer: ' + okTxt + ' successes out of ' + trials]
+    };
+  }
+  function t7y7C() {                       /* is the model fair? */
+    var trials = pick([20, 40, 50]), expectHalf = trials / 2, got = Math.round(expectHalf + pick([-1, 1]) * (trials >= 40 ? 6 : 4));
+    var close = Math.abs(got - expectHalf) <= trials * 0.15;
+    var okTxt = close ? 'Yes - the result is close to what the model predicts' : 'No - the result is far from what the model predicts';
+    return {
+      idea: 't7l7-fair',
+      q: 'A model says a coin is fair, so heads should come up half the time. In <b>' + trials + ' flips</b> heads came up <b>' + got + ' times</b>.<br><b>Does the result fit the model?</b>',
+      ok: okTxt,
+      wrong: wrongPick(okTxt, [
+        { t: close ? 'No - the result is far from what the model predicts' : 'Yes - the result is close to what the model predicts', d: 'The model predicts ' + expectHalf + ' heads; the run gave ' + got + '.' },
+        { t: 'You cannot tell from one simulation', d: 'One run of ' + trials + ' is enough to see whether the result is in the expected range.' },
+        { t: 'The model must be wrong because the counts are not equal', d: 'A fair coin rarely lands exactly ' + expectHalf + ' and ' + expectHalf + '; small gaps are normal.' }
+      ]),
+      steps: ['The model predicts half of ' + trials + ' = ' + expectHalf + ' heads',
+              'The run gave ' + got + ' heads, a gap of ' + Math.abs(got - expectHalf),
+              'That gap is ' + (close ? 'small enough to fit the model' : 'too large to fit the model')]
+    };
+  }
+  mediumIdeas(LbyCode(T7, '7-7').gen, [t7y7A, t7y7B, t7y7C]);
 
   hook();
 })();

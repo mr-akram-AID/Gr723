@@ -422,7 +422,10 @@ var G7 = (function () {
     }
     return keep.join(' ');
   }
-  function ideaOf(q) { return (q && q.idea) ? ('i:' + q.idea) : qShape(q && q.q); }
+  /* a task is the authored generator that produced the question, so one big
+     generator cannot fill a quiz; an explicit `idea` label wins, because a
+     single generator may deliberately carry several different tasks */
+  function ideaOf(q, gi) { return (q && q.idea) ? ('i:' + q.idea) : (gi == null ? qShape(q && q.q) : 'f:' + gi); }
 
   function ideaFns(L, level) {
     var out = [], g = L && L.gen, i, x;
@@ -441,7 +444,7 @@ var G7 = (function () {
     var q = null;
     try { q = fns[i % fns.length](); } catch (e) { q = null; }
     if (!q || !q.q || q.ok == null) return null;
-    q._idea = ideaOf(q);
+    q._idea = ideaOf(q, i % fns.length);
     return q;
   }
 
@@ -501,10 +504,11 @@ var G7 = (function () {
       guard++;
       var q3 = drawOne(fns, guard + out.length);
       if (!q3) continue;
-      var k3 = q3.q + '|' + (q3.fig || '');
+      var f3 = finalizeQ(q3);
+      var k3 = f3.q + '|' + (f3.fig || '');   /* key the finished text: tidying can make two raw items identical */
       if (usedK[k3]) continue;
       usedK[k3] = 1;
-      out.push(finalizeQ(q3));
+      out.push(f3);
       fresh++;
     }
     return out;
