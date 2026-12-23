@@ -85,11 +85,11 @@
     id: 't6l1', code: '6-1', video: 'WYJA_y-hdD4', title: 'Populations and Samples',
     sub: 'Population · sample · random and biased samples',
     calc: false,
-    hintA: '🧭 Ask yourself: who is the WHOLE group the question is about? That is the population. Who was actually asked? That is the sample.',
-    hintB: '👣 A random sample gives every member of the population the same chance of being picked. If one kind of person is more likely to be picked, the sample is biased.',
-    hintC: '🗺️ The answer is the size of the whole group, not the size of the sample.',
+    hintA: '🧭 Ask: who is the whole group the question is about? That is the population. Who was actually asked? That is the sample.',
+    hintB: '👣 A random sample gives every member the same chance of being picked. If one kind of person is more likely, the sample is biased.',
+    hintC: '🗺️ The population is the size of the whole group, not the size of the sample.',
     guide: {
-      key: 'A population is the entire group you want to know about. A sample is the part you actually measure. A random sample represents the population; a biased sample favours some members, so its results cannot be trusted for the whole group.',
+      key: 'A population is the whole group you want to know about. A sample is the part you measure. A random sample gives every member the same chance, so it stands for the population fairly.',
       rules: [
         { h: 'POPULATION', b: 'The whole group: every student in the school, every fish in the lake' },
         { h: 'SAMPLE', b: 'The part you measure: 40 students, 60 fish' },
@@ -98,10 +98,14 @@
         { h: 'ESTIMATE FROM A SAMPLE', b: 'part ÷ sample × population' }
       ],
       steps: [
-        'Ask who the whole group is. The population is everybody the question is about, even the ones nobody asked.',
-        'Ask who was actually measured. The sample is the part that was asked or tested, and it is always smaller than the population.',
-        'Check how the sample was chosen. If every member of the population had the same chance of being picked, the sample is random and can speak for the whole group.',
-        'Look for a group that is over-represented: one class, one team, one club, or people who chose to answer. That is a biased sample, and its results cannot be trusted for the whole population.',
+        'Ask who the whole group is.',
+        'The population is everybody the question is about, even the ones nobody asked.',
+        'Ask who was actually measured.',
+        'The sample is the part that was asked or tested, and it is always smaller than the population.',
+        'Check how the sample was chosen.',
+        'If every member of the population had the same chance of being picked, the sample is random and can speak for the whole group.',
+        'Look for a group that is over-represented: one class, one team, one club, or people who chose to answer.',
+        'That is a biased sample, and its results cannot be trusted for the whole population.',
         'To estimate a count for the whole population, divide the part by the sample size, then multiply by the population size.',
         'Say which number is which in your answer: the sample size is not the population size.',
       ],
@@ -291,11 +295,11 @@
     id: 't6l2', code: '6-2', video: 'xvClNIz1ot8', title: 'Draw Inferences from Data',
     sub: 'Dot plots · mean, median, mode, range · estimates from samples',
     calc: true,
-    hintA: '🧭 Put the data in order first. Mean uses every value; median is the middle; mode is the most frequent; range is largest − smallest.',
-    hintB: '👣 Mean = total ÷ how many. Median = middle of the ordered list (average the two middle values if the count is even). Range = max − min.',
-    hintC: '🗺️ The answer is one number — check whether the question asks for mean, median, mode or range.',
+    hintA: '🧭 Put the data in order first. The mean uses every value, the median is the middle, the mode is the most frequent, the range is biggest − smallest.',
+    hintB: '👣 Mean = total ÷ how many. Median = the middle of the ordered list (average the two middle values when the count is even). Range = biggest − smallest.',
+    hintC: '🗺️ The answer is one number: check whether the question asks for mean, median, mode or range.',
     guide: {
-      key: 'A sample gives numbers; statistics describe them. The mean balances the data, the median is the middle value, the mode is the most frequent value, and the range measures how spread out the data are.',
+      key: 'The mean is the average. The median is the middle value. The mode is the value that appears most. The range is biggest − smallest.',
       rules: [
         { h: 'MEAN', b: 'Add every value, divide by how many values' },
         { h: 'MEDIAN', b: 'Order the values, take the middle one (average the two middle ones if there is an even count)' },
@@ -307,8 +311,10 @@
         'Put the data in order from smallest to largest first, because the median and the range both need the order.',
         'Read the question again to see which statistic it wants, since each one is computed a different way.',
         'For the mean, add every value and divide by how many values there are.',
-        'For the median, take the middle value of the ordered list. If there is an even number of values, average the two middle ones.',
-        'For the mode, find the value that appears most often. For the range, subtract the smallest from the largest.',
+        'For the median, take the middle value of the ordered list.',
+        'If there is an even number of values, average the two middle ones.',
+        'For the mode, find the value that appears most often.',
+        'For the range, subtract the smallest from the largest.',
         'If the question asks about a bigger group, use the sample to estimate: the sample mean times the population size, or the part over the sample times the population.',
       ],
       ex: [
@@ -566,11 +572,11 @@
     id: 't6l3', code: '6-3', video: 'vlHkaWLXK1Y', title: 'Make Comparative Inferences About Populations',
     sub: 'Compare two populations with dot plots and box plots',
     calc: true,
-    hintA: '🧭 Two data sets are compared by a statistic: mean, median, range or IQR. Find the same statistic for both, then compare.',
-    hintB: '👣 The set with the larger mean or median is generally higher. The set with the larger range or IQR is more spread out (less consistent).',
-    hintC: '🗺️ The answer names the class and the statistic — for example "Class A, because its median is higher".',
+    hintA: '🧭 Compare the same statistic in both sets: mean, median or range.',
+    hintB: '👣 The set with the bigger mean or median is higher. The set with the bigger range is more spread out (less consistent).',
+    hintC: '🗺️ Name the set and the statistic: "Class A, because its median is higher".',
     guide: {
-      key: 'To compare two populations, compare the same statistic in both samples. A larger median or mean means the values are generally higher; a larger range or IQR means they are more spread out, so less consistent.',
+      key: 'To compare two populations, compare the same statistic in both samples. A bigger mean or median means the values are higher on average.',
       rules: [
         { h: 'CENTER', b: 'Mean or median tells you which group is generally higher' },
         { h: 'SPREAD', b: 'Range or IQR tells you which group is more consistent' },
@@ -581,8 +587,10 @@
         'Decide which statistic you are comparing before you touch the numbers: the centre for which group is generally higher, or the spread for which group is more consistent.',
         'Find that same statistic in both samples, using exactly the same method for each, so the comparison is fair.',
         'Compare the two numbers and say the direction out loud: the larger median means the group is generally higher.',
-        'If the question asks about consistency, use the range or the spread. The smaller spread means the values stay closer together.',
-        'Look at how much the two sets overlap. If they overlap a lot, one statistic is weak evidence, so say so rather than claiming a big difference.',
+        'If the question asks about consistency, use the range or the spread.',
+        'The smaller spread means the values stay closer together.',
+        'Look at how much the two sets overlap.',
+        'If they overlap a lot, one statistic is weak evidence, so say so rather than claiming a big difference.',
         'Write the answer with the group name and the statistic: group A, because its median is greater.',
       ],
       ex: [
@@ -784,11 +792,11 @@
     id: 't6l4', code: '6-4', video: 'KctMMqkJt-I', title: 'Make More Comparative Inferences About Populations',
     sub: 'Line plots · mean absolute deviation · judging an inference',
     calc: true,
-    hintA: '🧭 Mean absolute deviation (MAD) measures spread: find the mean, then the distance of every value from the mean, then average those distances.',
-    hintB: '👣 MAD steps: mean → subtract the mean from each value → take the absolute value → add → divide by how many.',
+    hintA: '🧭 Mean absolute deviation (MAD) means spread: find the mean, then the distance of every value from the mean, then average those distances.',
+    hintB: '👣 MAD steps: mean → value − mean → drop the minus sign → add → divide by how many.',
     hintC: '🗺️ The answer is a distance, so it is never negative.',
     guide: {
-      key: 'The mean absolute deviation (MAD) is the average distance of the data from the mean. A larger MAD means the data are more spread out. Two samples can have the same mean and still differ in spread, so compare both centre and spread before believing an inference.',
+      key: 'The mean absolute deviation (MAD) is the average distance of the data from the mean. A bigger MAD means the data is more spread out.',
       rules: [
         { h: 'MAD', b: 'mean of |value − mean|' },
         { h: 'SMALL MAD', b: 'values cluster near the mean → consistent' },
@@ -800,7 +808,8 @@
         'Find the mean of the data first, because every distance in the next step is measured from it.',
         'Subtract the mean from each value and ignore the minus signs, since we only care how far away each value is.',
         'Write those distances in a row and add them up.',
-        'Divide the total by how many values there are. That answer is the mean absolute deviation.',
+        'Divide the total by how many values there are.',
+        'That answer is the mean absolute deviation.',
         'Compare the two sets: the smaller deviation means the values sit closer to the mean and the set is more consistent.',
         'Check that the answer is a distance, so it can never be negative, and that it is smaller than the range.',
       ],
@@ -978,6 +987,328 @@
   }
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l4A, t6l4B, t6l4C]);
 
+
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function LbyCode(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+  /* ---- 6-1 ---- */
+  function t6n1A(hard) {
+    var n = ri(6, hard ? 12 : 9) * 100;
+    var ok = n + ' students chosen at random from all classes';
+    return {
+      idea: 't6n1-best-sample',
+      q: 'A school wants to know the favourite sport of all <b>' + n + ' students</b>.<br><b>Which sample is best?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The ' + (n / 10) + ' students in the football team', d: 'They all like football, so the answer would be biased.' },
+        { t: 'The first ' + (n / 10) + ' students who arrive in the morning', d: 'Early arrivals are not the whole school. Choose at random.' },
+        { t: 'The ' + (n / 10) + ' students in one class', d: 'One class does not stand for ' + n + ' students.' }
+      ], function () { return { t: 'Any ' + (n / 10) + ' students', d: 'The sample must be random and from all classes.' }; }),
+      steps: ['A good sample is random', 'It must come from the whole population of ' + n, 'Answer: ' + ok]
+    };
+  }
+  function t6n1B(hard) {
+    var ok = 'No — the team is biased towards that sport';
+    return {
+      idea: 't6n1-biased',
+      q: 'To find the favourite sport of the school, a student asks the members of the school football team.<br><b>Is this a good sample?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — they are students too', d: 'They all chose football, so the result would be biased.' },
+        { t: 'Yes — if the team is large', d: 'Size does not fix bias. The team is not a random sample.' },
+        { t: 'Yes — they know about sports', d: 'Knowing about sports is not the point. The sample must be random.' }
+      ], function () { return { t: 'Yes — the team is easy to ask', d: 'Being easy does not make a sample random.' }; }),
+      steps: ['The team all play football', 'So their answers do not represent the school', 'The sample is biased']
+    };
+  }
+  function t6n1C(hard) {
+    var n = ri(3, hard ? 9 : 6) * 10;
+    var ok = 'All the customers of the shop';
+    return {
+      idea: 't6n1-population',
+      q: 'A shop asks <b>' + n + ' customers</b> chosen at random which drink to stock.<br><b>What is the population?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The ' + n + ' customers they asked', d: 'That is the sample. The population is everyone the shop cares about.' },
+        { t: 'The drinks in the shop', d: 'The population is people, not drinks.' },
+        { t: 'The shop workers', d: 'The question is about customers, so they are the population.' }
+      ], function () { return { t: 'The people who buy that drink', d: 'The population is all the customers of the shop.' }; }),
+      steps: ['The population is the whole group we want to know about', 'The shop wants to know about all its customers', 'Answer: ' + ok]
+    };
+  }
+  function t6n1D(hard) {
+    var ok = 'Choosing 30 names from a box holding every student name';
+    return {
+      idea: 't6n1-random',
+      q: 'Which way of choosing students gives a <b>random sample</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Asking the students in the library', d: 'That leaves out everyone not in the library, so it is biased.' },
+        { t: 'Asking the first 30 students in the queue', d: 'The first in the queue are not a random group.' },
+        { t: 'Asking the tallest 30 students', d: 'Height is not random: the sample would not represent everyone.' }
+      ], function () { return { t: 'Asking 30 volunteers', d: 'Volunteers choose themselves, so the sample is not random.' }; }),
+      steps: ['Random means every member has the same chance', 'Picking names from a box gives every student the same chance', 'Answer: ' + ok]
+    };
+  }
+  function t6n1E(hard) {
+    var a = ri(10, hard ? 60 : 30), b = ri(80, hard ? 400 : 200);
+    var ok = 'The sample of ' + b + ' is more likely to match the population';
+    return {
+      idea: 't6n1-bigger-sample',
+      q: 'Two random samples are taken: <b>' + a + ' students</b> and <b>' + b + ' students</b>.<br><b>Which sample gives a better estimate?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The sample of ' + a, d: 'A bigger random sample gives a closer estimate: ' + b + ' > ' + a + '.' },
+        { t: 'They are equally good', d: 'More data means a better estimate: ' + b + ' students is more than ' + a + '.' },
+        { t: 'It does not matter how many', d: 'The number in the sample matters: more students, better estimate.' }
+      ], function () { return { t: 'The sample taken last', d: 'Size matters, not order: ' + b + ' > ' + a + '.' }; }),
+      steps: ['Both are random', 'A bigger sample is closer to the population', b + ' > ' + a + ', so the sample of ' + b + ' is better']
+    };
+  }
+  function t6n1F(hard) {
+    var n = ri(5, hard ? 12 : 8) * 100;
+    var ok = 'All ' + n + ' students in the school';
+    return {
+      idea: 't6n1-name-population',
+      q: 'A student asks <b>20 friends in his class</b> about homework time.<br><b>What population does he want to describe?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The 20 friends', d: 'That is the sample. He wants to describe the whole school.' },
+        { t: 'His class only', d: 'The question is about the school, so the population is all ' + n + ' students.' },
+        { t: 'All students in the city', d: 'The study is about this school: ' + n + ' students.' }
+      ], function () { return { t: 'The teachers', d: 'The population is the students: ' + n + ' of them.' }; }),
+      steps: ['The sample is the 20 friends', 'The group he wants to describe is the school', 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T6, '6-1').gen, [t6n1A, t6n1B, t6n1C, t6n1D, t6n1E, t6n1F]);
+
+  /* ---- 6-2 ---- */
+  function t6n2A(hard) {
+    var a = ri(2, hard ? 12 : 8), gap = ri(2, hard ? 6 : 4);
+    var nums = [a, a + gap, a + 2 * gap, a + 3 * gap, a + 4 * gap];
+    var ok = String(nums[2]);
+    return {
+      idea: 't6n2-median',
+      q: 'What is the <b>median</b> (the middle value) of <b>' + nums.join(', ') + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(nums[0]), d: 'That is the smallest. The median is the middle of the 5 numbers: ' + ok + '.' },
+        { t: String(nums[4]), d: 'That is the biggest. The middle number is ' + ok + '.' },
+        { t: String(nums[1]), d: 'With 5 numbers the middle one is the 3rd: ' + ok + '.' }
+      ], function () { return { t: String(nums[2] + 1), d: 'The numbers are in order, so the middle one is ' + ok + '.' }; }),
+      steps: ['The numbers are already in order', 'There are 5 numbers, so the middle is the 3rd', 'Answer: ' + ok]
+    };
+  }
+  function t6n2B(hard) {
+    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6);
+    var sum = a + b + c;
+    var ok = String(Math.round((sum / 3) * 100) / 100);
+    return {
+      idea: 't6n2-mean',
+      q: 'What is the <b>mean</b> (the average) of <b>' + a + ', ' + b + ', ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(sum), d: 'That is the total. Divide by 3: ' + sum + ' ÷ 3 = ' + ok + '.' },
+        { t: String(Math.max(a, b, c)), d: 'The mean is the total shared out: ' + sum + ' ÷ 3 = ' + ok + '.' },
+        { t: String(Math.min(a, b, c)), d: 'The mean sits between the numbers: ' + sum + ' ÷ 3 = ' + ok + '.' }
+      ], function () { return { t: String(Math.round((sum / 3) * 100) / 100 + 1), d: sum + ' ÷ 3 = ' + ok + '.' }; }),
+      steps: ['Add: ' + a + ' + ' + b + ' + ' + c + ' = ' + sum, 'Divide by 3: ' + sum + ' ÷ 3 = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t6n2C(hard) {
+    var v = ri(2, hard ? 12 : 8), other = ri(1, 20), k = ri(2, hard ? 4 : 3);
+    var nums = [other, v, v, v];
+    if (other === v) { other = v + 1; nums[0] = other; }
+    var ok = String(v);
+    return {
+      idea: 't6n2-mode',
+      q: 'What is the <b>mode</b> (the value that appears most) of <b>' + nums.join(', ') + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(other), d: other + ' appears once. ' + v + ' appears ' + k + ' times.' },
+        { t: String(v + other), d: 'That is a sum. The mode is the value that repeats: ' + v + '.' },
+        { t: 'There is no mode', d: v + ' appears ' + k + ' times, so it is the mode.' }
+      ], function () { return { t: String(v + 1), d: v + ' appears ' + k + ' times.' }; }),
+      steps: ['Count how often each value appears', v + ' appears ' + k + ' times', 'Answer: ' + ok]
+    };
+  }
+  function t6n2D(hard) {
+    var a = ri(2, hard ? 20 : 12), b = a + ri(5, hard ? 30 : 15);
+    var nums = [a, b, ri(a, b)];
+    var ok = String(b - a);
+    return {
+      idea: 't6n2-range',
+      q: 'What is the <b>range</b> (biggest − smallest) of <b>' + nums.join(', ') + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(b), d: 'That is the biggest value. Subtract the smallest: ' + b + ' − ' + a + ' = ' + ok + '.' },
+        { t: String(a), d: 'That is the smallest value. The range is ' + b + ' − ' + a + ' = ' + ok + '.' },
+        { t: String(b + a), d: 'Subtract, do not add: ' + b + ' − ' + a + ' = ' + ok + '.' }
+      ], function () { return { t: String(b - a + 1), d: b + ' − ' + a + ' = ' + ok + '.' }; }),
+      steps: ['Biggest = ' + b + ', smallest = ' + a, 'Range = ' + b + ' − ' + a + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t6n2E(hard) {
+    var mean = ri(5, hard ? 20 : 12), n = ri(3, hard ? 8 : 5);
+    var ok = String(mean * n);
+    return {
+      idea: 't6n2-total-from-mean',
+      q: 'A data set has <b>' + n + ' values</b> and a mean of <b>' + mean + '</b>.<br><b>What is the total of the values?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(mean), d: 'That is the mean. Multiply by ' + n + ': ' + mean + ' × ' + n + ' = ' + (mean * n) + '.' },
+        { t: String(mean + n), d: 'Multiply, do not add: ' + mean + ' × ' + n + ' = ' + (mean * n) + '.' },
+        { t: String(mean * 2), d: 'There are ' + n + ' values: ' + mean + ' × ' + n + ' = ' + (mean * n) + '.' }
+      ], function () { return { t: String(mean * n + mean), d: mean + ' × ' + n + ' = ' + (mean * n) + '.' }; }),
+      steps: ['Mean = total ÷ number of values', 'Total = mean × number = ' + mean + ' × ' + n, 'Answer: ' + ok]
+    };
+  }
+  function t6n2F(hard) {
+    var ok = 'The median';
+    return {
+      idea: 't6n2-middle-name',
+      q: 'Which measure is <b>the middle value</b> when the data is in order?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The mean', d: 'The mean is the total shared equally, not the middle value.' },
+        { t: 'The mode', d: 'The mode is the value that appears most often.' },
+        { t: 'The range', d: 'The range is biggest − smallest, a measure of spread.' }
+      ], function () { return { t: 'The average', d: 'The average is the mean. The middle value is the median.' }; }),
+      steps: ['Order the data', 'The middle value is the median', 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T6, '6-2').gen, [t6n2A, t6n2B, t6n2C, t6n2D, t6n2E, t6n2F]);
+
+  /* ---- 6-3 ---- */
+  function t6n3A(hard) {
+    var a = ri(5, hard ? 30 : 15), b = a + ri(3, hard ? 15 : 8);
+    var ok = 'Sample B — its mean is higher';
+    return {
+      idea: 't6n3-compare-mean',
+      q: 'Sample A has mean <b>' + a + '</b>. Sample B has mean <b>' + b + '</b>.<br><b>Which sample has the higher values on average?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Sample A', d: 'Compare the means: ' + b + ' > ' + a + '.' },
+        { t: 'They are the same', d: 'The means are different: ' + a + ' and ' + b + '.' },
+        { t: 'You cannot tell from the means', d: 'The mean is exactly what tells you the average: ' + b + ' > ' + a + '.' }
+      ], function () { return { t: 'Sample B — it has more values', d: 'Compare the means: ' + b + ' > ' + a + '.' }; }),
+      steps: ['Compare the two means', b + ' > ' + a, 'So sample B is higher on average']
+    };
+  }
+  function t6n3B(hard) {
+    var m = ri(10, hard ? 40 : 20), a = ri(1, hard ? 5 : 3), b = a + ri(2, hard ? 8 : 5);
+    var ok = 'Sample B is more spread out';
+    return {
+      idea: 't6n3-compare-mad',
+      q: 'Both samples have mean <b>' + m + '</b>. Sample A has MAD <b>' + a + '</b> and sample B has MAD <b>' + b + '</b>.<br><b>Which sample is more spread out?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Sample A', d: 'A bigger MAD means more spread: ' + b + ' > ' + a + '.' },
+        { t: 'They are equally spread', d: 'The MADs are different: ' + a + ' and ' + b + '.' },
+        { t: 'You cannot compare spread with the MAD', d: 'The MAD (mean absolute deviation) measures spread: ' + b + ' > ' + a + '.' }
+      ], function () { return { t: 'Sample B — it has the higher mean', d: 'The means are equal (' + m + '). Only the MADs differ: ' + b + ' > ' + a + '.' }; }),
+      steps: ['Both means are ' + m, 'MAD measures how far the values are from the mean', b + ' > ' + a + ', so sample B is more spread out']
+    };
+  }
+  function t6n3C(hard) {
+    var a = ri(40, hard ? 90 : 70), b = a + ri(3, hard ? 15 : 10);
+    var ok = 'Class B — its median is higher';
+    return {
+      idea: 't6n3-compare-median',
+      q: 'Class A has median score <b>' + a + '</b>. Class B has median score <b>' + b + '</b>.<br><b>Which class did better in the middle of the group?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Class A', d: 'Compare the medians: ' + b + ' > ' + a + '.' },
+        { t: 'Both are the same', d: 'The medians are different: ' + a + ' and ' + b + '.' },
+        { t: 'Class A — it has more students', d: 'The number of students does not change the median comparison: ' + b + ' > ' + a + '.' }
+      ], function () { return { t: 'Class B — because ' + b + ' is bigger', d: 'The median of class B is ' + b + ', which is more than ' + a + '.' }; }),
+      steps: ['Compare the medians', b + ' > ' + a, 'So class B is higher in the middle']
+    };
+  }
+  function t6n3D(hard) {
+    var a = ri(3, hard ? 9 : 6), b = a + ri(3, hard ? 12 : 8);
+    var ok = 'Sample A is more consistent';
+    return {
+      idea: 't6n3-compare-range',
+      q: 'Sample A has range <b>' + a + '</b>. Sample B has range <b>' + b + '</b>.<br><b>Which sample is more consistent?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Sample B', d: 'A smaller range means more consistency: ' + a + ' < ' + b + '.' },
+        { t: 'They are equally consistent', d: 'The ranges are different: ' + a + ' and ' + b + '.' },
+        { t: 'The one with the bigger range', d: 'A big range means the values change a lot. The smaller range is more consistent.' }
+      ], function () { return { t: 'Sample B — because ' + b + ' is bigger', d: 'The smaller range is more consistent: ' + a + '.' }; }),
+      steps: ['Range = biggest − smallest', a + ' < ' + b + ', so sample A stays closer together', 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T6, '6-3').gen, [t6n3A, t6n3B, t6n3C, t6n3D]);
+
+  /* ---- 6-4 ---- */
+  function t6n4A(hard) {
+    var lo = ri(10, hard ? 40 : 20), w = ri(4, hard ? 12 : 8);
+    var ok = 'No — the two ranges overlap';
+    return {
+      idea: 't6n4-overlap',
+      q: 'Sample A goes from <b>' + lo + '</b> to <b>' + (lo + w) + '</b>. Sample B goes from <b>' + (lo + 1) + '</b> to <b>' + (lo + w + 2) + '</b>.<br><b>Can you say that one population is bigger?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — B is bigger', d: 'The ranges overlap between ' + (lo + 1) + ' and ' + (lo + w) + ', so you cannot be sure.' },
+        { t: 'Yes — A is bigger', d: 'The ranges overlap, so the samples do not separate the populations.' },
+        { t: 'Yes — the one with the higher maximum', d: 'A higher maximum alone does not separate the populations when they overlap.' }
+      ], function () { return { t: 'Yes — the difference is clear', d: 'The two ranges overlap, so the difference is not clear.' }; }),
+      steps: ['A: ' + lo + ' to ' + (lo + w), 'B: ' + (lo + 1) + ' to ' + (lo + w + 2), 'They overlap, so no clear conclusion']
+    };
+  }
+  function t6n4B(hard) {
+    var lo = ri(10, hard ? 40 : 20), w = ri(3, hard ? 8 : 5);
+    var ok = 'Yes — sample B is clearly higher';
+    return {
+      idea: 't6n4-no-overlap',
+      q: 'Sample A goes from <b>' + lo + '</b> to <b>' + (lo + w) + '</b>. Sample B goes from <b>' + (lo + w + 5) + '</b> to <b>' + (lo + w + 15) + '</b>.<br><b>What can you conclude?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Nothing — you never compare samples', d: 'These ranges do not overlap, so the conclusion is clear.' },
+        { t: 'Sample A is higher', d: 'Every value in B is bigger than every value in A: ' + (lo + w + 5) + ' > ' + (lo + w) + '.' },
+        { t: 'They are about the same', d: 'The ranges are far apart: ' + (lo + w) + ' < ' + (lo + w + 5) + '.' }
+      ], function () { return { t: 'Yes — sample A is clearly higher', d: 'Sample B starts at ' + (lo + w + 5) + ', above ' + (lo + w) + '.' }; }),
+      steps: ['A stops at ' + (lo + w), 'B starts at ' + (lo + w + 5), 'No overlap, so B is clearly higher']
+    };
+  }
+  function t6n4C(hard) {
+    var m = ri(20, hard ? 60 : 40);
+    var ok = 'Not really — the two groups overlap too much';
+    return {
+      idea: 't6n4-small-difference',
+      q: 'Sample A has median <b>' + m + '</b> and sample B has median <b>' + (m + 1) + '</b>, and their ranges overlap a lot.<br><b>Is the difference meaningful?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — B is better', d: 'A difference of 1 with overlapping ranges is too small to rely on.' },
+        { t: 'Yes — the medians are different', d: 'They are different, but only by 1: ' + (m + 1) + ' − ' + m + ' = 1.' },
+        { t: 'No — medians can never be compared', d: 'They can be compared, but here the difference is only 1.' }
+      ], function () { return { t: 'Yes — because ' + (m + 1) + ' is bigger', d: 'The difference is only 1, and the ranges overlap.' }; }),
+      steps: ['Difference of medians: ' + (m + 1) + ' − ' + m + ' = 1', 'The ranges overlap a lot', 'So the difference is not convincing']
+    };
+  }
+  function t6n4D(hard) {
+    var m = ri(20, hard ? 50 : 35), a = ri(1, 3), b = a + ri(4, 8);
+    var ok = 'Sample B — it is more spread out';
+    return {
+      idea: 't6n4-spread',
+      q: 'Samples A and B both have median <b>' + m + '</b>. Sample A has range <b>' + a + '</b> and sample B has range <b>' + b + '</b>.<br><b>Which sample varies more?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Sample A', d: 'A bigger range means more variation: ' + b + ' > ' + a + '.' },
+        { t: 'They vary the same', d: 'The medians match but the ranges differ: ' + a + ' and ' + b + '.' },
+        { t: 'You cannot compare them', d: 'Compare the ranges: ' + b + ' > ' + a + '.' }
+      ], function () { return { t: 'Sample B — because the median is the same', d: 'The ranges differ: ' + b + ' > ' + a + '.' }; }),
+      steps: ['Same median: ' + m, 'Ranges: ' + a + ' and ' + b, b + ' > ' + a + ', so sample B varies more']
+    };
+  }
+  moreIdeas(LbyCode(T6, '6-4').gen, [t6n4A, t6n4B, t6n4C, t6n4D]);
 
   hook();
 })();

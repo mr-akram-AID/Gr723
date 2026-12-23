@@ -42,7 +42,7 @@
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -61,10 +61,10 @@
     sub: 'Impossible → certain · the 0 to 1 scale · complements',
     calc: false,
     hintA: '🧭 Probability is a number from 0 to 1. 0 means impossible, 1 means certain, and 0.5 is an even chance.',
-    hintB: '👣 The probabilities of an event and its complement add to 1: P(not A) = 1 − P(A).',
+    hintB: '👣 The chance of an event NOT happening is 1 minus its chance: P(not A) = 1 − P(A).',
     hintC: '🗺️ The answer is a number between 0 and 1 — never negative and never more than 1.',
     guide: {
-      key: 'The probability of an event is a number from 0 to 1 that measures how likely it is. An event and its complement (everything else that could happen) always add to 1.',
+      key: 'Probability is a number from 0 to 1 that says how likely an event is. 0 means impossible, 1 means certain. An event and its complement add to 1.',
       rules: [
         { h: 'IMPOSSIBLE', b: 'P = 0' },
         { h: 'CERTAIN', b: 'P = 1' },
@@ -73,7 +73,8 @@
         { h: 'COMPLEMENT', b: 'P(not A) = 1 − P(A)' }
       ],
       steps: [
-        'Ask what could happen. Probability is a number from 0 to 1 that measures how likely an event is, and both ends of that scale have names.',
+        'Ask what could happen.',
+        'Probability is a number from 0 to 1 that measures how likely an event is, and both ends of that scale have names.',
         'Put the event on the scale: 0 means it cannot happen at all, 1 means it must happen, and 0.5 means an even chance either way.',
         'Turn the number into a word, because questions often ask for the word: below 0.5 is unlikely, above 0.5 is likely, and exactly 0.5 is an even chance.',
         'If the question gives the probability of the event and asks about the opposite, subtract from 1, because the two together cover everything that can happen.',
@@ -211,11 +212,11 @@
     id: 't7l2', code: '7-2', video: 'p4LbywaWh2I', title: 'Understand Theoretical Probability',
     sub: 'Favourable outcomes ÷ total outcomes · sample space',
     calc: false,
-    hintA: '🧭 Theoretical probability = number of favourable outcomes ÷ number of ALL possible outcomes.',
-    hintB: '👣 Write the sample space first: every outcome that could happen. Then count the ones you want.',
+    hintA: '🧭 Theoretical probability = the outcomes you want ÷ all possible outcomes.',
+    hintB: '👣 List every outcome that could happen first, then count the ones you want.',
     hintC: '🗺️ The answer is a fraction — check whether it simplifies.',
     guide: {
-      key: 'Theoretical probability compares what you want with everything that could happen: P(event) = favourable outcomes ÷ total outcomes, when every outcome is equally likely.',
+      key: 'Theoretical probability is what should happen: favourable outcomes ÷ all possible outcomes. A fair coin: 1 ÷ 2 = 1/2.',
       rules: [
         { h: 'FORMULA', b: 'P = favourable ÷ total' },
         { h: 'NUMBER CUBE', b: 'Six outcomes: 1, 2, 3, 4, 5, 6 · P(even) = 3/6 = 1/2' },
@@ -225,8 +226,10 @@
       ],
       steps: [
         'Write the sample space first: every single outcome that could happen, with nothing left out.',
-        'Count how many outcomes are in that list. That number is the bottom of the fraction.',
-        'Count only the outcomes that fit what the question asks for. That number is the top of the fraction.',
+        'Count how many outcomes are in that list.',
+        'That number is the bottom of the fraction.',
+        'Count only the outcomes that fit what the question asks for.',
+        'That number is the top of the fraction.',
         'Write the probability as favourable over total, then simplify by dividing the top and the bottom by the same number.',
         'Check the answer makes sense: it must be between 0 and 1, and a fraction with the top bigger than the bottom is a mistake.',
       ],
@@ -344,11 +347,11 @@
     id: 't7l3', code: '7-3', video: 'Yc6jRt7Syrs', title: 'Understand Experimental Probability',
     sub: 'Relative frequency · comparing with theoretical probability',
     calc: true,
-    hintA: '🧭 Experimental probability comes from what actually happened: count the successes ÷ total trials.',
+    hintA: '🧭 Experimental probability comes from what actually happened: successes ÷ trials.',
     hintB: '👣 More trials make the experimental probability closer to the theoretical one, but they are rarely exactly equal.',
     hintC: '🗺️ The answer is a fraction or decimal from the data you were given, not the theoretical value.',
     guide: {
-      key: 'Experimental probability (relative frequency) is what actually happened in an experiment: successes ÷ trials. Theoretical probability is what should happen. With many trials the experimental value gets close to the theoretical one.',
+      key: 'Experimental probability is what did happen: successes ÷ trials. More trials usually bring it closer to the theoretical probability.',
       rules: [
         { h: 'EXPERIMENTAL', b: 'P = successes ÷ trials' },
         { h: 'THEORETICAL', b: 'P = favourable ÷ total possible' },
@@ -486,7 +489,7 @@
     hintB: '👣 Predict a count by multiplying the model\'s probability by the number of trials.',
     hintC: '🗺️ The probabilities in a model must add to exactly 1.',
     guide: {
-      key: 'A probability model gives each outcome its probability. A fair model gives every outcome the same probability, and the probabilities in any model add to 1. You can use a model to predict how many times an outcome appears.',
+      key: 'A probability model gives every outcome its probability. The probabilities must add to 1. A fair model gives every outcome the same probability.',
       rules: [
         { h: 'MODEL', b: 'Outcome → probability, and they add to 1' },
         { h: 'FAIR', b: 'Every outcome has the same probability' },
@@ -496,7 +499,8 @@
       ],
       steps: [
         'Write the model out as a list of outcomes with a probability next to each one, so you can see the whole thing at once.',
-        'Add the probabilities up. They must come to exactly 1, because something has to happen, and if they do not, the model is wrong.',
+        'Add the probabilities up.',
+        'They must come to exactly 1, because something has to happen, and if they do not, the model is wrong.',
         'Decide whether it is fair by looking at the probabilities: fair means every outcome has the same probability.',
         'To predict a count, multiply the probability of the outcome by the number of trials.',
         'Compare the prediction with the real data, because a model that keeps missing the data is not a good model.',
@@ -624,7 +628,7 @@
     hintB: '👣 Count the outcomes by multiplying: choices in the first event × choices in the second.',
     hintC: '🗺️ A tree diagram or a table lists every outcome once — count the branches or the cells.',
     guide: {
-      key: 'A compound event combines two or more events. The sample space is every possible combination. To count it, multiply the number of outcomes of each event, or list them in a table or tree diagram.',
+      key: 'A compound event joins two or more events. The sample space is every possible combination. Multiply the choices to count it: 6 × 6 = 36.',
       rules: [
         { h: 'COUNTING', b: 'outcomes = first × second' },
         { h: 'COIN + CUBE', b: '2 × 6 = 12 outcomes' },
@@ -762,7 +766,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
     hintB: '👣 Count the favourable outcomes in the sample space, then divide by the total number of outcomes.',
     hintC: '🗺️ "And" usually means multiply. Check the fraction simplifies.',
     guide: {
-      key: 'Two events are independent when one does not change the other. For independent events, multiply the probabilities. You can also count the favourable outcomes in the whole sample space and divide.',
+      key: 'Two events are independent when one does not change the other. Multiply their probabilities: 1/2 × 1/3 = 1/6.',
       rules: [
         { h: 'INDEPENDENT', b: 'P(A and B) = P(A) × P(B)' },
         { h: 'COIN + CUBE', b: 'P(H and 3) = 1/2 × 1/6 = 1/12' },
@@ -771,9 +775,11 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
         { h: 'SAMPLE SPACE', b: 'favourable ÷ all outcomes also works' }
       ],
       steps: [
-        'Decide first whether the two events affect each other. If one result cannot change the other, they are independent, and that is what allows multiplying.',
+        'Decide first whether the two events affect each other.',
+        'If one result cannot change the other, they are independent, and that is what allows multiplying.',
         'Write the probability of each event on its own, as a fraction with the favourable outcomes on top.',
-        'Multiply the two fractions: top times top, bottom times bottom. The word and in the question is the signal to multiply.',
+        'Multiply the two fractions: top times top, bottom times bottom.',
+        'The word and in the question is the signal to multiply.',
         'Simplify the answer by dividing the top and the bottom by the same number, and check that it is between 0 and 1.',
         'If the question is about two dice or two spinners, you can also list the sample space, count the outcomes you want and divide by the total, which gives the same answer.',
       ],
@@ -911,7 +917,7 @@ idea: 't7l6-multiply',
     hintB: '👣 Match the model to the real probabilities: a 50% event → coin; a 1 in 6 event → cube; 30% → 3 of the 10 digits.',
     hintC: '🗺️ Run many trials, then count the successes and divide by the number of trials.',
     guide: {
-      key: 'A simulation models a real situation with something easy to repeat. Choose a model with the same probabilities, run many trials, then count the successes.',
+      key: 'A simulation models a real situation with something easy to repeat. Use a model with the same probabilities, run many trials, then take successes ÷ trials.',
       rules: [
         { h: 'COIN', b: 'models two equally likely outcomes' },
         { h: 'NUMBER CUBE', b: 'models six equally likely outcomes' },
@@ -924,7 +930,8 @@ idea: 't7l6-multiply',
         'Choose something easy to repeat that has the same probability: a coin for a half, a cube for one in six, the digits 0 to 9 for tenths.',
         'Decide exactly what counts as a success in your model, and write the rule down so the counting is not guesswork.',
         'Run many trials, and keep them all, because a handful of trials gives a wild estimate.',
-        'Count the successes and divide by the number of trials. That fraction is your estimate of the real probability.',
+        'Count the successes and divide by the number of trials.',
+        'That fraction is your estimate of the real probability.',
         'Say that it is an estimate, and explain that more trials would bring it closer to the real value.',
       ],
       ex: [
@@ -1861,6 +1868,653 @@ idea: 't7l6-multiply',
     };
   }
   mediumIdeas(LbyCode(T7, '7-7').gen, [t7y7A, t7y7B, t7y7C]);
+
+  /* ══════════ أفكار إضافية · توبيك 7 ══════════ */
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function LbyCode(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+
+  /* ---- 7-1 ---- */
+  function t7n1A(hard) {
+    var r = ri(1, 4), b = r + ri(3, hard ? 12 : 8);
+    var ok = 'Unlikely';
+    return {
+      idea: 't7n1-likely',
+      q: 'A bag has <b>' + r + ' red</b> and <b>' + b + ' blue</b> beads. One bead is taken without looking.<br><b>Is red likely or unlikely?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Likely', d: 'There are only ' + r + ' red beads and ' + b + ' blue ones, so red is unlikely.' },
+        { t: 'Certain', d: 'Certain means it must happen. Blue beads are also in the bag.' },
+        { t: 'Impossible', d: 'There are ' + r + ' red beads, so red can happen — it is just unlikely.' }
+      ], function () { return { t: 'Equally likely', d: r + ' red and ' + b + ' blue are not equal, so red is unlikely.' }; }),
+      steps: ['Red beads: ' + r, 'Blue beads: ' + b, b + ' > ' + r + ', so red is unlikely']
+    };
+  }
+  function t7n1B(hard) {
+    var ok = 'Rolling a 7 on a normal die';
+    return {
+      idea: 't7n1-impossible',
+      q: 'Which event is <b>impossible</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Rolling a number less than 7 on a normal die', d: 'Every face (1 to 6) is less than 7, so it is certain.' },
+        { t: 'Rolling an even number on a normal die', d: '2, 4 and 6 are even, so it can happen.' },
+        { t: 'Rolling a 3 on a normal die', d: 'A die has a face with 3, so it can happen.' }
+      ], function () { return { t: 'Rolling a 6 on a normal die', d: 'A die has a 6, so that can happen.' }; }),
+      steps: ['A normal die has the faces 1, 2, 3, 4, 5, 6', 'There is no face with 7', 'So rolling a 7 is impossible']
+    };
+  }
+  function t7n1C(hard) {
+    var ok = 'Rolling a number less than 7 on a normal die';
+    return {
+      idea: 't7n1-certain',
+      q: 'Which event is <b>certain</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Rolling a 6 on a normal die', d: 'A 6 is one face out of six, so it is unlikely, not certain.' },
+        { t: 'Rolling an even number on a normal die', d: '3 of the 6 faces are even, so it is not certain.' },
+        { t: 'Rolling a 1 on a normal die', d: 'That is one face out of six, so it is unlikely.' }
+      ], function () { return { t: 'Rolling a number bigger than 6', d: 'That is impossible, not certain.' }; }),
+      steps: ['A die shows 1 to 6', 'Every one of those is less than 7', 'So the event always happens: certain']
+    };
+  }
+  function t7n1D(hard) {
+    var ok = '0, then 1/2, then 1';
+    return {
+      idea: 't7n1-order-likelihood',
+      q: 'Order these probabilities from <b>least likely to most likely</b>: <b>1/2</b>, <b>0</b>, <b>1</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1, then 1/2, then 0', d: 'That is most likely first. 0 means impossible.' },
+        { t: '1/2, then 0, then 1', d: '0 is impossible, so it comes first.' },
+        { t: '0, then 1, then 1/2', d: '1 is certain, so it comes last.' }
+      ], function () { return { t: '1/2, then 1, then 0', d: '0 = impossible, 1/2 = even chance, 1 = certain.' }; }),
+      steps: ['0 means impossible', '1/2 means an even chance', '1 means certain']
+    };
+  }
+  function t7n1E(hard) {
+    var p = pick([0.8, 0.7, 0.9, 0.6, 0.75]);
+    var ok = String(Math.round((1 - p) * 100) / 100);
+    return {
+      idea: 't7n1-complement',
+      q: 'The probability that it rains tomorrow is <b>' + p + '</b>.<br><b>What is the probability that it does NOT rain?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(p), d: 'That is the chance of rain. The two chances add to 1: 1 − ' + p + ' = ' + ok + '.' },
+        { t: '1', d: '1 means certain. The chance it does not rain is 1 − ' + p + ' = ' + ok + '.' },
+        { t: '0', d: '0 means impossible. It can happen, so the chance is ' + ok + '.' }
+      ], function () { return { t: String(Math.round((1 - p) * 100) / 100 + 0.1), d: '1 − ' + p + ' = ' + ok + '.' }; }),
+      steps: ['The two probabilities add to 1', '1 − ' + p + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n1F(hard) {
+    var ok = 'No — a probability is always from 0 to 1';
+    return {
+      idea: 't7n1-valid',
+      q: 'Can the probability of an event be <b>1.5</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — if the event is very likely', d: 'The biggest possible probability is 1. 1.5 is impossible.' },
+        { t: 'Yes — it means 150%', d: 'A probability cannot be more than 1, so not 150%.' },
+        { t: 'Only for impossible events', d: 'Impossible is 0. 1.5 is not allowed at all.' }
+      ], function () { return { t: 'Yes — for a certain event', d: 'A certain event has probability 1, not 1.5.' }; }),
+      steps: ['Probability runs from 0 (impossible) to 1 (certain)', '1.5 is bigger than 1', 'So it is not a probability']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-1').gen, [t7n1A, t7n1B, t7n1C, t7n1D, t7n1E, t7n1F]);
+
+  /* ---- 7-2 ---- */
+  function t7n2A(hard) {
+    var r = ri(1, hard ? 9 : 5), b = r + ri(2, hard ? 12 : 6);
+    var total = r + b;
+    var g = 1; for (var i = 2; i <= Math.min(r, total); i++) if (r % i === 0 && total % i === 0) g = i;
+    var ok = (r / g) + '/' + (total / g);
+    return {
+      idea: 't7n2-p-red',
+      q: 'A bag has <b>' + r + ' red</b> and <b>' + b + ' blue</b> beads.<br><b>What is the probability of drawing red?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: r + '/' + b, d: 'The bottom is the total: ' + r + ' + ' + b + ' = ' + total + '.' },
+        { t: b + '/' + total, d: 'That is the probability of blue. Red is ' + r + ' out of ' + total + '.' },
+        { t: r + '/' + (total + r), d: 'The total is ' + total + ', so the answer is ' + r + '/' + total + '.' }
+      ], function () { return { t: (r + 1) + '/' + total, d: 'Red is ' + r + ' out of ' + total + ' = ' + ok + '.' }; }),
+      steps: ['Red beads: ' + r, 'Total beads: ' + r + ' + ' + b + ' = ' + total, 'Probability = ' + r + '/' + total + ' = ' + ok]
+    };
+  }
+  function t7n2B(hard) {
+    var ok = '3/6 = 1/2';
+    return {
+      idea: 't7n2-even-die',
+      q: 'A normal die is rolled once.<br><b>What is the probability of an even number?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/6', d: 'There are three even faces: 2, 4 and 6, so 3 out of 6.' },
+        { t: '3/3', d: '3/3 would be certain. Only half the faces are even.' },
+        { t: '2/6', d: 'The even faces are 2, 4 and 6 — that is 3 faces, not 2.' }
+      ], function () { return { t: '1/2 = 2/6', d: 'Three even faces out of six: 3/6 = 1/2.' }; }),
+      steps: ['Even faces: 2, 4, 6 → 3 faces', 'All faces: 6', 'Probability = 3/6 = 1/2']
+    };
+  }
+  function t7n2C(hard) {
+    var parts = pick([8, 10, 12, 6, 5]);
+    var sh = ri(1, parts - 1);
+    var g = 1; for (var i = 2; i <= Math.min(sh, parts); i++) if (sh % i === 0 && parts % i === 0) g = i;
+    var ok = (sh / g) + '/' + (parts / g);
+    return {
+      idea: 't7n2-spinner',
+      q: 'A spinner has <b>' + parts + ' equal parts</b> and <b>' + sh + '</b> of them are shaded.<br><b>What is the probability of landing on a shaded part?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: sh + '/' + (parts - sh), d: 'The bottom is all the parts: ' + parts + '.' },
+        { t: (parts - sh) + '/' + parts, d: 'That is the unshaded part. Shaded is ' + sh + ' out of ' + parts + '.' },
+        { t: '1/' + parts, d: sh + ' parts are shaded, so the answer is ' + sh + '/' + parts + '.' }
+      ], function () { return { t: (sh + 1) + '/' + parts, d: 'Shaded parts: ' + sh + ' out of ' + parts + '.' }; }),
+      steps: ['Shaded parts: ' + sh, 'All parts: ' + parts, 'Probability = ' + sh + '/' + parts + ' = ' + ok]
+    };
+  }
+  function t7n2D(hard) {
+    var r = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var total = r + b;
+    var g = 1; for (var i = 2; i <= Math.min(b, total); i++) if (b % i === 0 && total % i === 0) g = i;
+    var ok = (b / g) + '/' + (total / g);
+    return {
+      idea: 't7n2-not-red',
+      q: 'A bag has <b>' + r + ' red</b> and <b>' + b + ' blue</b> beads.<br><b>What is the probability of NOT drawing red?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: r + '/' + total, d: 'That is the probability of red. Not red means blue: ' + b + ' out of ' + total + '.' },
+        { t: b + '/' + r, d: 'The bottom is the total: ' + r + ' + ' + b + ' = ' + total + '.' },
+        { t: '1/' + total, d: 'Blue beads are ' + b + ' out of ' + total + '.' }
+      ], function () { return { t: (b + 1) + '/' + total, d: 'Blue is ' + b + ' out of ' + total + '.' }; }),
+      steps: ['Not red = blue beads: ' + b, 'Total: ' + r + ' + ' + b + ' = ' + total, 'Probability = ' + b + '/' + total + ' = ' + ok]
+    };
+  }
+  function t7n2E(hard) {
+    var ok = '12';
+    return {
+      idea: 't7n2-count-outcomes',
+      q: 'You roll a die and flip a coin.<br><b>How many different outcomes are possible?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '8', d: 'Multiply the choices: 6 faces × 2 sides = 12.' },
+        { t: '6', d: 'That is the die alone. Each face can come with heads or tails: 6 × 2 = 12.' },
+        { t: '2', d: 'That is the coin alone. 6 × 2 = 12.' }
+      ], function () { return { t: '9', d: '6 × 2 = 12 outcomes.' }; }),
+      steps: ['Die: 6 outcomes', 'Coin: 2 outcomes', 'Multiply: 6 × 2 = 12']
+    };
+  }
+  function t7n2F(hard) {
+    var ok = '1';
+    return {
+      idea: 't7n2-certain-value',
+      q: 'What is the probability of a <b>certain</b> event?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '0', d: '0 means impossible. A certain event always happens, so it is 1.' },
+        { t: '1/2', d: '1/2 is an even chance, not certain.' },
+        { t: '100', d: 'Probabilities run from 0 to 1. Certain is 1 (which is 100%).' }
+      ], function () { return { t: '2', d: 'The biggest probability is 1.' }; }),
+      steps: ['Probability runs from 0 to 1', '0 = impossible, 1 = certain', 'Answer: 1']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-2').gen, [t7n2A, t7n2B, t7n2C, t7n2D, t7n2E, t7n2F]);
+
+  /* ---- 7-3 ---- */
+  function t7n3A(hard) {
+    var trials = pick([50, 60, 80, 100]), hits = Math.round(trials * pick([0.4, 0.45, 0.55, 0.6]));
+    var ok = String(Math.round((hits / trials) * 100) / 100);
+    return {
+      idea: 't7n3-coin',
+      q: 'A coin is flipped <b>' + trials + ' times</b> and lands on heads <b>' + hits + ' times</b>.<br><b>What is the experimental probability of heads?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '0.5', d: 'That is the theoretical value. Use the results: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(hits), d: 'That is the number of heads. Divide by the trials: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(Math.round((trials / hits) * 100) / 100), d: 'Divide heads by trials, not the other way: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' }
+      ], function () { return { t: String(Math.round((hits / trials) * 100) / 100 + 0.1), d: hits + ' ÷ ' + trials + ' = ' + ok + '.' }; }),
+      steps: ['Successes: ' + hits, 'Trials: ' + trials, 'Probability = ' + hits + ' ÷ ' + trials + ' = ' + ok]
+    };
+  }
+  function t7n3B(hard) {
+    var trials = pick([40, 50, 60, 80]), hits = Math.round(trials * pick([0.2, 0.25, 0.3, 0.35]));
+    var ok = String(Math.round((hits / trials) * 100) / 100);
+    return {
+      idea: 't7n3-spinner',
+      q: 'A spinner landed on red <b>' + hits + ' times</b> in <b>' + trials + ' spins</b>.<br><b>What is the experimental probability of red?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(hits), d: 'Divide by the number of spins: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(Math.round((trials / hits) * 100) / 100), d: 'Divide red by the total spins: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(Math.round((hits / trials) * 100)) + '% of ' + trials, d: 'The probability is a number from 0 to 1: ' + ok + '.' }
+      ], function () { return { t: String(Math.round((hits / trials) * 100) / 100 + 0.05), d: hits + ' ÷ ' + trials + ' = ' + ok + '.' }; }),
+      steps: ['Red: ' + hits + ' times', 'Spins: ' + trials, 'Probability = ' + hits + ' ÷ ' + trials + ' = ' + ok]
+    };
+  }
+  function t7n3C(hard) {
+    var ok = 'More trials — the estimate gets closer to the real probability';
+    return {
+      idea: 't7n3-more-trials',
+      q: 'A student wants a better estimate of the probability of getting a 6 on a die.<br><b>What should the student do?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Roll the die 10 times', d: 'Fewer trials give a wilder estimate. Use many more.' },
+        { t: 'Use a different die', d: 'Changing the die changes the question. Run more trials with the same die.' },
+        { t: 'Stop after the first 6', d: 'Stopping when you like the result is biased. Keep a full count.' }
+      ], function () { return { t: 'Count only the 6s', d: 'Count all trials too: successes ÷ trials.' }; }),
+      steps: ['Experimental probability = successes ÷ trials', 'With few trials the answer changes a lot', 'More trials bring it closer to the true probability']
+    };
+  }
+  function t7n3D(hard) {
+    var trials = pick([100, 200, 300, 400]);
+    var ok = String(trials / 2);
+    return {
+      idea: 't7n3-expected-heads',
+      q: 'A fair coin is flipped <b>' + trials + ' times</b>.<br><b>About how many heads should you expect?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(trials), d: 'That is every flip. Heads is about half: ' + trials + ' ÷ 2 = ' + ok + '.' },
+        { t: String(trials / 4), d: 'The probability of heads is 1/2, so about ' + ok + '.' },
+        { t: 'Exactly ' + ok, d: 'About ' + ok + ' — the real count will be close, not exact.' }
+      ], function () { return { t: String(trials / 2 + 10), d: 'Half of ' + trials + ' is ' + ok + '.' }; }),
+      steps: ['Probability of heads = 1/2', trials + ' × 1/2 = ' + ok, 'Answer: about ' + ok]
+    };
+  }
+  function t7n3E(hard) {
+    var ok = 'No — a small number of trials can miss the event';
+    return {
+      idea: 't7n3-zero-trials',
+      q: 'An event has probability 0 in <b>10 trials</b>.<br><b>Does that prove the event is impossible?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — it never happened', d: '10 trials is very few. More trials could produce the event.' },
+        { t: 'Yes — probability 0 means impossible', d: 'Experimental probability 0 after 10 trials is just an estimate.' },
+        { t: 'Only if the trials were fair', d: 'Even fair trials can miss a rare event in only 10 tries.' }
+      ], function () { return { t: 'Yes — after 10 trials', d: '10 trials is too few to prove anything is impossible.' }; }),
+      steps: ['Experimental probability = successes ÷ trials', '0 successes in 10 trials gives 0', 'But 10 trials is a small sample, so it is not proof']
+    };
+  }
+  function t7n3F(hard) {
+    var ok = 'Random variation — each set of trials can differ';
+    return {
+      idea: 't7n3-different-results',
+      q: 'Two students each roll a die 30 times. One gets 7 sixes and the other gets 3.<br><b>Why are the results different?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'One of them made a mistake', d: 'Both can be right. Random results differ from one set of trials to another.' },
+        { t: 'The die is loaded', d: 'There is no evidence of that. Small samples vary a lot.' },
+        { t: 'The probability changed', d: 'The real probability stays 1/6. The estimates differ because of chance.' }
+      ], function () { return { t: 'One student counted wrong', d: 'Random variation explains it: 7 and 3 can both happen in 30 rolls.' }; }),
+      steps: ['Each set of 30 rolls is a small sample', 'Small samples vary', 'So different counts are expected']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-3').gen, [t7n3A, t7n3B, t7n3C, t7n3D, t7n3E, t7n3F]);
+
+  /* ---- 7-4 ---- */
+  function t7n4A(hard) {
+    var a = pick([0.2, 0.3, 0.1, 0.4]), b = pick([0.3, 0.2, 0.4, 0.1]);
+    var c = Math.round((1 - a - b) * 100) / 100;
+    var ok = String(c);
+    return {
+      idea: 't7n4-missing-probability',
+      q: 'A model has three outcomes: P(A) = <b>' + a + '</b>, P(B) = <b>' + b + '</b>, P(C) = <b>?</b><br>The probabilities must add to 1.<br><b>What is P(C)?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round((a + b) * 100) / 100), d: 'That is P(A) + P(B). Subtract from 1: 1 − ' + (Math.round((a + b) * 100) / 100) + ' = ' + ok + '.' },
+        { t: '1', d: 'The three probabilities must add to 1, so P(C) = ' + ok + '.' },
+        { t: '0', d: 'A + B = ' + (Math.round((a + b) * 100) / 100) + ', so C takes the rest: ' + ok + '.' }
+      ], function () { return { t: String(Math.round((c + 0.1) * 100) / 100), d: '1 − ' + a + ' − ' + b + ' = ' + ok + '.' }; }),
+      steps: ['P(A) + P(B) = ' + a + ' + ' + b + ' = ' + (Math.round((a + b) * 100) / 100), 'P(C) = 1 − ' + (Math.round((a + b) * 100) / 100) + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n4B(hard) {
+    var a = pick([0.5, 0.6, 0.4]), b = pick([0.3, 0.2]), c = Math.round((1 - a - b) * 100) / 100;
+    var ok = 'No — the outcomes are not equally likely';
+    return {
+      idea: 't7n4-fair',
+      q: 'A model gives P(A) = <b>' + a + '</b>, P(B) = <b>' + b + '</b>, P(C) = <b>' + c + '</b>.<br><b>Is the model fair?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — they add to 1', d: 'They do add to 1, but a fair model needs equal probabilities: ' + a + ', ' + b + ' and ' + c + ' are not equal.' },
+        { t: 'Yes — there are three outcomes', d: 'Fair means equal chances. Here the chances are different.' },
+        { t: 'No — they do not add to 1', d: 'They do add to 1: ' + a + ' + ' + b + ' + ' + c + ' = 1. The problem is that they are not equal.' }
+      ], function () { return { t: 'Yes — every probability is positive', d: 'Fair needs equal probabilities, and these are not equal.' }; }),
+      steps: ['Add them: ' + a + ' + ' + b + ' + ' + c + ' = 1', 'A fair model has equal probabilities', a + ', ' + b + ' and ' + c + ' are not equal, so it is not fair']
+    };
+  }
+  function t7n4C(hard) {
+    var n = pick([4, 5, 10, 8]);
+    var ok = String(Math.round((1 / n) * 100) / 100);
+    return {
+      idea: 't7n4-equal-outcomes',
+      q: 'A model has <b>' + n + ' equally likely outcomes</b>.<br><b>What is the probability of each outcome?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(n), d: 'A probability cannot be bigger than 1. It is 1 ÷ ' + n + ' = ' + ok + '.' },
+        { t: '1', d: '1 is certain. Each outcome is one of ' + n + ': ' + ok + '.' },
+        { t: String(Math.round((1 / (n + 1)) * 100) / 100), d: 'There are ' + n + ' outcomes: 1 ÷ ' + n + ' = ' + ok + '.' }
+      ], function () { return { t: String(Math.round((1 / n) * 100) / 100 + 0.05), d: '1 ÷ ' + n + ' = ' + ok + '.' }; }),
+      steps: ['Equally likely means they share the probability equally', '1 ÷ ' + n + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n4D(hard) {
+    var ok = 'No — they add to more than 1';
+    return {
+      idea: 't7n4-sum-not-one',
+      q: 'A model gives the probabilities <b>0.2</b>, <b>0.3</b> and <b>0.6</b>.<br><b>Is it a valid probability model?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — every number is between 0 and 1', d: 'Each one is fine, but together they add to 1.1, not 1.' },
+        { t: 'Yes — there are three outcomes', d: 'The number of outcomes does not matter. The total must be 1.' },
+        { t: 'No — one of them is too big', d: 'No single value is too big. The total 1.1 is the problem.' }
+      ], function () { return { t: 'Yes — they add to 1', d: '0.2 + 0.3 + 0.6 = 1.1, which is more than 1.' }; }),
+      steps: ['Add them: 0.2 + 0.3 + 0.6 = 1.1', 'A model must add to 1', '1.1 > 1, so it is not valid']
+    };
+  }
+  function t7n4E(hard) {
+    var ok = '0.5, 0.25, 0.25 — they add to 1';
+    return {
+      idea: 't7n4-which-valid',
+      q: 'Which set of probabilities is a <b>valid model</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '0.5, 0.5, 0.5 — every value is allowed', d: 'They add to 1.5, which is more than 1.' },
+        { t: '0.6, 0.5, 0.1 — they are all less than 1', d: 'They add to 1.2, which is more than 1.' },
+        { t: '1.2, 0.1, 0.1 — the total is 1.4', d: 'A probability cannot be bigger than 1, and the total must be 1.' }
+      ], function () { return { t: '0.7, 0.2, 0.2 — they are all positive', d: '0.7 + 0.2 + 0.2 = 1.1, not 1.' }; }),
+      steps: ['Each probability must be from 0 to 1', 'All of them together must add to 1', '0.5 + 0.25 + 0.25 = 1, so that set is valid']
+    };
+  }
+  function t7n4F(hard) {
+    var a = pick([0.1, 0.2, 0.3]), b = pick([0.2, 0.3]), c = pick([0.1, 0.2]);
+    var d = Math.round((1 - a - b - c) * 100) / 100;
+    var ok = String(d);
+    return {
+      idea: 't7n4-four-outcomes',
+      q: 'Four outcomes have P(A) = <b>' + a + '</b>, P(B) = <b>' + b + '</b>, P(C) = <b>' + c + '</b>.<br><b>What must P(D) be?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round((a + b + c) * 100) / 100), d: 'That is the sum of the first three. P(D) = 1 − ' + (Math.round((a + b + c) * 100) / 100) + ' = ' + ok + '.' },
+        { t: '0.25', d: '0.25 would make them equal, but they are not equal: P(D) = ' + ok + '.' },
+        { t: '1', d: 'All four must add to 1, so P(D) = ' + ok + '.' }
+      ], function () { return { t: String(Math.round((d + 0.1) * 100) / 100), d: '1 − ' + (Math.round((a + b + c) * 100) / 100) + ' = ' + ok + '.' }; }),
+      steps: ['Add the first three: ' + a + ' + ' + b + ' + ' + c + ' = ' + (Math.round((a + b + c) * 100) / 100), 'P(D) = 1 − ' + (Math.round((a + b + c) * 100) / 100) + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-4').gen, [t7n4A, t7n4B, t7n4C, t7n4D, t7n4E, t7n4F]);
+
+  /* ---- 7-5 ---- */
+  function t7n5A(hard) {
+    var ok = '36';
+    return {
+      idea: 't7n5-two-dice',
+      q: 'Two dice are rolled.<br><b>How many outcomes are in the sample space?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '12', d: 'Adding does not count combinations. Multiply: 6 × 6 = 36.' },
+        { t: '6', d: 'That is one die. Both dice count: 6 × 6 = 36.' },
+        { t: '18', d: 'Multiply, do not double: 6 × 6 = 36.' }
+      ], function () { return { t: '24', d: '6 × 6 = 36 outcomes.' }; }),
+      steps: ['First die: 6 outcomes', 'Second die: 6 outcomes', '6 × 6 = 36']
+    };
+  }
+  function t7n5B(hard) {
+    var ok = '4';
+    return {
+      idea: 't7n5-two-coins',
+      q: 'Two coins are flipped.<br><b>How many outcomes are possible?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2', d: 'That is one coin. Each coin doubles the outcomes: 2 × 2 = 4.' },
+        { t: '3', d: 'The outcomes are HH, HT, TH, TT — that is 4.' },
+        { t: '8', d: 'Two coins give 2 × 2 = 4 outcomes.' }
+      ], function () { return { t: '6', d: '2 × 2 = 4 outcomes.' }; }),
+      steps: ['First coin: 2 outcomes', 'Second coin: 2 outcomes', '2 × 2 = 4']
+    };
+  }
+  function t7n5C(hard) {
+    var spin = pick([4, 5, 6, 8]);
+    var ok = String(6 * spin);
+    return {
+      idea: 't7n5-die-spinner',
+      q: 'You roll a die and spin a spinner with <b>' + spin + ' equal parts</b>.<br><b>How many outcomes are possible?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(6 + spin), d: 'Multiply, do not add: 6 × ' + spin + ' = ' + ok + '.' },
+        { t: String(spin), d: 'That is the spinner alone. 6 × ' + spin + ' = ' + ok + '.' },
+        { t: '6', d: 'That is the die alone. 6 × ' + spin + ' = ' + ok + '.' }
+      ], function () { return { t: String(6 * spin + spin), d: '6 × ' + spin + ' = ' + ok + '.' }; }),
+      steps: ['Die: 6 outcomes', 'Spinner: ' + spin + ' outcomes', '6 × ' + spin + ' = ' + ok]
+    };
+  }
+  function t7n5D(hard) {
+    var breads = pick([2, 3, 4]), fills = pick([3, 4, 5]);
+    var ok = String(breads * fills);
+    return {
+      idea: 't7n5-sandwich',
+      q: 'A shop sells <b>' + breads + ' kinds of bread</b> and <b>' + fills + ' kinds of filling</b>.<br><b>How many different sandwiches can you make?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(breads + fills), d: 'Multiply, do not add: ' + breads + ' × ' + fills + ' = ' + ok + '.' },
+        { t: String(breads), d: 'Each bread can take any filling: ' + breads + ' × ' + fills + ' = ' + ok + '.' },
+        { t: String(fills), d: 'Each filling can go with any bread: ' + breads + ' × ' + fills + ' = ' + ok + '.' }
+      ], function () { return { t: String(breads * fills + breads), d: breads + ' × ' + fills + ' = ' + ok + '.' }; }),
+      steps: ['Breads: ' + breads, 'Fillings: ' + fills, breads + ' × ' + fills + ' = ' + ok]
+    };
+  }
+  function t7n5E(hard) {
+    var ok = '6';
+    return {
+      idea: 't7n5-sum-seven',
+      q: 'Two dice are rolled.<br><b>How many outcomes give a total of 7?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '7', d: 'The pairs are 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 — that is 6.' },
+        { t: '3', d: 'Both orders count: 1+6 and 6+1 are different outcomes. There are 6 in total.' },
+        { t: '12', d: 'There are 36 outcomes in total, and 6 of them give 7.' }
+      ], function () { return { t: '5', d: 'List them: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 = 6 outcomes.' }; }),
+      steps: ['List the pairs: 1+6, 2+5, 3+4', 'And the reverse: 4+3, 5+2, 6+1', 'That is 6 outcomes']
+    };
+  }
+  function t7n5F(hard) {
+    var ok = '3';
+    return {
+      idea: 't7n5-coin-die',
+      q: 'You flip a coin and roll a die.<br><b>How many outcomes have heads AND an even number?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '6', d: 'Even numbers on a die are 2, 4, 6 — that is 3, and heads is fixed.' },
+        { t: '12', d: 'That is all the outcomes (2 × 6). Only 3 have heads and an even number.' },
+        { t: '2', d: 'The even faces are 2, 4 and 6 — three of them.' }
+      ], function () { return { t: '4', d: 'H2, H4, H6 — that is 3 outcomes.' }; }),
+      steps: ['Heads is fixed', 'Even faces: 2, 4, 6 → 3 faces', 'So 3 outcomes: H2, H4, H6']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-5').gen, [t7n5A, t7n5B, t7n5C, t7n5D, t7n5E, t7n5F]);
+
+  /* ---- 7-6 ---- */
+  function t7n6A(hard) {
+    var a = pick([0.4, 0.5, 0.2, 0.3]), b = pick([0.5, 0.4, 0.6]);
+    var ok = String(Math.round(a * b * 100) / 100);
+    return {
+      idea: 't7n6-multiply-decimals',
+      q: 'A and B are independent. P(A) = <b>' + a + '</b> and P(B) = <b>' + b + '</b>.<br><b>What is P(A and B)?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round((a + b) * 100) / 100), d: 'For independent events multiply, do not add: ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(a), d: 'Both events must happen: ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(Math.round((a - b) * 100) / 100), d: 'Multiply: ' + a + ' × ' + b + ' = ' + ok + '.' }
+      ], function () { return { t: String(Math.round(a * b * 100) / 100 + 0.1), d: a + ' × ' + b + ' = ' + ok + '.' }; }),
+      steps: ['Independent events: multiply the probabilities', a + ' × ' + b + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n6B(hard) {
+    var ok = '1/4';
+    return {
+      idea: 't7n6-two-coins',
+      q: 'Two fair coins are flipped.<br><b>What is the probability of two heads?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/2', d: 'That is one coin. Multiply both: 1/2 × 1/2 = 1/4.' },
+        { t: '1/3', d: 'The outcomes are HH, HT, TH, TT, so 1 out of 4.' },
+        { t: '2/4', d: 'Only HH works: 1/2 × 1/2 = 1/4.' }
+      ], function () { return { t: '1/8', d: '1/2 × 1/2 = 1/4.' }; }),
+      steps: ['P(heads) on one coin = 1/2', '1/2 × 1/2 = 1/4', 'Answer: 1/4']
+    };
+  }
+  function t7n6C(hard) {
+    var ok = '1/36';
+    return {
+      idea: 't7n6-double-six',
+      q: 'A die is rolled twice.<br><b>What is the probability of a 6 and then another 6?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/6', d: 'That is one roll. Both rolls count: 1/6 × 1/6 = 1/36.' },
+        { t: '2/6', d: 'Multiply, do not add: 1/6 × 1/6 = 1/36.' },
+        { t: '1/12', d: '6 × 6 = 36 outcomes, and only one is 6 then 6.' }
+      ], function () { return { t: '1/18', d: '1/6 × 1/6 = 1/36.' }; }),
+      steps: ['P(6) on one roll = 1/6', '1/6 × 1/6 = 1/36', 'Answer: 1/36']
+    };
+  }
+  function t7n6D(hard) {
+    var ok = '1/6';
+    return {
+      idea: 't7n6-fractions',
+      q: 'A and B are independent. P(A) = <b>1/2</b> and P(B) = <b>1/3</b>.<br><b>What is P(A and B)?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2/5', d: 'Multiply, do not add: 1/2 × 1/3 = 1/6.' },
+        { t: '1/5', d: 'Multiply the fractions: 1/2 × 1/3 = 1/6.' },
+        { t: '1/3', d: 'Both must happen: 1/2 × 1/3 = 1/6.' }
+      ], function () { return { t: '1/2', d: '1/2 × 1/3 = 1/6.' }; }),
+      steps: ['Multiply: 1/2 × 1/3', '1 × 1 = 1 and 2 × 3 = 6', 'Answer: 1/6']
+    };
+  }
+  function t7n6E(hard) {
+    var ok = 'Yes — one does not change the other';
+    return {
+      idea: 't7n6-independent-check',
+      q: 'You roll a die and flip a coin.<br><b>Are the two events independent?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — both are random', d: 'Being random does not stop them being independent. The die result does not change the coin.' },
+        { t: 'No — they happen at the same time', d: 'Happening together is fine. Independence means one does not change the other.' },
+        { t: 'Only if the coin is fair', d: 'Fairness is not the point. The die does not affect the coin.' }
+      ], function () { return { t: 'No — the die has more outcomes', d: 'Different numbers of outcomes do not matter. The events do not affect each other.' }; }),
+      steps: ['The die result does not change the coin result', 'So the events do not affect each other', 'They are independent']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-6').gen, [t7n6A, t7n6B, t7n6C, t7n6D, t7n6E]);
+
+  /* ---- 7-7 ---- */
+  function t7n7A(hard) {
+    var trials = pick([60, 120, 180, 240]);
+    var ok = String(trials / 6);
+    return {
+      idea: 't7n7-expected-successes',
+      q: 'A die is used to simulate an event with probability <b>1/6</b>.<br>You run <b>' + trials + ' trials</b>.<br><b>About how many successes do you expect?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(trials), d: 'That is every trial. Only 1 in 6 succeeds: ' + trials + ' ÷ 6 = ' + ok + '.' },
+        { t: String(trials / 3), d: 'The probability is 1/6, not 1/3: ' + trials + ' ÷ 6 = ' + ok + '.' },
+        { t: '6', d: 'Multiply: ' + trials + ' × 1/6 = ' + ok + '.' }
+      ], function () { return { t: String(trials / 6 + 6), d: trials + ' × 1/6 = ' + ok + '.' }; }),
+      steps: ['Expected = trials × probability', trials + ' × 1/6 = ' + ok, 'Answer: about ' + ok]
+    };
+  }
+  function t7n7B(hard) {
+    var ok = 'A random whole number from 1 to 100, success if it is 30 or less';
+    return {
+      idea: 't7n7-choose-model',
+      q: 'Which simulation models an event with probability <b>30%</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A random whole number from 1 to 30', d: 'That makes every trial a success. Use 1 to 100 and count 30 of them.' },
+        { t: 'A coin flip', d: 'A coin gives 50%, not 30%.' },
+        { t: 'A die showing a 6', d: 'That is 1/6 ≈ 17%, not 30%.' }
+      ], function () { return { t: 'A random number from 1 to 6', d: '1 to 6 gives 1/6. Use 1 to 100 with 30 successes.' }; }),
+      steps: ['30% means 30 out of 100', 'Use a random number from 1 to 100', 'Success if the number is 30 or less']
+    };
+  }
+  function t7n7C(hard) {
+    var trials = pick([50, 60, 80, 100]), hits = Math.round(trials * pick([0.2, 0.3, 0.4]));
+    var ok = String(Math.round((hits / trials) * 100) / 100);
+    return {
+      idea: 't7n7-estimate',
+      q: 'A simulation gives <b>' + hits + ' successes</b> in <b>' + trials + ' trials</b>.<br><b>What probability does it estimate?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(hits), d: 'Divide by the trials: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(Math.round((trials / hits) * 100) / 100), d: 'Divide successes by trials: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
+        { t: String(trials), d: 'That is the number of trials. The estimate is ' + ok + '.' }
+      ], function () { return { t: String(Math.round((hits / trials) * 100) / 100 + 0.05), d: hits + ' ÷ ' + trials + ' = ' + ok + '.' }; }),
+      steps: ['Estimate = successes ÷ trials', hits + ' ÷ ' + trials + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n7D(hard) {
+    var ok = 'The estimate gets closer to the real probability';
+    return {
+      idea: 't7n7-why-many-trials',
+      q: 'Why should a simulation use <b>many trials</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'It makes the simulation faster', d: 'More trials take longer. They are used because the estimate gets closer to the truth.' },
+        { t: 'It changes the real probability', d: 'The real probability never changes. More trials give a better estimate of it.' },
+        { t: 'It removes the need for a model', d: 'A model is still needed. More trials only improve the estimate.' }
+      ], function () { return { t: 'It makes the answer exact', d: 'More trials make the estimate closer, not exact.' }; }),
+      steps: ['Each trial is random', 'With few trials the estimate changes a lot', 'Many trials bring it close to the real probability']
+    };
+  }
+  function t7n7E(hard) {
+    var ok = 'A random whole number 1 or 2, success on 1';
+    return {
+      idea: 't7n7-coin-model',
+      q: 'Which simulation models a <b>fair coin</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A random whole number from 1 to 6', d: 'That gives 1/6, not 1/2.' },
+        { t: 'A random whole number from 1 to 3', d: 'That gives 1/3, not 1/2.' },
+        { t: 'A random whole number from 1 to 100, success on 50', d: 'That gives 1/100, not 1/2.' }
+      ], function () { return { t: 'A random number from 1 to 10', d: 'Two equally likely outcomes are needed: 1 or 2.' }; }),
+      steps: ['A fair coin has 2 equally likely outcomes', 'Each has probability 1/2', 'So use 1 or 2 and count one of them']
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-7').gen, [t7n7A, t7n7B, t7n7C, t7n7D, t7n7E]);
+  function t7n6F(hard) {
+    var a = pick([0.6, 0.5, 0.4, 0.3]), b = pick([0.5, 0.4, 0.2]);
+    var ok = String(Math.round(a * b * 100) / 100);
+    return {
+      idea: 't7n6-both-happen',
+      q: 'Two independent events have probabilities <b>' + a + '</b> and <b>' + b + '</b>.<br><b>What is the probability that both happen?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round((a + b) * 100) / 100), d: 'Multiply for "both": ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(a), d: 'Both must happen, so multiply: ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(Math.round((1 - a * b) * 100) / 100), d: 'That is the probability that not both happen. Both = ' + ok + '.' }
+      ], function () { return { t: String(Math.round(a * b * 100) / 100 + 0.1), d: a + ' × ' + b + ' = ' + ok + '.' }; }),
+      steps: ['Independent events: multiply', a + ' × ' + b + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t7n6G(hard) {
+    var den = pick([4, 5, 3, 2]);
+    var ok = '1/' + (den * den);
+    return {
+      idea: 't7n6-twice-same',
+      q: 'A spinner lands on red <b>1/' + den + '</b> of the time. You spin it twice.<br><b>What is the probability of red and then red?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '1/' + den, d: 'That is one spin. Multiply both: 1/' + den + ' × 1/' + den + ' = 1/' + (den * den) + '.' },
+        { t: '2/' + den, d: 'Multiply, do not add: 1/' + den + ' × 1/' + den + ' = 1/' + (den * den) + '.' },
+        { t: '1/' + (2 * den), d: 'Multiply the tops and the bottoms: 1 × 1 = 1 and ' + den + ' × ' + den + ' = ' + (den * den) + '.' }
+      ], function () { return { t: '1/' + (den * den + 1), d: '1/' + den + ' × 1/' + den + ' = 1/' + (den * den) + '.' }; }),
+      steps: ['Both spins are independent', '1/' + den + ' × 1/' + den + ' = 1/' + (den * den), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T7, '7-6').gen, [t7n6F, t7n6G]);
 
   hook();
 })();

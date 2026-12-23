@@ -58,7 +58,7 @@
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -76,11 +76,11 @@
     id: 't3l1', code: '3-1', video: 'OsHsX36aVa4', title: 'Analyze Percents of Numbers',
     sub: 'Benchmarks · Mental math moves · Percent of a whole',
     calc: true,
-    hintA: '🧭 Percent means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole.',
-    hintB: '👣 Write the percent as a decimal first (move the point two places left), then multiply — or use the 10% / 25% / 50% benchmarks.',
-    hintC: '🗺️ Turn the percent into a decimal (25% = 0.25) and multiply by the whole. Quick benchmarks: 10% is ÷ 10, 50% is ÷ 2, 25% is ÷ 4.',
+    hintA: '🧭 Percent means "out of 100". To find a percent of a number, multiply: part = percent × whole.',
+    hintB: '👣 Write the percent as a decimal first: 25% = 0.25. Then multiply. Or use 10%, 25% and 50% as easy steps.',
+    hintC: '🗺️ Percent as a decimal, then multiply by the whole. 10% is ÷ 10, 50% is ÷ 2, 25% is ÷ 4: 25% of 80 = 80 ÷ 4 = 20.',
     guide: {
-      key: 'A percent always means "out of 100". Finding a percent of a number is a multiplication: part = percent × whole. Benchmarks like 50%, 25% and 10% turn hard problems into mental math — and into fast checks.',
+      key: 'A percent means "out of 100". To find a percent of a number, multiply: part = percent × whole. Example: 25% of 80 = 0.25 × 80 = 20.',
       fig: fig({k:'pctBar', a:{segs:[{pct:50,value:'÷ 2'},{pct:25,value:'÷ 4'},{pct:10,value:'÷ 10'}], light:true}}),
       rules: [
         { h: 'PERCENT = OUT OF 100', b: '45% = 45/100 = 0.45 · 7% = 0.07' },
@@ -90,7 +90,8 @@
       ],
       steps: [
         'Write the percent as a decimal first by moving the point two places to the left, because a percent is a fraction out of 100: 30% becomes 0.30.',
-        'Multiply the decimal by the whole number. That one multiplication gives the part.',
+        'Multiply the decimal by the whole number.',
+        'That one multiplication gives the part.',
         'If the numbers are friendly, use a benchmark instead: 50% is half, 25% is a quarter, 10% is divide by 10. It is faster and harder to get wrong.',
         'Build awkward percents from benchmarks: 15% is 10% plus 5%, and 5% is half of 10%.',
         'Check the answer against a benchmark. 30% of 80 must sit between 10% of 80 and 50% of 80, so 24 is the right size.',
@@ -341,18 +342,70 @@
   }
 
   /* 3-5 فكرة إضافية: جدول صنفين — أي صنف نسبة الربح فيه أكبر؟ */
+  /* 3-1 فكرة إضافية: النسبة وأشكالها */
+  function t3l1F(hard) {
+    var p = pick([10, 20, 25, 40, 50, 60, 75]);
+    var ok = p + '/100';
+    var simp = { 10: '1/10', 20: '1/5', 25: '1/4', 40: '2/5', 50: '1/2', 60: '3/5', 75: '3/4' }[p];
+    return {
+      idea: 't3l1-fraction',
+      q: 'Which fraction is the same as <b>' + p + '%</b>?',
+      ok: ok + (simp ? ' = ' + simp : ''),
+      wrong: fill3(ok + (simp ? ' = ' + simp : ''), [
+        { t: p + '/10', d: 'Percent means out of 100, not out of 10: ' + p + '% = ' + p + '/100.' },
+        { t: '100/' + p, d: 'That is the fraction upside down. ' + p + '% = ' + p + '/100.' },
+        { t: '1/' + p, d: p + '% is ' + p + ' parts out of 100, not 1 out of ' + p + '.' }
+      ], function () { return { t: p + '/1000', d: p + '% = ' + p + '/100' + (simp ? ' = ' + simp : '') + '.' }; }),
+      steps: ['Percent means out of 100', p + '% = ' + p + '/100', simp ? 'Simplify: ' + p + '/100 = ' + simp : 'That is already in simplest form']
+    };
+  }
+  /* 3-1 فكرة إضافية: نص النسبة بالنص */
+  function t3l1G(hard) {
+    var W = pick([40, 60, 80, 120, 200]);
+    var half = W * 0.5, quarter = W * 0.25;
+    var ok = String(quarter);
+    return {
+      idea: 't3l1-halving',
+      q: '<b>50% of ' + W + ' = ' + half + '</b><br>Use that to find <b>25% of ' + W + '</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(half * 2), d: '25% is half of 50%, so the answer is half of ' + half + '.' },
+        { t: String(Math.round(W * 0.75)), d: 'That is 75% of ' + W + '. 25% is a quarter.' },
+        { t: String(W - quarter), d: 'That is the part left after taking 25% away, not 25% itself.' }
+      ], function () { return { t: String(quarter + 10), d: '25% is half of 50%: ' + half + ' ÷ 2 = ' + quarter + '.' }; }),
+      steps: ['25% is half of 50%', 'Half of ' + half + ' = ' + quarter, 'So 25% of ' + W + ' = ' + quarter]
+    };
+  }
+  /* 3-1 فكرة إضافية: كام فاضل بعد الخصم؟ */
+  function t3l1H(hard) {
+    var p = pick([10, 15, 20, 25, 30, 40, 60]);
+    var ok = (100 - p) + '%';
+    return {
+      idea: 't3l1-left',
+      q: 'A price is cut by <b>' + p + '%</b>.<br><b>What percent of the price is left?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: p + '%', d: 'That is the part taken off. The whole is 100%, so what is left is 100 − ' + p + '.' },
+        { t: (100 + p) + '%', d: 'That is more than the whole. Subtract: 100 − ' + p + '.' },
+        { t: (p / 2) + '%', d: 'The percent taken off is ' + p + '%, so subtract it from 100.' }
+      ], function () { return { t: (100 - p + 10) + '%', d: '100% − ' + p + '% = ' + (100 - p) + '%.' }; }),
+      steps: ['The whole price is 100%', '100% − ' + p + '% = ' + (100 - p) + '%', 'So ' + (100 - p) + '% of the price is left']
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l1A, t3l1C, t3l1D, t3l1E]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l1F, t3l1G, t3l1H]);
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
     id: 't3l2', code: '3-2', video: 'HDM96ZFwyzI', title: 'Connect Percent and Proportion',
     sub: 'part/whole = n/100 · Cross products · Three question types',
     calc: true,
-    hintA: '🧭 Every percent statement hides a proportion: part/whole = n/100 — the percent always sits over 100.',
-    hintB: '👣 Label first: the number after "is" is the part, the number after "of" is the whole. Then cross multiply.',
-    hintC: '🗺️ part/whole = n/100. The number after "is" is the part, the number after "of" is the whole, then cross multiply.',
+    hintA: '🧭 Every percent sentence is a proportion: part/whole = percent/100. The percent always goes over 100.',
+    hintB: '👣 Label first: the number after "is" is the part, the number after "of" is the whole. Then multiply across the equal sign.',
+    hintC: '🗺️ part/whole = n/100. The number after "is" is the part, the number after "of" is the whole, then multiply across.',
     guide: {
-      key: 'Every percent statement hides a proportion: part over whole equals percent over 100. Cross products then solve all three question types — find the part, find the percent, or find the whole.',
+      key: 'Every percent sentence can be written as a proportion: part/whole = percent/100. Use cross products to find the number that is missing.',
       fig: fig({k:'table', a:{head:['proportion','cross products'], rows:[['15/60 = p/100','15 × 100 = 60 × p'],['1500 = 60p','p = 25']], colw:150, light:true}}),
       rules: [
         { h: 'THE PROPORTION', b: 'part/whole = n/100 — the percent always sits over 100: 12 out of 48 → 12/48 = n/100' },
@@ -361,16 +414,19 @@
         { h: 'THREE QUESTIONS', b: 'Same proportion, different unknown: the part, the percent, or the whole' }
       ],
       steps: [
-        'Label the story first. The number after is is the part, the number after of is the whole, and the percent goes over 100.',
+        'Label the story first.',
+        'The number after is is the part, the number after of is the whole, and the percent goes over 100.',
         'Write the proportion with the labels in place: part over whole equals the percent over 100. Leave the unknown as a letter where it belongs.',
-        'Cross multiply. Multiply the part by 100, and the whole by the percent.',
+        'Cross multiply.',
+        'Multiply the part by 100, and the whole by the percent.',
         'Solve the small equation you get by dividing both sides by the number in front of the letter.',
         'Write the answer in the right form: a plain number if you found the part or the whole, and a percent with the % sign if you found the percent.',
         'Check by putting the answer back: the part divided by the whole must give the percent over 100.',
       ],
       ex: [
         { t: 'What is 30% of 40?', s: [
-          'Label it: 30 is the percent and 40 is the whole, because it comes after of. The part is the unknown.',
+          'Label it: 30 is the percent and 40 is the whole, because it comes after of.',
+          'The part is the unknown.',
           'Write the proportion: part over 40 equals 30 over 100.',
           'Cross multiply: part × 100 = 40 × 30, so part × 100 = 1,200.',
           'Divide both sides by 100: part = 12.',
@@ -581,18 +637,103 @@
       steps: ['Part = ' + p + '% of ' + whole, '= ' + whole + ' × ' + p + '/100', '= ' + part]
     };
   }
+  /* 3-2 فكرة إضافية: أي تناسب صح؟ */
+  function t3l2D(hard) {
+    var W = pick([20, 25, 40, 50, 80, 200]), p = pick([15, 20, 25, 30, 40, 60, 75]);
+    var A = W * p / 100;
+    if (A !== Math.round(A)) { W = 40; p = 25; A = 10; }
+    var ok = A + '/' + W + ' = ' + p + '/100';
+    return {
+      idea: 't3l2-which-proportion',
+      q: '<b>' + A + '</b> out of <b>' + W + '</b> students chose football.<br><b>Which proportion finds the percent?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: W + '/' + A + ' = ' + p + '/100', d: 'The part is on top and the whole is at the bottom: ' + A + '/' + W + '.' },
+        { t: A + '/' + W + ' = 100/' + p, d: 'The percent goes over 100, not 100 over the percent.' },
+        { t: A + '/100 = ' + p + '/' + W, d: 'The whole pairs with 100: ' + A + '/' + W + ' = ' + p + '/100.' }
+      ], function () { return { t: W + '/' + A + ' = 100/' + p, d: 'Part over whole = percent over 100: ' + A + '/' + W + ' = ' + p + '/100.' }; }),
+      steps: ['Part = ' + A + ', whole = ' + W, 'Write part/whole = percent/100: ' + A + '/' + W + ' = ' + p + '/100', 'So the percent is ' + p + '%']
+    };
+  }
+  /* 3-2 فكرة إضافية: أي نصيب أكبر؟ */
+  function t3l2E(hard) {
+    var w1 = pick([20, 25, 40, 50]), a1 = pick([5, 8, 10, 12, 15]);
+    var w2 = pick([20, 25, 40, 50]), a2 = pick([5, 8, 10, 12, 15]);
+    var p1 = a1 / w1 * 100, p2 = a2 / w2 * 100, guard = 0;
+    while (guard < 200 && (Math.abs(p1 - p2) < 5 || a1 > w1 || a2 > w2 || a1 === a2)) {
+      w1 = pick([20, 25, 40, 50]); a1 = pick([5, 8, 10, 12, 15]);
+      w2 = pick([20, 25, 40, 50]); a2 = pick([5, 8, 10, 12, 15]);
+      p1 = a1 / w1 * 100; p2 = a2 / w2 * 100; guard++;
+    }
+    if (Math.abs(p1 - p2) < 5 || a1 > w1 || a2 > w2) { w1 = 20; a1 = 12; w2 = 50; a2 = 10; p1 = 60; p2 = 20; }
+    var first = p1 > p2;
+    var ok = first ? 'Group A — ' + Math.round(p1) + '%' : 'Group B — ' + Math.round(p2) + '%';
+    return {
+      idea: 't3l2-bigger-share',
+      q: 'Group A: <b>' + a1 + ' out of ' + w1 + '</b> chose tea.<br>Group B: <b>' + a2 + ' out of ' + w2 + '</b> chose tea.<br><b>Which group has the bigger share?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: first ? 'Group B — ' + Math.round(p2) + '%' : 'Group A — ' + Math.round(p1) + '%', d: 'A: ' + a1 + ' ÷ ' + w1 + ' ≈ ' + Math.round(p1) + '%, B: ' + a2 + ' ÷ ' + w2 + ' ≈ ' + Math.round(p2) + '%.' },
+        { t: 'The same share', d: Math.round(p1) + '% is not ' + Math.round(p2) + '%. Divide each part by its whole.' },
+        { t: 'The group with more students', d: 'A bigger group can have a smaller share. Compare part ÷ whole.' }
+      ], function () { return { t: 'Group A — ' + (Math.round(p1) + 5) + '%', d: 'A: ' + a1 + ' ÷ ' + w1 + ' ≈ ' + Math.round(p1) + '%, B: ' + a2 + ' ÷ ' + w2 + ' ≈ ' + Math.round(p2) + '%.' }; }),
+      steps: ['Group A: ' + a1 + ' ÷ ' + w1 + ' ≈ ' + Math.round(p1) + '%', 'Group B: ' + a2 + ' ÷ ' + w2 + ' ≈ ' + Math.round(p2) + '%', 'Bigger share: ' + ok]
+    };
+  }
+  /* 3-2 فكرة إضافية: اكمل التناسب */
+  function t3l2F(hard) {
+    var W = pick([20, 25, 40, 50, 80]), A = pick([4, 6, 8, 10, 12, 15]);
+    if (A > W) { W = 50; A = 10; }
+    var n = A * 100 / W;
+    var ok = String(Math.round(n * 100) / 100);
+    return {
+      idea: 't3l2-fill-proportion',
+      q: 'Complete the proportion:<br><b>' + A + '/' + W + ' = n/100</b><br><b>What is n?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(W), d: 'That is the whole, not n. Multiply both sides by 100: n = ' + A + ' × 100 ÷ ' + W + '.' },
+        { t: String(Math.round(W * 100 / A * 100) / 100), d: 'You divided the whole by the part. It is part ÷ whole × 100.' },
+        { t: String(A), d: 'That is the part itself. Multiply it by 100 and divide by ' + W + '.' }
+      ], function () { return { t: String(Math.round(n) + 5), d: 'n = ' + A + ' × 100 ÷ ' + W + ' = ' + ok + '.' }; }),
+      steps: ['n = part × 100 ÷ whole', 'n = ' + A + ' × 100 ÷ ' + W, 'n = ' + ok + ', so the percent is ' + ok + '%']
+    };
+  }
+  /* 3-2 فكرة إضافية: أي جملة صح؟ */
+  function t3l2G(hard) {
+    var W = pick([20, 25, 40, 50, 60, 80]), p = pick([10, 20, 25, 40, 50, 75]);
+    var A = W * p / 100;
+    if (A !== Math.round(A)) { W = 40; p = 25; A = 10; }
+    var ok = A + ' is ' + p + '% of ' + W;
+    var c1 = W + ' is ' + p + '% of ' + A;
+    var c2 = p + '% of ' + A + ' is ' + W;
+    var c3 = A + ' is ' + W + '% of ' + p;
+    var bad = [c1, c2, c3];
+    return {
+      idea: 't3l2-true-statement',
+      q: 'Only one sentence is true.<br><b>Which one?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: c1, d: p + '% of ' + A + ' = ' + (Math.round(p * A) / 100) + ', not ' + W + '. The whole is the bigger number here.' },
+        { t: c2, d: p + '% of ' + A + ' = ' + (Math.round(p * A) / 100) + ', not ' + W + '.' },
+        { t: c3, d: W + '% of ' + p + ' = ' + (Math.round(W * p) / 100) + ', not ' + A + '.' }
+      ], function () { return { t: W + ' is ' + (100 - p) + '% of ' + A, d: 'Check it: ' + p + '% of ' + W + ' = ' + A + ', so ' + ok + '.' }; }),
+      steps: ['Test the true one: ' + p + '% of ' + W + ' = ' + (p / 100) + ' × ' + W + ' = ' + A, 'So ' + A + ' is ' + p + '% of ' + W, 'The other sentences put the part and the whole in the wrong places']
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l2A, t3l2B, t3l2C]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l2D, t3l2E, t3l2F, t3l2G]);
 
   /* ═══════════ 3-3 Represent and Use the Percent Equation ═══════════ */
   T3.lessons.push({
     id: 't3l3', code: '3-3', video: 'vN7zLWXnCLw', title: 'Represent and Use the Percent Equation',
     sub: 'Part = Percent × Whole · Finding any missing value',
     calc: true,
-    hintA: '🧭 The proportion collapses into one equation: A = r × W — A is the part, r the percent as a decimal, W the whole.',
-    hintB: '👣 Decide which value is missing: A = r × W, or r = A ÷ W, or W = A ÷ r. If r is the unknown, × 100 at the end.',
-    hintC: '🗺️ A = r × W, with r as a decimal. Percent missing → r = A ÷ W, then × 100. Whole missing → W = A ÷ r.',
+    hintA: '🧭 One equation does it all: A = r × W. A is the part, r is the percent as a decimal, W is the whole.',
+    hintB: '👣 Find what is missing: A = r × W, or r = A ÷ W, or W = A ÷ r. If r is missing, × 100 at the end.',
+    hintC: '🗺️ A = r × W with r as a decimal. If the percent is missing: r = A ÷ W then × 100. If the whole is missing: W = A ÷ r.',
     guide: {
-      key: 'The proportion collapses into one powerful equation: Part = percent × whole, written A = r × W, with the percent as a decimal. Rearrange it to find whichever value is missing.',
+      key: 'A percent problem can be one equation: part = rate × whole, written A = r × W. Write the percent as a decimal, then solve for the missing number.',
       fig: fig({k:'doubleLine', a:{whole:80, pct:35, value:28, light:true}}),
       rules: [
         { h: 'THE EQUATION', b: 'A = r × W — A is the part, r the percent as a decimal, W the whole: 8% of 325 = 0.08 × 325 = 26' },
@@ -602,7 +743,8 @@
       ],
       steps: [
         'Name the three values before you calculate: the part A, the percent r as a decimal, and the whole W.',
-        'Look at the question to see which one is missing. That choice decides the form of the equation you write.',
+        'Look at the question to see which one is missing.',
+        'That choice decides the form of the equation you write.',
         'If the part is missing, multiply: A = r × W.',
         'If the percent is missing, divide the part by the whole, then multiply by 100 to turn the decimal into a percent.',
         'If the whole is missing, divide the part by the decimal percent: W = A ÷ r.',
@@ -831,18 +973,125 @@
       steps: ['New price = 100% + ' + p + '% = ' + (100 + p) + '%', '= ' + w + ' × ' + (1 + p / 100), '= EGP ' + r2(w * (1 + p / 100))]
     };
   }
+  /* 3-3 فكرة إضافية: أي معادلة تمثل السؤال؟ */
+  function t3l3D(hard) {
+    var p = pick([15, 20, 25, 35, 40, 60]), W = pick([40, 60, 80, 100, 120, 200]);
+    var A = W * p / 100;
+    if (A !== Math.round(A)) { W = 100; p = 25; A = 25; }
+    var ok = (p / 100) + ' × W = ' + A;
+    return {
+      idea: 't3l3-which-equation',
+      q: '<b>' + A + '</b> is <b>' + p + '%</b> of what number?<br><b>Which equation models the question?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (p / 100) + ' × ' + A + ' = W', d: 'The unknown is the whole W, so it must be multiplied by the percent: ' + (p / 100) + ' × W = ' + A + '.' },
+        { t: p + ' × W = ' + A, d: p + '% is ' + (p / 100) + ', not ' + p + '. Use the decimal.' },
+        { t: 'W ÷ ' + (p / 100) + ' = ' + A, d: 'The whole times the percent gives the part: ' + (p / 100) + ' × W = ' + A + '.' }
+      ], function () { return { t: (p / 100) + ' + W = ' + A, d: 'Percent of a number is multiplication: ' + (p / 100) + ' × W = ' + A + '.' }; }),
+      steps: ['The part is ' + A + ' and the percent is ' + p + '% = ' + (p / 100), 'Percent equation: part = percent × whole', 'So ' + (p / 100) + ' × W = ' + A + ', and W = ' + W]
+    };
+  }
+  /* 3-3 فكرة إضافية: اكمل المعادلة */
+  function t3l3E(hard) {
+    var r = pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.75]), W = pick([30, 40, 50, 60, 80, 90]);
+    var A = r * W;
+    if (A !== Math.round(A)) { r = 0.5; W = 60; A = 30; }
+    var ok = String(W);
+    return {
+      idea: 't3l3-fill-equation',
+      q: 'Fill the blank:<br><b>' + r + ' × ___ = ' + A + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(A), d: 'That is the part. The blank is the whole: ' + A + ' ÷ ' + r + ' = ' + W + '.' },
+        { t: String(Math.round(A * r)), d: 'Multiply is the wrong move here. Divide the part by the percent: ' + A + ' ÷ ' + r + '.' },
+        { t: String(A + W), d: 'Check it: ' + r + ' × ' + (A + W) + ' is much bigger than ' + A + '.' }
+      ], function () { return { t: String(W + 10), d: A + ' ÷ ' + r + ' = ' + W + '.' }; }),
+      steps: ['The equation is part = percent × whole', A + ' = ' + r + ' × W', 'W = ' + A + ' ÷ ' + r + ' = ' + W]
+    };
+  }
+  /* 3-3 فكرة إضافية: أي عدد عشري للنسبة؟ */
+  function t3l3F(hard) {
+    var p = pick([3, 7, 9, 12, 45, 60, 125]);
+    var ok = String(p / 100);
+    return {
+      idea: 't3l3-decimal',
+      q: 'In the percent equation <b>A = r × W</b>, what decimal do you use for <b>' + p + '%</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(p / 10), d: 'The point moves TWO places left, not one: ' + p + '% = ' + (p / 100) + '.' },
+        { t: String(p), d: 'That is the percent as a whole number. Divide by 100: ' + p + ' ÷ 100 = ' + (p / 100) + '.' },
+        { t: String(p / 1000), d: 'Three places is too many: ' + p + '% = ' + (p / 100) + '.' }
+      ], function () { return { t: String(p / 100 + 0.1), d: p + '% means ' + p + ' out of 100, so r = ' + (p / 100) + '.' }; }),
+      steps: ['Percent means out of 100', p + '% = ' + p + '/100', '= ' + (p / 100)]
+    };
+  }
+  /* 3-3 فكرة إضافية: أي عملية تطلع الكل؟ */
+  function t3l3G(hard) {
+    var r = pick([0.2, 0.25, 0.4, 0.5, 0.6]), A = pick([8, 12, 15, 20, 30, 45]);
+    var W = A / r;
+    if (W !== Math.round(W)) { r = 0.5; A = 20; W = 40; }
+    var ok = 'W = ' + A + ' ÷ ' + r;
+    return {
+      idea: 't3l3-operation',
+      q: 'You know the <b>part A = ' + A + '</b> and the <b>percent r = ' + r + '</b>.<br><b>Which operation gives the whole W?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'W = ' + A + ' × ' + r, d: 'That makes the whole smaller than the part. Undo the multiplication by dividing.' },
+        { t: 'W = ' + r + ' ÷ ' + A, d: 'Divide the part by the percent, not the other way round.' },
+        { t: 'W = ' + A + ' + ' + r, d: 'Adding the percent to the part is not undoing a multiplication.' }
+      ], function () { return { t: 'W = ' + A + ' − ' + r, d: 'W = A ÷ r = ' + A + ' ÷ ' + r + ' = ' + W + '.' }; }),
+      steps: ['A = r × W, so W = A ÷ r', 'W = ' + A + ' ÷ ' + r, 'W = ' + W]
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l3A, t3l3B, t3l3C]);
+  /* 3-3 فكرة إضافية: مين الكل في الجملة؟ */
+  function t3l3H(hard) {
+    var W = pick([40, 60, 80, 100, 120]), p = pick([15, 20, 25, 40, 50]), A = W * p / 100;
+    if (A !== Math.round(A)) { W = 40; p = 25; A = 10; }
+    var ok = String(W);
+    return {
+      idea: 't3l3-which-whole',
+      q: 'In the sentence <b>"' + A + ' is ' + p + '% of ' + W + '"</b>, which number is the <b>whole W</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(A), d: 'That is the part. The whole is the number after "of".' },
+        { t: String(p), d: 'That is the percent, not the whole.' },
+        { t: String(A + p), d: 'Adding the part and the percent has no meaning here.' }
+      ], function () { return { t: String(W + 10), d: 'The whole is the number the percent is taken of: ' + W + '.' }; }),
+      steps: ['"A is p% of W" means A = p% × W', 'The part is ' + A + ' and the percent is ' + p + '%', 'The whole is ' + W]
+    };
+  }
+  /* 3-3 فكرة إضافية: الزيادة كمضاعف */
+  function t3l3I(hard) {
+    var p = pick([10, 15, 20, 25, 30, 40]);
+    var ok = '1.' + (p < 100 ? (p < 10 ? '0' + p : p) : p) + ' × W';
+    ok = (1 + p / 100) + ' × W';
+    return {
+      idea: 't3l3-multiplier',
+      q: 'A price of <b>W</b> rises by <b>' + p + '%</b>.<br><b>Which expression gives the new price in one step?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (p / 100) + ' × W', d: 'That is only the increase. The new price is the old price plus the increase.' },
+        { t: '1 − ' + (p / 100) + ' × W', d: 'A rise adds to the price, so the multiplier is bigger than 1.' },
+        { t: (p / 100) + ' + W', d: 'The percent must multiply the price, not be added to it.' }
+      ], function () { return { t: (1 - p / 100) + ' × W', d: 'New price = W + ' + (p / 100) + 'W = ' + ok + '.' }; }),
+      steps: ['The increase is ' + (p / 100) + ' × W', 'New price = W + ' + (p / 100) + 'W', '= ' + ok + ' (one multiplication)']
+    };
+  }
+
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l3D, t3l3E, t3l3F, t3l3G, t3l3H, t3l3I]);
 
   /* ═══════════ 3-4 Solve Percent Change and Percent Error Problems ═══════════ */
   T3.lessons.push({
     id: 't3l4', code: '3-4', video: 'SL1eXAOOnkM', title: 'Solve Percent Change and Percent Error Problems',
     sub: 'New − old · Divide by the base · Accuracy',
     calc: true,
-    hintA: '🧭 Percent change = (change ÷ original) × 100. The change is new − old.',
-    hintB: '👣 Chant it: "New on top, old on the bottom." Always divide by the ORIGINAL — never by the new value.',
-    hintC: '🗺️ Change ÷ ORIGINAL × 100. The original is the value you started from, never the new one: 80 → 100 is 20 ÷ 80 = 25%.',
+    hintA: '🧭 Percent change = change ÷ original × 100. The change is new − old.',
+    hintB: '👣 Always divide by the ORIGINAL value, never by the new one.',
+    hintC: '🗺️ Change ÷ original × 100. From 80 to 100 the change is 20, so 20 ÷ 80 = 25%.',
     guide: {
-      key: 'Percent change measures how much a value changed compared to the ORIGINAL. Percent error measures how far a measurement is from the EXACT value. In both, divide the change by the base — then multiply by 100.',
+      key: 'Percent change compares the change with the ORIGINAL value: change ÷ original × 100. Percent error compares the error with the EXACT value: error ÷ exact × 100.',
       fig: fig({k:'table', a:{head:['change','original','% change'], rows:[['+12','60','+20%']], colw:120, hi:['0,2'], light:true}}),
       rules: [
         { h: 'PERCENT CHANGE', b: '% change = (change/original) × 100 — the change is new − old: 80 → 100 is 20/80 = 25% increase' },
@@ -851,9 +1100,12 @@
         { h: 'BASE RULE', b: 'Always divide by the original (or exact) — never by the new value: 80 → 100 is +25%, not +20%' }
       ],
       steps: [
-        'Find the change first by subtracting the old value from the new one. The sign tells you which way it moved: positive is an increase, negative is a decrease.',
-        'Decide which number is the base. The base is the original value, the one you started from, never the new value.',
-        'Divide the change by the base. That gives a decimal, which is the change as a fraction of where you started.',
+        'Find the change first by subtracting the old value from the new one.',
+        'The sign tells you which way it moved: positive is an increase, negative is a decrease.',
+        'Decide which number is the base.',
+        'The base is the original value, the one you started from, never the new value.',
+        'Divide the change by the base.',
+        'That gives a decimal, which is the change as a fraction of where you started.',
         'Multiply by 100 to write it as a percent, and say increase or decrease in words.',
         'For percent error the moves are the same, but the change is the difference between the measured value and the exact value, and the base is always the exact value.',
         'Check by applying your percent to the base: the original times (1 plus the percent) must give the new value.',
@@ -874,7 +1126,8 @@
           'Check: 45 × 0.8 = 36, which is the new value.',
         ] },
         { t: 'A bag is labeled 250 g. A scale reads 260 g. Find the percent error.', s: [
-          'Find the error: 260 − 250 = 10 g. The size is what matters, so use 10.',
+          'Find the error: 260 − 250 = 10 g.',
+          'The size is what matters, so use 10.',
           'The base is the exact value on the label, 250 g.',
           'Divide: 10 ÷ 250 = 0.04.',
           'Multiply by 100: 0.04 × 100 = 4, so the percent error is 4%.',
@@ -1090,18 +1343,103 @@
       steps: ['Change = ' + newv + ' − ' + oldv + ' = ' + (newv - oldv), 'It went down → decrease', Math.abs(newv - oldv) + ' ÷ ' + oldv + ' × 100 ' + eqs(Math.abs(newv - oldv) / oldv * 100) + '%']
     };
   }
+  /* 3-4 فكرة إضافية: أي واحد انخفاض؟ */
+  function t3l4D(hard) {
+    var a = ri(20, 90), up = a + pick([5, 10, 15, 20]);
+    var c = ri(20, 90), up2 = c + pick([6, 12, 18]);
+    var e = ri(20, 90), up3 = e + pick([4, 8, 14]);
+    var b = ri(30, 90), down = b - pick([5, 10, 15, 20]);
+    var ok = 'From ' + b + ' to ' + down;
+    return {
+      idea: 't3l4-decrease',
+      q: 'Which change is a <b>decrease</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'From ' + a + ' to ' + up, d: up + ' is bigger than ' + a + ', so that is an increase.' },
+        { t: 'From ' + c + ' to ' + up2, d: up2 + ' is bigger than ' + c + ', so that is an increase.' },
+        { t: 'From ' + e + ' to ' + up3, d: up3 + ' is bigger than ' + e + ', so that is an increase.' }
+      ], function () { return { t: 'From ' + (a + 3) + ' to ' + (a + 9), d: 'A decrease ends smaller than it started: ' + ok + ' goes down.' }; }),
+      steps: ['A decrease means the new value is smaller than the old one', ok + ': ' + b + ' → ' + down + ' goes down', 'The other three go up']
+    };
+  }
+  /* 3-4 فكرة إضافية: أي نسبة تغير أكبر؟ */
+  function t3l4E(hard) {
+    var o1 = pick([40, 50, 60, 80]), c1 = o1 + pick([5, 10, 15, 20]);
+    var o2 = pick([100, 120, 150, 200]), c2 = o2 + pick([10, 15, 20, 30]);
+    var p1 = (c1 - o1) / o1 * 100, p2 = (c2 - o2) / o2 * 100, guard = 0;
+    while (guard < 200 && Math.abs(p1 - p2) < 3) {
+      o1 = pick([40, 50, 60, 80]); c1 = o1 + pick([5, 10, 15, 20]);
+      o2 = pick([100, 120, 150, 200]); c2 = o2 + pick([10, 15, 20, 30]);
+      p1 = (c1 - o1) / o1 * 100; p2 = (c2 - o2) / o2 * 100; guard++;
+    }
+    if (Math.abs(p1 - p2) < 3) { o1 = 50; c1 = 60; o2 = 200; c2 = 210; p1 = 20; p2 = 5; }
+    var first = p1 > p2;
+    var ok = first ? 'A — about ' + Math.round(p1) + '%' : 'B — about ' + Math.round(p2) + '%';
+    return {
+      idea: 't3l4-which-bigger',
+      q: '<b>A:</b> from ' + o1 + ' to ' + c1 + '<br><b>B:</b> from ' + o2 + ' to ' + c2 + '<br><b>Which has the bigger percent change?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: first ? 'B — about ' + Math.round(p2) + '%' : 'A — about ' + Math.round(p1) + '%', d: 'Divide each change by its own starting value: A ≈ ' + Math.round(p1) + '%, B ≈ ' + Math.round(p2) + '%.' },
+        { t: 'They are the same', d: Math.round(p1) + '% is not ' + Math.round(p2) + '%.' },
+        { t: 'The one that changed by more', d: 'A bigger change on a bigger start can be a smaller percent.' }
+      ], function () { return { t: 'A — about ' + (Math.round(p1) + 4) + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + Math.round(p1) + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + Math.round(p2) + '%.' }; }),
+      steps: ['A: change ' + (c1 - o1) + ', percent = ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + Math.round(p1) + '%', 'B: change ' + (c2 - o2) + ', percent = ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + Math.round(p2) + '%', 'Bigger: ' + ok]
+    };
+  }
+  /* 3-4 فكرة إضافية: اكمل النسبة */
+  function t3l4F(hard) {
+    var oldV = pick([20, 25, 40, 50, 80, 100]), p = pick([10, 15, 20, 25, 40, 50]);
+    var newV = oldV + oldV * p / 100;
+    if (newV !== Math.round(newV)) { oldV = 40; p = 25; newV = 50; }
+    var ok = p + '%';
+    return {
+      idea: 't3l4-fill-percent',
+      q: 'A price goes from <b>' + oldV + '</b> to <b>' + newV + '</b>.<br><b>What is the percent increase?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (newV - oldV) + '%', d: 'That is the change in pounds, not a percent. Divide it by ' + oldV + ' and multiply by 100.' },
+        { t: Math.round((newV - oldV) / newV * 100) + '%', d: 'Divide by the ORIGINAL value ' + oldV + ', not the new one.' },
+        { t: (100 - p) + '%', d: 'Check it: ' + oldV + ' + ' + p + '% of ' + oldV + ' = ' + newV + '.' }
+      ], function () { return { t: (p + 5) + '%', d: '(' + newV + ' − ' + oldV + ') ÷ ' + oldV + ' = ' + (p / 100) + ' = ' + p + '%.' }; }),
+      steps: ['Change = ' + newV + ' − ' + oldV + ' = ' + (newV - oldV), 'Divide by the original: ' + (newV - oldV) + ' ÷ ' + oldV + ' = ' + (p / 100), 'Percent increase = ' + p + '%']
+    };
+  }
+  /* 3-4 فكرة إضافية: جدول — أي صنف تغير أكتر؟ */
+  function t3l4G(hard) {
+    var o1 = pick([40, 50, 80]), c1 = o1 + pick([10, 20, 30]);
+    var o2 = pick([100, 150, 200]), c2 = o2 + pick([20, 30, 40]);
+    var p1 = Math.round((c1 - o1) / o1 * 100), p2 = Math.round((c2 - o2) / o2 * 100), guard = 0;
+    while (guard < 100 && p1 === p2) { c1 = o1 + pick([10, 20, 30]); p1 = Math.round((c1 - o1) / o1 * 100); guard++; }
+    var first = p1 > p2;
+    var ok = first ? 'Item A — ' + p1 + '%' : 'Item B — ' + p2 + '%';
+    return {
+      idea: 't3l4-table',
+      q: 'The table shows last year\'s price and this year\'s price.<br><b>Which item had the bigger percent increase?</b>',
+      fig: fig({ k: 'table', a: { head: ['Item', 'Last year', 'This year'], rows: [['A', 'EGP ' + o1, 'EGP ' + c1], ['B', 'EGP ' + o2, 'EGP ' + c2]] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: first ? 'Item B — ' + p2 + '%' : 'Item A — ' + p1 + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%.' },
+        { t: 'They are the same', d: p1 + '% is not ' + p2 + '%.' },
+        { t: 'The item that went up by more pounds', d: 'Compare the percent, not the pounds.' }
+      ], function () { return { t: 'Item A — ' + (p1 + 3) + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%.' }; }),
+      steps: ['Item A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%', 'Item B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%', 'Bigger increase: ' + ok]
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l4A, t3l4B, t3l4C]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l4D, t3l4E, t3l4F, t3l4G]);
 
   /* ═══════════ 3-5 Solve Markup and Markdown Problems ═══════════ */
   T3.lessons.push({
     id: 't3l5', code: '3-5', video: 'mzsyoMWz15g', title: 'Solve Markup and Markdown Problems',
     sub: 'Cost → selling price · Regular → sale price · Profit',
     calc: true,
-    hintA: '🧭 Markup percent acts on the COST. Discount percent acts on the REGULAR price. Always ask: percent OF WHAT?',
-    hintB: '👣 One-multiply shortcut: increase → × (1 + r), decrease → × (1 − r). Selling = cost + markup · Sale = regular − discount.',
-    hintC: '🗺️ A markup adds to the cost; a discount comes off the regular price. Shortcut: +25% → × 1.25, −20% → × 0.8.',
+    hintA: '🧭 A markup percent acts on the cost. A discount percent acts on the regular price. Always ask: percent of what?',
+    hintB: '👣 One multiply does it: increase → × (1 + r), decrease → × (1 − r). Selling = cost + markup. Sale = regular − discount.',
+    hintC: '🗺️ Markup adds to the cost, discount comes off the regular price. +25% → × 1.25, −20% → × 0.8.',
     guide: {
-      key: 'A markup lifts the cost up to a selling price; a markdown (discount) cuts the regular price down to a sale price. Each percent acts on its own base: markup percent on the cost, discount percent on the regular price.',
+      key: 'A markup adds to the cost to get the selling price. A markdown (discount) takes an amount off the regular price. Each percent acts on its own starting amount.',
       fig: fig({k:'tape', a:{parts:[{label:'cost', value:'40', w:4},{label:'markup 25%', value:'10', w:1}], totalLabel:'selling price = 50', caption:'the markup percent acts on the cost', light:true}}),
       rules: [
         { h: 'MARKUP', b: 'selling price = cost + markup · markup = markup% × cost: cost 200, markup 40% → 200 × 1.4 = 280' },
@@ -1112,7 +1450,8 @@
       steps: [
         'Ask first: percent of what? For a markup the base is the cost the shop paid; for a discount the base is the regular price.',
         'Find the amount of the change by multiplying the percent, as a decimal, by that base.',
-        'Add the change to the base for a markup, or subtract it for a discount. That gives the price the customer pays.',
+        'Add the change to the base for a markup, or subtract it for a discount.',
+        'That gives the price the customer pays.',
         'Use the one-step shortcut when you are confident: a 25% markup is multiply by 1.25, and a 30% discount is multiply by 0.70.',
         'If the question gives the two prices and asks for the percent, subtract to find the change, then divide by the base and multiply by 100.',
         'Check the size of the answer: a markup must be bigger than the cost, and a discount must be smaller than the regular price.',
@@ -1367,7 +1706,64 @@
     };
   }
 
+  /* 3-5 فكرة إضافية: من التكلفة والربح لسعر البيع */
+  function t3l5F(hard) {
+    var cost = pick([40, 60, 80, 100, 120, 200]), mk = pick([10, 15, 20, 25, 30, 40]);
+    var ok = 'EGP ' + (cost + mk);
+    return {
+      idea: 't3l5-cost-plus-markup',
+      q: 'A shop pays <b>EGP ' + cost + '</b> for an item and adds a markup of <b>EGP ' + mk + '</b>.<br><b>What is the selling price?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'EGP ' + (cost - mk), d: 'A markup is added to the cost, not taken away.' },
+        { t: 'EGP ' + mk, d: 'That is the markup alone. Add it to the cost: ' + cost + ' + ' + mk + '.' },
+        { t: 'EGP ' + Math.round(cost * mk / 100), d: 'The markup is already given in pounds; you do not need a percent.' }
+      ], function () { return { t: 'EGP ' + (cost + mk + 10), d: 'Selling price = cost + markup = ' + cost + ' + ' + mk + ' = ' + (cost + mk) + '.' }; }),
+      steps: ['Selling price = cost + markup', '= ' + cost + ' + ' + mk, '= EGP ' + (cost + mk)]
+    };
+  }
+  /* 3-5 فكرة إضافية: أي واحد تخفيض؟ */
+  function t3l5G(hard) {
+    var a = ri(100, 500), up = a + pick([20, 40, 60]);
+    var c = ri(100, 500), up2 = c + pick([30, 50]);
+    var e = ri(100, 500), up3 = e + pick([25, 45]);
+    var b = ri(150, 500), down = b - pick([20, 40, 60]);
+    var ok = 'A price goes from EGP ' + b + ' to EGP ' + down;
+    return {
+      idea: 't3l5-markdown',
+      q: 'Which one is a <b>markdown</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'A price goes from EGP ' + a + ' to EGP ' + up, d: 'That price went up, so it is a markup.' },
+        { t: 'A price goes from EGP ' + c + ' to EGP ' + up2, d: 'That price went up, so it is a markup.' },
+        { t: 'A price goes from EGP ' + e + ' to EGP ' + up3, d: 'That price went up, so it is a markup.' }
+      ], function () { return { t: 'A price goes from EGP ' + (a + 50) + ' to EGP ' + (a + 90), d: 'A markdown means the new price is lower: ' + ok + '.' }; }),
+      steps: ['A markdown lowers the price', ok + ' goes down', 'The other three go up (markups)']
+    };
+  }
+  /* 3-5 فكرة إضافية: خصمين ورا بعض */
+  function t3l5H(hard) {
+    var p1 = pick([10, 20, 25]), p2 = pick([10, 20, 25]);
+    var price = 100;
+    var after1 = price * (1 - p1 / 100);
+    var after2 = after1 * (1 - p2 / 100);
+    var total = Math.round((1 - after2 / price) * 100);
+    var ok = 'No — the total markdown is ' + total + '%';
+    return {
+      idea: 't3l5-two-markdowns',
+      q: 'A price of <b>EGP ' + price + '</b> is marked down <b>' + p1 + '%</b>, then the new price is marked down <b>' + p2 + '%</b> more.<br><b>Is the total markdown ' + (p1 + p2) + '%?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — ' + (p1 + p2) + '%', d: 'The second percent comes off the LOWER price: ' + after1 + ' × ' + (1 - p2 / 100) + ' = ' + after2 + '.' },
+        { t: 'No — the total markdown is ' + (p1 + p2 + 5) + '%', d: 'Work it out: ' + price + ' → ' + after1 + ' → ' + after2 + ', so ' + total + '% came off.' },
+        { t: 'Yes — the markdowns always add', d: 'Percentages of different amounts do not add. Compute the final price first.' }
+      ], function () { return { t: 'No — the total markdown is ' + (total + 3) + '%', d: price + ' → ' + after1 + ' → ' + after2 + ', so the total markdown is ' + total + '%.' }; }),
+      steps: ['First markdown: ' + price + ' − ' + p1 + '% of ' + price + ' = ' + after1, 'Second: ' + after1 + ' − ' + p2 + '% of ' + after1 + ' = ' + after2, 'Total markdown = (100 − ' + after2 + ') ÷ 100 = ' + total + '%']
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5A, t3l5B, t3l5C]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5F, t3l5G, t3l5H]);
   moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5D, t3l5E]);
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
@@ -1375,11 +1771,11 @@
     id: 't3l6', code: '3-6', video: 'xbD1kP0R8pg', title: 'Solve Simple Interest Problems',
     sub: 'I = Prt · Principal, rate and time · Total amount',
     calc: true,
-    hintA: '🧭 Simple interest pays the same amount every year: I = P × r × t — principal × rate (as a decimal) × time in years.',
-    hintB: '👣 Convert BEFORE substituting: 6% → 0.06, and 9 months → 0.75 year. Then I = Prt and A = P + I.',
-    hintC: '🗺️ I = P × r × t. Turn the percent into a decimal and the months into a fraction of a year (6 months = 0.5) before you multiply.',
+    hintA: '🧭 Simple interest is the same every year: I = P × r × t. P is the money you start with, r the yearly rate as a decimal, t the time in years.',
+    hintB: '👣 Change the numbers first: 6% → 0.06 and 9 months → 0.75 year. Then I = P × r × t and A = P + I.',
+    hintC: '🗺️ I = P × r × t. Turn the percent into a decimal and the months into part of a year (6 months = 0.5) before multiplying.',
     guide: {
-      key: 'Simple interest pays the same amount every year: I = P × r × t — the principal times the annual rate (as a decimal) times the time in years. Add the interest to the principal for the total amount.',
+      key: 'Simple interest is the same amount every year: I = P × r × t. P is the principal (the money you start with), r is the yearly rate as a decimal, and t is the time in years.',
       fig: fig({k:'table', a:{head:['P','r','t','I = P·r·t'], rows:[['500','0.04','3','60']], colw:92, hi:['0,3'], light:true}}),
       rules: [
         { h: 'THE FORMULA', b: 'I = P × r × t: 2,000 × 0.05 × 3 = 300' },
@@ -1650,7 +2046,78 @@
       steps: ['Total = principal + interest', 'Principal = ' + total + ' − ' + i, '= EGP ' + p]
     };
   }
+  /* 3-6 فكرة إضافية: أي قانون تستخدم؟ */
+  function t3l6D(hard) {
+    var ok = 'I = P × r × t';
+    return {
+      idea: 't3l6-which-formula',
+      q: 'You know the principal, the yearly rate and the time.<br><b>Which formula gives the simple interest?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'I = P + r + t', d: 'Interest is a product: principal × rate × time.' },
+        { t: 'I = P × r ÷ t', d: 'Time multiplies the interest, it does not divide it.' },
+        { t: 'I = (P + r) × t', d: 'Add nothing to the principal first. Multiply P × r × t.' }
+      ], function () { return { t: 'I = P ÷ (r × t)', d: 'Simple interest: I = P × r × t.' }; }),
+      steps: ['Simple interest is principal × rate × time', 'I = P × r × t', 'Rate as a decimal, time in years']
+    };
+  }
+  /* 3-6 فكرة إضافية: ارجع للمبلغ الأصلي */
+  function t3l6E(hard) {
+    var P = pick([400, 500, 600, 800, 1000, 1200]), r = pick([0.05, 0.06, 0.08, 0.1]), t = pick([2, 3, 4]);
+    var I = P * r * t;
+    var ok = 'EGP ' + P;
+    return {
+      idea: 't3l6-find-principal',
+      q: 'An account earned <b>EGP ' + I + '</b> in simple interest after <b>' + t + ' years</b> at <b>' + (r * 100) + '%</b> a year.<br><b>What was the principal?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'EGP ' + Math.round(I / t), d: 'You must also divide by the rate: P = I ÷ (r × t).' },
+        { t: 'EGP ' + Math.round(I * t), d: 'Multiplying by the time goes the wrong way. Divide: P = I ÷ (r × t).' },
+        { t: 'EGP ' + Math.round(P + I), d: 'That is the principal plus the interest. The question asks for the principal alone.' }
+      ], function () { return { t: 'EGP ' + (P + 100), d: 'P = ' + I + ' ÷ (' + r + ' × ' + t + ') = ' + P + '.' }; }),
+      steps: ['I = P × r × t, so P = I ÷ (r × t)', 'P = ' + I + ' ÷ (' + r + ' × ' + t + ') = ' + I + ' ÷ ' + (r * t), 'P = EGP ' + P]
+    };
+  }
+  /* 3-6 فكرة إضافية: الشهور لسنين */
+  function t3l6F(hard) {
+    var m = pick([3, 4, 6, 8, 9, 18, 21]);
+    var ok = String(Math.round(m / 12 * 100) / 100);
+    return {
+      idea: 't3l6-months-to-years',
+      q: 'In <b>I = P × r × t</b>, the time must be in years.<br><b>' + m + ' months = ___ years</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(m), d: 'Months are not years. Divide by 12: ' + m + ' ÷ 12 = ' + ok + '.' },
+        { t: String(m * 12), d: 'Multiplying goes the wrong way. A year has 12 months, so divide.' },
+        { t: String(Math.round(m / 10 * 100) / 100), d: 'Divide by 12, not 10: ' + m + ' ÷ 12 = ' + ok + '.' }
+      ], function () { return { t: String(Math.round(m / 24 * 100) / 100), d: m + ' months ÷ 12 = ' + ok + ' years.' }; }),
+      steps: ['1 year = 12 months', 't = ' + m + ' ÷ 12', 't = ' + ok + ' years']
+    };
+  }
+  /* 3-6 فكرة إضافية: جدول حسابين — مين فايدته أكتر؟ */
+  function t3l6G(hard) {
+    var P1 = pick([500, 800, 1000]), r1 = pick([0.05, 0.08, 0.1]), t1 = pick([2, 3]);
+    var P2 = pick([600, 900, 1200]), r2 = pick([0.04, 0.06, 0.09]), t2 = pick([2, 3]);
+    var I1 = P1 * r1 * t1, I2 = P2 * r2 * t2, guard = 0;
+    while (guard < 100 && Math.abs(I1 - I2) < 10) { r2 = pick([0.04, 0.06, 0.09]); I2 = P2 * r2 * t2; guard++; }
+    var first = I1 > I2;
+    var ok = first ? 'Account A — EGP ' + I1 : 'Account B — EGP ' + I2;
+    return {
+      idea: 't3l6-table',
+      q: 'The table shows two savings accounts.<br><b>Which account earns more simple interest?</b>',
+      fig: fig({ k: 'table', a: { head: ['Account', 'Principal', 'Rate', 'Years'], rows: [['A', 'EGP ' + P1, (r1 * 100) + '%', String(t1)], ['B', 'EGP ' + P2, (r2 * 100) + '%', String(t2)]] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: first ? 'Account B — EGP ' + I2 : 'Account A — EGP ' + I1, d: 'A: ' + P1 + ' × ' + r1 + ' × ' + t1 + ' = ' + I1 + ', B: ' + P2 + ' × ' + r2 + ' × ' + t2 + ' = ' + I2 + '.' },
+        { t: 'They earn the same', d: I1 + ' is not ' + I2 + '.' },
+        { t: 'The account with the bigger principal', d: 'A bigger principal at a lower rate can earn less. Work both out.' }
+      ], function () { return { t: 'Account A — EGP ' + (I1 + 50), d: 'A = ' + I1 + ', B = ' + I2 + '.' }; }),
+      steps: ['A: ' + P1 + ' × ' + r1 + ' × ' + t1 + ' = EGP ' + I1, 'B: ' + P2 + ' × ' + r2 + ' × ' + t2 + ' = EGP ' + I2, 'More interest: ' + ok]
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l6A, t3l6B, t3l6C]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l6D, t3l6E, t3l6F, t3l6G]);
 
 
   hook();

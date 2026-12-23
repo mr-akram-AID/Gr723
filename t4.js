@@ -35,7 +35,7 @@
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -93,11 +93,11 @@
     id: 't4l1', code: '4-1', video: 'VyTPfg69xjI', title: 'Write and Evaluate Algebraic Expressions',
     sub: 'Words to expressions · Substituting values',
     calc: false,
-    hintA: '🧭 Translate the words into math symbols step by step, or substitute the value and follow the order of operations.',
-    hintB: '👣 Multiply before you add or subtract: first × and ÷, then + and −. And remember x means 1x.',
-    hintC: '🗺️ Read the words in the order the operations happen: "5 more than twice n" is 2n + 5, not 5 + 2n written backwards.',
+    hintA: '🧭 Turn the words into math step by step, or put the number in place of the letter and calculate.',
+    hintB: '👣 Multiply before you add: × and ÷ first, then + and −. And x on its own means 1x.',
+    hintC: '🗺️ Follow the order of the words: "5 more than twice n" is 2n + 5. Check with n = 1: 2 × 1 + 5 = 7.',
     guide: {
-      key: 'An algebraic expression is a mix of numbers, variables and operations. To write one, translate the words. To evaluate one, substitute the value and follow the order of operations.',
+      key: 'An algebraic expression uses numbers, variables and operations. A variable is a letter that stands for a number. To evaluate, put the number in place of the letter and calculate.',
       fig: fig({k:'table', a:{head:['words','expression'], rows:[['5 more than n','n + 5'],['3 times a number','3n']], colw:150, light:true}}),
       rules: [
         { h: 'COEFFICIENT', b: '3x + 5 → the number multiplying the variable' },
@@ -108,7 +108,8 @@
       steps: [
         'Read the words one piece at a time and write a symbol for each piece, because a whole sentence written at once is where mistakes come from.',
         'Turn the multiplication words into a coefficient: twice n becomes 2n, three times a number becomes 3n.',
-        'Turn the comparison words into the right operation and put them in the right order. More than means add on, and less than means take away from the first number.',
+        'Turn the comparison words into the right operation and put them in the right order.',
+        'More than means add on, and less than means take away from the first number.',
         'To evaluate, copy the expression and put the number in place of the letter, with brackets around it: 3x + 4 with x = 5 becomes 3(5) + 4.',
         'Work inside brackets first, then multiply, then add or subtract, because that is the order the operations must follow.',
         'Write the single value at the end, with no letter left in it.',
@@ -118,7 +119,8 @@
           'Start with the piece that has the multiplication: twice n means 2 × n, so write 2n.',
           'More than means add on, so the 5 is added after the 2n.',
           'Write it in order: 2n + 5.',
-          'Check by reading it back: 2n + 5 says twice n, then 5 more. That matches the words.',
+          'Check by reading it back: 2n + 5 says twice n, then 5 more.',
+          'That matches the words.',
         ] },
         { t: '3x + 4 when x = 5', s: [
           'Copy the expression and put the value in place of x, with brackets: 3(5) + 4.',
@@ -308,11 +310,11 @@
     id: 't4l2', code: '4-2', video: 'MRfNIAVXec8', title: 'Generate Equivalent Expressions',
     sub: 'Properties of operations · Testing equivalence',
     calc: false,
-    hintA: '🧭 Two expressions are equivalent if they have the SAME value for EVERY value of the variable.',
-    hintB: '👣 Commutative = swap order · Associative = move parentheses · Identity = +0 or ×1 · Distributive = multiply every term inside.',
-    hintC: '🗺️ Name the property first: distributing multiplies every term inside; commutative only swaps the order; associative only moves the brackets.',
+    hintA: '🧭 Two expressions are equivalent when they give the same value for every value of the letter.',
+    hintB: '👣 Commutative = swap the order · Associative = change the grouping · Identity = +0 or ×1 · Distributive = multiply every term inside.',
+    hintC: '🗺️ Name the property first: distributing multiplies every term inside, commutative only swaps order, associative only changes the grouping.',
     guide: {
-      key: 'Equivalent expressions have the same value for every value of the variable. We can generate them with the properties of operations.',
+      key: 'Equivalent expressions give the same value for every value of the variable. You can build them with the properties: 3(x + 2) = 3x + 6.',
       fig: fig({k:'areaModel', a:{cols:['x','2'], rows:[{label:'3', cells:['3x','6']}], caption:'3(x + 2) = 3x + 6', light:true}}),
       rules: [
         { h: 'COMMUTATIVE', b: 'a + b = b + a · a × b = b × a (order)' },
@@ -323,9 +325,12 @@
       steps: [
         'Look at the shape of the expression first and name what is happening: is something multiplied by a bracket, or are terms only being swapped or regrouped?',
         'If a number sits outside a bracket, use the distributive property and multiply it by every term inside, because it applies to each one: 3(x + 2) becomes 3x + 6.',
-        'If the order is only being changed, use the commutative property and swap the terms. The value does not change.',
-        'If only the brackets are moving, use the associative property. Again the value does not change.',
-        'To test whether two expressions are equivalent, put the same number into both. Pick 1 first, then 2, because one match is not enough.',
+        'If the order is only being changed, use the commutative property and swap the terms.',
+        'The value does not change.',
+        'If only the brackets are moving, use the associative property.',
+        'Again the value does not change.',
+        'To test whether two expressions are equivalent, put the same number into both.',
+        'Pick 1 first, then 2, because one match is not enough.',
         'If they give the same value for both numbers, they are equivalent; if they ever differ, they are not.',
       ],
       ex: [
@@ -526,11 +531,11 @@
     id: 't4l3', code: '4-3', video: 'Ua9KvHaOePw', title: 'Simplify Expressions',
     sub: 'Like terms · Combining coefficients',
     calc: false,
-    hintA: '🧭 Only LIKE TERMS combine: same variable part with same variable, or both constants.',
-    hintB: '👣 Group the x-terms together and the constants together, then add/subtract the coefficients only. The variable stays the same!',
-    hintC: '🗺️ Only terms with the same letter combine. Add the numbers in front and leave the letter alone: 4x + 2x = 6x, never 5x².',
+    hintA: '🧭 Only like terms combine: terms with the same letter, or plain numbers.',
+    hintB: '👣 Put the letter-terms together and the numbers together, then add the numbers in front. The letter does not change.',
+    hintC: '🗺️ Only terms with the same letter combine: 4x + 2x = 6x, never 5x².',
     guide: {
-      key: 'To simplify an expression, combine like terms: terms with the same variable part. Constants are also like terms. Add or subtract only the coefficients.',
+      key: 'To simplify, combine like terms: terms with the same variable. 5x + 3x = 8x. Numbers combine with numbers: 4 + 7 = 11.',
       fig: fig({k:'tiles', a:{x:3, unit:2, caption:'3x + 2 — count the x-tiles, then the 1-tiles', light:true}}),
       rules: [
         { h: 'LIKE TERMS', b: '4x and 9x · 6 and 15' },
@@ -539,12 +544,14 @@
         { h: 'VARIABLE STAYS', b: '3x + 2x = 5x (never 5x²)' }
       ],
       steps: [
-        'Underline the terms first, and mark which ones have the same letter part. Only those can be combined.',
+        'Underline the terms first, and mark which ones have the same letter part.',
+        'Only those can be combined.',
         'Move the like terms next to each other, and carry the sign that sits in front of each one with it.',
         'Add or subtract the numbers in front of the letters, and leave the letter exactly as it was: 4x + 2x becomes 6x, never 5x squared.',
         'Do the same for the plain numbers on their own, because they are like terms too.',
         'Write the answer with the letter terms first and the plain number last, which is the usual order.',
-        'Check with a number: put x = 2 into the original and into your answer. Both must give the same value.',
+        'Check with a number: put x = 2 into the original and into your answer.',
+        'Both must give the same value.',
       ],
       ex: [
         { t: '4x + 3 + 2x + 5', s: [
@@ -739,11 +746,11 @@
     id: 't4l4', code: '4-4', video: '3Jkn97QW2zY', title: 'Expand Expressions',
     sub: 'The distributive property',
     calc: false,
-    hintA: '🧭 Multiply the number outside by EVERY term inside the parentheses.',
-    hintB: '👣 Outside × first term, then outside × second term. Keep each sign — a negative outside flips both terms!',
-    hintC: '🗺️ The number outside reaches EVERY term inside: 5(2y − 3) = 10y − 15.',
+    hintA: '🧭 Multiply the number outside by EVERY term inside the brackets.',
+    hintB: '👣 Outside × first term, then outside × second term. Keep each sign: a negative outside turns both signs around.',
+    hintC: '🗺️ The outside number reaches every term: 5(2y − 3) = 10y − 15.',
     guide: {
-      key: 'To expand an expression, use the distributive property to remove the parentheses: multiply the number outside by every term inside.',
+      key: 'The distributive property multiplies the outside number by every term inside: a(b + c) = ab + ac. Example: 4(x + 3) = 4x + 12.',
       fig: fig({k:'areaModel', a:{cols:['x','4'], rows:[{label:'2', cells:['2x','8']}], caption:'2(x + 4) = 2x + 8 — multiply every term inside', light:true}}),
       rules: [
         { h: 'DISTRIBUTE', b: 'a(b + c) = ab + ac' },
@@ -752,7 +759,8 @@
         { h: 'MULTIPLY ALL', b: 'every single term inside' }
       ],
       steps: [
-        'Look at what is outside the bracket. That number has to reach every term inside, not just the first one.',
+        'Look at what is outside the bracket.',
+        'That number has to reach every term inside, not just the first one.',
         'Multiply the outside number by the first term, and write the result down with its sign.',
         'Multiply the outside number by the second term, and write that down too, keeping the sign the two numbers give.',
         'If the outside number is negative, both signs inside flip, because a minus times a plus is a minus and a minus times a minus is a plus.',
@@ -827,7 +835,7 @@
           ok: ok2,
           wrong: [
             { t: '−' + a2 + 'x + ' + (a2 * b2), d: 'A negative outside flips BOTH signs: (−' + a2 + ') × ' + b2 + ' = −' + (a2 * b2) + '.' },
-            { t: a2 + 'x − ' + (a2 * b2), d: '(−' + a2 + ') × x = −' + a2 + 'x — the x-term flips too.' },
+            { t: a2 + 'x − ' + (a2 * b2), d: '(−' + a2 + ') × x = −' + a2 + 'x — the x-term turns around too.' },
             { t: '−' + a2 + 'x − ' + b2, d: '(−' + a2 + ') × ' + b2 + ' = −' + (a2 * b2) + ' — multiply the second term.' }
           ],
           steps: [
@@ -1017,11 +1025,11 @@
     id: 't4l5', code: '4-5', video: 'sDUPu-aGhkc', title: 'Factor Expressions',
     sub: 'Greatest common factor · Reverse of expanding',
     calc: false,
-    hintA: '🧭 Factoring is expanding in reverse: find the GCF of all the terms and take it outside the parentheses.',
-    hintB: '👣 Find the GCF, divide EACH term by it, write GCF(outside)(results inside). Check by expanding back!',
-    hintC: '🗺️ Find the GCF of the numbers, put it outside, and divide each term by it: 6x + 12 = 6(x + 2).',
+    hintA: '🧭 Factoring is expanding in reverse: find the greatest common factor (GCF) of all the terms and put it outside.',
+    hintB: '👣 Find the GCF, divide each term by it, write GCF(bracket). Check by multiplying back.',
+    hintC: '🗺️ GCF outside, each term divided by it inside: 6x + 12 = 6(x + 2).',
     guide: {
-      key: 'Factoring rewrites a sum as a product. Find the greatest common factor (GCF) of all the terms, then write it outside the parentheses.',
+      key: 'Factoring writes a sum as a product. Find the greatest common factor (GCF) of all the terms and put it outside: 6x + 9 = 3(2x + 3).',
       fig: fig({k:'areaModel', a:{cols:['x','3'], rows:[{label:'4', cells:['4x','12']}], unknown:['0,0','0,1'], caption:'4x + 12 = 4(x + 3) — the GCF 4 comes out', light:true}}),
       rules: [
         { h: 'FIND THE GCF', b: 'GCF of 12 and 18 = 6' },
@@ -1034,7 +1042,8 @@
         'Find the greatest common factor: the biggest number that goes into all the terms, including the signs.',
         'Divide each term by that factor, one at a time, and write down what is left.',
         'Put the factor outside a bracket and the results inside, in the same order as the original terms.',
-        'Check by expanding your answer back out. You must land on the expression you started with.',
+        'Check by expanding your answer back out.',
+        'You must land on the expression you started with.',
       ],
       ex: [
         { t: '6x + 12', s: [
@@ -1215,11 +1224,11 @@
     id: 't4l6', code: '4-6', video: 'xlN1AeTP5Bo', title: 'Add Expressions',
     sub: 'Group like terms · Signs stay the same',
     calc: false,
-    hintA: '🧭 Adding expressions: just drop the parentheses — no sign changes.',
-    hintB: '👣 Drop the parentheses, group the x-terms and the numbers, then combine. Adding never flips a sign!',
-    hintC: '🗺️ Adding changes no signs: drop the brackets, then combine like terms: (3x + 5) + (2x + 4) = 5x + 9.',
+    hintA: '🧭 To add expressions, just remove the brackets. Adding changes no signs.',
+    hintB: '👣 Remove the brackets, group the letter-terms and the numbers, then combine.',
+    hintC: '🗺️ Adding changes no signs: (3x + 5) + (2x + 4) = 5x + 9.',
     guide: {
-      key: 'To add expressions, combine their like terms. Because you are adding, the signs do not change when you remove the parentheses.',
+      key: 'To add expressions, remove the parentheses and combine like terms: (2x + 3) + (4x + 5) = 6x + 8.',
       fig: fig({k:'table', a:{head:['step','result'], rows:[['(2x + 3) + (3x − 1)','x-terms: 2x + 3x'],['constants: 3 + (−1)','2'],['answer','5x + 2']], colw:180, hi:['2,1'], light:true}}),
       rules: [
         { h: 'DROP ( )', b: '(3x + 5) + (2x + 4) = 3x + 5 + 2x + 4' },
@@ -1228,7 +1237,8 @@
         { h: 'COMBINE', b: '= 5x + 9' }
       ],
       steps: [
-        'Remove the brackets first. When you are adding, nothing inside changes sign, because adding does not flip anything.',
+        'Remove the brackets first.',
+        'When you are adding, nothing inside changes sign, because adding does not flip anything.',
         'Write every term in one line, keeping each sign in front of its own term.',
         'Group the terms with the same letter together, and the plain numbers together.',
         'Add the numbers in front of the letters, and leave the letter as it is.',
@@ -1408,11 +1418,11 @@
     id: 't4l7', code: '4-7', video: 'MBjcXHc336w', title: 'Subtract Expressions',
     sub: 'Add the opposite · Change every sign',
     calc: false,
-    hintA: '🧭 Subtracting = adding the opposite: change the sign of EVERY term in the second expression.',
-    hintB: '👣 Distribute the minus: −(x + 3) = −x − 3 and −(x − 3) = −x + 3. Then combine like terms.',
-    hintC: '🗺️ Flip EVERY sign in the second bracket, then combine: (5x + 8) − (2x + 3) = 5x + 8 − 2x − 3 = 3x + 5.',
+    hintA: '🧭 Subtracting is adding the opposite: change the sign of every term in the second expression.',
+    hintB: '👣 The minus goes to every term: −(x + 3) = −x − 3 and −(x − 3) = −x + 3. Then combine.',
+    hintC: '🗺️ Flip every sign in the second bracket, then combine: (5x + 8) − (2x + 3) = 5x + 8 − 2x − 3 = 3x + 5.',
     guide: {
-      key: 'To subtract expressions, add the opposite: change the sign of every term in the second expression, then combine like terms.',
+      key: 'To subtract expressions, change the sign of every term in the second one, then combine like terms: (5x + 3) − (2x + 1) = 3x + 2.',
       fig: fig({k:'table', a:{head:['step','result'], rows:[['(4x + 5) − (2x − 3)','add the opposite'],['(4x + 5) + (−2x + 3)','signs of the 2nd change'],['answer','2x + 8']], colw:180, hi:['2,1'], light:true}}),
       rules: [
         { h: 'A − B = A + (−B)', b: 'subtracting is adding the opposite' },
@@ -1599,11 +1609,11 @@
     id: 't4l8', code: '4-8', video: 'GEf-J6PCrOw', title: 'Analyze Equivalent Expressions',
     sub: 'Simplify · Test values · Compare forms',
     calc: false,
-    hintA: '🧭 Same value for EVERY x → equivalent. Different for ANY x → not equivalent.',
-    hintB: '👣 Method 1: simplify both. Method 2: test x = 1 AND x = 2. One mismatch kills it!',
-    hintC: '🗺️ Put both in the same form, or test x = 1 and x = 2. One match proves nothing; one mismatch proves they are not equivalent.',
+    hintA: '🧭 Same value for every x → equivalent. Different for any x → not equivalent.',
+    hintB: '👣 Simplify both, or test x = 1 and x = 2. One mismatch is enough to prove they differ.',
+    hintC: '🗺️ Put both in the same form, or test x = 1 and x = 2. One match proves nothing; one mismatch proves they are different.',
     guide: {
-      key: 'Two expressions are equivalent if they have the same value for every value of the variable. Rewrite them in the same form or test values.',
+      key: 'Two expressions are equivalent when they give the same value for every value of the variable. Test a number, or simplify both to the same form.',
       fig: fig({k:'table', a:{head:['x','2x + 3','2(x + 1) + 1'], rows:[['1','5','5'],['2','7','7'],['5','13','13']], colw:110, hi:['2,1','2,2'], light:true}}),
       rules: [
         { h: 'Simplify', b: 'expand and combine, then compare' },
@@ -1613,7 +1623,8 @@
       ],
       steps: [
         'Put both expressions into the same form first: expand every bracket and combine the like terms in each one.',
-        'Compare the two results term by term. If the letter terms match and the plain numbers match, they are equivalent.',
+        'Compare the two results term by term.',
+        'If the letter terms match and the plain numbers match, they are equivalent.',
         'If they do not match, they are not equivalent, and you can stop there.',
         'If the forms are awkward to compare, test numbers instead: put x = 1 into both, then x = 2 into both.',
         'One mismatch is enough to prove they are not equivalent, but one match proves nothing, so always test twice.',
@@ -1773,6 +1784,852 @@
   }
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l8A, t4l8B, t4l8C]);
   moreIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l8D, t4l8E]);
+
+
+  /* ══════════ أفكار إضافية · توبيك 4 (الجولة الثانية) ══════════ */
+  function L4(code) { for (var i = 0; i < T4.lessons.length; i++) if (T4.lessons[i].code === code) return T4.lessons[i]; return null; }
+
+  /* ---- 4-1 ---- */
+  function t4n1A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = a + 'n + ' + b;
+    return {
+      idea: 't4n1-words',
+      q: 'Write the expression: <b>' + b + ' more than ' + a + ' times n</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: b + 'n + ' + a, d: 'The ' + a + ' belongs to n: ' + a + ' times n is ' + a + 'n.' },
+        { t: a + 'n − ' + b, d: '"More than" means add: ' + a + 'n + ' + b + '.' },
+        { t: a + '(n + ' + b + ')', d: 'Only n is multiplied by ' + a + ', then you add ' + b + ': ' + ok + '.' }
+      ], function () { return { t: a + 'n + ' + (b + 1), d: a + ' times n is ' + a + 'n, then add ' + b + '.' }; }),
+      steps: [a + ' times n = ' + a + 'n', b + ' more means add ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t4n1B(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 5 : 3), x = ri(2, hard ? 9 : 6), y = ri(2, hard ? 8 : 5);
+    var ok = String(a * x + b * y);
+    return {
+      idea: 't4n1-two-vars',
+      q: 'Evaluate <b>' + a + 'a + ' + b + 'b</b> when a = ' + x + ' and b = ' + y + '.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a * x + b), d: 'Both letters take their value: ' + b + ' × ' + y + ' = ' + (b * y) + '.' },
+        { t: String(a + x + b + y), d: 'Multiply, do not add: ' + a + ' × ' + x + ' = ' + (a * x) + '.' },
+        { t: String(a * b), d: 'Put each value in its own letter: ' + a + ' × ' + x + ' + ' + b + ' × ' + y + ' = ' + ok + '.' }
+      ], function () { return { t: String(a * x + b * y + 1), d: a + ' × ' + x + ' + ' + b + ' × ' + y + ' = ' + ok + '.' }; }),
+      steps: [a + ' × ' + x + ' = ' + (a * x), b + ' × ' + y + ' = ' + (b * y), (a * x) + ' + ' + (b * y) + ' = ' + ok]
+    };
+  }
+  function t4n1C(hard) {
+    var b = ri(2, hard ? 12 : 9);
+    var ok = '2(x + ' + b + ')';
+    return {
+      idea: 't4n1-which-expression',
+      q: 'Which expression means <b>the sum of x and ' + b + ', times 2</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2x + ' + b, d: 'The 2 must multiply the whole sum: 2(x + ' + b + ') = 2x + ' + (2 * b) + '.' },
+        { t: 'x + ' + (2 * b), d: 'Both parts are doubled: 2(x + ' + b + ') = 2x + ' + (2 * b) + '.' },
+        { t: '2x + 2', d: 'It is x + ' + b + ' that gets doubled, so the second part is ' + (2 * b) + '.' }
+      ], function () { return { t: '2x + ' + (b + 2), d: '2(x + ' + b + ') = 2x + ' + (2 * b) + '.' }; }),
+      steps: ['First the sum: x + ' + b, 'Then multiply by 2: 2(x + ' + b + ')', 'Answer: ' + ok]
+    };
+  }
+  function t4n1D(hard) {
+    var fixed = ri(5, hard ? 30 : 20), per = ri(2, hard ? 15 : 9);
+    var ok = per + 'k + ' + fixed;
+    return {
+      idea: 't4n1-context',
+      q: 'A taxi charges <b>EGP ' + fixed + '</b> plus <b>EGP ' + per + ' for each km</b>.<br><b>Which expression gives the cost of k km?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fixed + 'k + ' + per, d: 'The per-km price goes with k: ' + per + 'k.' },
+        { t: (fixed + per) + 'k', d: 'The EGP ' + fixed + ' is paid once, not for each km.' },
+        { t: per + 'k', d: 'The EGP ' + fixed + ' start charge must be added: ' + ok + '.' }
+      ], function () { return { t: per + 'k − ' + fixed, d: 'The start charge is added: ' + per + 'k + ' + fixed + '.' }; }),
+      steps: ['Per km: ' + per + 'k', 'Start charge: ' + fixed, 'Cost: ' + ok]
+    };
+  }
+  function t4n1E(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var ok = String(a * (x + b));
+    return {
+      idea: 't4n1-brackets',
+      q: 'Evaluate <b>' + a + '(x + ' + b + ')</b> when x = ' + x + '.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a * x + b), d: 'Multiply the whole bracket: ' + x + ' + ' + b + ' = ' + (x + b) + ', then ' + a + ' × ' + (x + b) + '.' },
+        { t: String(a * x), d: 'Add inside the bracket first: ' + x + ' + ' + b + ' = ' + (x + b) + '.' },
+        { t: String(x + b), d: 'The bracket is then multiplied by ' + a + ': ' + a + ' × ' + (x + b) + ' = ' + ok + '.' }
+      ], function () { return { t: String(a * (x + b) + 1), d: a + ' × (' + x + ' + ' + b + ') = ' + a + ' × ' + (x + b) + ' = ' + ok + '.' }; }),
+      steps: [x + ' + ' + b + ' = ' + (x + b), a + ' × ' + (x + b) + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t4n1F(hard) {
+    var x = ri(2, hard ? 9 : 6), k = ri(2, hard ? 6 : 4), b = ri(1, 9);
+    var ok = k + 'x + ' + b;
+    return {
+      idea: 't4n1-which-value',
+      q: 'Which expression has a value of <b>' + (k * x + b) + '</b> when x = ' + x + '?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: k + 'x', d: k + ' × ' + x + ' = ' + (k * x) + ', then add ' + b + '.' },
+        { t: (k + 1) + 'x + ' + b, d: (k + 1) + ' × ' + x + ' = ' + ((k + 1) * x) + ', which is too big.' },
+        { t: k + 'x − ' + b, d: k + ' × ' + x + ' − ' + b + ' = ' + (k * x - b) + '.' }
+      ], function () { return { t: k + 'x + ' + (b + 1), d: k + ' × ' + x + ' + ' + b + ' = ' + (k * x + b) + '.' }; }),
+      steps: ['Try ' + ok + ': ' + k + ' × ' + x + ' + ' + b, '= ' + (k * x) + ' + ' + b + ' = ' + (k * x + b), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-1').gen, [t4n1A, t4n1B, t4n1C, t4n1D, t4n1E, t4n1F]);
+
+  /* ---- 4-2 ---- */
+  function t4n2A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = a + 'x + ' + (a * b);
+    return {
+      idea: 't4n2-distribute',
+      q: 'Use the distributive property: <b>' + a + '(x + ' + b + ') = ?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b, d: 'Multiply both terms by ' + a + ': ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: (a + b) + 'x', d: 'The outside number multiplies: ' + a + 'x + ' + (a * b) + '.' },
+        { t: a + 'x − ' + (a * b), d: 'Both terms are added: ' + ok + '.' }
+      ], function () { return { t: a + 'x + ' + (a * b + 1), d: a + ' × ' + b + ' = ' + (a * b) + '.' }; }),
+      steps: [a + ' × x = ' + a + 'x', a + ' × ' + b + ' = ' + (a * b), 'Answer: ' + ok]
+    };
+  }
+  function t4n2B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = a + '(x + ' + b + ')';
+    return {
+      idea: 't4n2-factor',
+      q: 'Which expression is equivalent to <b>' + a + 'x + ' + (a * b) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '(x + ' + (a * b) + ')', d: 'The second term inside must be ' + b + ': ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: b + '(x + ' + a + ')', d: 'The common factor is ' + a + ', not ' + b + '.' },
+        { t: (a + b) + 'x', d: 'Take ' + a + ' outside: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' }
+      ], function () { return { t: a + '(x + ' + (b + 1) + ')', d: a + ' × ' + b + ' = ' + (a * b) + ', so ' + ok + '.' }; }),
+      steps: ['Both terms share ' + a, a + 'x ÷ ' + a + ' = x and ' + (a * b) + ' ÷ ' + a + ' = ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t4n2C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = String(a * b);
+    return {
+      idea: 't4n2-fill',
+      q: 'Complete: <b>' + a + '(x + ' + b + ') = ' + a + 'x + ___</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(b), d: 'Multiply ' + a + ' by ' + b + ': ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(a + b), d: 'Multiply, do not add: ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: String(a), d: 'That is the outside number. ' + a + ' × ' + b + ' = ' + ok + '.' }
+      ], function () { return { t: String(a * b + a), d: a + ' × ' + b + ' = ' + ok + '.' }; }),
+      steps: [a + ' × ' + b + ' = ' + ok, 'So ' + a + '(x + ' + b + ') = ' + a + 'x + ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t4n2D(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, 9), c = ri(2, hard ? 6 : 4), d = ri(1, 9);
+    var ok = (a + c) + 'x + ' + (a * b + c * d);
+    return {
+      idea: 't4n2-two-brackets',
+      q: 'Simplify: <b>' + a + '(x + ' + b + ') + ' + c + '(x + ' + d + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + (a * b + c * d), d: 'The second bracket also gives x terms: ' + c + 'x.' },
+        { t: (a + c) + 'x + ' + (a * b + d), d: 'Multiply the second bracket fully: ' + c + ' × ' + d + ' = ' + (c * d) + '.' },
+        { t: (a + c) + 'x + ' + (b + d), d: 'Multiply each bracket first: ' + a + ' × ' + b + ' = ' + (a * b) + ' and ' + c + ' × ' + d + ' = ' + (c * d) + '.' }
+      ], function () { return { t: (a + c) + 'x + ' + (a * b + c * d + 1), d: a + 'x + ' + c + 'x = ' + (a + c) + 'x, and ' + (a * b) + ' + ' + (c * d) + ' = ' + (a * b + c * d) + '.' }; }),
+      steps: [a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), c + '(x + ' + d + ') = ' + c + 'x + ' + (c * d), 'Answer: ' + ok]
+    };
+  }
+  function t4n2E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = 'Yes — both give the same value for every x';
+    return {
+      idea: 't4n2-check-equivalent',
+      q: 'Are <b>' + a + '(x + ' + b + ')</b> and <b>' + a + 'x + ' + (a * b) + '</b> equivalent?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — one has brackets', d: 'Brackets do not change the value: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' },
+        { t: 'No — the second one is bigger', d: 'Try x = 1: ' + a + '(1 + ' + b + ') = ' + (a * (1 + b)) + ' and ' + a + ' × 1 + ' + (a * b) + ' = ' + (a + a * b) + '.' },
+        { t: 'Only when x is positive', d: 'It works for every x: ' + a + ' × x + ' + a + ' × ' + b + ' = ' + a + 'x + ' + (a * b) + '.' }
+      ], function () { return { t: 'No — they are equal only when x = 0', d: 'Multiply out: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + ' for every x.' }; }),
+      steps: ['Multiply out the bracket: ' + a + ' × x + ' + a + ' × ' + b, '= ' + a + 'x + ' + (a * b), 'They are the same, so they are equivalent']
+    };
+  }
+  function t4n2F(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = a + 'x + ' + b;
+    return {
+      idea: 't4n2-not-equivalent',
+      q: 'Which expression is <b>NOT</b> equivalent to <b>' + a + '(x + ' + b + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + (a * b), d: 'That IS equivalent: ' + a + ' × x + ' + a + ' × ' + b + ' = ' + a + 'x + ' + (a * b) + '.' },
+        { t: a + ' × x + ' + (a * b), d: 'That is the same as ' + a + 'x + ' + (a * b) + ', so it is equivalent.' },
+        { t: (a * b) + ' + ' + a + 'x', d: 'Order does not matter: it equals ' + a + 'x + ' + (a * b) + '.' }
+      ], function () { return { t: a + 'x + ' + (a * b + 1), d: a + ' × ' + b + ' = ' + (a * b) + ', so ' + ok + ' is the one that is wrong.' }; }),
+      steps: ['Multiply out: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), a + 'x + ' + b + ' is missing ' + (a * b - b), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-2').gen, [t4n2A, t4n2B, t4n2C, t4n2D, t4n2E, t4n2F]);
+
+  /* ---- 4-3 ---- */
+  function t4n3A(hard) {
+    var a = ri(2, hard ? 15 : 9), b = ri(2, hard ? 12 : 8);
+    var ok = (a + b) + 'x';
+    return {
+      idea: 't4n3-add-like',
+      q: 'Simplify: <b>' + a + 'x + ' + b + 'x</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a * b) + 'x', d: 'Add the numbers in front: ' + a + ' + ' + b + ' = ' + (a + b) + '.' },
+        { t: a + b + 'x', d: 'Both terms have x: ' + a + ' + ' + b + ' = ' + (a + b) + ', so ' + ok + '.' },
+        { t: (a + b) + 'x²', d: 'x times x would give x², but you are adding: ' + ok + '.' }
+      ], function () { return { t: (a + b + 1) + 'x', d: a + ' + ' + b + ' = ' + (a + b) + '.' }; }),
+      steps: ['Both terms are like terms (both have x)', a + ' + ' + b + ' = ' + (a + b), 'Answer: ' + ok]
+    };
+  }
+  function t4n3B(hard) {
+    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 15 : 9), c = ri(2, hard ? 12 : 9);
+    var ok = a + 'x + ' + (b + c);
+    return {
+      idea: 't4n3-numbers',
+      q: 'Simplify: <b>' + b + ' + ' + a + 'x + ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + b + c) + 'x', d: 'The numbers ' + b + ' and ' + c + ' have no x: ' + b + ' + ' + c + ' = ' + (b + c) + '.' },
+        { t: a + 'x + ' + (b * c), d: 'Add the numbers: ' + b + ' + ' + c + ' = ' + (b + c) + '.' },
+        { t: a + 'x + ' + b, d: 'Do not drop ' + c + ': ' + b + ' + ' + c + ' = ' + (b + c) + '.' }
+      ], function () { return { t: a + 'x + ' + (b + c + 1), d: b + ' + ' + c + ' = ' + (b + c) + '.' }; }),
+      steps: ['The x term stays: ' + a + 'x', 'Add the numbers: ' + b + ' + ' + c + ' = ' + (b + c), 'Answer: ' + ok]
+    };
+  }
+  function t4n3C(hard) {
+    var a = ri(4, hard ? 15 : 9), b = ri(1, 3), c = ri(1, hard ? 12 : 9);
+    var ok = (a - b) + 'x + ' + c;
+    return {
+      idea: 't4n3-minus',
+      q: 'Simplify: <b>' + a + 'x − ' + b + 'x + ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + b) + 'x + ' + c, d: 'The second term is subtracted: ' + a + ' − ' + b + ' = ' + (a - b) + '.' },
+        { t: (a - b) + 'x − ' + c, d: 'The number ' + c + ' is added: ' + ok + '.' },
+        { t: (a - b) + 'x', d: 'Do not drop ' + c + ': ' + ok + '.' }
+      ], function () { return { t: (a - b) + 'x + ' + (c + 1), d: a + ' − ' + b + ' = ' + (a - b) + ', and + ' + c + ' stays.' }; }),
+      steps: [a + ' − ' + b + ' = ' + (a - b) + ', so ' + (a - b) + 'x', 'The number ' + c + ' stays: ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t4n3D(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(1, hard ? 6 : 4);
+    var ok = (2 * a - c) + 'x + ' + (a * b);
+    return {
+      idea: 't4n3-bracket-minus',
+      q: 'Simplify: <b>' + a + '(2x + ' + b + ') − ' + c + 'x</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (2 * a + c) + 'x + ' + (a * b), d: 'The ' + c + 'x is subtracted: ' + (2 * a) + ' − ' + c + ' = ' + (2 * a - c) + '.' },
+        { t: (2 * a - c) + 'x + ' + b, d: 'Multiply the bracket fully: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: (2 * a - c) + 'x', d: 'Do not drop ' + (a * b) + ': ' + ok + '.' }
+      ], function () { return { t: (2 * a - c) + 'x + ' + (a * b + 1), d: a + '(2x + ' + b + ') = ' + (2 * a) + 'x + ' + (a * b) + ', then − ' + c + 'x.' }; }),
+      steps: [a + '(2x + ' + b + ') = ' + (2 * a) + 'x + ' + (a * b), (2 * a) + 'x − ' + c + 'x = ' + (2 * a - c) + 'x', 'Answer: ' + ok]
+    };
+  }
+  function t4n3E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6), d = ri(2, hard ? 9 : 6);
+    var ok = (a + c) + 'x + ' + (b + d) + 'y';
+    return {
+      idea: 't4n3-two-letters',
+      q: 'Simplify: <b>' + a + 'x + ' + b + 'y + ' + c + 'x + ' + d + 'y</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + b + c + d) + 'x', d: 'x terms join x terms only: ' + a + ' + ' + c + ' = ' + (a + c) + '.' },
+        { t: (a + c) + 'x + ' + (b * d) + 'y', d: 'Add the y terms: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: (a + c) + 'xy', d: 'x and y are different letters, so they stay apart: ' + ok + '.' }
+      ], function () { return { t: (a + c) + 'x + ' + (b + d + 1) + 'y', d: a + ' + ' + c + ' = ' + (a + c) + ' and ' + b + ' + ' + d + ' = ' + (b + d) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' = ' + (a + c), 'y terms: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  function t4n3F(hard) {
+    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 12 : 8), c = ri(1, hard ? 20 : 12);
+    var ok = '3 terms';
+    return {
+      idea: 't4n3-count-terms',
+      q: 'How many terms are in <b>' + a + 'x + ' + b + 'y + ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2 terms', d: 'Count every part separated by + or −: ' + a + 'x, ' + b + 'y and ' + c + '.' },
+        { t: '1 term', d: 'The parts are separated: ' + a + 'x, ' + b + 'y and ' + c + '.' },
+        { t: '4 terms', d: 'There are three parts: ' + a + 'x, ' + b + 'y and ' + c + '.' }
+      ], function () { return { t: '5 terms', d: 'Terms are separated by + or −. Here there are 3: ' + a + 'x, ' + b + 'y, ' + c + '.' }; }),
+      steps: ['Terms are separated by + or −', 'Parts: ' + a + 'x, ' + b + 'y, ' + c, 'So there are 3 terms']
+    };
+  }
+  moreIdeas(L4('4-3').gen, [t4n3A, t4n3B, t4n3C, t4n3D, t4n3E, t4n3F]);
+
+  /* ---- 4-1 (تكملة) ---- */
+  function t4n1G(hard) {
+    var fixed = ri(10, hard ? 60 : 40), per = ri(2, hard ? 9 : 6), g = ri(2, hard ? 9 : 6);
+    var ok = 'EGP ' + (fixed + per * g);
+    return {
+      idea: 't4n1-plan',
+      q: 'A phone plan costs <b>EGP ' + fixed + '</b> plus <b>EGP ' + per + ' for each GB</b>.<br><b>How much for ' + g + ' GB?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'EGP ' + (fixed + per), d: 'Each GB costs ' + per + ': ' + per + ' × ' + g + ' = ' + (per * g) + ', then add ' + fixed + '.' },
+        { t: 'EGP ' + (per * g), d: 'The EGP ' + fixed + ' monthly charge is added: ' + (per * g) + ' + ' + fixed + ' = ' + (fixed + per * g) + '.' },
+        { t: 'EGP ' + (fixed * g), d: 'The monthly charge is paid once: ' + fixed + ' + ' + (per * g) + ' = ' + (fixed + per * g) + '.' }
+      ], function () { return { t: 'EGP ' + (fixed + per * g + per), d: fixed + ' + ' + per + ' × ' + g + ' = ' + (fixed + per * g) + '.' }; }),
+      steps: [per + ' × ' + g + ' = ' + (per * g), fixed + ' + ' + (per * g) + ' = ' + (fixed + per * g), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-1').gen, [t4n1G]);
+
+  /* ---- 4-2 (تكملة) ---- */
+  function t4n2G(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = String(b);
+    return {
+      idea: 't4n2-fill-factored',
+      q: 'Complete: <b>' + a + 'x + ' + (a * b) + ' = ' + a + '(x + ___)</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a * b), d: 'Divide by the number outside: ' + (a * b) + ' ÷ ' + a + ' = ' + b + '.' },
+        { t: String(a), d: 'That is the outside number. ' + (a * b) + ' ÷ ' + a + ' = ' + b + '.' },
+        { t: String(a + b), d: 'Divide, do not add: ' + (a * b) + ' ÷ ' + a + ' = ' + b + '.' }
+      ], function () { return { t: String(b + 1), d: (a * b) + ' ÷ ' + a + ' = ' + b + '.' }; }),
+      steps: ['Both terms divide by ' + a, (a * b) + ' ÷ ' + a + ' = ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t4n2H(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 6 : 4);
+    var v1 = a * (x + b), v2 = a * x + a * b;
+    var ok = 'Both give ' + v1;
+    return {
+      idea: 't4n2-test-both',
+      q: 'At x = ' + x + ', what do <b>' + a + '(x + ' + b + ')</b> and <b>' + a + 'x + ' + (a * b) + '</b> each give?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '(x + ' + b + ') gives ' + v1 + ' and ' + a + 'x + ' + (a * b) + ' gives ' + (a * x + b), d: 'Multiply the second one fully: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: 'The first gives ' + (x + b) + ' and the second gives ' + v2, d: 'The bracket is multiplied by ' + a + ': ' + a + ' × ' + (x + b) + ' = ' + v1 + '.' },
+        { t: 'They give different values', d: 'Both give ' + v1 + ': ' + a + ' × ' + (x + b) + ' = ' + v1 + ' and ' + (a * x) + ' + ' + (a * b) + ' = ' + v2 + '.' }
+      ], function () { return { t: 'Both give ' + (v1 + a), d: a + ' × (' + x + ' + ' + b + ') = ' + v1 + '.' }; }),
+      steps: [a + ' × (' + x + ' + ' + b + ') = ' + a + ' × ' + (x + b) + ' = ' + v1, a + ' × ' + x + ' + ' + (a * b) + ' = ' + (a * x) + ' + ' + (a * b) + ' = ' + v2, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-2').gen, [t4n2G, t4n2H]);
+
+  /* ---- 4-3 (تكملة) ---- */
+  function t4n3G(hard) {
+    var k = ri(2, hard ? 9 : 6), a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = a + 'x + ' + b;
+    return {
+      idea: 't4n3-divide',
+      q: 'Divide <b>' + (k * a) + 'x + ' + (k * b) + '</b> by <b>' + k + '</b>. What do you get?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (k * a) + 'x + ' + b, d: 'Divide both terms by ' + k + ': ' + (k * b) + ' ÷ ' + k + ' = ' + b + '.' },
+        { t: a + 'x + ' + (k * b), d: 'Divide both terms by ' + k + ': ' + (k * a) + ' ÷ ' + k + ' = ' + a + '.' },
+        { t: (k * a) + 'x + ' + (k * b), d: 'Both terms are divided by ' + k + ': ' + ok + '.' }
+      ], function () { return { t: (a + 1) + 'x + ' + b, d: (k * a) + ' ÷ ' + k + ' = ' + a + ' and ' + (k * b) + ' ÷ ' + k + ' = ' + b + '.' }; }),
+      steps: [(k * a) + ' ÷ ' + k + ' = ' + a, (k * b) + ' ÷ ' + k + ' = ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t4n3H(hard) {
+    var a = ri(2, hard ? 15 : 9), b = ri(1, hard ? 9 : 5), c = ri(1, hard ? 5 : 3);
+    var ok = a + ' − ' + (b - c) + 'x';
+    return {
+      idea: 't4n3-number-first',
+      q: 'Simplify: <b>' + a + ' − ' + b + 'x + ' + c + 'x</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + ' − ' + (b + c) + 'x', d: 'The two x terms have different signs: − ' + b + ' + ' + c + ' = ' + (c - b) + '.' },
+        { t: a + ' + ' + (b - c) + 'x', d: 'The ' + b + 'x is subtracted: ' + a + ' − ' + (b - c) + 'x.' },
+        { t: a + ' − ' + b + 'x', d: 'Do not drop ' + c + 'x: − ' + b + ' + ' + c + ' = ' + (c - b) + '.' }
+      ], function () { return { t: a + ' − ' + (b - c + 1) + 'x', d: '− ' + b + 'x + ' + c + 'x = − ' + (b - c) + 'x.' }; }),
+      steps: ['x terms: − ' + b + ' + ' + c + ' = ' + (c - b), 'So the x part is ' + (c - b) + 'x', 'Answer: ' + ok]
+    };
+  }
+  function t4n3I(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, hard ? 9 : 6);
+    var ok = (a - c) + 'x + ' + (b + d) + 'y';
+    return {
+      idea: 't4n3-mixed-signs',
+      q: 'Simplify: <b>' + a + 'x + ' + b + 'y − ' + c + 'x + ' + d + 'y</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c) + 'x + ' + (b + d) + 'y', d: 'The ' + c + 'x is subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'x + ' + (b - d) + 'y', d: 'The ' + d + 'y is added: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: (a - c) + 'xy', d: 'x and y stay apart: ' + ok + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (b + d + 1) + 'y', d: a + ' − ' + c + ' = ' + (a - c) + ' and ' + b + ' + ' + d + ' = ' + (b + d) + '.' }; }),
+      steps: ['x terms: ' + a + ' − ' + c + ' = ' + (a - c), 'y terms: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-3').gen, [t4n3G, t4n3H, t4n3I]);
+
+  /* ---- 4-4 ---- */
+  function t4n4A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9);
+    var ok = '−' + a + 'x − ' + (a * b);
+    return {
+      idea: 't4n4-negative',
+      q: 'Write <b>−' + a + '(x + ' + b + ')</b> without brackets.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '−' + a + 'x + ' + (a * b), d: 'The minus multiplies both terms: −' + a + ' × ' + b + ' = −' + (a * b) + '.' },
+        { t: a + 'x + ' + (a * b), d: 'The minus sign belongs to both terms: ' + ok + '.' },
+        { t: '−' + a + 'x − ' + b, d: 'Multiply the second term too: −' + a + ' × ' + b + ' = −' + (a * b) + '.' }
+      ], function () { return { t: '−' + a + 'x − ' + (a * b + 1), d: '−' + a + ' × ' + b + ' = −' + (a * b) + '.' }; }),
+      steps: ['−' + a + ' × x = −' + a + 'x', '−' + a + ' × ' + b + ' = −' + (a * b), 'Answer: ' + ok]
+    };
+  }
+  function t4n4B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6);
+    var ok = (a * b) + 'x − ' + (a * c);
+    return {
+      idea: 't4n4-coeff-minus',
+      q: 'Multiply out: <b>' + a + '(' + b + 'x − ' + c + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a * b) + 'x − ' + c, d: 'Multiply both terms: ' + a + ' × ' + c + ' = ' + (a * c) + '.' },
+        { t: (a * b) + 'x + ' + (a * c), d: 'The sign inside is minus: ' + ok + '.' },
+        { t: (a + b) + 'x − ' + (a * c), d: 'Multiply the x term too: ' + a + ' × ' + b + ' = ' + (a * b) + '.' }
+      ], function () { return { t: (a * b) + 'x − ' + (a * c + 1), d: a + ' × ' + c + ' = ' + (a * c) + '.' }; }),
+      steps: [a + ' × ' + b + 'x = ' + (a * b) + 'x', a + ' × ' + c + ' = ' + (a * c), 'Answer: ' + ok]
+    };
+  }
+  function t4n4C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6);
+    var ok = a + 'x + ' + a + 'y + ' + (a * c);
+    return {
+      idea: 't4n4-three-terms',
+      q: 'What is the expanded form of <b>' + a + '(x + y + ' + c + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + a + 'y + ' + c, d: 'Multiply the last term too: ' + a + ' × ' + c + ' = ' + (a * c) + '.' },
+        { t: a + 'x + ' + b + 'y + ' + (a * c), d: 'Every term inside is multiplied by ' + a + ': ' + a + ' × y = ' + a + 'y.' },
+        { t: a + 'x + ' + a + 'y', d: 'Do not drop the number: ' + a + ' × ' + c + ' = ' + (a * c) + '.' }
+      ], function () { return { t: a + 'x + ' + a + 'y + ' + (a * c + 1), d: a + ' × ' + c + ' = ' + (a * c) + '.' }; }),
+      steps: [a + ' × x = ' + a + 'x', a + ' × y = ' + a + 'y', a + ' × ' + c + ' = ' + (a * c), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-4').gen, [t4n4A, t4n4B, t4n4C]);
+
+  /* ---- 4-5 ---- */
+  function t4n5A(hard) {
+    var a = ri(2, hard ? 9 : 6), m = ri(2, hard ? 9 : 6), n = ri(2, hard ? 9 : 6);
+    var first = a * m, second = a * n;
+    var ok = a + '(' + m + 'x + ' + n + ')';
+    return {
+      idea: 't4n5-write-product',
+      q: 'Write <b>' + first + 'x + ' + second + '</b> as a product.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '(' + first + 'x + ' + n + ')', d: 'Divide the first term too: ' + first + ' ÷ ' + a + ' = ' + m + '.' },
+        { t: a + '(' + m + 'x + ' + second + ')', d: 'Divide the second term too: ' + second + ' ÷ ' + a + ' = ' + n + '.' },
+        { t: (a + 1) + '(' + m + 'x + ' + n + ')', d: 'The GCF is ' + a + ', not ' + (a + 1) + '.' }
+      ], function () { return { t: a + '(' + m + 'x + ' + (n + 1) + ')', d: second + ' ÷ ' + a + ' = ' + n + '.' }; }),
+      steps: ['GCF of ' + first + ' and ' + second + ' is ' + a, first + ' ÷ ' + a + ' = ' + m + ' and ' + second + ' ÷ ' + a + ' = ' + n, 'Answer: ' + ok]
+    };
+  }
+  function t4n5B(hard) {
+    var k = ri(2, hard ? 9 : 6), a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = k + '(' + (2 * a) + 'x + ' + (2 * b) + ')';
+    return {
+      idea: 't4n5-not-fully',
+      q: 'Which expression is <b>NOT</b> fully factored?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (2 * k) + '(' + a + 'x + ' + b + ')', d: 'Both terms still divide by ' + (2 * k) + ', and nothing bigger fits.' },
+        { t: k + '(' + a + 'x + ' + b + ')', d: 'That is fully factored: ' + k + ' is the GCF.' },
+        { t: (3 * k) + '(' + a + 'x + ' + b + ')', d: 'That is fully factored: ' + (3 * k) + ' is the GCF.' }
+      ], function () { return { t: k + '(' + a + 'x + ' + (b + 1) + ')', d: k + ' × ' + b + ' = ' + (k * b) + '.' }; }),
+      steps: ['A factored form is complete when the GCF is outside', 'Here ' + (2 * k) + ' still divides both terms in ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t4n5C(hard) {
+    var g = ri(2, hard ? 9 : 6), a = g * ri(2, hard ? 5 : 3), b = g * ri(2, hard ? 6 : 3);
+    var ok = String(b);
+    return {
+      idea: 't4n5-other-term',
+      q: 'The GCF of two terms is <b>' + g + '</b>. One term is <b>' + a + 'x</b>.<br><b>What could the other term be?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a + 1), d: a + ' + 1 is not a multiple of ' + g + '.' },
+        { t: String(g + 1), d: g + ' + 1 is not a multiple of ' + g + '.' },
+        { t: String(a + g + 1), d: 'It must divide by ' + g + ': ' + b + ' ÷ ' + g + ' = ' + (b / g) + '.' }
+      ], function () { return { t: String(b + 1), d: 'A multiple of ' + g + ' such as ' + b + ' works: ' + b + ' ÷ ' + g + ' = ' + (b / g) + '.' }; }),
+      steps: ['The other term must be a multiple of ' + g, 'For example ' + g + ' × ' + (b / g) + ' = ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t4n5D(hard) {
+    var g = ri(2, hard ? 12 : 8), a = g * ri(2, hard ? 5 : 3), b = g * ri(3, hard ? 7 : 4);
+    var ok = a + ' and ' + b;
+    return {
+      idea: 't4n5-which-pair',
+      q: 'Which pair of numbers has a <b>GCF of ' + g + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + g) + ' and ' + b, d: a + ' + ' + g + ' = ' + (a + g) + ' is not a multiple of ' + g + '.' },
+        { t: a + ' and ' + (b + 1), d: b + ' + 1 is not a multiple of ' + g + '.' },
+        { t: (a + 1) + ' and ' + (b + 1), d: 'Neither number divides by ' + g + '.' }
+      ], function () { return { t: a + ' and ' + (b + g + 1), d: b + ' ÷ ' + g + ' = ' + (b / g) + ', so ' + b + ' works.' }; }),
+      steps: ['Both numbers must divide by ' + g, a + ' ÷ ' + g + ' = ' + (a / g) + ' and ' + b + ' ÷ ' + g + ' = ' + (b / g), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-5').gen, [t4n5A, t4n5B, t4n5C, t4n5D]);
+
+  /* ---- 4-6 ---- */
+  function t4n6A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6), d = ri(2, hard ? 9 : 6);
+    var ok = (a + c) + 'x + ' + (b + d);
+    return {
+      idea: 't4n6-two-brackets',
+      q: 'Add: <b>(' + a + 'x + ' + b + ') + (' + c + 'x + ' + d + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c) + 'x + ' + (b * d), d: 'Add the numbers: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: (a * c) + 'x + ' + (b + d), d: 'Add the x terms: ' + a + ' + ' + c + ' = ' + (a + c) + '.' },
+        { t: (a + c) + 'x + ' + b, d: 'Do not drop ' + d + ': ' + b + ' + ' + d + ' = ' + (b + d) + '.' }
+      ], function () { return { t: (a + c) + 'x + ' + (b + d + 1), d: a + ' + ' + c + ' = ' + (a + c) + ' and ' + b + ' + ' + d + ' = ' + (b + d) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' = ' + (a + c), 'Numbers: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  function t4n6B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6), d = ri(2, hard ? 9 : 6);
+    var ok = (a + c) + 'x + ' + (b + d) + 'y';
+    return {
+      idea: 't4n6-two-letters',
+      q: 'Find the sum of <b>(' + a + 'x + ' + b + 'y)</b> and <b>(' + c + 'x + ' + d + 'y)</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c) + 'x + ' + (b * d) + 'y', d: 'Add the y terms: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: (a + c) + 'xy', d: 'x and y stay apart: ' + ok + '.' },
+        { t: (a + b + c + d) + 'x', d: 'Only x terms join x terms: ' + a + ' + ' + c + ' = ' + (a + c) + '.' }
+      ], function () { return { t: (a + c) + 'x + ' + (b + d + 1) + 'y', d: b + ' + ' + d + ' = ' + (b + d) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' = ' + (a + c), 'y terms: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  function t4n6C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6), d = ri(2, hard ? 9 : 6);
+    var ok = '(' + (a + c) + 'x + ' + (b + d) + ')';
+    return {
+      idea: 't4n6-which-sum',
+      q: 'Which expression is the sum of <b>(' + a + 'x + ' + b + ')</b> and <b>(' + c + 'x + ' + d + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(' + (a + c) + 'x + ' + (b * d) + ')', d: 'The numbers are added, not multiplied: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: '(' + (a + c) + 'x + ' + b + ')', d: 'Do not drop ' + d + ': ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: '(' + (a * c) + 'x + ' + (b + d) + ')', d: 'The x terms are added: ' + a + ' + ' + c + ' = ' + (a + c) + '.' }
+      ], function () { return { t: '(' + (a + c) + 'x + ' + (b + d + 1) + ')', d: a + ' + ' + c + ' = ' + (a + c) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' = ' + (a + c), 'Numbers: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  function t4n6D(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), d = ri(2, hard ? 9 : 6);
+    var xs = a + (a + b) + c, ns = b + d + 1;
+    var s1 = '(' + a + 'x + ' + b + ')', s2 = '(' + (a + b) + 'x + ' + d + ')', s3 = '(' + c + 'x + 1)';
+    var ok = xs + 'x + ' + ns;
+    return {
+      idea: 't4n6-triangle',
+      q: 'A triangle has sides <b>' + s1 + '</b>, <b>' + s2 + '</b> and <b>' + s3 + '</b>.<br><b>What is its perimeter?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a * (a + b) * c) + 'x + ' + (b * d), d: 'Add the sides, do not multiply: ' + a + ' + ' + (a + b) + ' + ' + c + ' = ' + xs + '.' },
+        { t: xs + 'x + ' + b, d: 'Add all three numbers: ' + b + ' + ' + d + ' + 1 = ' + ns + '.' },
+        { t: (a + (a + b)) + 'x + ' + ns, d: 'All three sides count: the third gives ' + c + 'x too.' }
+      ], function () { return { t: xs + 'x + ' + (ns + 1), d: b + ' + ' + d + ' + 1 = ' + ns + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + (a + b) + ' + ' + c + ' = ' + xs, 'Numbers: ' + b + ' + ' + d + ' + 1 = ' + ns, 'Answer: ' + ok]
+    };
+  }
+  function t4n6E(hard) {
+    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 12 : 8), c = ri(2, hard ? 9 : 6);
+    var ok = (a + b) + 'x + ' + c;
+    return {
+      idea: 't4n6-one-bracket',
+      q: 'Add: <b>' + a + 'x + (' + b + 'x + ' + c + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a * b) + 'x + ' + c, d: 'Add the x terms: ' + a + ' + ' + b + ' = ' + (a + b) + '.' },
+        { t: (a + b) + 'x + ' + (c * 2), d: 'The number ' + c + ' is added once: ' + ok + '.' },
+        { t: (a + b) + 'x', d: 'Do not drop ' + c + ': ' + ok + '.' }
+      ], function () { return { t: (a + b) + 'x + ' + (c + 1), d: a + ' + ' + b + ' = ' + (a + b) + ' and + ' + c + ' stays.' }; }),
+      steps: ['x terms: ' + a + ' + ' + b + ' = ' + (a + b), 'The number ' + c + ' stays', 'Answer: ' + ok]
+    };
+  }
+  function t4n6F(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), d = ri(2, hard ? 9 : 6), e = ri(2, hard ? 6 : 4), f = ri(2, hard ? 9 : 6);
+    var ok = (a + c + e) + 'x + ' + (b + d + f);
+    return {
+      idea: 't4n6-three-sums',
+      q: 'Find the total of <b>(' + a + 'x + ' + b + ')</b>, <b>(' + c + 'x + ' + d + ')</b> and <b>(' + e + 'x + ' + f + ')</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c + e) + 'x + ' + (b + d), d: 'Add the third number too: ' + f + '.' },
+        { t: (a + c) + 'x + ' + (b + d + f), d: 'Add the third x term too: ' + e + 'x.' },
+        { t: (a * c * e) + 'x + ' + (b + d + f), d: 'Add the x terms: ' + a + ' + ' + c + ' + ' + e + ' = ' + (a + c + e) + '.' }
+      ], function () { return { t: (a + c + e) + 'x + ' + (b + d + f + 1), d: b + ' + ' + d + ' + ' + f + ' = ' + (b + d + f) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' + ' + e + ' = ' + (a + c + e), 'Numbers: ' + b + ' + ' + d + ' + ' + f + ' = ' + (b + d + f), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-6').gen, [t4n6A, t4n6B, t4n6C, t4n6D, t4n6E, t4n6F]);
+
+  /* ---- تكملة صغيرة: 4-2، 4-3، 4-5 ---- */
+  function t4n2I(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = String(a * b);
+    return {
+      idea: 't4n2-minus-term',
+      q: 'Simplify <b>' + a + '(x + ' + b + ') − ' + a + 'x</b>. What number is left?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a + b), d: 'Multiply first: ' + a + ' × ' + b + ' = ' + ok + ', and the x terms cancel: ' + a + 'x − ' + a + 'x = 0.' },
+        { t: String(b), d: 'The ' + a + ' multiplies both terms: ' + a + ' × ' + b + ' = ' + ok + '.' },
+        { t: '0', d: 'Only the x terms cancel. The number left is ' + a + ' × ' + b + ' = ' + ok + '.' }
+      ], function () { return { t: String(a * b + 1), d: a + ' × ' + b + ' = ' + ok + '.' }; }),
+      steps: [a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), a + 'x − ' + a + 'x = 0', 'The number left is ' + ok]
+    };
+  }
+  function t4n2J(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = '1 x-term';
+    return {
+      idea: 't4n2-count-terms',
+      q: 'After you expand <b>' + a + '(x + ' + b + ')</b>, how many <b>x-terms</b> are there?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2 x-terms', d: 'Only ' + a + ' × x has an x: ' + a + ' × ' + b + ' = ' + (a * b) + ' is a number.' },
+        { t: '3 x-terms', d: 'The expansion is ' + a + 'x + ' + (a * b) + ': one x-term.' },
+        { t: '0 x-terms', d: 'The first term ' + a + 'x has an x.' }
+      ], function () { return { t: a + ' x-terms', d: 'The expansion is ' + a + 'x + ' + (a * b) + '.' }; }),
+      steps: [a + ' × x = ' + a + 'x', a + ' × ' + b + ' = ' + (a * b) + ' (no x)', 'So there is 1 x-term']
+    };
+  }
+  function t4n3J(hard) {
+    var a = ri(2, hard ? 9 : 6), k = ri(2, hard ? 5 : 3);
+    var ok = (a * k) + 'x';
+    return {
+      idea: 't4n3-repeated',
+      q: 'Simplify: <b>' + a + 'x + ' + a + 'x + ' + a + 'x</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + 3) + 'x', d: 'Add ' + a + ' three times: ' + a + ' × 3 = ' + (a * 3) + '.' },
+        { t: (a * a * a) + 'x', d: 'Add, do not multiply the numbers: ' + a + ' + ' + a + ' + ' + a + ' = ' + (3 * a) + '.' },
+        { t: a + 'x', d: 'There are three terms: ' + a + ' × 3 = ' + (3 * a) + '.' }
+      ], function () { return { t: (3 * a + 1) + 'x', d: a + ' + ' + a + ' + ' + a + ' = ' + (3 * a) + '.' }; }),
+      steps: [a + ' + ' + a + ' + ' + a + ' = ' + (3 * a), 'Answer: ' + ok]
+    };
+  }
+  function t4n5E(hard) {
+    var g = ri(2, hard ? 9 : 6);
+    var a = g * ri(2, hard ? 5 : 3), b = g * ri(2, hard ? 5 : 3), c = g * ri(3, hard ? 7 : 4);
+    var ok = String(g);
+    return {
+      idea: 't4n5-gcf-three',
+      q: 'What is the GCF of <b>' + a + '</b>, <b>' + b + '</b> and <b>' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a), d: a + ' does not divide ' + b + ' unless it is a factor of it. The GCF is ' + g + '.' },
+        { t: String(g * 2), d: g * 2 + ' does not divide ' + a + ' or ' + b + '.' },
+        { t: '1', d: 'All three divide by ' + g + ', so the GCF is bigger than 1.' }
+      ], function () { return { t: String(g + 1), d: a + ' ÷ ' + g + ' = ' + (a / g) + ' and ' + b + ' ÷ ' + g + ' = ' + (b / g) + '.' }; }),
+      steps: ['All three divide by ' + g + ': ' + a + ', ' + b + ', ' + c, 'Nothing bigger fits all three, so the GCF is ' + g]
+    };
+  }
+  moreIdeas(L4('4-2').gen, [t4n2I, t4n2J]);
+  moreIdeas(L4('4-3').gen, [t4n3J]);
+  moreIdeas(L4('4-5').gen, [t4n5E]);
+
+  /* ---- 4-7 ---- */
+  function t4n7A(hard) {
+    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, b - 1);
+    var ok = (a - c) + 'x + ' + (b - d);
+    return {
+      idea: 't4n7-compute',
+      q: 'Compute: <b>(' + a + 'x + ' + b + ') − (' + c + 'x + ' + d + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a - c) + 'x + ' + (b + d), d: 'Both terms of the second bracket are subtracted: ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+        { t: (a + c) + 'x + ' + (b - d), d: 'The x terms are subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'x + ' + b, d: 'Do not drop ' + d + ': ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (b - d + 1), d: b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['Change the signs: − ' + c + 'x − ' + d, 'x terms: ' + a + ' − ' + c + ' = ' + (a - c), 'Numbers: ' + b + ' − ' + d + ' = ' + (b - d), 'Answer: ' + ok]
+    };
+  }
+  function t4n7B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, b - 1);
+    var ok = (a - c) + 'x + ' + (b - d) + 'y';
+    return {
+      idea: 't4n7-two-letters',
+      q: 'Subtract: <b>(' + a + 'x + ' + b + 'y) − (' + c + 'x + ' + d + 'y)</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a - c) + 'x + ' + (b + d) + 'y', d: 'The y terms are subtracted too: ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+        { t: (a + c) + 'x + ' + (b - d) + 'y', d: 'The x terms are subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'xy', d: 'x and y stay apart: ' + ok + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (b - d + 1) + 'y', d: b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['x terms: ' + a + ' − ' + c + ' = ' + (a - c), 'y terms: ' + b + ' − ' + d + ' = ' + (b - d), 'Answer: ' + ok]
+    };
+  }
+  function t4n7C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = '0';
+    return {
+      idea: 't4n7-same',
+      q: 'What is <b>(' + a + 'x + ' + b + ') − (' + a + 'x + ' + b + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (2 * a) + 'x + ' + (2 * b), d: 'Subtracting the same expression gives 0: ' + a + 'x − ' + a + 'x = 0 and ' + b + ' − ' + b + ' = 0.' },
+        { t: (2 * a) + 'x', d: 'Both parts cancel: ' + a + 'x − ' + a + 'x = 0.' },
+        { t: String(2 * b), d: 'The numbers cancel too: ' + b + ' − ' + b + ' = 0.' }
+      ], function () { return { t: (a + 1) + 'x', d: a + 'x − ' + a + 'x = 0.' }; }),
+      steps: ['Subtract like terms: ' + a + 'x − ' + a + 'x = 0', 'and ' + b + ' − ' + b + ' = 0', 'Answer: 0']
+    };
+  }
+  function t4n7D(hard) {
+    var a = ri(3, hard ? 12 : 8), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, b - 1);
+    var ok = (a - c) + 'x + ' + (b - d);
+    return {
+      idea: 't4n7-how-much-longer',
+      q: 'A rectangle has length <b>(' + a + 'x + ' + b + ')</b> and width <b>(' + c + 'x + ' + d + ')</b>.<br><b>How much longer is the length?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c) + 'x + ' + (b + d), d: 'Subtract, do not add: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'x + ' + (b + d), d: 'The numbers are subtracted: ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+        { t: (a - c) + 'x', d: 'The numbers matter too: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (b - d + 1), d: b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['Difference = length − width', a + 'x − ' + c + 'x = ' + (a - c) + 'x', b + ' − ' + d + ' = ' + (b - d), 'Answer: ' + ok]
+    };
+  }
+  function t4n7E(hard) {
+    var a = ri(3, hard ? 12 : 8), b = ri(1, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, 4);
+    var ok = (a - c) + 'x + ' + (b + d);
+    return {
+      idea: 't4n7-inner-minus',
+      q: 'Subtract <b>(' + c + 'x − ' + d + ')</b> from <b>(' + a + 'x + ' + b + ')</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a - c) + 'x + ' + (b - d), d: 'Minus a negative becomes plus: ' + b + ' + ' + d + ' = ' + (b + d) + '.' },
+        { t: (a + c) + 'x + ' + (b + d), d: 'The x term is subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'x + ' + b, d: 'The − ' + d + ' becomes + ' + d + ': ' + ok + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (b + d + 1), d: b + ' + ' + d + ' = ' + (b + d) + '.' }; }),
+      steps: ['Subtract: ' + a + 'x + ' + b + ' − ' + c + 'x + ' + d, 'x terms: ' + a + ' − ' + c + ' = ' + (a - c), 'Numbers: ' + b + ' + ' + d + ' = ' + (b + d), 'Answer: ' + ok]
+    };
+  }
+  function t4n7F(hard) {
+    var a = ri(3, hard ? 12 : 8), b = ri(1, hard ? 9 : 6), c = ri(1, a - 1), d = ri(2, hard ? 9 : 6);
+    var ok = '(' + (a - c) + 'x − ' + (d - b) + ')';
+    return {
+      idea: 't4n7-which-equals',
+      q: 'Which expression equals <b>(' + a + 'x + ' + b + ') − (' + c + 'x + ' + d + ')</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(' + (a - c) + 'x + ' + (b + d) + ')', d: 'The number ' + d + ' is subtracted: ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+        { t: '(' + (a + c) + 'x − ' + (d - b) + ')', d: 'The x term is subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: '(' + (a - c) + 'x + ' + (d - b) + ')', d: 'The sign of the number is negative: ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
+      ], function () { return { t: '(' + (a - c) + 'x − ' + (d - b + 1) + ')', d: b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['x terms: ' + a + ' − ' + c + ' = ' + (a - c), 'Numbers: ' + b + ' − ' + d + ' = ' + (b - d), 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-7').gen, [t4n7A, t4n7B, t4n7C, t4n7D, t4n7E, t4n7F]);
+
+  /* ---- 4-8 ---- */
+  function t4n8A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1);
+    var ok = (a - c) + 'x + ' + (a * b);
+    return {
+      idea: 't4n8-write-equivalent',
+      q: 'Write an expression equivalent to <b>' + a + '(x + ' + b + ') − ' + c + 'x</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a + c) + 'x + ' + (a * b), d: 'The ' + c + 'x is subtracted: ' + a + ' − ' + c + ' = ' + (a - c) + '.' },
+        { t: (a - c) + 'x + ' + b, d: 'Multiply the bracket fully: ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: (a - c) + 'x', d: 'Do not drop ' + (a * b) + '.' }
+      ], function () { return { t: (a - c) + 'x + ' + (a * b + 1), d: a + ' × ' + b + ' = ' + (a * b) + '.' }; }),
+      steps: [a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), a + 'x − ' + c + 'x = ' + (a - c) + 'x', 'Answer: ' + ok]
+    };
+  }
+  function t4n8B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var v = a * (x + b);
+    var ok = 'Yes — both give ' + v;
+    return {
+      idea: 't4n8-equal-at-one-value',
+      q: 'At x = ' + x + ', are <b>' + a + '(x + ' + b + ')</b> and <b>' + a + 'x + ' + (a * b) + '</b> equal?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — the second gives ' + (a * x + b), d: 'Multiply the second fully: ' + a + ' × ' + b + ' = ' + (a * b) + ', so it gives ' + v + '.' },
+        { t: 'No — the first gives ' + (x + b), d: 'The bracket is multiplied by ' + a + ': ' + a + ' × ' + (x + b) + ' = ' + v + '.' },
+        { t: 'Yes — but only because x = 0', d: 'They are equal for every x, including x = ' + x + '.' }
+      ], function () { return { t: 'No — they give different values', d: 'Both give ' + v + ' at x = ' + x + '.' }; }),
+      steps: [a + '(' + x + ' + ' + b + ') = ' + a + ' × ' + (x + b) + ' = ' + v, a + ' × ' + x + ' + ' + (a * b) + ' = ' + (a * x) + ' + ' + (a * b) + ' = ' + v, 'Both give ' + v]
+    };
+  }
+  function t4n8C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = a + '(x + ' + b + ')';
+    return {
+      idea: 't4n8-which-equivalent-simple',
+      q: 'Which expression is equivalent to <b>' + a + 'x + ' + (a * b) + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b, d: 'Multiply both terms by ' + a + ': ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: a + '(x + ' + (a * b) + ')', d: 'The number inside is ' + b + ': ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: '(a_plus_b)'.replace('a_plus_b', (a + b)) + 'x', d: 'Take ' + a + ' outside: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' }
+      ], function () { return { t: a + '(x + ' + (b + 1) + ')', d: a + ' × ' + b + ' = ' + (a * b) + '.' }; }),
+      steps: ['Both terms share ' + a, a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), 'Answer: ' + ok]
+    };
+  }
+  function t4n8D(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = 'No — equal at one x does not prove equivalence';
+    return {
+      idea: 't4n8-one-value-not-enough',
+      q: 'Two expressions give the same value at x = 2 but different values at x = 5.<br><b>Are they equivalent?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — they matched at x = 2', d: 'Equivalent means equal for EVERY x. They differ at x = 5.' },
+        { t: 'Yes — one match is enough', d: 'One match is not enough. Equivalent expressions match for every value.' },
+        { t: 'No — they are never equal', d: 'They are equal at x = 2, but not at every x.' }
+      ], function () { return { t: 'It depends on the expressions', d: 'A difference at x = 5 proves they are not equivalent.' }; }),
+      steps: ['Equivalent means the same value for every x', 'They differ at x = 5', 'So they are not equivalent']
+    };
+  }
+  moreIdeas(L4('4-8').gen, [t4n8A, t4n8B, t4n8C, t4n8D]);
+
+  /* ---- تكملة الدروس الناقصة ---- */
+  function t4n3K(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 8), c = ri(1, a - 1), d = ri(1, b - 1);
+    var ok = (a + c) + 'x + ' + (b - d);
+    return {
+      idea: 't4n3-simplest-form',
+      q: 'Write <b>' + a + 'x + ' + b + ' + ' + c + 'x − ' + d + '</b> in simplest form.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a - c) + 'x + ' + (b - d), d: 'Both x terms are added: ' + a + ' + ' + c + ' = ' + (a + c) + '.' },
+        { t: (a + c) + 'x + ' + (b + d), d: 'The ' + d + ' is subtracted: ' + b + ' − ' + d + ' = ' + (b - d) + '.' },
+        { t: (a + c) + 'x + ' + b, d: 'Do not drop ' + d + ': ' + b + ' − ' + d + ' = ' + (b - d) + '.' }
+      ], function () { return { t: (a + c) + 'x + ' + (b - d + 1), d: a + ' + ' + c + ' = ' + (a + c) + ' and ' + b + ' − ' + d + ' = ' + (b - d) + '.' }; }),
+      steps: ['x terms: ' + a + ' + ' + c + ' = ' + (a + c), 'Numbers: ' + b + ' − ' + d + ' = ' + (b - d), 'Answer: ' + ok]
+    };
+  }
+  function t4n3L(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(3, hard ? 15 : 9), c = ri(1, b - 1);
+    var ok = a + 'x + ' + (b - c);
+    return {
+      idea: 't4n3-number-first',
+      q: 'Which expression is equivalent to <b>' + b + ' + ' + a + 'x − ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + (b + c), d: 'The ' + c + ' is subtracted: ' + b + ' − ' + c + ' = ' + (b - c) + '.' },
+        { t: (a + b - c) + 'x', d: 'The numbers have no x: ' + b + ' − ' + c + ' = ' + (b - c) + '.' },
+        { t: a + 'x − ' + b, d: 'Add ' + b + ' and subtract ' + c + ': ' + (b - c) + '.' }
+      ], function () { return { t: a + 'x + ' + (b - c + 1), d: b + ' − ' + c + ' = ' + (b - c) + '.' }; }),
+      steps: ['Numbers: ' + b + ' − ' + c + ' = ' + (b - c), 'The x term stays: ' + a + 'x', 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(L4('4-3').gen, [t4n3K, t4n3L]);
 
 
   hook();

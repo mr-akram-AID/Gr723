@@ -60,7 +60,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -78,11 +78,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     id: 't2l1', code: '2-1', video: '16r-xQP23_M', title: 'Connect Ratios, Rates, and Unit Rates',
     sub: 'Ratios · Rates · Unit rates · Better buys',
     calc: true,
-    hintA: '🧭 A unit rate tells you the value of ONE unit — divide the top by the bottom.',
-    hintB: '👣 Write the rate matching the order of the question, then divide. "per" means "for each one".',
-    hintC: '🗺️ Unit rate = the top quantity ÷ the bottom quantity. The answer carries "per" and the unit of the bottom quantity: EGP 96 ÷ 6 = EGP 16 per notebook.',
+    hintA: '🧭 A unit rate is the value of ONE unit. Divide the top number by the bottom number.',
+    hintB: '👣 Write the rate in the order the question asks, then divide. The word "per" means "for each one".',
+    hintC: '🗺️ Unit rate = top quantity ÷ bottom quantity. EGP 96 ÷ 6 = EGP 16 per notebook.',
     guide: {
-      key: 'A ratio compares two quantities. A rate is a ratio with different units. A unit rate is a rate with a denominator of 1 — it lets you compare prices, speeds and offers fairly.',
+      key: 'A ratio compares two amounts. A rate is a ratio with different units. A unit rate is a rate for exactly 1 of the second unit, so you can compare prices and speeds fairly.',
       fig: fig({k:'table', a:{head:['Rate','Divide','Unit rate'], rows:[['EGP 96','÷ 6','EGP 16'],['150 km','÷ 3','50 km/h'],['EGP 130','÷ 5','EGP 26']], hi:['0,2','1,2','2,2'], colw:104, light:true}}),
       rules: [
         { h: 'RATIO', b: 'Compares two quantities: 3 boys to 2 girls → 3 : 2 = 3/2' },
@@ -91,12 +91,16 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: '"PER" = FOR EACH ONE', b: 'EGP 12 per kg = EGP 12 for each 1 kg. Smaller cost per unit wins.' }
       ],
       steps: [
-        'Write the two quantities in the order the question asks for, one over the other. The order matters: km per hour is not the same as hours per km.',
-        'Check the units. Different units mean you have a rate; the same units mean you have a plain ratio.',
-        'Divide the top by the bottom. That gives the amount that goes with exactly one of the bottom units.',
+        'Write the two quantities in the order the question asks for, one over the other.',
+        'The order matters: km per hour is not the same as hours per km.',
+        'Check the units.',
+        'Different units mean you have a rate; the same units mean you have a plain ratio.',
+        'Divide the top by the bottom.',
+        'That gives the amount that goes with exactly one of the bottom units.',
         'Label the answer with per and the unit of the bottom quantity: EGP per notebook, km per hour.',
         'Check by multiplying back: unit rate × the bottom quantity must give the top quantity.',
-        'To compare two offers, find the unit rate of each one first, then compare those two numbers. The smaller cost for one unit is the better buy.',
+        'To compare two offers, find the unit rate of each one first, then compare those two numbers.',
+        'The smaller cost for one unit is the better buy.',
       ],
       ex: [
         { t: 'EGP 96 for 6 notebooks', s: [
@@ -272,11 +276,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     id: 't2l2', code: '2-2', video: 'XJn2q7yd09A', title: 'Identify Unit Rates from Ratios of Fractions',
     sub: 'Complex fractions · Keep–Change–Flip · Reciprocals',
     calc: false,
-    hintA: '🧭 The fraction bar means DIVISION. A complex fraction stacked on a fraction is just top ÷ bottom.',
-    hintB: '👣 Keep the first fraction, change ÷ to ×, flip the SECOND fraction — then cancel before multiplying.',
-    hintC: '🗺️ The stack means divide: (2/3)/(1/4) means 2/3 ÷ 1/4. Flip the bottom fraction and multiply: 2/3 × 4/1.',
+    hintA: '🧭 The fraction bar means division. A fraction over a fraction is just top ÷ bottom.',
+    hintB: '👣 Keep the first fraction, change ÷ to ×, turn the second fraction upside down, then multiply.',
+    hintC: '🗺️ The stack means divide: (2/3)/(1/4) means 2/3 ÷ 1/4. Turn the bottom fraction upside down and multiply: 2/3 × 4/1.',
     guide: {
-      key: 'When both quantities are fractions the rate becomes a complex fraction — a fraction stacked on a fraction. The middle bar means division, so finding the unit rate means dividing fractions: Keep – Change – Flip.',
+      key: 'When both amounts are fractions, the rate is a fraction over a fraction. The middle bar means division, so the unit rate is one fraction divided by the other.',
       fig: fig({k:'tape', a:{parts:[{label:'1/4 h'},{label:'1/4 h'}], totalLabel:'1/2 ÷ 1/4 = 2', caption:'keep – change – flip: 1/2 × 4/1 = 2 miles per hour', light:true}}),
       rules: [
         { h: 'COMPLEX FRACTION', b: '(1/2)/(1/4) means 1/2 ÷ 1/4 — the middle bar is a division sign' },
@@ -285,30 +289,32 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'CHECK', b: 'unit rate × second quantity = first quantity — multiply back to test' }
       ],
       steps: [
-        'Write the first quantity over the second as one fraction stacked on another. The middle bar is a division sign, so (1/2) over (1/4) means 1/2 ÷ 1/4.',
+        'Write the first quantity over the second as one fraction stacked on another.',
+        'The middle bar is a division sign, so (1/2) over (1/4) means 1/2 ÷ 1/4.',
         'Keep the top fraction as it is. Nothing about it changes.',
-        'Change the division sign to multiplication, and flip the bottom fraction upside down. That flipped fraction is the reciprocal.',
+        'Change the division sign to multiplication, and flip the bottom fraction upside down.',
+        'That flipped fraction is the reciprocal.',
         'Cancel a number on top with a number on the bottom that share a factor, then multiply top by top and bottom by bottom.',
         'Simplify the answer, and check by multiplying back: unit rate × the second quantity must give the first quantity.',
       ],
       ex: [
         { t: 'Find the unit rate: (1/2) ÷ (1/4)', s: [
           'The stack means 1/2 ÷ 1/4.',
-          'Keep the first: 1/2. Change ÷ to × and flip the second, so 1/4 becomes 4/1.',
+          'Keep the first: 1/2. Change ÷ to × and turn the second fraction upside down, so 1/4 becomes 4/1.',
           'Multiply: (1 × 4) over (2 × 1) = 4/2.',
           'Simplify: 4/2 = 2.',
           'Check: 2 × 1/4 = 1/2, which is the first quantity.',
         ] },
         { t: 'A snail crawls 2/3 km in 1/4 hour. Find the speed in km per hour.', s: [
           'Write the rate in the order asked: (2/3) over (1/4), which means 2/3 ÷ 1/4.',
-          'Keep the first: 2/3. Change ÷ to × and flip the second, so 1/4 becomes 4/1.',
+          'Keep the first: 2/3. Change ÷ to × and turn the second fraction upside down, so 1/4 becomes 4/1.',
           'Multiply: (2 × 4) over (3 × 1) = 8/3.',
           'Write it as a mixed number: 8/3 = 2 2/3 km per hour.',
           'Check: 2 2/3 × 1/4 = 2/3, which is the distance we started with.',
         ] },
         { t: 'A recipe uses 1/4 cup of oil for every 3/4 cup of vinegar. How much oil per 1 cup of vinegar?', s: [
           'Write the rate in the order asked, oil over vinegar: (1/4) ÷ (3/4).',
-          'Keep the first: 1/4. Change ÷ to × and flip the second, so 3/4 becomes 4/3.',
+          'Keep the first: 1/4. Change ÷ to × and turn the second fraction upside down, so 3/4 becomes 4/3.',
           'Multiply: (1 × 4) over (4 × 3) = 4/12.',
           'Simplify: divide the top and the bottom by 4, so 4/12 = 1/3.',
           'Answer: 1/3 cup of oil for each cup of vinegar.',
@@ -332,7 +338,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             wrong: fill3(okSp, [
               { t: fstr(a1, b1 * t1) + g7mi(a1 / (b1 * t1)), d: 'You multiplied by 1/' + t1 + ' instead of dividing by it. Flip it and multiply by ' + t1 + '/1.' },
               { t: fstr(a1 * t1, b1) + ((a1 * t1) <= b1 ? ' mile per ' : ' miles per ') + t1 + (t1 === 1 ? ' hour' : ' hours'), d: 'A unit rate is the distance in ONE hour, not in ' + t1 + ' hours.' },
-              { t: fstr(b1, a1 * t1) + g7mi(b1 / (a1 * t1)), d: 'You flipped the wrong fraction. Keep the distance and flip the time.' }
+              { t: fstr(b1, a1 * t1) + g7mi(b1 / (a1 * t1)), d: 'You turned the wrong fraction upside down. Keep the distance and flip the time.' }
             ], function () { return { t: String(sp + 1) + g7mi(sp + 1), d: 'Distance ÷ time: ' + a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1 = ' + sp + '.' }; }),
             steps: ['Speed = distance ÷ time', a1 + '/' + b1 + ' ÷ 1/' + t1 + ' = ' + a1 + '/' + b1 + ' × ' + t1 + '/1', 'Multiply: ' + (a1 * t1) + '/' + b1 + ' = ' + sp + ' miles per hour']
           };
@@ -390,7 +396,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             wrong: fill3(okS, [
               { t: fstr(a, b * t) + ' km per hour', d: 'You multiplied by 1/' + t + ' instead of dividing by it. Flip it: × ' + t + '/1.' },
               { t: fstr(a * t, b) + ' km per 2 hours', d: 'The speed is ' + fstr(a * t, b) + ' km in ONE hour — not two.' },
-              { t: fstr(b, a * t) + ' km per hour', d: 'You flipped the wrong fraction — keep the distance, flip the time.' }
+              { t: fstr(b, a * t) + ' km per hour', d: 'You turned the wrong fraction upside down — keep the distance, flip the time.' }
             ], function () { return { t: fstr(a * t + 1, b) + ' km per hour', d: 'Keep–Change–Flip: ' + a + '/' + b + ' × ' + t + '/1 = ' + fstr(a * t, b) + '.' }; }),
             steps: ['Write the rate: (' + a + '/' + b + ') ÷ (1/' + t + ')', 'Keep – Change – Flip: ' + a + '/' + b + ' × ' + t + '/1', 'Multiply: ' + (a * t) + '/' + b + ' = ' + fstr(a * t, b) + ' km per hour']
           };
@@ -408,7 +414,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             q: 'A recipe uses ' + fstr(on, od) + g7cup(on, od) + oilUnit + ' for every ' + fstr(vn, vd) + ' cup of ' + vinUnit + '. How much ' + oilUnit + ' per 1 cup of ' + vinUnit + '?',
             ok: okR,
             wrong: fill3(okR, [
-              { t: fstr(Rd, Rn) + g7cup(Rd, Rn) + oilUnit + ' per cup of ' + vinUnit, d: 'You flipped the answer. Check: ' + fstr(Rn, Rd) + ' × ' + fstr(vn, vd) + ' = ' + fstr(on, od) + '.' },
+              { t: fstr(Rd, Rn) + g7cup(Rd, Rn) + oilUnit + ' per cup of ' + vinUnit, d: 'You turned the answer upside down. Check: ' + fstr(Rn, Rd) + ' × ' + fstr(vn, vd) + ' = ' + fstr(on, od) + '.' },
               { t: fstr(Rn * vn * vn, Rd * vd * vd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'You multiplied by the second fraction. Keep–Change–Flip means divide by it: × ' + fstr(vd, vn) + '.' },
               { t: fstr(Rn * vd, Rd * vn) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'You flipped the FIRST fraction. Keep the ' + oilUnit + ', flip the ' + vinUnit + '.' }
             ], function () { return { t: fstr(Rn + 1, Rd) + ' cup of ' + oilUnit + ' per cup of ' + vinUnit, d: 'Keep – Change – Flip: ' + fstr(on, od) + ' × ' + fstr(vd, vn) + ' = ' + fstr(Rn, Rd) + '.' }; }),
@@ -496,11 +502,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     id: 't2l3', code: '2-3', video: 'vkMvgS6-CZQ', title: 'Understand Proportional Relationships',
     sub: 'Equivalent ratios · Proportions · Cross products',
     calc: true,
-    hintA: '🧭 Equivalent ratios: multiply or divide BOTH quantities by the same number.',
+    hintA: '🧭 Equivalent ratios: multiply or divide BOTH numbers by the same number.',
     hintB: '👣 Test with cross products: a/b = c/d is true exactly when a × d = b × c.',
-    hintC: '🗺️ Cross products: multiply top × bottom each way. 4/7 and 12/20 → 4 × 20 = 80 and 7 × 12 = 84, so they are not equal.',
+    hintC: '🗺️ Cross products means multiply top × bottom each way. 4/7 and 12/20 give 4 × 20 = 80 and 7 × 12 = 84, so they are not equal.',
     guide: {
-      key: 'Two ratios are equivalent if you can get from one to the other by multiplying or dividing both quantities by the same number. Equivalent ratios form a proportional relationship. A proportion is an equation stating two ratios are equal.',
+      key: 'Two ratios are equivalent when you multiply or divide both amounts by the same number. A proportion is an equation saying two ratios are equal.',
       fig: fig({k:'table', a:{head:['x','2','5','8'], rows:[['y','6','15','24'],['y ÷ x','3','3','3']], hi:['1,1','1,2','1,3','2,1','2,2','2,3'], light:true}}),
       rules: [
         { h: 'EQUIVALENT RATIOS', b: 'Multiply or divide both numbers by the same amount: 2 : 3 = 4 : 6 = 6 : 9' },
@@ -509,10 +515,14 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'CAUTION', b: 'ADDING the same number does NOT keep ratios equivalent: 2 : 3 ≠ 4 : 5' }
       ],
       steps: [
-        'Simplify each ratio first. Divide both parts by the number that goes into both, because smaller numbers are easier to compare.',
-        'Put the two simplest forms side by side. If they match, the ratios are equivalent and the relationship is proportional.',
-        'If they do not match, do not give up yet: test with cross products. Multiply the top of one ratio by the bottom of the other, and do the same the other way.',
-        'Compare the two products. Equal products mean the ratios are equal; different products mean they are not.',
+        'Simplify each ratio first.',
+        'Divide both parts by the number that goes into both, because smaller numbers are easier to compare.',
+        'Put the two simplest forms side by side.',
+        'If they match, the ratios are equivalent and the relationship is proportional.',
+        'If they do not match, do not give up yet: test with cross products.',
+        'Multiply the top of one ratio by the bottom of the other, and do the same the other way.',
+        'Compare the two products.',
+        'Equal products mean the ratios are equal; different products mean they are not.',
         'When the proportion has a letter in it, the same cross products turn it into a simple equation: 4x = 60, so x = 60 ÷ 4 = 15.',
         'Check by putting your answer back into the ratio and simplifying, because the check costs one line and catches a slip.',
       ],
@@ -727,11 +737,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     id: 't2l4', code: '2-4', video: 'Vif883GgYYI', title: 'Describe Proportional Relationships',
     sub: 'Constant of proportionality · The equation y = kx · Tables',
     calc: true,
-    hintA: '🧭 In a proportional relationship y = kx — pick any row and divide y ÷ x to find k.',
-    hintB: '👣 Test one more row: every row must give the SAME k. If it changes, the table is not proportional.',
+    hintA: '🧭 In y = kx, take any row and divide y ÷ x to find k (the constant of proportionality).',
+    hintB: '👣 Check a second row: every row must give the same k. If k changes, the table is not proportional.',
     hintC: '🗺️ k = y ÷ x. Divide one row, then check a second row: the same k means the table is proportional.',
     guide: {
-      key: 'A proportional relationship can always be written as the equation y = kx, where k is the constant of proportionality — the unit rate of y to x. Divide any pair y ÷ x and you always get the same number k.',
+      key: 'A proportional relationship is always y = kx. k is the constant of proportionality: the amount y for each 1 of x. Divide any pair: y ÷ x always gives the same k.',
       fig: fig({k:'table', a:{head:['x','y','y ÷ x'], rows:[['2','8','4'],['5','20','4'],['9','36','4']], hi:['0,2','1,2','2,2'], light:true}}),
       rules: [
         { h: 'THE EQUATION', b: 'y = kx — as x changes, y changes k times as fast: k = 3 → (1,3), (2,6), (5,15)' },
@@ -741,9 +751,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
       ],
       steps: [
         'Pick one row of the table with easy numbers, and divide the second number by the first: k = y ÷ x.',
-        'Test one more row with the same division. If you get the same k, the relationship is proportional.',
+        'Test one more row with the same division.',
+        'If you get the same k, the relationship is proportional.',
         'If k changes from row to row, stop: the table is not proportional, and no single equation y = kx fits it.',
-        'Write the equation with the k you found: y = kx. Then use it to find any missing value by putting x in and multiplying.',
+        'Write the equation with the k you found: y = kx.',
+        'Then use it to find any missing value by putting x in and multiplying.',
         'Check the answer in the table: a proportional table must also give y = 0 when x = 0, because 0 times anything is 0.',
         'Say what k means in the story, because k is the amount for one unit: EGP per hour, km per litre, and so on.',
       ],
@@ -954,11 +966,11 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     id: 't2l5', code: '2-5', video: 'qsPF13JbvgM', title: 'Graph Proportional Relationships',
     sub: 'Straight lines through the origin · Constant of proportionality · Comparing graphs',
     calc: true,
-    hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0) — k is the constant of proportionality.',
+    hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0), and k is the constant of proportionality.',
     hintB: '👣 From (0, 0) to (x, y): k = y ÷ x. A bigger k makes a steeper line.',
-    hintC: '🗺️ A proportional line always passes through (0, 0), and k is how far it climbs for 1 step across. From (4, 12): k = 12 ÷ 4 = 3.',
+    hintC: '🗺️ A proportional line always passes through (0, 0). k is how far it climbs for 1 step across: from (4, 12), k = 12 ÷ 4 = 3.',
     guide: {
-      key: 'The graph of y = kx is a straight line through the origin (0, 0). The constant of proportionality k tells how far y climbs for each 1 step of x. A bigger k makes a steeper line.',
+      key: 'The graph of y = kx is a straight line through the origin (0, 0). k tells how far y climbs for 1 step of x. A bigger k makes a steeper line.',
       fig: fig({k:'grid', a:{xmin:0, xmax:8, ymin:0, ymax:24, step:2, w:360, h:300, lines:[{m:3, b:0, label:'y = 3x'}], points:[{x:2, y:6, label:'(2, 6)'}], light:true}}),
       rules: [
         { h: 'STRAIGHT LINE', b: 'Every point (x, kx) lines up perfectly — draw it with a ruler: y = 2x → (0,0), (1,2), (2,4), (3,6)' },
@@ -967,11 +979,16 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         { h: 'NOT PROPORTIONAL', b: 'A straight line NOT passing through (0, 0) is y = kx + b with b ≠ 0' }
       ],
       steps: [
-        'Make a table first. Put x = 0, 1, 2, 3 and work out y = kx for each one, because a table of easy points makes the graph accurate.',
-        'Plot the points, and always start with (0, 0). Every proportional graph passes through the origin, because k × 0 = 0.',
-        'Join the points with a ruler. If they do not fall on one straight line, something is wrong with the table.',
-        'Read k off the graph: from the origin, go 1 step across and see how far the line climbs. That climb is k.',
-        'Compare two graphs by their steepness. The bigger k is the steeper line, because y climbs faster for the same step across.',
+        'Make a table first.',
+        'Put x = 0, 1, 2, 3 and work out y = kx for each one, because a table of easy points makes the graph accurate.',
+        'Plot the points, and always start with (0, 0).',
+        'Every proportional graph passes through the origin, because k × 0 = 0.',
+        'Join the points with a ruler.',
+        'If they do not fall on one straight line, something is wrong with the table.',
+        'Read k off the graph: from the origin, go 1 step across and see how far the line climbs.',
+        'That climb is k.',
+        'Compare two graphs by their steepness.',
+        'The bigger k is the steeper line, because y climbs faster for the same step across.',
         'If a line misses the origin, stop: it is not proportional, and its rule has an extra number added: y = kx + b.',
       ],
       ex: [
@@ -1189,10 +1206,10 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     sub: 'Scale up and down · unit rate first · multi-step proportional problems',
     calc: true,
     hintA: '🧭 Find the multiplier first: how many times bigger is the new amount than the old one?',
-    hintB: '👣 Or find the unit rate (price of 1, distance in 1 hour) and multiply it by the new amount.',
-    hintC: '🗺️ Set up the proportion and cross-multiply: a/b = c/d means a × d = b × c.',
+    hintB: '👣 Or find the unit rate (the price of 1, or the distance in 1 hour), then multiply it by the new amount.',
+    hintC: '🗺️ Set up the proportion and use cross products: a/b = c/d means a × d = b × c.',
     guide: {
-      key: 'Proportional reasoning means keeping the same ratio. You can scale up or down by the same factor, or find the unit rate and multiply. Every quantity changes by the same multiplier.',
+      key: 'Proportional reasoning keeps the same ratio. You can scale up or down by the same multiplier, or find the unit rate and multiply it.',
       fig: fig({k:'tape', a:{parts:[{label:'2 cups'},{label:'2 cups'}], totalLabel:'6 servings → 12 servings', caption:'scale factor 12 ÷ 6 = 2, so 2 × 2 = 4 cups', light:true}}),
       rules: [
         { h: 'SCALE FACTOR', b: 'new ÷ old · multiply every quantity by it' },
@@ -1203,10 +1220,13 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
       ],
       steps: [
         'Write down the pair of numbers you already know, with their units, in the order the question uses them.',
-        'Find the amount for one unit by dividing: the cost of one kg, the distance in one hour. That single number is the unit rate.',
-        'Multiply the unit rate by the new amount. This is where most marks are won, because one multiplication answers the question.',
+        'Find the amount for one unit by dividing: the cost of one kg, the distance in one hour.',
+        'That single number is the unit rate.',
+        'Multiply the unit rate by the new amount.',
+        'This is where most marks are won, because one multiplication answers the question.',
         'If the numbers are awkward, use the scale factor instead: divide the new amount by the old one, then multiply everything by that factor.',
-        'Write the answer with its unit, then check that the ratio stayed the same. If the amount doubled, the cost must double too.',
+        'Write the answer with its unit, then check that the ratio stayed the same.',
+        'If the amount doubled, the cost must double too.',
       ],
       ex: [
         { t: '4 kg of rice costs EGP 60. Find the cost of 7 kg.', s: [
@@ -1383,6 +1403,618 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   }
   addIdeas(T2.lessons[T2.lessons.length - 1].gen, [t2l6A, t2l6B, t2l6C]);
 
+
+  function LbyCode2(T, code) {
+    for (var i = 0; i < T.lessons.length; i++) if (T.lessons[i].code === code) return T.lessons[i];
+    return null;
+  }
+
+  /* ══════════ أفكار إضافية · توبيك 2 ══════════ */
+  function moreI(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
+  function s2(n) { return (n < 0 ? '\u2212' : '') + Math.abs(n); }
+
+  /* ---- 2-1 ---- */
+  function t2n1A(hard) {
+    var a = ri(2, hard ? 7 : 5), b = a + ri(1, 4), g = ri(2, hard ? 6 : 4);
+    var ok = (a * g) + ' : ' + (b * g);
+    return {
+      idea: 't2n1-equivalent',
+      q: 'Which ratio is <b>equivalent</b> to <b>' + a + ' : ' + b + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (a * g + 1) + ' : ' + (b * g), d: 'Multiply BOTH parts by ' + g + ': ' + a + ' × ' + g + ' = ' + (a * g) + ' and ' + b + ' × ' + g + ' = ' + (b * g) + '.' },
+        { t: (a + g) + ' : ' + (b + g), d: 'Adding the same number does not keep a ratio. Multiply both parts by ' + g + '.' },
+        { t: (b * g) + ' : ' + (a * g), d: 'That swaps the order. ' + a + ' : ' + b + ' becomes ' + ok + '.' }
+      ], function () { return { t: (a * g) + ' : ' + (b * g + 1), d: 'Both parts are multiplied by ' + g + ': ' + ok + '.' }; }),
+      steps: ['Multiply both parts by the same number', a + ' × ' + g + ' = ' + (a * g) + ' and ' + b + ' × ' + g + ' = ' + (b * g), 'Answer: ' + ok]
+    };
+  }
+  function t2n1B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = a + ri(1, 5), g = ri(2, hard ? 6 : 4);
+    var ok = String(b * g);
+    return {
+      idea: 't2n1-fill-ratio',
+      q: 'Fill the blank: <b>' + a + ' : ' + b + ' = ' + (a * g) + ' : ?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a * g + 1), d: 'The first part grew ' + g + ' times, so the second grows ' + g + ' times too: ' + b + ' × ' + g + ' = ' + ok + '.' },
+        { t: String(b + g), d: 'Multiply, do not add: ' + b + ' × ' + g + ' = ' + ok + '.' },
+        { t: String(a * g), d: 'That is the first part. The blank is the second: ' + b + ' × ' + g + ' = ' + ok + '.' }
+      ], function () { return { t: String(b * g + 1), d: b + ' × ' + g + ' = ' + ok + '.' }; }),
+      steps: [a + ' became ' + (a * g) + ', so the ratio was multiplied by ' + g, b + ' × ' + g + ' = ' + ok, 'Answer: ' + ok]
+    };
+  }
+  function t2n1C(hard) {
+    var k = ri(2, hard ? 9 : 6), p = ri(3, hard ? 12 : 8);
+    var ok = 'The ' + k + '-kg bag — EGP ' + p + ' per kg';
+    return {
+      idea: 't2n1-better-buy',
+      q: 'Bag A: <b>' + k + ' kg for EGP ' + (k * p) + '</b>. Bag B: <b>' + (k + 2) + ' kg for EGP ' + ((k + 2) * (p + 1)) + '</b>.<br><b>Which is the better buy?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'The ' + (k + 2) + '-kg bag — EGP ' + (p + 1) + ' per kg', d: 'EGP ' + p + ' is less than EGP ' + (p + 1) + ' per kg, so the ' + k + '-kg bag is cheaper.' },
+        { t: 'They cost the same per kg', d: 'Bag A is EGP ' + (k * p) + ' ÷ ' + k + ' = EGP ' + p + ' per kg. Bag B is EGP ' + ((k + 2) * (p + 1)) + ' ÷ ' + (k + 2) + ' = EGP ' + (p + 1) + ' per kg.' },
+        { t: 'The ' + (k + 2) + '-kg bag — it has more rice', d: 'More rice is not cheaper. Compare the price of 1 kg: EGP ' + p + ' against EGP ' + (p + 1) + '.' }
+      ], function () { return { t: 'Bag B — EGP ' + p + ' per kg', d: 'Bag A is EGP ' + p + ' per kg, and Bag B is EGP ' + (p + 1) + ' per kg.' }; }),
+      steps: ['Bag A: ' + (k * p) + ' ÷ ' + k + ' = ' + p + ' EGP per kg', 'Bag B: ' + ((k + 2) * (p + 1)) + ' ÷ ' + (k + 2) + ' = ' + (p + 1) + ' EGP per kg', 'Answer: ' + ok]
+    };
+  }
+  function t2n1D(hard) {
+    var kmh = ri(3, hard ? 9 : 7) * 10;
+    if (kmh === 60) { kmh = 50; }
+    var ok = kmh > 60 ? kmh + ' km per hour' : '1 km per minute';
+    return {
+      idea: 't2n1-compare-units',
+      q: 'Which is faster: <b>' + kmh + ' km per hour</b> or <b>1 km per minute</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: kmh > 60 ? '1 km per minute' : kmh + ' km per hour', d: '1 km per minute is 60 km per hour. Compare 60 with ' + kmh + '.' },
+        { t: 'They are the same speed', d: '1 km per minute = 60 km per hour, which is not ' + kmh + '.' },
+        { t: 'It cannot be compared', d: 'Change minutes to hours: 1 km per minute = 60 km per hour.' }
+      ], function () { return { t: '1 km per second', d: '1 km per minute = 60 km per hour, so compare 60 with ' + kmh + '.' }; }),
+      steps: ['1 km per minute = 1 × 60 = 60 km per hour', 'Compare 60 with ' + kmh, 'Answer: ' + ok]
+    };
+  }
+  function t2n1E(hard) {
+    var n = ri(2, hard ? 8 : 5), m = ri(2, hard ? 5 : 3), k = m * ri(2, hard ? 6 : 4);
+    var parts = (n * k) / m, ok = String(parts) + ' parts';
+    return {
+      idea: 't2n1-rate-extend',
+      q: 'A machine makes <b>' + n + ' parts</b> in <b>' + m + ' minutes</b>.<br><b>How many parts in ' + k + ' minutes?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(n + k) + ' parts', d: 'Add minutes, do not add parts: ' + k + ' ÷ ' + m + ' = ' + (k / m) + ' groups of ' + m + ' minutes.' },
+        { t: String(n * m) + ' parts', d: 'Find the rate first: ' + n + ' ÷ ' + m + ' parts per minute.' },
+        { t: String(n * k) + ' parts', d: 'Divide by the minutes: ' + n + ' ÷ ' + m + ' = ' + (n / m) + ' parts per minute.' }
+      ], function () { return { t: String(parts + n) + ' parts', d: n + ' ÷ ' + m + ' = ' + (n / m) + ' parts per minute, then × ' + k + ' = ' + parts + '.' }; }),
+      steps: ['Rate: ' + n + ' ÷ ' + m + ' = ' + (n / m) + ' parts per minute', 'Multiply by ' + k + ' minutes: ' + (n / m) + ' × ' + k + ' = ' + parts, 'Answer: ' + ok]
+    };
+  }
+  function t2n1F(hard) {
+    var speed = pick(hard ? [4, 5, 6, 10, 12, 15] : [4, 5, 6, 10]), dist = 1;
+    var mins = Math.round(dist * 60 / speed), ok = String(mins) + ' minutes';
+    return {
+      idea: 't2n1-time',
+      q: 'A walker goes <b>' + speed + ' km per hour</b>.<br><b>How many minutes does 1 km take?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(speed) + ' minutes', d: '1 hour is 60 minutes: 60 ÷ ' + speed + ' = ' + mins + '.' },
+        { t: String(60 - speed) + ' minutes', d: 'Divide 60 by ' + speed + ': ' + mins + ' minutes.' },
+        { t: String(speed * 60) + ' minutes', d: 'Divide, do not multiply: 60 ÷ ' + speed + ' = ' + mins + '.' }
+      ], function () { return { t: String(mins + 5) + ' minutes', d: '60 ÷ ' + speed + ' = ' + mins + ' minutes.' }; }),
+      steps: ['1 hour = 60 minutes', '60 ÷ ' + speed + ' = ' + mins, 'Answer: ' + ok]
+    };
+  }
+  moreI(LbyCode2(T2, '2-1').gen, [t2n1A, t2n1B, t2n1C, t2n1D, t2n1E, t2n1F]);
+
+  /* ---- 2-2 ---- */
+  function t2n2A(hard) {
+    var a = ri(1, 3), b = ri(2, 4), c = ri(1, 3), d = ri(2, 4);
+    var ok = fstr(a * d, b * c) + ' pages per minute';
+    return {
+      idea: 't2n2-frac-rate',
+      q: 'A printer prints <b>' + fstr(a, b) + ' page</b> in <b>' + fstr(c, d) + ' minute</b>.<br><b>What is the rate in pages per minute?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fstr(a * c, b * d) + ' pages per minute', d: 'Divide pages by minutes: ' + fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a, b) + ' × ' + fstr(d, c) + '.' },
+        { t: fstr(b * c, a * d) + ' pages per minute', d: 'Flip the time fraction the right way: ' + fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + fstr(a * d, b * c) + '.' },
+        { t: fstr(a, b) + ' pages per minute', d: 'That ignores the time. Divide: ' + fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c) + '.' }
+      ], function () { return { t: fstr(a * d + 1, b * c) + ' pages per minute', d: fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c) + '.' }; }),
+      steps: ['Rate = pages ÷ minutes', fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a, b) + ' × ' + fstr(d, c), 'Answer: ' + ok]
+    };
+  }
+  function t2n2B(hard) {
+    var p = pick([2, 3]), q = pick([4, 5]);
+    var a1 = 1, b1 = 2, c1 = 1, d1 = p;      // 1/2 mile in 1/p hour → p/2 mph
+    var v1 = (a1 * d1) / (b1 * c1);
+    var v2 = ((a1 + 1) * d1) / (b1 * c1);     // 3/2? careful
+    var ok = 'Runner A — ' + fstr(a1 * d1, b1 * c1) + ' miles per hour';
+    var v2b = ((q) * 1) / 4;                  // Runner B: q/4 mile in 1/4 hour → q mph
+    var fasterA = v1 > v2b;
+    ok = fasterA ? 'Runner A — ' + fstr(a1 * d1, b1 * c1) + ' miles per hour' : 'Runner B — ' + q + ' miles per hour';
+    return {
+      idea: 't2n2-compare-frac',
+      q: 'Runner A covers <b>1/2 mile</b> in <b>1/' + p + ' hour</b>. Runner B covers <b>' + q + '/4 mile</b> in <b>1/4 hour</b>.<br><b>Who is faster?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (fasterA ? 'Runner B' : 'Runner A') + ' — ' + (fasterA ? q : fstr(a1 * d1, b1 * c1)) + ' miles per hour', d: 'Runner A: 1/2 ÷ 1/' + p + ' = ' + fstr(a1 * d1, b1 * c1) + ' mph. Runner B: ' + q + '/4 ÷ 1/4 = ' + q + ' mph.' },
+        { t: 'They are the same speed', d: 'Runner A is ' + fstr(a1 * d1, b1 * c1) + ' mph and Runner B is ' + q + ' mph.' },
+        { t: 'Runner A — 1/2 mile per hour', d: 'Divide the distance by the time: 1/2 ÷ 1/' + p + ' = ' + fstr(a1 * d1, b1 * c1) + '.' }
+      ], function () { return { t: 'Runner B — ' + q + '/4 miles per hour', d: 'Divide each distance by its time.' }; }),
+      steps: ['Runner A: 1/2 ÷ 1/' + p + ' = ' + fstr(a1 * d1, b1 * c1) + ' mph', 'Runner B: ' + q + '/4 ÷ 1/4 = ' + q + ' mph', 'Answer: ' + ok]
+    };
+  }
+  function t2n2C(hard) {
+    var a = ri(1, 4), b = ri(2, 5), c = ri(1, 4), d = ri(2, 5);
+    var ok = fstr(a * d, b * c);
+    return {
+      idea: 't2n2-complex',
+      q: 'Simplify the complex fraction <b>(' + fstr(a, b) + ') / (' + fstr(c, d) + ')</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fstr(a * c, b * d), d: 'Multiply by the reciprocal: ' + fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + ok + '.' },
+        { t: fstr(b * c, a * d), d: 'Flip the bottom fraction the right way: ' + fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + ok + '.' },
+        { t: fstr(a, b), d: 'The bottom fraction matters. ' + fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + ok + '.' }
+      ], function () { return { t: fstr(a * d + 1, b * c), d: fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + ok + '.' }; }),
+      steps: ['A complex fraction is a division', fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a, b) + ' × ' + fstr(d, c), 'Answer: ' + ok]
+    };
+  }
+  function t2n2D(hard) {
+    var a = ri(1, 4), b = ri(2, 5), c = ri(1, 4), d = ri(2, 5);
+    var ok = '(' + fstr(a, b) + ') ÷ (' + fstr(c, d) + ')';
+    return {
+      idea: 't2n2-expression',
+      q: 'A car covers <b>' + fstr(a, b) + ' mile</b> in <b>' + fstr(c, d) + ' hour</b>.<br><b>Which expression gives the speed in miles per hour?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(' + fstr(a, b) + ') × (' + fstr(c, d) + ')', d: 'Speed is distance ÷ time: ' + fstr(a, b) + ' ÷ ' + fstr(c, d) + '.' },
+        { t: '(' + fstr(c, d) + ') ÷ (' + fstr(a, b) + ')', d: 'That is time ÷ distance. Speed is distance ÷ time.' },
+        { t: '(' + fstr(a, b) + ') + (' + fstr(c, d) + ')', d: 'Adding does not give a rate. Divide distance by time.' }
+      ], function () { return { t: '(' + fstr(b, a) + ') ÷ (' + fstr(c, d) + ')', d: 'Distance is ' + fstr(a, b) + ', so divide it by ' + fstr(c, d) + '.' }; }),
+      steps: ['Speed = distance ÷ time', 'Distance = ' + fstr(a, b) + ', time = ' + fstr(c, d), 'Answer: ' + ok]
+    };
+  }
+  function t2n2E(hard) {
+    var a = ri(1, 3), b = ri(2, 4), whole = ri(1, 2), half = 2;
+    var top = whole * half + 1;
+    var ok = fstr(a * half, b * top) + ' cup per cup of flour';
+    return {
+      idea: 't2n2-per-cup',
+      q: 'A recipe uses <b>' + fstr(a, b) + ' cup of milk</b> for <b>' + whole + ' 1/2 cups of flour</b>.<br><b>How much milk per cup of flour?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fstr(a * top, b * half) + ' cup per cup of flour', d: 'Divide milk by flour: ' + fstr(a, b) + ' ÷ ' + whole + ' 1/2 = ' + fstr(a, b) + ' × 2/' + top + '.' },
+        { t: fstr(a, b) + ' cup per cup of flour', d: 'That is for ' + whole + ' 1/2 cups. Divide by ' + whole + ' 1/2: ' + ok + '.' },
+        { t: fstr(a, b * top) + ' cup per cup of flour', d: 'Multiply by 2/' + top + ': ' + fstr(a, b) + ' × 2/' + top + ' = ' + ok + '.' }
+      ], function () { return { t: fstr(a * half + 1, b * top) + ' cup per cup of flour', d: fstr(a, b) + ' ÷ ' + top + '/2 = ' + ok + '.' }; }),
+      steps: [whole + ' 1/2 = ' + top + '/2', fstr(a, b) + ' ÷ ' + top + '/2 = ' + fstr(a, b) + ' × 2/' + top, 'Answer: ' + ok]
+    };
+  }
+  function t2n2F(hard) {
+    var den = pick([4, 3, 2]), num = ri(1, den - 1), den2 = pick([8, 6, 4]);
+    var ok = fstr(num * den2, den * 1);
+    return {
+      idea: 't2n2-servings-frac',
+      q: 'How many <b>1/' + den + '-cup</b> servings are in <b>' + fstr(num, den2) + ' cup</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fstr(num, den2), d: 'Divide the amount by the size of one serving: ' + fstr(num, den2) + ' ÷ 1/' + den + ' = ' + ok + '.' },
+        { t: fstr(num, den2 * den), d: 'Multiply by ' + den + ', do not divide: ' + fstr(num, den2) + ' × ' + den + ' = ' + ok + '.' },
+        { t: String(den), d: 'One whole cup has ' + den + ' servings, but there is only ' + fstr(num, den2) + ' cup.' }
+      ], function () { return { t: fstr(num * den2 + 1, den), d: fstr(num, den2) + ' × ' + den + ' = ' + ok + '.' }; }),
+      steps: ['Servings = ' + fstr(num, den2) + ' ÷ 1/' + den, '= ' + fstr(num, den2) + ' × ' + den, 'Answer: ' + ok]
+    };
+  }
+  moreI(LbyCode2(T2, '2-2').gen, [t2n2A, t2n2B, t2n2C, t2n2D, t2n2E, t2n2F]);
+
+  /* ---- 2-2 (تكملة) ---- */
+  function t2n2G(hard) {
+    var a = ri(1, 4), b = ri(2, 5), c = ri(1, 4), d = ri(2, 5);
+    var ok = fstr(a * d, b * c) + ' hour';
+    return {
+      idea: 't2n2-time',
+      q: 'A train covers <b>' + fstr(a, b) + ' mile</b> at <b>' + fstr(c, d) + ' mile per hour</b>.<br><b>How long does the trip take?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fstr(a * c, b * d) + ' hour', d: 'Time = distance ÷ speed: ' + fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c) + '.' },
+        { t: fstr(b * c, a * d) + ' hour', d: 'Flip the speed fraction: ' + fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + fstr(a * d, b * c) + '.' },
+        { t: fstr(c, d) + ' hour', d: 'That is the speed. Divide the distance by it: ' + fstr(a * d, b * c) + ' hour.' }
+      ], function () { return { t: fstr(a * d + 1, b * c) + ' hour', d: fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c) + '.' }; }),
+      steps: ['Time = distance ÷ speed', fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a, b) + ' × ' + fstr(d, c), 'Answer: ' + ok]
+    };
+  }
+  function t2n2H(hard) {
+    var a = ri(1, 4), b = ri(2, 5), c = ri(1, 3), d = ri(2, 5);
+    var ok = 'It is bigger than ' + fstr(a, b);
+    return {
+      idea: 't2n2-divide-small',
+      q: 'Without dividing, what happens to <b>' + fstr(a, b) + ' ÷ ' + fstr(c, d) + '</b> when ' + fstr(c, d) + ' is less than 1?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'It is smaller than ' + fstr(a, b), d: 'Dividing by a number less than 1 makes the answer bigger: ' + fstr(a, b) + ' × ' + fstr(d, c) + ' = ' + fstr(a * d, b * c) + '.' },
+        { t: 'It stays the same', d: 'The answer is ' + fstr(a * d, b * c) + ', not ' + fstr(a, b) + '.' },
+        { t: 'It becomes negative', d: 'Both fractions are positive, so the answer is positive: ' + fstr(a * d, b * c) + '.' }
+      ], function () { return { t: 'It is smaller than 1', d: fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c) + ', which is bigger than ' + fstr(a, b) + '.' }; }),
+      steps: ['Dividing by a fraction less than 1 multiplies by a number bigger than 1', fstr(a, b) + ' ÷ ' + fstr(c, d) + ' = ' + fstr(a * d, b * c), 'So the answer is bigger than ' + fstr(a, b)]
+    };
+  }
+  moreI(LbyCode2(T2, '2-2').gen, [t2n2G, t2n2H]);
+
+  /* ---- 2-3 ---- */
+  function t2n3A(hard) {
+    var a = ri(2, 5), b = a + ri(1, 4), g = ri(2, hard ? 5 : 3);
+    var ok = a + '/' + b + ' and ' + (a * g) + '/' + (b * g);
+    return {
+      idea: 't2n3-which-pair',
+      q: 'Which pair of ratios forms a <b>proportion</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '/' + b + ' and ' + (a * g + 1) + '/' + (b * g), d: 'Cross products: ' + a + ' × ' + (b * g) + ' = ' + (a * b * g) + ' and ' + b + ' × ' + (a * g + 1) + ' = ' + (b * (a * g + 1)) + '. They are different.' },
+        { t: a + '/' + b + ' and ' + (a + g) + '/' + (b + g), d: 'Adding the same number does not keep the ratio. Multiply both parts by ' + g + '.' },
+        { t: a + '/' + b + ' and ' + b + '/' + a, d: 'That is the reciprocal, not a proportion with ' + a + '/' + b + '.' }
+      ], function () { return { t: a + '/' + b + ' and ' + (a * g) + '/' + (b * g + 1), d: 'Both parts must be multiplied by ' + g + ': ' + ok + '.' }; }),
+      steps: ['A proportion needs equal cross products', a + ' × ' + (b * g) + ' = ' + (a * b * g) + ' and ' + b + ' × ' + (a * g) + ' = ' + (a * b * g), 'Answer: ' + ok]
+    };
+  }
+  function t2n3B(hard) {
+    var a = ri(2, 5), b = a + ri(1, 4), g = ri(2, hard ? 6 : 4);
+    var ok = String(a * g);
+    return {
+      idea: 't2n3-solve',
+      q: 'Solve the proportion <b>' + a + '/' + b + ' = x/' + (b * g) + '</b>.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(b * g), d: 'The bottom grew ' + g + ' times, so the top grows ' + g + ' times: ' + a + ' × ' + g + ' = ' + ok + '.' },
+        { t: String(a + g), d: 'Multiply, do not add: ' + a + ' × ' + g + ' = ' + ok + '.' },
+        { t: String(b), d: 'x is the top number. ' + a + ' × ' + g + ' = ' + ok + '.' }
+      ], function () { return { t: String(a * g + 1), d: 'Cross products: ' + a + ' × ' + (b * g) + ' ÷ ' + b + ' = ' + ok + '.' }; }),
+      steps: [b + ' × ' + g + ' = ' + (b * g), 'So multiply the top by ' + g + ': ' + a + ' × ' + g + ' = ' + ok, 'Answer: x = ' + ok]
+    };
+  }
+  function t2n3C(hard) {
+    var a = ri(1, 4), b = ri(2, 5), g = ri(2, hard ? 5 : 3);
+    var p1 = a * (b * g), p2 = b * (a * g);
+    var ok = 'Yes — the cross products are both ' + p1;
+    return {
+      idea: 't2n3-cross-check',
+      q: 'Are <b>' + a + '/' + b + '</b> and <b>' + (a * g) + '/' + (b * g) + '</b> a proportion?<br>Check the cross products.',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — the cross products are different', d: a + ' × ' + (b * g) + ' = ' + p1 + ' and ' + b + ' × ' + (a * g) + ' = ' + p2 + '. They are equal.' },
+        { t: 'No — the numbers are different', d: 'Different numbers can still be a proportion: ' + a + '/' + b + ' = ' + (a * g) + '/' + (b * g) + '.' },
+        { t: 'Yes — because both fractions are less than 1', d: 'The reason is the equal cross products: ' + p1 + ' = ' + p2 + '.' }
+      ], function () { return { t: 'No — only if both fractions equal 1', d: 'The cross products are ' + p1 + ' and ' + p2 + ', so they are equal.' }; }),
+      steps: ['Cross products: ' + a + ' × ' + (b * g) + ' = ' + p1, 'and ' + b + ' × ' + (a * g) + ' = ' + p2, p1 + ' = ' + p2 + ', so it is a proportion']
+    };
+  }
+  function t2n3D(hard) {
+    var a = ri(2, 4), b = a + ri(1, 3), g = ri(2, hard ? 5 : 3);
+    var ok = a + '/' + b + ' = ' + (a * g) + '/' + (b * g);
+    return {
+      idea: 't2n3-build',
+      q: 'Which proportion uses the numbers <b>' + a + ', ' + b + ', ' + (a * g) + ', ' + (b * g) + '</b> correctly?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '/' + b + ' = ' + (b * g) + '/' + (a * g), d: 'That turns the second ratio upside down. ' + a + '/' + b + ' = ' + (a * g) + '/' + (b * g) + '.' },
+        { t: a + '/' + (b * g) + ' = ' + b + '/' + (a * g), d: 'Cross products: ' + a + ' × ' + (a * g) + ' and ' + b + ' × ' + (b * g) + '. They are not equal.' },
+        { t: a + '/' + (a * g) + ' = ' + b + '/' + (b * g), d: 'That is not the proportion of the two ratios. Use ' + ok + '.' }
+      ], function () { return { t: a + '/' + (a * g) + ' = ' + b + '/' + b, d: 'Multiply both parts of ' + a + '/' + b + ' by ' + g + ': ' + ok + '.' }; }),
+      steps: ['Multiply both parts of ' + a + '/' + b + ' by the same number ' + g, a + ' × ' + g + ' = ' + (a * g) + ' and ' + b + ' × ' + g + ' = ' + (b * g), 'Answer: ' + ok]
+    };
+  }
+  function t2n3E(hard) {
+    var cm = hard ? 3.5 : 2.5, unit = ri(3, hard ? 9 : 6);
+    var ok = String(cm * unit) + ' km';
+    return {
+      idea: 't2n3-map',
+      q: 'On a map, <b>1 cm</b> stands for <b>' + unit + ' km</b>.<br><b>How many km is ' + cm + ' cm?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(cm + unit) + ' km', d: 'Multiply, do not add: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(unit) + ' km', d: 'That is 1 cm. Multiply by ' + cm + ': ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(Math.round(cm * unit / 10) * 10) + ' km', d: cm + ' × ' + unit + ' = ' + (cm * unit) + ' km.' }
+      ], function () { return { t: String(cm * unit + unit) + ' km', d: cm + ' × ' + unit + ' = ' + (cm * unit) + '.' }; }),
+      steps: ['1 cm = ' + unit + ' km', cm + ' × ' + unit + ' = ' + (cm * unit), 'Answer: ' + ok]
+    };
+  }
+  function t2n3F(hard) {
+    var ok = 'The cross products';
+    return {
+      idea: 't2n3-rule',
+      q: 'In the proportion <b>a/b = c/d</b>, which two products must be equal?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'a × b and c × d', d: 'Multiply across the equal sign: a × d and b × c.' },
+        { t: 'a × c and b × d', d: 'Multiply diagonally: a × d and b × c.' },
+        { t: 'a + d and b + c', d: 'Sums are not used. The products a × d and b × c must be equal.' }
+      ], function () { return { t: 'b × c only', d: 'Both cross products a × d and b × c must be equal.' }; }),
+      steps: ['Write the proportion a/b = c/d', 'Multiply diagonally: a × d and b × c', 'They must be equal']
+    };
+  }
+  moreI(LbyCode2(T2, '2-3').gen, [t2n3A, t2n3B, t2n3C, t2n3D, t2n3E, t2n3F]);
+
+  /* ---- 2-4 ---- */
+  function t2n4A(hard) {
+    var k = ri(2, hard ? 9 : 5), x1 = ri(1, 3), x2 = x1 + 1;
+    var ok = 'y = ' + k + 'x';
+    return {
+      idea: 't2n4-write-equation',
+      q: 'A proportional table has x = ' + x1 + ' when y = ' + (k * x1) + ', and x = ' + x2 + ' when y = ' + (k * x2) + '.<br><b>What is the equation?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'y = ' + k + 'x + ' + k, d: 'A proportional equation has no number added: y = kx.' },
+        { t: 'y = x + ' + k, d: 'Find k = y ÷ x = ' + (k * x1) + ' ÷ ' + x1 + ' = ' + k + ', so y = ' + k + 'x.' },
+        { t: 'y = ' + (k * x1) + 'x', d: 'k is y ÷ x, not the first y: ' + (k * x1) + ' ÷ ' + x1 + ' = ' + k + '.' }
+      ], function () { return { t: 'y = x ÷ ' + k, d: 'k = ' + (k * x1) + ' ÷ ' + x1 + ' = ' + k + ', so y = ' + k + 'x.' }; }),
+      steps: ['k = y ÷ x = ' + (k * x1) + ' ÷ ' + x1 + ' = ' + k, 'A proportional relationship is y = kx', 'Answer: ' + ok]
+    };
+  }
+  function t2n4B(hard) {
+    var k = ri(2, hard ? 9 : 5), b = ri(1, hard ? 9 : 5);
+    var ok = 'No — it adds ' + b + ' to ' + k + 'x';
+    return {
+      idea: 't2n4-proportional-check',
+      q: 'Is <b>y = ' + k + 'x + ' + b + '</b> a proportional relationship?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Yes — it has ' + k + 'x in it', d: 'A proportional equation is exactly y = kx. The + ' + b + ' breaks it: when x = 0, y = ' + b + ', not 0.' },
+        { t: 'Yes — every equation with x is proportional', d: 'When x = 0, y = ' + b + ', so the line does not pass through (0, 0).' },
+        { t: 'No — because ' + k + ' is too small', d: 'The reason is the + ' + b + ': when x = 0, y = ' + b + '.' }
+      ], function () { return { t: 'Yes — because the line is straight', d: 'A straight line through (0, 0) only. Here y = ' + b + ' when x = 0.' }; }),
+      steps: ['Put x = 0: y = ' + k + ' × 0 + ' + b + ' = ' + b, 'A proportional line must pass through (0, 0)', 'So it is not proportional']
+    };
+  }
+  function t2n4C(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(2, hard ? 12 : 7);
+    var ok = String(k * x);
+    return {
+      idea: 't2n4-find-y',
+      q: 'In a proportional relationship <b>y = ' + k + 'x</b>.<br><b>What is y when x = ' + x + '?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(k + x), d: 'Multiply, do not add: ' + k + ' × ' + x + ' = ' + (k * x) + '.' },
+        { t: String(x), d: 'Multiply x by k: ' + k + ' × ' + x + ' = ' + (k * x) + '.' },
+        { t: String(k), d: 'That is k. y = ' + k + ' × ' + x + ' = ' + (k * x) + '.' }
+      ], function () { return { t: String(k * x + k), d: 'y = ' + k + ' × ' + x + ' = ' + (k * x) + '.' }; }),
+      steps: ['y = kx', 'y = ' + k + ' × ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t2n4D(hard) {
+    var k = ri(2, hard ? 9 : 5), b = ri(1, 9);
+    var ok = 'y = ' + k + 'x';
+    return {
+      idea: 't2n4-which-equation',
+      q: 'Which equation shows a <b>proportional</b> relationship?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'y = ' + k + 'x + ' + b, d: 'When x = 0, y = ' + b + ', so the line misses (0, 0).' },
+        { t: 'y = x + ' + b, d: 'When x = 0, y = ' + b + ', not 0.' },
+        { t: 'y = ' + k + ' ÷ x', d: 'Dividing by x does not give a straight line through (0, 0).' }
+      ], function () { return { t: 'y = ' + k + ' + x', d: 'Adding is not multiplying: a proportional equation is y = kx.' }; }),
+      steps: ['A proportional equation has the form y = kx', 'No number is added and x is not in the bottom', 'Answer: ' + ok]
+    };
+  }
+  function t2n4E(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(2, hard ? 12 : 7);
+    var ok = String(x);
+    return {
+      idea: 't2n4-find-x',
+      q: 'In a proportional relationship <b>y = ' + k + 'x</b>, y = ' + (k * x) + '.<br><b>What is x?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(k * x), d: 'That is y. Divide by k: ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' },
+        { t: String(k), d: 'k is ' + k + '. x = ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' },
+        { t: String(k * x - k), d: 'Divide, do not subtract: ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' }
+      ], function () { return { t: String(x + 1), d: (k * x) + ' ÷ ' + k + ' = ' + x + '.' }; }),
+      steps: ['y = kx, so x = y ÷ k', 'x = ' + (k * x) + ' ÷ ' + k, 'Answer: ' + ok]
+    };
+  }
+  function t2n4F(hard) {
+    var k = ri(2, hard ? 9 : 5);
+    var ok = 'y goes up by ' + k + ' each time x goes up by 1';
+    return {
+      idea: 't2n4-meaning-k',
+      q: 'In the equation <b>y = ' + k + 'x</b>, what does the number ' + k + ' tell you?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'y goes up by 1 each time x goes up by ' + k, d: 'It is the other way: x up by 1 → y up by ' + k + '.' },
+        { t: 'y is always ' + k, d: 'y changes with x. When x = 2, y = ' + (2 * k) + '.' },
+        { t: 'x is ' + k + ' times y', d: 'It is y = ' + k + 'x, so y is ' + k + ' times x.' }
+      ], function () { return { t: 'The line starts at ' + k, d: 'The line starts at 0. ' + k + ' is the constant of proportionality: y = ' + k + 'x.' }; }),
+      steps: ['y = kx means y = ' + k + ' × x', 'When x goes up by 1, y goes up by ' + k, 'So ' + k + ' is the unit rate']
+    };
+  }
+  moreI(LbyCode2(T2, '2-4').gen, [t2n4A, t2n4B, t2n4C, t2n4D, t2n4E, t2n4F]);
+
+  /* ---- 2-5 ---- */
+  function t2n5A(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(2, hard ? 8 : 5);
+    var ok = '(' + x + ', ' + (k * x) + ')';
+    return {
+      idea: 't2n5-point-on-line',
+      q: 'Which point is on the graph of <b>y = ' + k + 'x</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(' + x + ', ' + (k * x + 1) + ')', d: 'Check: ' + k + ' × ' + x + ' = ' + (k * x) + ', not ' + (k * x + 1) + '.' },
+        { t: '(' + x + ', ' + (k + x) + ')', d: 'y = ' + k + ' × ' + x + ' = ' + (k * x) + ', not ' + (k + x) + '.' },
+        { t: '(' + (k * x) + ', ' + x + ')', d: 'That swaps x and y. With x = ' + x + ', y = ' + (k * x) + '.' }
+      ], function () { return { t: '(' + (x + 1) + ', ' + (k * x) + ')', d: 'y = ' + k + ' × ' + (x + 1) + ' = ' + (k * (x + 1)) + '.' }; }),
+      steps: ['Put x = ' + x + ' in y = ' + k + 'x', 'y = ' + k + ' × ' + x + ' = ' + (k * x), 'Answer: ' + ok]
+    };
+  }
+  function t2n5B(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(1, 4);
+    var ok = 'Yes — every proportional graph passes through (0, 0)';
+    return {
+      idea: 't2n5-origin',
+      q: 'A proportional graph passes through <b>(' + x + ', ' + (k * x) + ')</b>.<br><b>Does it pass through (0, 0)?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — it only passes through the marked point', d: 'The line is y = ' + k + 'x. When x = 0, y = ' + k + ' × 0 = 0.' },
+        { t: 'No — it passes through (0, ' + (k * x) + ')', d: 'That is the marked point. At x = 0, y = 0.' },
+        { t: 'Only if k is 1', d: 'k is ' + k + ' here, and still y = ' + k + ' × 0 = 0.' }
+      ], function () { return { t: 'No — it passes through (' + x + ', 0)', d: 'At x = 0, y = ' + k + ' × 0 = 0, so the point is (0, 0).' }; }),
+      steps: ['The line is y = kx with k = ' + (k * x) + ' ÷ ' + x + ' = ' + k, 'Put x = 0: y = ' + k + ' × 0 = 0', 'So the graph passes through (0, 0)']
+    };
+  }
+  function t2n5C(hard) {
+    var k1 = ri(2, hard ? 6 : 4), k2 = k1 + ri(2, hard ? 6 : 4);
+    var ok = 'y = ' + k2 + 'x';
+    return {
+      idea: 't2n5-which-steeper',
+      q: 'Which line is <b>steeper</b>: <b>y = ' + k1 + 'x</b> or <b>y = ' + k2 + 'x</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'y = ' + k1 + 'x', d: 'The bigger k gives the steeper line: ' + k2 + ' > ' + k1 + '.' },
+        { t: 'They are equally steep', d: 'The k values are different: ' + k1 + ' and ' + k2 + '.' },
+        { t: 'It depends on the graph paper', d: 'Steepness is set by k: the bigger k is steeper.' }
+      ], function () { return { t: 'y = ' + (k1 - 1) + 'x', d: 'Compare k: ' + k2 + ' is bigger than ' + k1 + '.' }; }),
+      steps: ['Steepness is k', 'k = ' + k1 + ' and k = ' + k2, k2 + ' > ' + k1 + ', so y = ' + k2 + 'x is steeper']
+    };
+  }
+  function t2n5D(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(2, hard ? 7 : 4);
+    var ok = 'y = ' + k + 'x';
+    return {
+      idea: 't2n5-write-equation',
+      q: 'A line passes through the origin and <b>(' + x + ', ' + (k * x) + ')</b>.<br><b>What is its equation?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'y = ' + k + 'x + ' + (k * x), d: 'A line through the origin has no number added.' },
+        { t: 'y = ' + (k * x) + 'x', d: 'k = y ÷ x = ' + (k * x) + ' ÷ ' + x + ' = ' + k + '.' },
+        { t: 'y = x + ' + k, d: 'k = ' + (k * x) + ' ÷ ' + x + ' = ' + k + ', so y = ' + k + 'x.' }
+      ], function () { return { t: 'y = x ÷ ' + k, d: 'k = ' + (k * x) + ' ÷ ' + x + ' = ' + k + '.' }; }),
+      steps: ['k = y ÷ x = ' + (k * x) + ' ÷ ' + x + ' = ' + k, 'A line through the origin is y = kx', 'Answer: ' + ok]
+    };
+  }
+  function t2n5E(hard) {
+    var k = ri(2, hard ? 9 : 5), x = ri(2, hard ? 9 : 5);
+    var ok = String(x);
+    return {
+      idea: 't2n5-find-x',
+      q: 'A proportional graph is <b>y = ' + k + 'x</b>.<br><b>What is x when y = ' + (k * x) + '?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(k * x), d: 'That is y. Divide by k: ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' },
+        { t: String(k), d: 'k is ' + k + '. x = ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' },
+        { t: String(x + k), d: 'Divide, do not add: ' + (k * x) + ' ÷ ' + k + ' = ' + x + '.' }
+      ], function () { return { t: String(x + 1), d: (k * x) + ' ÷ ' + k + ' = ' + x + '.' }; }),
+      steps: ['y = kx, so x = y ÷ k', 'x = ' + (k * x) + ' ÷ ' + k, 'Answer: ' + ok]
+    };
+  }
+  function t2n5F(hard) {
+    var k = ri(2, hard ? 9 : 5);
+    var ok = '(0, 0), (1, ' + k + '), (2, ' + (2 * k) + ')';
+    return {
+      idea: 't2n5-points-set',
+      q: 'Which set of points lies on a <b>proportional</b> graph?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(0, ' + k + '), (1, ' + (2 * k) + '), (2, ' + (3 * k) + ')', d: 'At x = 0 the point must be (0, 0), not (0, ' + k + ').' },
+        { t: '(1, ' + k + '), (2, ' + (k + 1) + '), (3, ' + (k + 2) + ')', d: 'y ÷ x must be the same every time. Here it changes.' },
+        { t: '(0, 0), (1, ' + (k + 1) + '), (2, ' + (2 * k) + ')', d: 'Check y ÷ x: ' + (k + 1) + ' and ' + k + ' are not the same.' }
+      ], function () { return { t: '(1, ' + k + '), (2, ' + (2 * k + 1) + ')', d: 'y ÷ x must be ' + k + ' every time, and the graph must include (0, 0).' }; }),
+      steps: ['A proportional graph includes (0, 0)', 'y ÷ x must be the same number every time', 'Here y ÷ x = ' + k + ' each time']
+    };
+  }
+  moreI(LbyCode2(T2, '2-5').gen, [t2n5A, t2n5B, t2n5C, t2n5D, t2n5E, t2n5F]);
+
+  /* ---- 2-6 ---- */
+  function t2n6A(hard) {
+    var unit = ri(3, hard ? 12 : 8), cm = hard ? 5 : 4;
+    var ok = String(cm * unit) + ' km';
+    return {
+      idea: 't2n6-map',
+      q: 'On a map, <b>2 cm</b> stands for <b>' + (2 * unit) + ' km</b>.<br><b>How many km is ' + cm + ' cm?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(cm * unit / 2) + ' km', d: '2 cm is ' + (2 * unit) + ' km, so 1 cm is ' + unit + ' km. Then ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(cm + 2 * unit) + ' km', d: 'Multiply by the unit rate ' + unit + ' km per cm: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(2 * unit) + ' km', d: 'That is 2 cm. For ' + cm + ' cm: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' }
+      ], function () { return { t: String(cm * unit + unit) + ' km', d: '1 cm = ' + unit + ' km, so ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' }; }),
+      steps: ['1 cm = ' + (2 * unit) + ' ÷ 2 = ' + unit + ' km', cm + ' × ' + unit + ' = ' + (cm * unit), 'Answer: ' + ok]
+    };
+  }
+  function t2n6B(hard) {
+    var people = ri(2, hard ? 6 : 4), eggs = ri(2, hard ? 4 : 3), more = people * ri(2, hard ? 4 : 3);
+    var need = (eggs * more) / people, ok = String(need) + ' eggs';
+    return {
+      idea: 't2n6-recipe',
+      q: 'A recipe for <b>' + people + ' people</b> uses <b>' + eggs + ' eggs</b>.<br><b>How many eggs for ' + more + ' people?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(eggs + more - people) + ' eggs', d: 'Find the eggs per person: ' + eggs + ' ÷ ' + people + ' = ' + (eggs / people) + '.' },
+        { t: String(eggs * people) + ' eggs', d: 'Multiply by the people: ' + eggs + ' ÷ ' + people + ' × ' + more + ' = ' + need + '.' },
+        { t: String(need + eggs) + ' eggs', d: eggs + ' ÷ ' + people + ' = ' + (eggs / people) + ' eggs per person, then × ' + more + ' = ' + need + '.' }
+      ], function () { return { t: String(need + 1) + ' eggs', d: eggs + ' ÷ ' + people + ' × ' + more + ' = ' + need + '.' }; }),
+      steps: ['Eggs per person: ' + eggs + ' ÷ ' + people + ' = ' + (eggs / people), 'For ' + more + ' people: ' + (eggs / people) + ' × ' + more + ' = ' + need, 'Answer: ' + ok]
+    };
+  }
+  function t2n6C(hard) {
+    var w1 = ri(2, hard ? 5 : 4), h1 = w1 + ri(1, 3), w2 = w1 * ri(2, hard ? 3 : 2);
+    var h2 = (h1 * w2) / w1, ok = String(h2) + ' cm';
+    return {
+      idea: 't2n6-enlarge',
+      q: 'A photo is <b>' + w1 + ' cm wide</b> and <b>' + h1 + ' cm tall</b>. It is enlarged so the width becomes <b>' + w2 + ' cm</b>.<br><b>What is the new height?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(h1 + (w2 - w1)) + ' cm', d: 'The height grows the same number of times, not the same number of cm: ' + w2 + ' ÷ ' + w1 + ' = ' + (w2 / w1) + '.' },
+        { t: String(h1) + ' cm', d: 'The height grows too. ' + h1 + ' × ' + (w2 / w1) + ' = ' + h2 + '.' },
+        { t: String(w2) + ' cm', d: 'That is the new width. Height = ' + h1 + ' × ' + (w2 / w1) + ' = ' + h2 + '.' }
+      ], function () { return { t: String(h2 + 1) + ' cm', d: h1 + ' × ' + (w2 / w1) + ' = ' + h2 + '.' }; }),
+      steps: ['Scale factor: ' + w2 + ' ÷ ' + w1 + ' = ' + (w2 / w1), 'New height: ' + h1 + ' × ' + (w2 / w1) + ' = ' + h2, 'Answer: ' + ok]
+    };
+  }
+  function t2n6D(hard) {
+    var per = ri(4, hard ? 12 : 8), km = hard ? 250 : 200;
+    var litres = (per * km) / 100, ok = String(litres) + ' litres';
+    return {
+      idea: 't2n6-fuel',
+      q: 'A car uses <b>' + per + ' litres</b> for every <b>100 km</b>.<br><b>How many litres for ' + km + ' km?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(per + km / 100) + ' litres', d: 'Multiply the litres by the number of 100-km parts: ' + per + ' × ' + (km / 100) + ' = ' + litres + '.' },
+        { t: String(per * 100) + ' litres', d: 'For ' + km + ' km: ' + per + ' × ' + (km / 100) + ' = ' + litres + '.' },
+        { t: String(litres / 2) + ' litres', d: per + ' × ' + (km / 100) + ' = ' + litres + ' litres.' }
+      ], function () { return { t: String(litres + per) + ' litres', d: per + ' × ' + (km / 100) + ' = ' + litres + '.' }; }),
+      steps: ['How many 100-km parts: ' + km + ' ÷ 100 = ' + (km / 100), 'Litres: ' + per + ' × ' + (km / 100) + ' = ' + litres, 'Answer: ' + ok]
+    };
+  }
+  function t2n6E(hard) {
+    var n1 = ri(2, hard ? 5 : 3), p1 = n1 * ri(3, hard ? 9 : 6);
+    var n2 = n1 + ri(1, 3), p2 = n2 * (p1 / n1 - 1);
+    var ok = 'The ' + n2 + ' for EGP ' + p2 + ' — EGP ' + (p2 / n2) + ' each';
+    return {
+      idea: 't2n6-better-deal',
+      q: 'Deal A: <b>' + n1 + ' for EGP ' + p1 + '</b>. Deal B: <b>' + n2 + ' for EGP ' + p2 + '</b>.<br><b>Which is the better deal?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Deal A — EGP ' + (p1 / n1) + ' each', d: 'EGP ' + (p2 / n2) + ' is less than EGP ' + (p1 / n1) + ' each.' },
+        { t: 'They cost the same each', d: 'Deal A is EGP ' + (p1 / n1) + ' each and Deal B is EGP ' + (p2 / n2) + ' each.' },
+        { t: 'Deal A — it has the bigger total', d: 'Compare the price of one item, not the total.' }
+      ], function () { return { t: 'Deal A — because ' + n1 + ' is smaller', d: 'Compare one item: EGP ' + (p1 / n1) + ' against EGP ' + (p2 / n2) + '.' }; }),
+      steps: ['Deal A: ' + p1 + ' ÷ ' + n1 + ' = EGP ' + (p1 / n1) + ' each', 'Deal B: ' + p2 + ' ÷ ' + n2 + ' = EGP ' + (p2 / n2) + ' each', 'Answer: ' + ok]
+    };
+  }
+  function t2n6F(hard) {
+    var unit = ri(2, hard ? 5 : 3), cm = hard ? 7.5 : 4.5;
+    var ok = String(cm * unit) + ' m';
+    return {
+      idea: 't2n6-model',
+      q: 'A model uses the scale <b>1 cm = ' + unit + ' m</b>.<br>A wall is <b>' + cm + ' cm</b> on the model.<br><b>How long is the real wall?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(cm / unit) + ' m', d: 'Multiply by the scale: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(cm + unit) + ' m', d: 'Multiply, do not add: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' },
+        { t: String(unit) + ' m', d: 'That is 1 cm. For ' + cm + ' cm: ' + cm + ' × ' + unit + ' = ' + (cm * unit) + '.' }
+      ], function () { return { t: String(cm * unit + unit) + ' m', d: cm + ' × ' + unit + ' = ' + (cm * unit) + ' m.' }; }),
+      steps: ['1 cm = ' + unit + ' m', cm + ' × ' + unit + ' = ' + (cm * unit), 'Answer: ' + ok]
+    };
+  }
+  moreI(LbyCode2(T2, '2-6').gen, [t2n6A, t2n6B, t2n6C, t2n6D, t2n6E, t2n6F]);
 
   hook();
 })();

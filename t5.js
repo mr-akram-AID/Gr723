@@ -39,7 +39,7 @@
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'Read the choices again and apply the steps in order.' }); }
+      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -98,11 +98,11 @@
     id: 't5l1', code: '5-1', video: 'arGN8Hobie0', title: 'Write Two-Step Equations',
     sub: 'Rate · Fixed amount · Total',
     calc: false,
-    hintA: '🧭 Name the variable, find the RATE (each / per — it multiplies the variable), find the FIXED amount (fee / spent), then set them equal to the TOTAL.',
-    hintB: '👣 Key words: is / equals / total → = · each / per → × · plus / fee → + · minus / spent → −. Write rate × variable ± fixed = total.',
-    hintC: '🗺️ Rate × variable + fixed amount = total: EGP 20 per month plus EGP 50 to join, total 170 → 20m + 50 = 170.',
+    hintA: '🧭 Name the letter first. Find the rate (each, per: it multiplies the letter) and the fixed amount (fee, spent). Then set them equal to the total.',
+    hintB: '👣 Key words: is / equals / total → = · each / per → × · plus / fee → + · minus / spent → −. Write rate × letter ± fixed = total.',
+    hintC: '🗺️ Rate × letter + fixed = total: EGP 20 a month plus EGP 50 to join, total EGP 170 → 20m + 50 = 170.',
     guide: {
-      key: 'A two-step equation uses two operations. To write one, name the variable, find the rate (each / per) and the fixed amount, then set them equal to the total.',
+      key: 'A two-step equation has two operations. Name the variable, find the rate (each, per) and the fixed amount: cost = 5x + 20.',
       fig: fig({k:'tape', a:{parts:[{label:'30 per ticket', value:'30t', w:3},{label:'fee', value:'15', w:1}], totalLabel:'total = 150', caption:'rate × number + fixed = total', light:true}}),
       rules: [
         { h: 'RATE (EACH / PER)', b: '4x + 10 = 34 → the amount for one unit; it multiplies the variable' },
@@ -111,10 +111,14 @@
         { h: 'WATCH OUT', b: '"5 less than x" means x − 5 — it comes FROM the other amount' }
       ],
       steps: [
-        'Name the unknown first and write it down with its unit: let m be the number of months, let k be the kilometres. Everything else follows from that.',
-        'Find the rate, the amount that belongs to one unit. Words like each, per and every tell you this number multiplies the variable.',
-        'Find the fixed amount, the one that happens once: a joining fee, a starting amount, a deposit. It does not multiply anything.',
-        'Decide whether the fixed amount is added or taken away. A fee is added to the bill; money already spent is taken from what you had.',
+        'Name the unknown first and write it down with its unit: let m be the number of months, let k be the kilometres.',
+        'Everything else follows from that.',
+        'Find the rate, the amount that belongs to one unit.',
+        'Words like each, per and every tell you this number multiplies the variable.',
+        'Find the fixed amount, the one that happens once: a joining fee, a starting amount, a deposit.',
+        'It does not multiply anything.',
+        'Decide whether the fixed amount is added or taken away.',
+        'A fee is added to the bill; money already spent is taken from what you had.',
         'Write the equation in one line: rate times variable, plus or minus the fixed amount, equals the total.',
         'Read your equation back as a sentence and check it against the story, because a wrong sign shows up at once when you say it in words.',
       ],
@@ -321,11 +325,11 @@
     id: 't5l2', code: '5-2', video: 'dVHXy1ZrgL4', title: 'Solve Two-Step Equations',
     sub: 'Inverse operations · Keeping the equation balanced',
     calc: false,
-    hintA: '🧭 Undo in the REVERSE order of operations: first undo + or −, then undo × or ÷ — and do the same to both sides.',
-    hintB: '👣 After each move check the balance. Example: 3x + 5 = 20 → subtract 5 → 3x = 15 → divide by 3 → x = 5. Check: 3(5) + 5 = 20 ✓',
+    hintA: '🧭 Undo in the reverse order: undo the + or − first, then undo the × or ÷. Do the same to both sides.',
+    hintB: '👣 Check after each move: 3x + 5 = 20 → subtract 5 → 3x = 15 → divide by 3 → x = 5. Check: 3 × 5 + 5 = 20.',
     hintC: '🗺️ Undo the + or − first, then the × or ÷: 3x + 5 = 20 → 3x = 15 → x = 5.',
     guide: {
-      key: 'To solve a two-step equation, use inverse operations to get the variable alone: undo + or − first, then undo × or ÷, and do the same to both sides.',
+      key: 'To solve a two-step equation, undo the + or − first, then undo the × or ÷. Example: 2x + 3 = 11, so 2x = 8, so x = 4.',
       fig: fig({k:'balance', a:{left:'2x + 3', right:'11', op:'=', light:true}}),
       rules: [
         { h: 'UNDO ORDER', b: 'reverse of operations: first undo + / −, then undo × / ÷' },
@@ -335,11 +339,13 @@
       ],
       steps: [
         'Look at the equation and find the two operations acting on the letter, then plan to undo them in the reverse order.',
-        'Undo the plus or the minus first, because it is the furthest from the letter. Do it on both sides so the two sides stay equal.',
+        'Undo the plus or the minus first, because it is the furthest from the letter.',
+        'Do it on both sides so the two sides stay equal.',
         'Write what is left underneath, with the letter term on one side and a single number on the other.',
         'Undo the multiply or the divide next, on both sides, so the letter stands alone.',
         'If the number in front of the letter is negative, divide by the negative and watch the sign of the answer.',
-        'Check by putting your answer back into the original equation. Both sides must come out the same.',
+        'Check by putting your answer back into the original equation.',
+        'Both sides must come out the same.',
       ],
       ex: [
         { t: '3x + 5 = 20', s: [
@@ -550,22 +556,23 @@
     id: 't5l3', code: '5-3', video: 'tprByif_6ss', title: 'Solve Equations Using the Distributive Property',
     sub: 'Distribute first or divide first',
     calc: false,
-    hintA: '🧭 With parentheses you have two ways: distribute the outside number to every term inside, OR divide both sides by it first — then finish like a two-step equation.',
-    hintB: '👣 Quickest when the outside number divides the right side evenly? Divide first. And a negative outside flips BOTH signs: −2(x − 4) = −2x + 8.',
-    hintC: '🗺️ Either distribute first (3x + 6 = 15) or divide both sides by the outside number (x + 2 = 5). Both give x = 3.',
+    hintA: '🧭 With brackets you have two ways: multiply the outside number by every term inside, or divide both sides by it first, then finish.',
+    hintB: '👣 Divide first when the outside number divides the other side exactly. A negative outside turns both signs around: −2(x − 4) = −2x + 8.',
+    hintC: '🗺️ Either multiply out first (3x + 6 = 15) or divide both sides by the outside number (x + 2 = 5). Both give x = 3.',
     guide: {
-      key: 'When an equation has parentheses, either distribute first or divide both sides by the outside number. Then finish with the two-step equation steps.',
+      key: 'With parentheses, either distribute first or divide both sides by the outside number: 3(x + 2) = 15, so x + 2 = 5, so x = 3.',
       fig: fig({k:'balance', a:{left:'3(x + 2)', right:'18', op:'=', light:true}}),
       rules: [
         { h: 'METHOD 1: DISTRIBUTE', b: '3(x + 2) = 15 → 3x + 6 = 15' },
         { h: 'METHOD 2: DIVIDE FIRST', b: '3(x + 2) = 15 → x + 2 = 5' },
-        { h: 'NEGATIVE OUTSIDE', b: '−2(x − 4) = −2x + 8 — flips both signs' },
+        { h: 'NEGATIVE OUTSIDE', b: '−2(x − 4) = −2x + 8 — turns both signs around' },
         { h: 'DISTRIBUTE TO EVERY TERM', b: '3(x + 4) = 3x + 12, NOT 3x + 4' }
       ],
       steps: [
         'Look at the number outside the bracket and the number on the other side before choosing a method.',
         'Method one is to distribute: multiply the outside number by every term inside, then solve the equation that is left.',
-        'Method two is to divide both sides by the outside number first. This is quicker when that number divides the other side evenly.',
+        'Method two is to divide both sides by the outside number first.',
+        'This is quicker when that number divides the other side evenly.',
         'Whichever method you choose, remove the brackets completely before you start moving numbers across.',
         'Then solve it like any two-step equation: undo the plus or minus, then undo the multiply or divide.',
         'Check by putting your answer into the original equation with the brackets still in it, because that catches a distributing slip.',
@@ -580,7 +587,7 @@
           'The other method gives the same answer: divide both sides by 3 first, so x + 2 = 5, then x = 3.',
         ] },
         { t: '−2(x − 4) = 6', s: [
-          'The outside number is −2, and it multiplies both terms inside, so both signs flip.',
+          'The outside number is −2, and it multiplies both terms inside, so both signs turn around.',
           'Distribute: (−2) × x = −2x, and (−2) × (−4) = +8, so the equation becomes −2x + 8 = 6.',
           'Undo the plus: subtract 8 from both sides, which gives −2x = −2.',
           'Undo the multiply: divide both sides by −2, and a minus divided by a minus is a plus, so x = 1.',
@@ -672,7 +679,7 @@
           var a3 = ri(2, 4), b3 = ri(1, 6), x3 = -ri(2, 9), c3 = a3 * (b3 - x3);
           return {
             q: 'Solve: −' + a3 + '(x − ' + b3 + ') = ' + c3,
-            fig: fig({ k: 'areaModel', a: { cols: ['x', '−' + b3], rows: [{ label: '−' + a3, cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'a negative outside flips both signs' } }),
+            fig: fig({ k: 'areaModel', a: { cols: ['x', '−' + b3], rows: [{ label: '−' + a3, cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'a negative outside turns both signs around' } }),
             ok: 'x = ' + x3,
             wrong: fill3('x = ' + x3, [
               { t: 'x = ' + (-x3), d: 'Watch the negative divisor: −' + a3 + 'x = ' + (c3 - a3 * b3) + ', and ' + (c3 - a3 * b3) + ' ÷ (−' + a3 + ') = ' + x3 + '.' },
@@ -780,12 +787,12 @@
     id: 't5l4', code: '5-4', video: 'XXdYu7Gnt8c', title: 'Solve Inequalities Using Addition or Subtraction',
     sub: 'Symbols · Open and closed circles · Graphing',
     calc: false,
-    hintA: '🧭 Solve it like an equation: add or subtract the same number on both sides — the sign STAYS the same.',
-    hintB: '👣 < and > get an OPEN circle ○ · ≤ and ≥ get a CLOSED circle ●. Shade right for > / ≥, left for < / ≤.',
+    hintA: '🧭 Solve it like an equation: add or subtract the same number on both sides. The sign stays the same.',
+    hintB: '👣 < and > get an open circle ○ · ≤ and ≥ get a filled circle ●. Shade right for > and ≥, left for < and ≤.',
     hintC: '🗺️ Add or subtract on both sides and the sign stays: x + 4 > 9 → x > 5, open circle at 5, shade right.',
     guide: {
-      key: 'An inequality compares quantities with <, >, ≤ or ≥. Solve it like an equation: adding or subtracting the same number on both sides does not change the sign.',
-      fig: fig({k:'ineqLine', a:{min:-4, max:8, at:2, dir:'right', closed:false, label:'x > 2', caption:'adding or subtracting never flips the sign', light:true}}),
+      key: 'An inequality compares two sides with <, >, ≤ or ≥. Solve it like an equation: adding or subtracting the same number on both sides keeps it true.',
+      fig: fig({k:'ineqLine', a:{min:-4, max:8, at:2, dir:'right', closed:false, label:'x > 2', caption:'adding or subtracting never turns the sign around', light:true}}),
       rules: [
         { h: 'SYMBOLS', b: '< less than · > greater than · ≤ less or equal · ≥ greater or equal' },
         { h: 'OPEN / CLOSED', b: '< or > → open circle ○ · ≤ or ≥ → closed circle ●' },
@@ -793,9 +800,11 @@
         { h: 'GRAPH', b: 'shade right for > / ≥ · shade left for < / ≤' }
       ],
       steps: [
-        'Read the inequality as a sentence first: x plus 4 is more than 9, for example. That makes the symbol easier to keep straight.',
+        'Read the inequality as a sentence first: x plus 4 is more than 9, for example.',
+        'That makes the symbol easier to keep straight.',
         'Undo the plus or the minus by doing the same thing to both sides, exactly as you would with an equation.',
-        'Leave the inequality sign alone. Adding or subtracting never reverses the order, because both sides move by the same amount.',
+        'Leave the inequality sign alone.',
+        'Adding or subtracting never reverses the order, because both sides move by the same amount.',
         'Write the solution with the letter on the left and the number on the right, so it reads in the usual direction.',
         'To graph it, put an open circle for < or > and a closed circle for ≤ or ≥, because a closed circle means the point counts too.',
         'Shade to the right for greater and to the left for less, then check one number from the shaded part.',
@@ -827,7 +836,7 @@
             fig: fig({k:'balance', a:{left: 'x + ' + b, right: String(c), op: S}}),
             ok: 'x ' + S + ' ' + x,
             wrong: [
-              { t: 'x ' + flipS(S) + ' ' + x, d: 'Adding or subtracting on both sides does NOT flip the sign — it stays ' + S + '.' },
+              { t: 'x ' + flipS(S) + ' ' + x, d: 'Adding or subtracting on both sides does NOT turn the sign around — it stays ' + S + '.' },
               { t: 'x ' + S + ' ' + c, d: 'Subtract ' + b + ' from ' + c + ': ' + c + ' − ' + b + ' = ' + x + '.' },
               { t: 'x ' + flipS(S) + ' ' + c, d: 'Subtract ' + b + ' on both sides AND keep the sign ' + S + ': x ' + S + ' ' + x + '.' }
             ],
@@ -1024,15 +1033,15 @@
     id: 't5l5', code: '5-5', video: 'u7h_sNGcD1w', title: 'Solve Inequalities Using Multiplication or Division',
     sub: 'Flip the sign when you multiply or divide by a negative',
     calc: false,
-    hintA: '🧭 Multiply or divide both sides by the same number. If that number is NEGATIVE, you must FLIP the inequality sign.',
-    hintB: '👣 Why flip? 2 < 5, but (−1)(2) > (−1)(5) — multiplying by a negative reverses the order. Always ask: did I touch a negative?',
-    hintC: '🗺️ Divide both sides, then ask: was the number negative? If yes, flip the sign: −3x > 12 → x < −4.',
+    hintA: '🧭 Multiply or divide both sides by the same number. If that number is negative, the inequality sign turns around.',
+    hintB: '👣 Why turn it? 2 < 5, but −2 > −5. Multiplying by a negative reverses the order. Always ask: did I use a negative?',
+    hintC: '🗺️ Divide both sides, then ask: was the number negative? If yes, turn the sign: −3x > 12 → x < −4.',
     guide: {
-      key: 'To solve with multiplication or division, do the same to both sides. If you multiply or divide by a negative number, you must flip the inequality sign.',
+      key: 'Multiply or divide both sides by the same number. If that number is negative, turn the sign around: −2x > 6, so x < −3.',
       fig: fig({k:'table', a:{head:['multiply / divide by','sign'], rows:[['positive number','stays the same'],['negative number','flips']], colw:160, hi:['1,1'], light:true}}),
       rules: [
         { h: 'POSITIVE NUMBER', b: '3x < 12 → x < 4 (keep the sign)' },
-        { h: 'NEGATIVE NUMBER', b: '−2x < 12 → x > −6 (FLIP the sign)' },
+        { h: 'NEGATIVE NUMBER', b: '−2x < 12 → x > −6 (TURN the sign around)' },
         { h: 'WHY FLIP?', b: '2 < 5 but (−1)(2) > (−1)(5) — order reverses' },
         { h: 'ALWAYS ASK', b: 'did I multiply or divide by a negative? If yes, FLIP' }
       ],
@@ -1040,7 +1049,7 @@
         'Undo the multiply or the divide by doing the same thing to both sides, as you would with an equation.',
         'Before you write the answer, look at the number you just divided or multiplied by.',
         'If that number was positive, keep the sign exactly as it is.',
-        'If that number was negative, flip the sign: less than becomes greater than, and greater than becomes less than.',
+        'If that number was negative, turn the sign around: less than becomes greater than, and greater than becomes less than.',
         'See why it has to flip: 2 is less than 5, but multiplying both by −1 gives −2 and −5, and −2 is greater than −5.',
         'Graph the answer and check one number from the shaded part, because the check catches a forgotten flip.',
       ],
@@ -1114,7 +1123,7 @@
           ],
           steps: [
             'Divide both sides by −' + a3,
-            'Negative divisor → FLIP the sign: < becomes >',
+            'Negative divisor → TURN the sign around: < becomes >',
             'x > ' + c3 + ' ÷ (−' + a3 + ') = −' + m3
           ]
         };
@@ -1250,11 +1259,11 @@
       q: 'You divide both sides of <b>−' + a + 'x < ' + (a * 4) + '</b> by <b>−' + a + '</b>.<br><b>What happens to the inequality sign?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The inequality sign stays the same', d: 'Dividing by a NEGATIVE number always flips the sign: −' + a + 'x < ' + (a * 4) + ' → x > −4.' },
+        { t: 'The inequality sign stays the same', d: 'Dividing by a NEGATIVE number always turns the sign around: −' + a + 'x < ' + (a * 4) + ' → x > −4.' },
         { t: 'The inequality becomes an equation', d: 'It stays an inequality, but the direction changes.' },
         { t: 'Both sides become negative', d: 'The sign of the numbers is separate from flipping the symbol.' }
-      ], function () { return { t: 'The inequality sign flips only for addition', d: 'Addition never flips it; multiplying or dividing by a negative number does.' }; }),
-      steps: ['Divide by −' + a + ': x ? −4', 'Dividing by a negative flips the symbol', 'x > −4']
+      ], function () { return { t: 'The inequality sign flips only for addition', d: 'Addition never turns it around; multiplying or dividing by a negative number does.' }; }),
+      steps: ['Divide by −' + a + ': x ? −4', 'Dividing by a negative turns the symbol around', 'x > −4']
     };
   }
   function t5l5B(hard) {
@@ -1290,7 +1299,7 @@
         { t: 'x ' + (neg ? '<' : '>') + ' ' + n2s(-sol), d: 'Divide both sides by ' + (neg ? '−' : '') + a + ': the number is ' + n2s(sol) + '.' },
         { t: 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol * 2), d: 'Divide by ' + (neg ? '−' : '') + a + ' exactly: ' + (neg ? a * v : a * v) + ' ÷ ' + (neg ? '−' : '') + a + ' = ' + n2s(sol) + '.' }
       ], function () { return { t: 'x ' + (neg ? '>' : '<') + ' ' + n2s(sol + 1), d: 'The answer is x ' + (neg ? '<' : '>') + ' ' + n2s(sol) + '.' }; }),
-      steps: ['Divide both sides by ' + (neg ? '−' : '') + a, neg ? 'Dividing by a negative flips the sign' : 'Dividing by a positive keeps the sign', 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol)]
+      steps: ['Divide both sides by ' + (neg ? '−' : '') + a, neg ? 'Dividing by a negative turns the sign around' : 'Dividing by a positive keeps the sign', 'x ' + (neg ? '<' : '>') + ' ' + n2s(sol)]
     };
   }
   function t5l5D(hard) {
@@ -1335,11 +1344,11 @@
     id: 't5l6', code: '5-6', video: 'lqb73uMLpZw', title: 'Solve Two-Step Inequalities',
     sub: 'Undo + / − first, then × / ÷',
     calc: false,
-    hintA: '🧭 Solve it exactly like a two-step EQUATION: undo + or − first, then × or ÷ — but if you divide or multiply by a negative, FLIP the sign.',
-    hintB: '👣 < or > → open circle ○ · ≤ or ≥ → closed circle ●. Test one value from your solution to check which way the shading goes.',
-    hintC: '🗺️ 2x + 3 > 11 → 2x > 8 → x > 4. Only flip the sign if you divide or multiply by a negative.',
+    hintA: '🧭 Solve it like a two-step equation: undo the + or − first, then the × or ÷. If you multiply or divide by a negative, turn the sign.',
+    hintB: '👣 < or > → open circle ○ · ≤ or ≥ → filled circle ●. Test one value from your answer to check the shading.',
+    hintC: '🗺️ 2x + 3 > 11 → 2x > 8 → x > 4. Turn the sign only if you multiply or divide by a negative.',
     guide: {
-      key: 'A two-step inequality is solved just like a two-step equation: undo + or − first, then × or ÷. Flip the sign if you multiply or divide by a negative number.',
+      key: 'Solve a two-step inequality like a two-step equation: undo + or − first, then × or ÷. Turn the sign around only when you multiply or divide by a negative number.',
       fig: fig({k:'balance', a:{left:'2x + 1', right:'9', op:'<', light:true}}),
       rules: [
         { h: 'STEP ORDER', b: '2x + 3 > 11 → 2x > 8 → x > 4' },
@@ -1351,7 +1360,8 @@
         'Read the inequality and find the two operations acting on the letter, exactly as you would in a two-step equation.',
         'Undo the plus or the minus first, on both sides, because it sits furthest from the letter.',
         'Write down what is left, then undo the multiply or the divide on both sides.',
-        'Before you write the answer, check the number you divided by. If it was negative, flip the inequality sign.',
+        'Before you write the answer, check the number you divided by.',
+        'If it was negative, flip the inequality sign.',
         'To graph, use an open circle for < or > and a closed circle for ≤ or ≥, then shade towards the side that fits.',
         'Check with one number from the shaded part, because that tells you in one line whether the shading is on the right side.',
       ],
@@ -1366,7 +1376,8 @@
         { t: '−4x + 5 < 21', s: [
           'Undo the plus first: subtract 5 from both sides, so −4x < 16.',
           'Now undo the multiply: divide both sides by −4.',
-          'The number you divided by is negative, so the sign flips: < becomes >. That gives x > −4.',
+          'The number you divided by is negative, so the sign flips: < becomes >.',
+          'That gives x > −4.',
           'Graph it: an open circle at −4, shaded to the right.',
           'Check with x = 0, which is in the shaded part: −4(0) + 5 = 5, and 5 is less than 21.',
         ] },
@@ -1576,11 +1587,11 @@
     id: 't5l7', code: '5-7', video: 'wN-CQQ_AImw', title: 'Solve Multi-Step Inequalities',
     sub: 'Distribute · Combine like terms · Solve',
     calc: false,
-    hintA: '🧭 Simplify FIRST: distribute to remove parentheses and combine like terms. Then solve like a two-step inequality — flip the sign if you divide by a negative.',
-    hintB: '👣 Order: 1 Distribute → 2 Combine like terms → 3 Undo + / − → 4 Undo × / ÷ (flip if negative). Check with a value from your solution.',
-    hintC: '🗺️ Distribute, combine like terms, then solve: 3(x + 2) > 18 → 3x + 6 > 18 → 3x > 12 → x > 4.',
+    hintA: '🧭 Simplify first: multiply out the brackets and combine like terms. Then solve like a two-step inequality, turning the sign for a negative.',
+    hintB: '👣 Order: 1 multiply out → 2 combine like terms → 3 undo + / − → 4 undo × or ÷ (turn the sign if negative). Check with a value.',
+    hintC: '🗺️ Multiply out, combine, then solve: 3(x + 2) > 18 → 3x + 6 > 18 → 3x > 12 → x > 4.',
     guide: {
-      key: 'A multi-step inequality may need the distributive property and combining like terms before you solve. Then use inverse operations, and flip the sign when dividing or multiplying by a negative.',
+      key: 'A multi-step inequality may need distributing and combining like terms first. Then solve it, and turn the sign around if you multiply or divide by a negative number.',
       fig: fig({k:'ineqLine', a:{min:-6, max:6, at:-2, dir:'right', closed:true, label:'x ≥ −2', caption:'flip only when you × or ÷ by a negative', light:true}}),
       rules: [
         { h: 'SIMPLIFY EACH SIDE', b: '3(x + 2) > 18 → 3x + 6 > 18' },
@@ -1589,11 +1600,13 @@
         { h: 'FLIP IF NEGATIVE', b: '−2x < 2 → x > −1' }
       ],
       steps: [
-        'Look at the inequality and count how much tidying it needs. Brackets must be expanded and like terms must be combined before anything else.',
+        'Look at the inequality and count how much tidying it needs.',
+        'Brackets must be expanded and like terms must be combined before anything else.',
         'Distribute first: multiply the number outside each bracket by every term inside it, keeping the signs right.',
         'Combine the like terms on each side, so each side becomes short: a letter term and a number.',
-        'Now solve it like a two-step inequality. Undo the plus or minus on both sides first.',
-        'Then undo the multiply or divide, and flip the sign if the number you use is negative.',
+        'Now solve it like a two-step inequality.',
+        'Undo the plus or minus on both sides first.',
+        'Then undo the multiply or divide, and turn the sign around if the number you use is negative.',
         'Graph the answer and check one value from the shaded part, because the longer the question, the more the check earns its place.',
       ],
       ex: [
@@ -1601,7 +1614,8 @@
           'Start with the bracket: distribute the 3, so 3x + 6 > 18.',
           'There are no like terms to combine on either side, so go straight to solving.',
           'Undo the plus: subtract 6 from both sides, so 3x > 12.',
-          'Undo the multiply: divide both sides by 3, and the sign stays because 3 is positive. That gives x > 4.',
+          'Undo the multiply: divide both sides by 3, and the sign stays because 3 is positive.',
+          'That gives x > 4.',
           'Check with x = 5: 3(5 + 2) = 21, and 21 is greater than 18.',
         ] },
         { t: '−2(x − 3) + 4 < 12', s: [
@@ -1609,7 +1623,7 @@
           'Now the inequality reads −2x + 6 + 4 < 12.',
           'Combine the like terms on the left: 6 + 4 = 10, so −2x + 10 < 12.',
           'Undo the plus: subtract 10 from both sides, so −2x < 2.',
-          'Undo the multiply: divide both sides by −2, and flip the sign because −2 is negative, so x > −1.',
+          'Undo the multiply: divide both sides by −2, and turn the sign around because −2 is negative, so x > −1.',
           'Check with x = 0: −2(0 − 3) + 4 = 6 + 4 = 10, and 10 is less than 12.',
         ] },
       ],
@@ -1723,7 +1737,7 @@
             fig: fig({k:'balance', a:{left: a3 + '(x − ' + b3 + ')', right: String(d3), op: '>'}}),
             ok: 'She forgot to distribute the ' + a3 + ' to the −' + b3,
             wrong: [
-              { t: 'She should have flipped the sign at the end', d: 'No negative division happens here — the error is earlier: ' + a3 + ' × (−' + b3 + ') = −' + (a3 * b3) + ' was never done.' },
+              { t: 'She should have turned the sign at the end', d: 'No negative division happens here — the error is earlier: ' + a3 + ' × (−' + b3 + ') = −' + (a3 * b3) + ' was never done.' },
               { t: 'She added ' + b3 + ' on the wrong side', d: 'The real issue is the distribution. Correct line: ' + a3 + 'x − ' + (a3 * b3) + ' > ' + d3 + ' → ' + a3 + 'x > ' + (d3 + a3 * b3) + ' → x > ' + x3 + '.' },
               { t: 'Nothing — her solution is correct', d: 'Test her boundary: ' + a3 + '(' + herTxt + ' − ' + b3 + ') = ' + herVal + ' which is NOT > ' + d3 + ' — her answer fails the original inequality.' }
             ],
@@ -1869,7 +1883,7 @@
       ok: ok,
       wrong: fill3(ok, [
         { t: '2x + ' + (v - 1) + ' > ' + (v + 1), d: 'Solve it: 2x > ' + (v + 1 - (v - 1)) + ' → x > ' + ((v + 1 - (v - 1)) / 2) + '.' },
-        { t: '\u22122x > \u2212' + (2 * v), d: 'Dividing by −2 flips the sign: x < ' + v + '.' },
+        { t: '\u22122x > \u2212' + (2 * v), d: 'Dividing by −2 turns the sign around: x < ' + v + '.' },
         { t: '2x \u2212 ' + (v - 1) + ' > ' + (v + 3), d: 'Solve it: 2x > ' + (2 * v + 2) + ' → x > ' + (v + 1) + '.' }
       ], function () { return { t: '2x \u2212 ' + (v - 1) + ' > ' + (v + 2), d: 'Solve: 2x > ' + (2 * v + 1) + ' → x > ' + ((2 * v + 1) / 2) + '.' }; }),
       steps: ['Test ' + ok + ': 2x > ' + (v + 1) + ' + ' + (v - 1) + ' = ' + (2 * v), '2x > ' + (2 * v), 'x > ' + v]
@@ -2034,13 +2048,13 @@
       q: 'You divide both sides of <b>\u2212' + a + 'x + ' + b + ' ' + sym + ' ' + (b - a * 3) + '</b> by <b>\u2212' + a + '</b>.<br><b>What happens to the inequality symbol?</b>',
       ok: okTxt,
       wrong: wrongPick(okTxt, [
-        { t: 'Nothing: it stays ' + sym, d: 'Dividing by a negative number always flips the symbol.' },
+        { t: 'Nothing: it stays ' + sym, d: 'Dividing by a negative number always turns the symbol around.' },
         { t: 'It becomes =', d: 'The inequality stays an inequality; only its direction changes.' },
         { t: 'It flips: ' + sym + ' becomes =', d: 'It flips to the opposite inequality, ' + flip + '.' },
         { t: 'It depends on the value of x', d: 'The rule is about the division by a negative, not about x.' }
       ]),
       steps: ['You are dividing by \u2212' + a + ', which is negative',
-              'Dividing by a negative flips the inequality symbol',
+              'Dividing by a negative turns the inequality symbol around',
               'So ' + sym + ' becomes ' + flip]
     };
   }
@@ -2090,6 +2104,763 @@
     };
   }
   moreIdeas(LbyCode(T5, '5-6').gen, [t5x6A, t5x6B, t5x6C]);
+
+  /* ══════════ أفكار إضافية · توبيك 5 ══════════ */
+  /* ---- 5-1 ---- */
+  function t5n1A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), c = ri(2, hard ? 20 : 12);
+    var ok = a + 'n − ' + b + ' = ' + c;
+    return {
+      idea: 't5n1-words-equation',
+      q: 'Which equation says: <b>' + a + ' times a number n, minus ' + b + ', is ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'n + ' + b + ' = ' + c, d: '"Minus" means subtract: ' + a + 'n − ' + b + ' = ' + c + '.' },
+        { t: a + '(n − ' + b + ') = ' + c, d: 'Only n is multiplied by ' + a + ', then ' + b + ' is subtracted: ' + ok + '.' },
+        { t: b + 'n − ' + a + ' = ' + c, d: 'The ' + a + ' goes with n: ' + a + 'n − ' + b + ' = ' + c + '.' }
+      ], function () { return { t: a + 'n − ' + b + ' = ' + (c + 1), d: 'The equation is ' + ok + '.' }; }),
+      steps: [a + ' times n = ' + a + 'n', 'Minus ' + b + ', is ' + c, 'Answer: ' + ok]
+    };
+  }
+  function t5n1B(hard) {
+    var fixed = ri(5, hard ? 25 : 15), per = ri(2, hard ? 9 : 6), km = ri(2, hard ? 9 : 6);
+    var total = fixed + per * km;
+    var ok = per + 'k + ' + fixed + ' = ' + total;
+    return {
+      idea: 't5n1-taxi',
+      q: 'A taxi costs <b>EGP ' + fixed + '</b> plus <b>EGP ' + per + ' per km</b>. The total was <b>EGP ' + total + '</b>.<br><b>Which equation finds the number of km k?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: fixed + 'k + ' + per + ' = ' + total, d: 'The per-km price goes with k: ' + per + 'k.' },
+        { t: per + 'k + ' + fixed + ' = ' + km, d: 'The total is EGP ' + total + ', not ' + km + '.' },
+        { t: per + 'k = ' + total, d: 'The EGP ' + fixed + ' start charge must be added: ' + ok + '.' }
+      ], function () { return { t: per + 'k − ' + fixed + ' = ' + total, d: 'The start charge is added: ' + per + 'k + ' + fixed + ' = ' + total + '.' }; }),
+      steps: ['Per km: ' + per + 'k', 'Add the start charge: ' + per + 'k + ' + fixed, 'Total is ' + total + ', so ' + ok]
+    };
+  }
+  function t5n1C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), c = ri(2, hard ? 30 : 20);
+    var ok = a + 'x + ' + b + ' = ' + c;
+    return {
+      idea: 't5n1-twice-plus',
+      q: 'Which equation matches <b>"' + a + ' times a number plus ' + b + ' is ' + c + '"</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + '(x + ' + b + ') = ' + c, d: 'Only x is multiplied by ' + a + ', then ' + b + ' is added: ' + ok + '.' },
+        { t: a + 'x − ' + b + ' = ' + c, d: '"Plus" means add: ' + ok + '.' },
+        { t: b + 'x + ' + a + ' = ' + c, d: 'The ' + a + ' multiplies x: ' + a + 'x + ' + b + ' = ' + c + '.' }
+      ], function () { return { t: a + 'x + ' + b + ' = ' + (c + 1), d: 'The equation is ' + ok + '.' }; }),
+      steps: [a + ' times x = ' + a + 'x', 'Plus ' + b + ' is ' + c, 'Answer: ' + ok]
+    };
+  }
+  function t5n1D(hard) {
+    var fee = ri(10, hard ? 60 : 40), per = ri(5, hard ? 30 : 20);
+    var ok = 'c = ' + per + 'm + ' + fee;
+    return {
+      idea: 't5n1-gym',
+      q: 'A gym charges <b>EGP ' + fee + '</b> to join plus <b>EGP ' + per + ' a month</b>.<br><b>Write the total cost c for m months.</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'c = ' + fee + 'm + ' + per, d: 'The monthly price goes with m: ' + per + 'm.' },
+        { t: 'c = ' + (fee + per) + 'm', d: 'The EGP ' + fee + ' is paid once, not every month.' },
+        { t: 'c = ' + per + 'm', d: 'The joining fee EGP ' + fee + ' is added: ' + ok + '.' }
+      ], function () { return { t: 'c = ' + per + 'm − ' + fee, d: 'The fee is added: ' + ok + '.' }; }),
+      steps: ['Monthly cost: ' + per + 'm', 'Joining fee: ' + fee, 'Total: ' + ok]
+    };
+  }
+  function t5n1E(hard) {
+    var each = ri(3, hard ? 12 : 8), del = ri(2, hard ? 15 : 9);
+    var ok = 'c = ' + each + 'n + ' + del;
+    return {
+      idea: 't5n1-notebooks',
+      q: 'Notebooks cost <b>EGP ' + each + ' each</b> and delivery is <b>EGP ' + del + '</b>.<br><b>Write the total cost c for n notebooks.</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'c = ' + del + 'n + ' + each, d: 'The price of one notebook goes with n: ' + each + 'n.' },
+        { t: 'c = ' + each + 'n', d: 'Delivery EGP ' + del + ' is added: ' + ok + '.' },
+        { t: 'c = ' + (each + del) + 'n', d: 'Delivery is paid once, not for each notebook.' }
+      ], function () { return { t: 'c = ' + each + 'n − ' + del, d: 'Delivery is added: ' + ok + '.' }; }),
+      steps: ['Notebooks: ' + each + 'n', 'Delivery: ' + del, 'Total: ' + ok]
+    };
+  }
+  function t5n1F(hard) {
+    var x = ri(2, hard ? 9 : 6), a = ri(2, hard ? 9 : 6), b = ri(1, hard ? 12 : 9);
+    var c = a * x + b;
+    var ok = a + 'x + ' + b + ' = ' + c;
+    return {
+      idea: 't5n1-which-solution',
+      q: 'Which equation has the solution <b>x = ' + x + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b + ' = ' + (c + a), d: 'Try x = ' + x + ': ' + a + ' × ' + x + ' + ' + b + ' = ' + c + '.' },
+        { t: a + 'x + ' + b + ' = ' + (c - 1), d: 'Try x = ' + x + ': ' + a + ' × ' + x + ' + ' + b + ' = ' + c + '.' },
+        { t: (a + 1) + 'x + ' + b + ' = ' + c, d: 'Try x = ' + x + ' in the right equation: ' + a + ' × ' + x + ' + ' + b + ' = ' + c + '.' }
+      ], function () { return { t: a + 'x + ' + b + ' = ' + (c + 1), d: a + ' × ' + x + ' + ' + b + ' = ' + c + '.' }; }),
+      steps: ['Try x = ' + x + ' in ' + ok, a + ' × ' + x + ' = ' + (a * x), (a * x) + ' + ' + b + ' = ' + c + ', which is true']
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-1').gen, [t5n1A, t5n1B, t5n1C, t5n1D, t5n1E, t5n1F]);
+
+  /* ---- 5-4 ---- */
+  function t5n4A(hard) {
+    var b = ri(2, hard ? 12 : 9), c = ri(2, hard ? 15 : 9);
+    var ok = 'x > ' + (b + c);
+    return {
+      idea: 't5n4-find-solution',
+      q: 'Find the solution: <b>x − ' + b + ' > ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x > ' + (c - b), d: 'Add ' + b + ' to both sides: ' + c + ' + ' + b + ' = ' + (b + c) + '.' },
+        { t: 'x < ' + (b + c), d: 'Adding does not turn the sign around. It stays >: ' + ok + '.' },
+        { t: 'x > ' + b, d: 'Add ' + b + ' to both sides: ' + c + ' + ' + b + ' = ' + (b + c) + '.' }
+      ], function () { return { t: 'x ≥ ' + (b + c), d: 'The sign stays >: ' + ok + '.' }; }),
+      steps: ['Add ' + b + ' to both sides', 'x > ' + c + ' + ' + b, 'Answer: ' + ok]
+    };
+  }
+  function t5n4B(hard) {
+    var a = ri(3, hard ? 15 : 9), c = ri(1, hard ? 6 : 4);
+    var ok = 'x ≤ −' + (a - c);
+    return {
+      idea: 't5n4-what-is-solution',
+      q: 'What is the solution of <b>x + ' + a + ' ≤ ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≤ ' + (a + c), d: 'Subtract ' + a + ' from both sides: ' + c + ' − ' + a + ' = −' + (a - c) + '.' },
+        { t: 'x ≥ −' + (a - c), d: 'Subtracting does not turn the sign around. It stays ≤: ' + ok + '.' },
+        { t: 'x ≤ ' + (a - c), d: 'The answer is negative: ' + c + ' − ' + a + ' = −' + (a - c) + '.' }
+      ], function () { return { t: 'x ≤ −' + (a - c + 1), d: c + ' − ' + a + ' = −' + (a - c) + '.' }; }),
+      steps: ['Subtract ' + a + ' from both sides', 'x ≤ ' + c + ' − ' + a + ' = −' + (a - c), 'Answer: ' + ok]
+    };
+  }
+  function t5n4C(hard) {
+    var b = ri(2, 6), lim = ri(6, hard ? 14 : 10), good = lim - b - ri(1, 3);
+    var ok = String(good);
+    return {
+      idea: 't5n4-which-value',
+      q: 'Which value of x makes <b>x + ' + b + ' < ' + lim + '</b> true?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(lim - b), d: 'x + ' + b + ' < ' + lim + ' means x < ' + (lim - b) + ', so ' + (lim - b) + ' itself is not allowed.' },
+        { t: String(lim), d: 'Try it: ' + lim + ' + ' + b + ' = ' + (lim + b) + ', which is bigger than ' + lim + '.' },
+        { t: String(lim - b + 2), d: 'x must be less than ' + (lim - b) + '. ' + good + ' works.' }
+      ], function () { return { t: String(lim - b + 1), d: 'x must be less than ' + (lim - b) + '.' }; }),
+      steps: ['Subtract ' + b + ': x < ' + (lim - b), good + ' < ' + (lim - b) + ', so it works', 'Answer: ' + ok]
+    };
+  }
+  function t5n4D(hard) {
+    var a = ri(3, hard ? 15 : 9), c = ri(1, hard ? 8 : 5);
+    var ok = 'x ≥ ' + (a + c);
+    return {
+      idea: 't5n4-find-x',
+      q: 'Find x: <b>x − ' + a + ' ≥ −' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≥ −' + (a + c), d: 'Add ' + a + ' to both sides: −' + c + ' + ' + a + ' = ' + (a - c) + '.' },
+        { t: 'x ≥ ' + (a - c), d: 'Check: −' + c + ' + ' + a + ' = ' + (a - c) + ', so x ≥ ' + (a - c) + ' — but the sign of the answer is positive: ' + ok + '.' },
+        { t: 'x ≤ ' + (a - c), d: 'Adding does not turn the sign around: ' + ok + '.' }
+      ], function () { return { t: 'x ≥ ' + (a + c + 1), d: '−' + c + ' + ' + a + ' = ' + (a - c) + '.' }; }),
+      steps: ['Add ' + a + ' to both sides', 'x ≥ −' + c + ' + ' + a, 'Answer: ' + ok]
+    };
+  }
+  function t5n4E(hard) {
+    var b = ri(2, hard ? 12 : 9), c = ri(2, hard ? 12 : 9);
+    var ok = 'x − ' + b + ' ≥ ' + c;
+    return {
+      idea: 't5n4-which-inequality',
+      q: 'Which inequality says <b>"a number x minus ' + b + ' is at least ' + c + '"</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x − ' + b + ' > ' + c, d: '"At least" allows the value itself, so use ≥: ' + ok + '.' },
+        { t: 'x + ' + b + ' ≥ ' + c, d: '"Minus" means subtract: ' + ok + '.' },
+        { t: 'x − ' + b + ' ≤ ' + c, d: '"At least" means bigger or equal: ' + ok + '.' }
+      ], function () { return { t: 'x − ' + b + ' ≥ ' + (c + 1), d: 'The statement is ' + ok + '.' }; }),
+      steps: ['"Minus ' + b + '" means − ' + b, '"At least" means ≥ ' + c, 'Answer: ' + ok]
+    };
+  }
+  function t5n4F(hard) {
+    var k = ri(2, hard ? 20 : 12);
+    var ok = 'Subtract ' + k;
+    return {
+      idea: 't5n4-undo',
+      q: 'Which operation undoes <b>adding ' + k + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Add ' + k, d: 'Adding again makes it bigger. Subtract ' + k + ' to undo it.' },
+        { t: 'Multiply by ' + k, d: 'Adding is undone by subtracting: ' + k + ' − ' + k + ' = 0.' },
+        { t: 'Divide by ' + k, d: 'Adding is undone by subtracting: ' + k + ' − ' + k + ' = 0.' }
+      ], function () { return { t: 'Add ' + (k + 1), d: 'Subtract ' + k + ' to undo adding ' + k + '.' }; }),
+      steps: ['Adding ' + k + ' moves the value up by ' + k, 'Subtracting ' + k + ' moves it back: ' + k + ' − ' + k + ' = 0', 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-4').gen, [t5n4A, t5n4B, t5n4C, t5n4D, t5n4E, t5n4F]);
+
+  /* ---- 5-5 ---- */
+  function t5n5A(hard) {
+    var k = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6);
+    var ok = 'x > ' + c;
+    return {
+      idea: 't5n5-divide-both',
+      q: 'Divide both sides of <b>' + k + 'x > ' + (k * c) + '</b> by ' + k + '. What do you get?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x < ' + c, d: k + ' is positive, so the sign stays >.' },
+        { t: 'x > ' + (k * c), d: 'Divide both sides: ' + (k * c) + ' ÷ ' + k + ' = ' + c + '.' },
+        { t: 'x > ' + k, d: (k * c) + ' ÷ ' + k + ' = ' + c + '.' }
+      ], function () { return { t: 'x > ' + (c + 1), d: (k * c) + ' ÷ ' + k + ' = ' + c + '.' }; }),
+      steps: ['Divide both sides by ' + k, (k * c) + ' ÷ ' + k + ' = ' + c, 'The sign stays > because ' + k + ' is positive']
+    };
+  }
+  function t5n5B(hard) {
+    var a = ri(2, hard ? 9 : 6), c = ri(1, hard ? 9 : 6);
+    var ok = 'x > −' + c;
+    return {
+      idea: 't5n5-negative-divide',
+      q: 'Solve <b>−' + a + 'x < ' + (a * c) + '</b>. Which way does the sign go?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x < −' + c, d: 'Dividing by −' + a + ' turns the sign around: ' + ok + '.' },
+        { t: 'x > ' + c, d: 'The answer is negative: ' + (a * c) + ' ÷ (−' + a + ') = −' + c + '.' },
+        { t: 'x < ' + c, d: 'Divide by −' + a + ' and turn the sign: ' + ok + '.' }
+      ], function () { return { t: 'x > −' + (c + 1), d: (a * c) + ' ÷ (−' + a + ') = −' + c + '.' }; }),
+      steps: ['Divide both sides by −' + a, (a * c) + ' ÷ (−' + a + ') = −' + c, 'Dividing by a negative turns < into >: ' + ok]
+    };
+  }
+  function t5n5C(hard) {
+    var a = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var lim = a * x;
+    var ok = String(x);
+    return {
+      idea: 't5n5-greatest-whole',
+      q: 'What is the greatest whole number x that makes <b>' + a + 'x ≤ ' + lim + '</b> true?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(lim), d: a + ' × ' + lim + ' is much bigger than ' + lim + '. Divide: ' + lim + ' ÷ ' + a + ' = ' + x + '.' },
+        { t: String(x + 1), d: a + ' × ' + (x + 1) + ' = ' + (a * (x + 1)) + ', which is bigger than ' + lim + '.' },
+        { t: String(x - 1), d: a + ' × ' + x + ' = ' + lim + ', so ' + x + ' also works.' }
+      ], function () { return { t: String(x + 2), d: lim + ' ÷ ' + a + ' = ' + x + '.' }; }),
+      steps: ['Divide both sides by ' + a + ': x ≤ ' + x, 'The greatest whole number is ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n5D(hard) {
+    var ok = 'When you multiply or divide by a negative number';
+    return {
+      idea: 't5n5-when-turn',
+      q: 'When do you turn an inequality sign around?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'When you add or subtract a negative number', d: 'Adding or subtracting does not change the sign. Only multiplying or dividing by a negative does.' },
+        { t: 'Every time you solve an inequality', d: 'Only when you multiply or divide by a negative: −2x > 6 gives x < −3.' },
+        { t: 'When the answer is negative', d: 'The answer can be negative without turning the sign: x + 5 < 2 gives x < −3.' }
+      ], function () { return { t: 'When the inequality has a minus sign in it', d: 'Only multiplying or dividing by a negative number turns the sign.' }; }),
+      steps: ['Adding or subtracting a number keeps the inequality true', 'Multiplying or dividing by a negative turns the order around', 'So the sign turns only then']
+    };
+  }
+  function t5n5E(hard) {
+    var a = ri(2, hard ? 9 : 6), c = ri(2, hard ? 9 : 6);
+    var ok = 'x ≥ ' + (a * c);
+    return {
+      idea: 't5n5-fraction-coefficient',
+      q: 'Solve <b>x/' + a + ' ≥ ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≥ ' + c, d: 'Multiply both sides by ' + a + ': ' + c + ' × ' + a + ' = ' + (a * c) + '.' },
+        { t: 'x ≤ ' + (a * c), d: 'Multiplying by a positive number keeps the sign: ' + ok + '.' },
+        { t: 'x ≥ ' + (c + a), d: 'Multiply, do not add: ' + c + ' × ' + a + ' = ' + (a * c) + '.' }
+      ], function () { return { t: 'x ≥ ' + (a * c + 1), d: c + ' × ' + a + ' = ' + (a * c) + '.' }; }),
+      steps: ['Multiply both sides by ' + a, 'x ≥ ' + c + ' × ' + a, 'Answer: ' + ok]
+    };
+  }
+  function t5n5F(hard) {
+    var c = ri(2, hard ? 9 : 6);
+    var ok = 'x < −' + c;
+    return {
+      idea: 't5n5-minus-x',
+      q: 'Solve <b>−x > ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x > −' + c, d: 'Multiply by −1 and turn the sign: −x > ' + c + ' gives ' + ok + '.' },
+        { t: 'x < ' + c, d: 'The minus sign moves to the answer: ' + ok + '.' },
+        { t: 'x > ' + c, d: 'Multiply both sides by −1: the sign turns and the answer is negative.' }
+      ], function () { return { t: 'x < −' + (c + 1), d: '−x > ' + c + ' means ' + ok + '.' }; }),
+      steps: ['Multiply both sides by −1', 'The sign turns around: x < −' + c, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-5').gen, [t5n5A, t5n5B, t5n5C, t5n5D, t5n5E, t5n5F]);
+
+  /* ---- 5-6 ---- */
+  function t5n6A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var lim = a * x + b;
+    var ok = 'x < ' + x;
+    return {
+      idea: 't5n6-find-x',
+      q: 'Find x: <b>' + a + 'x + ' + b + ' < ' + lim + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x < ' + (lim - b), d: 'Divide by ' + a + ' after subtracting: ' + (lim - b) + ' ÷ ' + a + ' = ' + x + '.' },
+        { t: 'x > ' + x, d: 'Dividing by ' + a + ' (positive) keeps the sign: ' + ok + '.' },
+        { t: 'x < ' + lim, d: 'Subtract ' + b + ' first: ' + lim + ' − ' + b + ' = ' + (lim - b) + ', then divide by ' + a + '.' }
+      ], function () { return { t: 'x < ' + (x + 1), d: 'Subtract ' + b + ', then divide by ' + a + ': x < ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': ' + a + 'x < ' + (lim - b), 'Divide by ' + a + ': x < ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n6B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = a * x - b;
+    var ok = 'x ≥ ' + x;
+    return {
+      idea: 't5n6-solve-ge',
+      q: 'Solve <b>' + a + 'x − ' + b + ' ≥ ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≥ ' + (c + b), d: 'Add ' + b + ' first: ' + c + ' + ' + b + ' = ' + (c + b) + ', then divide by ' + a + '.' },
+        { t: 'x ≤ ' + x, d: 'Adding and dividing by a positive number keeps the sign: ' + ok + '.' },
+        { t: 'x ≥ ' + (c - b), d: 'Add ' + b + ': ' + c + ' + ' + b + ' = ' + (c + b) + ', then divide by ' + a + '.' }
+      ], function () { return { t: 'x ≥ ' + (x + 1), d: c + ' + ' + b + ' = ' + (c + b) + ', and ' + (c + b) + ' ÷ ' + a + ' = ' + x + '.' }; }),
+      steps: ['Add ' + b + ' to both sides: ' + a + 'x ≥ ' + (c + b), 'Divide by ' + a + ': x ≥ ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n6C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(3, hard ? 12 : 8), x = ri(2, hard ? 9 : 6);
+    var c = -a * x + b;
+    var ok = 'x ≥ ' + x;
+    return {
+      idea: 't5n6-negative-coefficient',
+      q: 'Solve <b>−' + a + 'x + ' + b + ' ≤ ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≤ ' + x, d: 'Dividing by −' + a + ' turns the sign around: ' + ok + '.' },
+        { t: 'x ≥ −' + x, d: 'Subtract ' + b + ': −' + a + 'x ≤ ' + (c - b) + ', then divide by −' + a + '.' },
+        { t: 'x ≤ −' + x, d: 'Divide by −' + a + ' and turn the sign: ' + ok + '.' }
+      ], function () { return { t: 'x ≥ ' + (x + 1), d: (c - b) + ' ÷ (−' + a + ') = ' + x + ', and the sign turns.' }; }),
+      steps: ['Subtract ' + b + ': −' + a + 'x ≤ ' + (c - b), 'Divide by −' + a + ' and turn the sign: x ≥ ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n6D(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(1, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var lim = a * x + b;
+    var ok = String(x + 1);
+    return {
+      idea: 't5n6-which-value-true',
+      q: 'Which value of x makes <b>' + a + 'x + ' + b + ' > ' + lim + '</b> true?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x), d: a + ' × ' + x + ' + ' + b + ' = ' + lim + ', which is not bigger than ' + lim + '.' },
+        { t: String(x - 1), d: a + ' × ' + (x - 1) + ' + ' + b + ' = ' + (a * (x - 1) + b) + ', which is smaller.' },
+        { t: String(lim), d: 'x must be bigger than ' + x + ': ' + (x + 1) + ' works.' }
+      ], function () { return { t: String(x + 2), d: a + ' × ' + x + ' + ' + b + ' = ' + lim + ', so x must be bigger than ' + x + '.' }; }),
+      steps: ['Solve: ' + a + 'x > ' + (lim - b), 'x > ' + x, 'So ' + (x + 1) + ' is the first value that works']
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-6').gen, [t5n6A, t5n6B, t5n6C, t5n6D]);
+
+  /* ---- 5-2 ---- */
+  function t5n2A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), x = ri(2, hard ? 9 : 6);
+    var c = a * x + b;
+    var ok = String(x);
+    return {
+      idea: 't5n2-find-x',
+      q: 'Find x: <b>' + a + 'x + ' + b + ' = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(c - b), d: 'Divide by ' + a + ' after subtracting: ' + (c - b) + ' ÷ ' + a + ' = ' + x + '.' },
+        { t: String(c + b), d: 'Subtract ' + b + ': ' + c + ' − ' + b + ' = ' + (c - b) + ', then divide by ' + a + '.' },
+        { t: String(c), d: 'Subtract ' + b + ' then divide by ' + a + ': ' + ok + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' − ' + b + ' = ' + (c - b) + ', and ' + (c - b) + ' ÷ ' + a + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': ' + a + 'x = ' + (c - b), 'Divide by ' + a + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n2B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), x = ri(2, hard ? 9 : 6);
+    var c = -a * x + b;
+    var ok = String(x);
+    return {
+      idea: 't5n2-negative',
+      q: 'Solve <b>−' + a + 'x + ' + b + ' = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(-x), d: 'Subtract ' + b + ': −' + a + 'x = ' + (c - b) + ', and ' + (c - b) + ' ÷ (−' + a + ') = ' + x + '.' },
+        { t: String(c - b), d: 'Divide by −' + a + ' as well: ' + (c - b) + ' ÷ (−' + a + ') = ' + x + '.' },
+        { t: String(x + 1), d: (c - b) + ' ÷ (−' + a + ') = ' + x + '.' }
+      ], function () { return { t: String(x - 1), d: (c - b) + ' ÷ (−' + a + ') = ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': −' + a + 'x = ' + (c - b), 'Divide by −' + a + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n2C(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), x = ri(2, hard ? 9 : 6);
+    var c = a * x + b;
+    var ok = 'Yes — ' + a + ' × ' + x + ' + ' + b + ' = ' + c;
+    return {
+      idea: 't5n2-check-solution',
+      q: 'Is <b>x = ' + x + '</b> the solution of <b>' + a + 'x + ' + b + ' = ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'No — the answer is ' + (c - b), d: 'Put x = ' + x + ' in: ' + a + ' × ' + x + ' + ' + b + ' = ' + c + ', so it is correct.' },
+        { t: 'No — the answer is ' + (c + b), d: 'Put x = ' + x + ' in: ' + a + ' × ' + x + ' = ' + (a * x) + ', and ' + (a * x) + ' + ' + b + ' = ' + c + '.' },
+        { t: 'Only if x is positive', d: 'Substitution works for every number: ' + a + ' × ' + x + ' + ' + b + ' = ' + c + '.' }
+      ], function () { return { t: 'No — it does not work', d: a + ' × ' + x + ' + ' + b + ' = ' + c + ', so it works.' }; }),
+      steps: ['Put x = ' + x + ' in the left side', a + ' × ' + x + ' = ' + (a * x), (a * x) + ' + ' + b + ' = ' + c + ', so it is the solution']
+    };
+  }
+  function t5n2D(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = x + a * b;
+    var ok = String(x);
+    return {
+      idea: 't5n2-fraction',
+      q: 'Solve <b>x/' + a + ' + ' + b + ' = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(c - b), d: 'Multiply by ' + a + ' at the end: (' + (c - b) + ') × ' + a + ' = ' + (a * (c - b)) + '.' },
+        { t: String(c + b), d: 'Subtract ' + b + ' first: ' + c + ' − ' + b + ' = ' + (c - b) + ', then multiply by ' + a + '.' },
+        { t: String(a * b), d: 'Subtract ' + b + ' then multiply by ' + a + ': ' + ok + '.' }
+      ], function () { return { t: String(x + a), d: '(' + (c - b) + ') × ' + a + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': x/' + a + ' = ' + (c - b), 'Multiply by ' + a + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-2').gen, [t5n2A, t5n2B, t5n2C, t5n2D]);
+
+  /* ---- 5-7 ---- */
+  function t5n7A(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var lim = a * (x + b);
+    var ok = 'x < ' + x;
+    return {
+      idea: 't5n7-brackets',
+      q: 'Solve <b>' + a + '(x + ' + b + ') < ' + lim + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x < ' + (lim - b), d: 'Divide by ' + a + ' first: ' + lim + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + '.' },
+        { t: 'x > ' + x, d: 'Dividing by ' + a + ' (positive) keeps the sign: ' + ok + '.' },
+        { t: 'x < ' + (x + b), d: 'Subtract ' + b + ' at the end: ' + (x + b) + ' − ' + b + ' = ' + x + '.' }
+      ], function () { return { t: 'x < ' + (x + 1), d: lim + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + ': x < ' + x + '.' }; }),
+      steps: ['Divide both sides by ' + a + ': x + ' + b + ' < ' + (x + b), 'Subtract ' + b + ': x < ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n7B(hard) {
+    var a = ri(3, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), x = ri(2, hard ? 9 : 6);
+    var d = (a - c) * x + b;
+    var ok = 'x > ' + x;
+    return {
+      idea: 't5n7-x-both-sides',
+      q: 'Solve <b>' + a + 'x + ' + b + ' > ' + c + 'x + ' + d + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x < ' + x, d: 'Subtract ' + c + 'x: ' + (a - c) + 'x > ' + (d - b) + ', and ' + (a - c) + ' is positive so the sign stays.' },
+        { t: 'x > ' + (d - b), d: 'Subtract ' + c + 'x first: ' + (a - c) + 'x > ' + (d - b) + ', then divide by ' + (a - c) + '.' },
+        { t: 'x > ' + (a - c), d: 'Divide ' + (d - b) + ' by ' + (a - c) + ': x > ' + x + '.' }
+      ], function () { return { t: 'x > ' + (x + 1), d: (d - b) + ' ÷ ' + (a - c) + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + c + 'x: ' + (a - c) + 'x + ' + b + ' > ' + d, 'Subtract ' + b + ': ' + (a - c) + 'x > ' + (d - b), 'Divide by ' + (a - c) + ': ' + ok]
+    };
+  }
+  function t5n7C(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(1, hard ? 6 : 4), c = ri(1, a - 1), x = ri(3, hard ? 9 : 6);
+    var lim = (a - c) * x - a * b;
+    var ok = 'x ≤ ' + x;
+    return {
+      idea: 't5n7-distribute-subtract',
+      q: 'Solve <b>' + a + '(x − ' + b + ') ≤ ' + c + 'x + ' + lim + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≥ ' + x, d: 'The coefficient of x is ' + (a - c) + ', which is positive, so the sign stays ≤.' },
+        { t: 'x ≤ ' + (x + b), d: 'Expand first: ' + a + 'x − ' + (a * b) + ' ≤ ' + c + 'x + ' + lim + '.' },
+        { t: 'x ≤ ' + (a * b), d: 'Expand and collect: ' + (a - c) + 'x ≤ ' + ((a - c) * x) + ', so x ≤ ' + x + '.' }
+      ], function () { return { t: 'x ≤ ' + (x + 1), d: 'Expand and collect: ' + (a - c) + 'x ≤ ' + ((a - c) * x) + ', so x ≤ ' + x + '.' }; }),
+      steps: ['Expand: ' + a + 'x − ' + (a * b) + ' ≤ ' + c + 'x + ' + lim, 'Subtract ' + c + 'x: ' + (a - c) + 'x − ' + (a * b) + ' ≤ ' + lim, 'Add ' + (a * b) + ': ' + (a - c) + 'x ≤ ' + ((a - c) * x) + ', so ' + ok]
+    };
+  }
+  function t5n7D(hard) {
+    var a = ri(3, hard ? 9 : 6), b = ri(1, hard ? 9 : 6), c = ri(1, a - 1), x = ri(3, hard ? 9 : 6);
+    var d = (a - c) * x - b;
+    var ok = 'x < ' + x;
+    return {
+      idea: 't5n7-find-x',
+      q: 'Find x: <b>' + a + 'x − ' + b + ' < ' + c + 'x + ' + d + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x > ' + x, d: 'Subtract ' + c + 'x and add ' + b + ': ' + (a - c) + 'x < ' + (d + b) + ', and ' + (a - c) + ' is positive.' },
+        { t: 'x < ' + (d + b), d: 'Divide ' + (d + b) + ' by ' + (a - c) + ': x < ' + x + '.' },
+        { t: 'x < ' + (a - c), d: 'The coefficient ' + (a - c) + ' is not the answer: ' + (d + b) + ' ÷ ' + (a - c) + ' = ' + x + '.' }
+      ], function () { return { t: 'x < ' + (x + 1), d: (d + b) + ' ÷ ' + (a - c) + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + c + 'x: ' + (a - c) + 'x − ' + b + ' < ' + d, 'Add ' + b + ': ' + (a - c) + 'x < ' + (d + b), 'Divide by ' + (a - c) + ': ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-7').gen, [t5n7A, t5n7B, t5n7C, t5n7D]);
+
+  /* ---- 5-3 ---- */
+  function t5n3A(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = a * (x + b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-find-x',
+      q: 'Find x: <b>' + a + '(x + ' + b + ') = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x + b), d: 'Divide by ' + a + ' first: ' + c + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + '.' },
+        { t: String(c - b), d: 'Divide by ' + a + ' as well: ' + c + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + ' = ' + x + '.' },
+        { t: String(x - b), d: c + ' ÷ ' + a + ' = ' + (x + b) + ', so x = ' + (x + b) + ' − ' + b + ' = ' + x + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' ÷ ' + a + ' = ' + (x + b) + ', then ' + (x + b) + ' − ' + b + ' = ' + x + '.' }; }),
+      steps: ['Divide both sides by ' + a + ': x + ' + b + ' = ' + (x + b), 'Subtract ' + b + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n3B(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = a * (x - b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-minus-inside',
+      q: 'Solve <b>' + a + '(x − ' + b + ') = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x - 2 * b), d: 'Divide by ' + a + ': ' + c + ' ÷ ' + a + ' = ' + (x - b) + ', then ADD ' + b + ' (because of the minus).' },
+        { t: String(x - b), d: 'After dividing you have x − ' + b + ' = ' + (x - b) + ', so x = ' + x + '.' },
+        { t: String(x + b), d: 'Check: ' + a + ' × (' + x + ' − ' + b + ') = ' + c + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' ÷ ' + a + ' = ' + (x - b) + ', so x = ' + (x - b) + ' + ' + b + ' = ' + x + '.' }; }),
+      steps: ['Divide by ' + a + ': x − ' + b + ' = ' + (x - b), 'Add ' + b + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n3C(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), x = ri(2, hard ? 9 : 6);
+    var total = a * (x + b) + c * x;
+    var ok = String(x);
+    return {
+      idea: 't5n3-bracket-plus-x',
+      q: 'Solve <b>' + a + '(x + ' + b + ') + ' + c + 'x = ' + total + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x + b), d: 'Expand first: ' + a + 'x + ' + (a * b) + ' + ' + c + 'x = ' + total + ', so ' + (a + c) + 'x = ' + (total - a * b) + '.' },
+        { t: String(total - a * b), d: 'Divide by ' + (a + c) + ' as well: ' + (total - a * b) + ' ÷ ' + (a + c) + ' = ' + x + '.' },
+        { t: String(x + 1), d: 'Expand and collect: ' + (a + c) + 'x + ' + (a * b) + ' = ' + total + ', so x = ' + x + '.' }
+      ], function () { return { t: String(x - 1), d: (total - a * b) + ' ÷ ' + (a + c) + ' = ' + x + '.' }; }),
+      steps: ['Expand: ' + a + 'x + ' + (a * b) + ' + ' + c + 'x = ' + total, 'Collect: ' + (a + c) + 'x + ' + (a * b) + ' = ' + total, (a + c) + 'x = ' + (total - a * b) + ', so x = ' + x]
+    };
+  }
+  function t5n3D(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), x = ri(1, hard ? 9 : 6);
+    var c = -a * (x - b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-negative-outside',
+      q: 'Solve <b>−' + a + '(x − ' + b + ') = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(b - x), d: 'Divide by −' + a + ': ' + c + ' ÷ (−' + a + ') = ' + (b - x) + ', so x − ' + b + ' = ' + (b - x) + ' and x = ' + x + '.' },
+        { t: String(-x), d: 'Check: −' + a + ' × (' + x + ' − ' + b + ') = ' + c + '.' },
+        { t: String(x + b), d: 'Check: −' + a + ' × (' + (x + b) + ' − ' + b + ') = ' + (-a * x) + ', not ' + c + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' ÷ (−' + a + ') = ' + (b - x) + ', so x = ' + x + '.' }; }),
+      steps: ['Divide by −' + a + ': x − ' + b + ' = ' + (b - x), 'Add ' + b + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-3').gen, [t5n3A, t5n3B, t5n3C, t5n3D]);
+
+  /* ---- 5-2 (تكملة) ---- */
+  function t5n2E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), x = ri(2, hard ? 9 : 6);
+    var c = a * x - b;
+    var ok = String(x);
+    return {
+      idea: 't5n2-which-value',
+      q: 'Which value of x solves <b>' + a + 'x − ' + b + ' = ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x + 1), d: a + ' × ' + (x + 1) + ' − ' + b + ' = ' + (a * (x + 1) - b) + '.' },
+        { t: String(c + b), d: 'Add ' + b + ' then divide by ' + a + ': ' + (c + b) + ' ÷ ' + a + ' = ' + x + '.' },
+        { t: String(c), d: 'Add ' + b + ' first: ' + c + ' + ' + b + ' = ' + (c + b) + ', then divide by ' + a + '.' }
+      ], function () { return { t: String(x - 1), d: a + ' × ' + x + ' − ' + b + ' = ' + c + '.' }; }),
+      steps: ['Add ' + b + ': ' + a + 'x = ' + (c + b), 'Divide by ' + a + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n2F(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(1, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = x / a + b;
+    var ok = String(x);
+    return {
+      idea: 't5n2-divide-first',
+      q: 'Solve <b>x/' + a + ' − ' + b + ' = ' + (x / a - b) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x / a), d: 'Add ' + b + ' then multiply by ' + a + ': (' + (x / a - b) + ' + ' + b + ') × ' + a + ' = ' + x + '.' },
+        { t: String(x / a - b), d: 'Add ' + b + ' first: ' + (x / a - b) + ' + ' + b + ' = ' + (x / a) + ', then multiply by ' + a + '.' },
+        { t: String(a * b), d: '(' + (x / a) + ') × ' + a + ' = ' + x + '.' }
+      ], function () { return { t: String(x + a), d: '(' + (x / a) + ') × ' + a + ' = ' + x + '.' }; }),
+      steps: ['Add ' + b + ': x/' + a + ' = ' + (x / a), 'Multiply by ' + a + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n2G(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), n = ri(2, hard ? 9 : 6);
+    var c = a * n - b;
+    var ok = String(n);
+    return {
+      idea: 't5n2-story',
+      q: 'A number times <b>' + a + '</b>, minus <b>' + b + '</b>, is <b>' + c + '</b>.<br><b>What is the number?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(c + b), d: 'Add ' + b + ' then divide by ' + a + ': ' + (c + b) + ' ÷ ' + a + ' = ' + n + '.' },
+        { t: String(c - b), d: 'Add ' + b + ' first: ' + c + ' + ' + b + ' = ' + (c + b) + ', then divide by ' + a + '.' },
+        { t: String(a + b), d: 'The equation is ' + a + 'n − ' + b + ' = ' + c + ', so n = ' + n + '.' }
+      ], function () { return { t: String(n + 1), d: a + ' × ' + n + ' − ' + b + ' = ' + c + '.' }; }),
+      steps: ['Write it: ' + a + 'n − ' + b + ' = ' + c, 'Add ' + b + ': ' + a + 'n = ' + (c + b) + ', so n = ' + n, 'Answer: ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-2').gen, [t5n2E, t5n2F, t5n2G]);
+
+  /* ---- 5-6 (تكملة) ---- */
+  function t5n6E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 12 : 9), x = ri(2, hard ? 9 : 6);
+    var c = a * x + b;
+    var ok = 'x ≥ ' + x;
+    return {
+      idea: 't5n6-which-values',
+      q: 'Which values of x solve <b>' + a + 'x + ' + b + ' ≥ ' + c + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≤ ' + x, d: 'Dividing by ' + a + ' (positive) keeps the sign: ' + ok + '.' },
+        { t: 'x ≥ ' + (c - b), d: 'Subtract ' + b + ' then divide by ' + a + ': ' + (c - b) + ' ÷ ' + a + ' = ' + x + '.' },
+        { t: 'x ≥ ' + c, d: 'Subtract ' + b + ' first: ' + c + ' − ' + b + ' = ' + (c - b) + '.' }
+      ], function () { return { t: 'x ≥ ' + (x + 1), d: (c - b) + ' ÷ ' + a + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + b + ': ' + a + 'x ≥ ' + (c - b), 'Divide by ' + a + ': x ≥ ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n6F(hard) {
+    var box = ri(20, hard ? 60 : 40), driver = ri(50, hard ? 90 : 70), max = driver + box * ri(3, hard ? 9 : 6);
+    var ok = box + 'b + ' + driver + ' ≤ ' + max;
+    return {
+      idea: 't5n6-van',
+      q: 'A van can carry at most <b>' + max + ' kg</b>. The driver weighs <b>' + driver + ' kg</b> and each box weighs <b>' + box + ' kg</b>.<br><b>Which inequality gives the number of boxes b?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: box + 'b + ' + driver + ' ≥ ' + max, d: '"At most" means the total cannot be more, so use ≤.' },
+        { t: box + 'b + ' + driver + ' < ' + max, d: '"At most" allows the limit itself, so use ≤: ' + ok + '.' },
+        { t: box + 'b ≤ ' + max, d: 'The driver weighs ' + driver + ' kg and must be added: ' + ok + '.' }
+      ], function () { return { t: box + 'b − ' + driver + ' ≤ ' + max, d: 'The driver is added: ' + ok + '.' }; }),
+      steps: ['Boxes: ' + box + 'b', 'Plus the driver: ' + box + 'b + ' + driver, 'At most ' + max + ': ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-6').gen, [t5n6E, t5n6F]);
+
+  /* ---- 5-7 (تكملة) ---- */
+  function t5n7E(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), x = ri(3, hard ? 9 : 6);
+    var d = a * (x + b) - c * x;
+    var ok = 'x < ' + x;
+    return {
+      idea: 't5n7-bracket-both-sides',
+      q: 'Solve <b>' + a + '(x + ' + b + ') > ' + c + 'x + ' + d + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x > ' + x, d: 'The coefficient of x is ' + (a - c) + ', which is positive, so the sign stays >.' },
+        { t: 'x < ' + (d - a * b), d: 'Expand: ' + a + 'x + ' + (a * b) + ' > ' + c + 'x + ' + d + ', then collect.' },
+        { t: 'x < ' + (a - c), d: 'Collect the x terms: ' + (a - c) + 'x > ' + (d - a * b) + ', so x < ' + x + '.' }
+      ], function () { return { t: 'x < ' + (x + 1), d: (d - a * b) + ' ÷ ' + (a - c) + ' = ' + x + '.' }; }),
+      steps: ['Expand: ' + a + 'x + ' + (a * b) + ' > ' + c + 'x + ' + d, 'Collect: ' + (a - c) + 'x > ' + (d - a * b), 'Divide by ' + (a - c) + ': ' + ok]
+    };
+  }
+  function t5n7F(hard) {
+    var a = ri(3, hard ? 9 : 6), c = ri(1, a - 1), b = ri(1, hard ? 9 : 6), x = ri(3, hard ? 9 : 6);
+    var d = (a - c) * x + b;
+    var ok = 'x ≤ ' + x;
+    return {
+      idea: 't5n7-find-x-le',
+      q: 'Find x: <b>' + a + 'x − ' + b + ' ≤ ' + c + 'x + ' + (d - 2 * b) + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'x ≥ ' + x, d: 'The coefficient of x is ' + (a - c) + ', positive, so the sign stays ≤.' },
+        { t: 'x ≤ ' + (d - 2 * b + b), d: 'Add ' + b + ' first, then divide by ' + (a - c) + ': x ≤ ' + x + '.' },
+        { t: 'x ≤ ' + (a - c), d: 'Collect: ' + (a - c) + 'x ≤ ' + (d - b) + ', so x ≤ ' + x + '.' }
+      ], function () { return { t: 'x ≤ ' + (x + 1), d: (d - b) + ' ÷ ' + (a - c) + ' = ' + x + '.' }; }),
+      steps: ['Subtract ' + c + 'x: ' + (a - c) + 'x − ' + b + ' ≤ ' + (d - 2 * b), 'Add ' + b + ': ' + (a - c) + 'x ≤ ' + (d - b), 'Divide by ' + (a - c) + ': ' + ok]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-7').gen, [t5n7E, t5n7F]);
+
+  /* ---- 5-3 (تكملة) ---- */
+  function t5n3E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = 'Infinitely many — both sides are the same';
+    return {
+      idea: 't5n3-same-both-sides',
+      q: 'How many solutions does <b>' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '</b> have?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'One solution', d: 'Expand the left side: ' + a + 'x + ' + (a * b) + '. Both sides are identical, so every x works.' },
+        { t: 'No solution', d: 'Both sides are the same: ' + a + 'x + ' + (a * b) + ', so every x is a solution.' },
+        { t: 'Two solutions', d: 'A linear equation cannot have exactly two. Here every x works.' }
+      ], function () { return { t: 'Exactly ' + a + ' solutions', d: 'Both sides are identical, so every x works.' }; }),
+      steps: ['Expand: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), 'Both sides are identical', 'So every value of x is a solution']
+    };
+  }
+  function t5n3F(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), d = ri(2, hard ? 9 : 6);
+    if (a === c) { c = c + 1; }
+    var x = (c * d - a * b) / (a - c);
+    if (Math.round(x) !== x || x <= 0) { x = 3; b = 1; d = 2; }
+    var ok = String(Math.round(x));
+    return {
+      idea: 't5n3-both-sides',
+      q: 'Solve <b>' + a + '(x + ' + b + ') = ' + c + '(x + ' + d + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(Math.round(x) + 1), d: 'Expand both sides: ' + a + 'x + ' + (a * b) + ' = ' + c + 'x + ' + (c * d) + ', then collect.' },
+        { t: String(Math.round(x) - 1), d: 'Expand both sides: ' + a + 'x + ' + (a * b) + ' = ' + c + 'x + ' + (c * d) + '.' },
+        { t: String(a * b), d: 'Collect the x terms first: (' + a + ' − ' + c + ')x = ' + (c * d - a * b) + '.' }
+      ], function () { return { t: String(Math.round(x) + 2), d: '(' + a + ' − ' + c + ')x = ' + (c * d - a * b) + ', so x = ' + Math.round(x) + '.' }; }),
+      steps: ['Expand: ' + a + 'x + ' + (a * b) + ' = ' + c + 'x + ' + (c * d), 'Collect: ' + (a - c) + 'x = ' + (c * d - a * b), 'Divide: x = ' + Math.round(x)]
+    };
+  }
+  function t5n3G(hard) {
+    var a = ri(2, hard ? 6 : 4), b = ri(1, hard ? 6 : 4), x = ri(2, hard ? 9 : 6);
+    var total = a * (2 * x - b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-coefficient-inside',
+      q: 'Solve <b>' + a + '(2x − ' + b + ') = ' + total + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(2 * x - b), d: 'Divide by ' + a + ': 2x − ' + b + ' = ' + (2 * x - b) + ', then x = ' + x + '.' },
+        { t: String(x - b), d: 'After dividing: 2x − ' + b + ' = ' + (2 * x - b) + ', so 2x = ' + (2 * x) + '.' },
+        { t: String(2 * x), d: 'Divide by 2 at the end: 2x = ' + (2 * x) + ', so x = ' + x + '.' }
+      ], function () { return { t: String(x + 1), d: '2x − ' + b + ' = ' + (2 * x - b) + ', so 2x = ' + (2 * x) + ' and x = ' + x + '.' }; }),
+      steps: ['Divide by ' + a + ': 2x − ' + b + ' = ' + (2 * x - b), 'Add ' + b + ': 2x = ' + (2 * x), 'Divide by 2: x = ' + x]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-3').gen, [t5n3E, t5n3F, t5n3G]);
+
+  function t5n3H(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = a * (x + b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-solve-for-x',
+      q: 'Solve for x: <b>' + a + '(x + ' + b + ') = ' + c + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(x + b), d: 'Divide by ' + a + ' first: ' + c + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + '.' },
+        { t: String(c - b), d: 'Divide by ' + a + ' too: ' + c + ' ÷ ' + a + ' = ' + (x + b) + ', so x = ' + x + '.' },
+        { t: String(a * b), d: 'The answer is ' + x + ': ' + a + ' × (' + x + ' + ' + b + ') = ' + c + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' ÷ ' + a + ' = ' + (x + b) + ', then ' + (x + b) + ' − ' + b + ' = ' + x + '.' }; }),
+      steps: ['Divide both sides by ' + a + ': x + ' + b + ' = ' + (x + b), 'Subtract ' + b + ': x = ' + x, 'Answer: ' + ok]
+    };
+  }
+  function t5n3I(hard) {
+    var b = ri(2, hard ? 9 : 6), a = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var c = a * (x + b);
+    var ok = String(x);
+    return {
+      idea: 't5n3-story',
+      q: 'A number plus <b>' + b + '</b>, times <b>' + a + '</b>, is <b>' + c + '</b>.<br><b>What is the number?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(c - b), d: 'Divide by ' + a + ' first: ' + c + ' ÷ ' + a + ' = ' + (x + b) + ', then subtract ' + b + '.' },
+        { t: String(x + b), d: 'That is the number plus ' + b + '. Subtract ' + b + ': ' + x + '.' },
+        { t: String(a + b), d: 'The equation is ' + a + '(x + ' + b + ') = ' + c + ', so x = ' + x + '.' }
+      ], function () { return { t: String(x + 1), d: c + ' ÷ ' + a + ' = ' + (x + b) + ', so x = ' + x + '.' }; }),
+      steps: ['Write it: ' + a + '(x + ' + b + ') = ' + c, 'Divide by ' + a + ': x + ' + b + ' = ' + (x + b), 'So x = ' + x]
+    };
+  }
+  moreIdeas(LbyCode(T5, '5-3').gen, [t5n3H, t5n3I]);
+
 
   hook();
 })();

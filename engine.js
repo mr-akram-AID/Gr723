@@ -534,7 +534,10 @@ var G7 = (function () {
       if (seen[t]) return;
       seen[t] = 1;
       texts.push(t);
-      diag[t] = tidyTxt(w.d);
+      var reason = tidyTxt(w.d);
+      /* every wrong-choice reason must state the student's own number */
+      if (reason && !/[0-9]/.test(reason)) { reason = 'You picked ' + t + '. ' + reason; }
+      diag[t] = reason;
     });
     var arr = shuffle(texts);
     var a = arr.indexOf(okTxt);
