@@ -19,6 +19,34 @@
     return a;
   }
 
+  /* same palette swap fig.js uses for printed sheets: cream text on white paper
+     would be invisible, so every figure on a worksheet is printed in dark ink */
+  var LIGHTMAP = [
+    [/#efe6d2/g, '#231d13'], [/#ecc87e/g, '#7a570f'], [/#d2a44d/g, '#9a6f14'],
+    [/#a6997e/g, '#6d6455'], [/#cf7f65/g, '#a8442a'], [/#2dd4bf/g, '#0d8578'],
+    [/#7fb2d9/g, '#1f6b9c'], [/#b39ddb/g, '#6b4fa0'], [/#90c98a/g, '#3f7a38'],
+    [/rgba\(214,190,140,\.20\)/g, 'rgba(120,100,60,.25)'],
+    [/rgba\(214,190,140,\.55\)/g, 'rgba(90,75,40,.65)'],
+    [/#141210/g, '#ffffff'],
+    [/rgba\(255,255,255,\.05\)/g, 'rgba(120,100,60,.10)'],
+    [/rgba\(255,255,255,\.03\)/g, 'rgba(210,164,77,.12)'],
+    [/rgba\(255,255,255,\.02\)/g, 'rgba(120,100,60,.06)'],
+    [/rgba\(210,164,77,\.34\)/g, 'rgba(210,164,77,.42)'],
+    [/rgba\(210,164,77,\.30\)/g, 'rgba(210,164,77,.36)'],
+    [/rgba\(210,164,77,\.18\)/g, 'rgba(210,164,77,.20)'],
+    [/rgba\(210,164,77,\.16\)/g, 'rgba(210,164,77,.24)'],
+    [/rgba\(210,164,77,\.14\)/g, 'rgba(210,164,77,.26)'],
+    [/rgba\(45,212,191,\.22\)/g, 'rgba(13,133,120,.18)'],
+    [/rgba\(45,212,191,\.06\)/g, 'rgba(13,133,120,.08)'],
+    [/rgba\(207,127,101,\.20\)/g, 'rgba(168,68,42,.16)'],
+    [/rgba\(207,127,101,\.18\)/g, 'rgba(168,68,42,.14)']
+  ];
+  function lighten(html) {
+    var out = String(html || '');
+    for (var i = 0; i < LIGHTMAP.length; i++) out = out.replace(LIGHTMAP[i][0], LIGHTMAP[i][1]);
+    return out;
+  }
+
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function today() {
     var d = new Date();
@@ -38,8 +66,13 @@
     '</div>';
   }
 
-  /* توليد 20 سؤال زي المحرك بالظبط (نسخة محلية مستقلة) */
+  /* نفس مجموعة الأسئلة اللي الطالب بيشوفها على الشاشة (نفس الترتيب ونفس الأفكار) */
   function genSheet(lesson, level) {
+    if (window.G7 && G7.buildQs) {
+      var built = [];
+      try { built = G7.buildQs(lesson, level, 20, true) || []; } catch (e) { built = []; }
+      if (built.length) return built;
+    }
     var out = [], seen = {}, guard = 0;
     /* نفس الأفكار اللي في المحرك: gen[level] + gen[level+'X'] بالتبادل */
     var fns = (window.G7 && G7.ideaFns) ? G7.ideaFns(lesson, level) : [lesson.gen[level]];
@@ -120,23 +153,29 @@
 
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-    /* صفحات الأسئلة — 10 أسئلة في الصفحة */
+    /* كل سؤال فيه رسمة بياخد مساحة أكبر، فالصفحة بتشيل أسئلة أقل
+       عشان مفيش سؤال يتقطع بين صفحتين */
+    var figCount = qs.filter(function (q) { return !!q.fig; }).length;
+    var perPage = figCount > qs.length / 3 ? 6 : 10;
+
+    /* صفحات الأسئلة */
     var qPages = '';
-    for (var p = 0; p < Math.ceil(qs.length / 10); p++) {
+    for (var p = 0; p < Math.ceil(qs.length / perPage); p++) {
       var grid = '';
-      for (var i = p * 10; i < Math.min((p + 1) * 10, qs.length); i++) {
+      for (var i = p * perPage; i < Math.min((p + 1) * perPage, qs.length); i++) {
         var q = qs[i];
         grid += '<div class="ws-q">' +
           '<div class="wq"><span class="qn">' + (i + 1) + '</span>' + q.q + '</div>' +
+          (q.fig ? '<div class="ws-fig" style="max-width:100%;margin:4px 0 2px">' + lighten(q.fig) + '</div>' : '') +
           '<div class="ws-ws"></div>' +
-          '<div class="ws-ans"><span>Answer:</span><i>' + letters[q.a] + '</i></div>' +
+          '<div class="ws-ans"><span>Answer:</span><i></i></div>' +
         '</div>';
       }
       qPages += '<div class="pg-sheet">' +
         head(p === 0 ? 'Name: ____________<br>Class: ________ Date: ________' : '') +
         (p === 0
           ? '<div class="ws-title">PRACTICE WORKSHEET · ' + L.code + ' ' + L.title + '</div>' +
-            '<div class="ws-sub">' + L.sub + ' — Level: ' + (level === 'easy' ? 'Basic' : 'Practice') + ' · 20 Questions</div>'
+            '<div class="ws-sub">' + L.sub + ' — Level: ' + (level === 'easy' ? 'Basic' : 'Practice') + ' · ' + qs.length + ' Questions</div>'
           : '') +
         '<div class="ws-qgrid">' + grid + '</div>' +
       '</div>';
@@ -167,6 +206,9 @@
       '<div class="bub-head">ANSWER KEY — ' + L.code + ' ' + L.title + '</div>' +
       '<div class="key-grid">' + key + '</div>' +
     '</div>';
+
+    qPages = '<style>#print-area .ws-fig svg{max-height:150px;width:auto;max-width:100%;display:block;margin:0 auto}' +
+      '#print-area .ws-fig{max-width:100%;overflow:hidden}</style>' + qPages;
 
     doPrint(qPages + bubSheet + keySheet);
   }

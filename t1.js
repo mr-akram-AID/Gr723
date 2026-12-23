@@ -691,7 +691,54 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         'Keep the sign of the number with the bigger absolute value (' + n2s(Math.abs(a) > b ? a : b) + ') → ' + n2s(sum)]
     };
   }
+  /* 1-3 فكرة إضافية: أي مجموع أصغر؟ (حساب أربع مجموعات ومقارنتها) */
+  function t1l3D(hard) {
+    var lim = hard ? 18 : 9, i, sums = [], seen = {};
+    while (sums.length < 4) {
+      var a = sgn() * ri(2, lim), b = sgn() * ri(2, lim), v = a + b;
+      var key = a + '|' + b;
+      if (seen[key]) continue;
+      seen[key] = 1;
+      sums.push({ a: a, b: b, v: v });
+    }
+    var smallest = sums[0];
+    for (i = 1; i < sums.length; i++) if (sums[i].v < smallest.v) smallest = sums[i];
+    var ok = addn(smallest.a, smallest.b) + ' = ' + n2s(smallest.v);
+    var cands = [];
+    for (i = 0; i < sums.length; i++) {
+      if (sums[i] === smallest) continue;
+      cands.push({ t: addn(sums[i].a, sums[i].b) + ' = ' + n2s(sums[i].v), d: 'That sum is ' + n2s(sums[i].v) + ', which is bigger than ' + n2s(smallest.v) + '.' });
+    }
+    return {
+      idea: 't1l3-smallest',
+      q: 'Which sum has the <b>smallest</b> value?<br><b>A:</b> ' + addn(sums[0].a, sums[0].b) + '<br><b>B:</b> ' + addn(sums[1].a, sums[1].b) + '<br><b>C:</b> ' + addn(sums[2].a, sums[2].b) + '<br><b>D:</b> ' + addn(sums[3].a, sums[3].b),
+      ok: ok,
+      wrong: fill3(ok, cands, function () { return { t: addn(sums[0].a, sums[0].b) + ' = ' + n2s(sums[0].v - 1), d: 'Work each sum out first, then compare the four answers.' }; }),
+      steps: ['Work out all four: ' + addn(sums[0].a, sums[0].b) + ' = ' + n2s(sums[0].v) + ', ' + addn(sums[1].a, sums[1].b) + ' = ' + n2s(sums[1].v) + ', ' + addn(sums[2].a, sums[2].b) + ' = ' + n2s(sums[2].v) + ', ' + addn(sums[3].a, sums[3].b) + ' = ' + n2s(sums[3].v),
+        'The smallest of these is ' + n2s(smallest.v), 'Answer: ' + ok]
+    };
+  }
+  /* 1-3 فكرة إضافية: جدول نقاط — اجمع النقاط */
+  function t1l3E(hard) {
+    var r1 = ri(2, hard ? 18 : 9), r2 = -ri(2, hard ? 15 : 8), r3 = sgn() * ri(2, hard ? 12 : 7);
+    var total = r1 + r2 + r3;
+    var ok = n2s(total);
+    return {
+      idea: 't1l3-table',
+      q: 'A game score is recorded after every round.<br><b>What is the total score after round 3?</b>',
+      fig: fig({ k: 'table', a: { head: ['Round', 'Points'], rows: [['1', '+' + r1], ['2', n2s(r2)], ['3', (r3 < 0 ? n2s(r3) : '+' + r3)]] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: n2s(r1 - r2 + r3), d: 'Round 2 is ' + n2s(r2) + ' points, so add it as a negative number: ' + addn(r1, r2, r3) + '.' },
+        { t: n2s(r1 + Math.abs(r2) + r3), d: 'A negative score goes down. ' + addn(r1, r2, r3) + ' = ' + n2s(total) + '.' },
+        { t: n2s(total - 1), d: 'Add them in order: ' + addn(r1, r2, r3) + ' = ' + n2s(total) + '.' }
+      ], function () { return { t: n2s(total + 2), d: addn(r1, r2, r3) + ' = ' + n2s(total) + '.' }; }),
+      steps: ['Read the table: ' + r1 + ', ' + n2s(r2) + ', ' + n2s(r3), 'Add them: ' + addn(r1, r2, r3), 'Total = ' + n2s(total)]
+    };
+  }
+
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l3A, t1l3B, t1l3C]);
+  moreIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l3D, t1l3E]);
 
   /* ═══════════ 1-4 Subtract Integers ═══════════ */
   T1.lessons.push({
@@ -1453,7 +1500,46 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       steps: [n + '/' + d + ' × ' + w + ' = ' + (n * w) + '/' + d, 'Simplify: ' + ok, 'Check: ' + w + ' batches × ' + n + '/' + d + ' cup']
     };
   }
+  /* 1-7 فكرة إضافية: إشارة حاصل ضرب عدة عوامل */
+  function t1l7E(hard) {
+    var n = hard ? ri(4, 5) : ri(3, 4), i, neg = 0, parts = [];
+    for (i = 0; i < n; i++) {
+      var mag = ri(2, hard ? 9 : 6), sg = Math.random() < 0.5 ? -1 : 1;
+      if (sg < 0) neg++;
+      parts.push(sg < 0 ? '(' + n2s(-mag) + ')' : String(mag));
+    }
+    var ok = neg % 2 === 1 ? 'Negative' : 'Positive';
+    return {
+      idea: 't1l7-sign',
+      q: 'Without multiplying, what is the <b>sign</b> of the product?<br><b>' + parts.join(' × ') + '</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: neg % 2 === 1 ? 'Positive' : 'Negative', d: 'Count the negative factors: there are ' + neg + '. An odd number of negatives gives a negative product; an even number gives a positive one.' },
+        { t: 'Zero', d: 'No factor is 0, so the product is not 0.' },
+        { t: 'It depends on the sizes of the numbers', d: 'Only the signs decide. ' + neg + ' negative factor(s) → ' + (neg % 2 === 1 ? 'negative' : 'positive') + '.' }
+      ], function () { return { t: neg % 2 === 1 ? 'Positive' : 'Negative', d: 'There are ' + neg + ' negative factors.' }; }),
+      steps: ['Count the negative factors: ' + neg, neg % 2 === 1 ? 'An odd number of negatives → the product is negative' : 'An even number of negatives → the product is positive', 'Sign: ' + ok]
+    };
+  }
+  /* 1-7 فكرة إضافية: أي حاصل ضرب موجب؟ */
+  function t1l7F(hard) {
+    var a = ri(2, 9), b = ri(2, 9), c = ri(2, 7);
+    var ok = '(' + n2s(-a) + ') × (' + n2s(-b) + ')';
+    return {
+      idea: 't1l7-which-positive',
+      q: 'Which product is <b>positive</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '(' + n2s(-a) + ') × ' + b, d: 'One negative factor makes the product negative.' },
+        { t: a + ' × (' + n2s(-b) + ')', d: 'One negative factor makes the product negative.' },
+        { t: '(' + n2s(-a) + ') × ' + b + ' × (' + n2s(-c) + ') × (' + n2s(-b) + ')', d: 'That has three negative factors, so the product is negative.' }
+      ], function () { return { t: '(' + n2s(-a) + ') × (' + n2s(-b) + ') × (' + n2s(-c) + ')', d: 'Three negatives give a negative product. Two negatives give a positive one.' }; }),
+      steps: ['A product is positive when the number of negative factors is even', 'Two negatives: (' + n2s(-a) + ') × (' + n2s(-b) + ') = +' + (a * b), 'Positive answer: ' + ok]
+    };
+  }
+
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l7A, t1l7B, t1l7C, t1l7D]);
+  moreIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l7E, t1l7F]);
 
   /* ═══════════ 1-8 Divide Integers ═══════════ */
   T1.lessons.push({
@@ -1814,7 +1900,47 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       steps: ['Blank = result × divisor', '= ' + r + ' × 1/' + b, '= ' + ok]
     };
   }
+  /* 1-9 فكرة إضافية: إشارة القسمة قبل الحساب */
+  function t1l9E(hard) {
+    var a = ri(2, hard ? 12 : 7), b = ri(2, hard ? 9 : 6);
+    var sa = sgn(), sb = sgn();
+    var top = sa * a, bot = sb * b;
+    var ok = (sa * sb > 0) ? 'Positive' : 'Negative';
+    return {
+      idea: 't1l9-sign',
+      q: 'Without dividing, is the quotient <b>positive</b> or <b>negative</b>?<br><b>(' + n2s(top) + ') ÷ (' + n2s(bot) + ')</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: (sa * sb > 0) ? 'Negative' : 'Positive', d: 'Same signs give a positive quotient; different signs give a negative one. Here the signs are ' + (sa * sb > 0 ? 'the same' : 'different') + '.' },
+        { t: 'Zero', d: 'Neither number is 0, so the quotient is not 0.' },
+        { t: 'It depends on which number is bigger', d: 'Size does not change the sign — only the signs do.' }
+      ], function () { return { t: (sa * sb > 0) ? 'Negative' : 'Positive', d: 'The two numbers are ' + n2s(top) + ' and ' + n2s(bot) + ' — ' + (sa * sb > 0 ? 'same sign' : 'different signs') + '.' }; }),
+      steps: ['The signs are ' + (sa * sb > 0 ? 'the same' : 'different'), sa * sb > 0 ? 'Same signs → positive quotient' : 'Different signs → negative quotient', 'Answer: ' + ok]
+    };
+  }
+  /* 1-9 فكرة إضافية: جدول — كم قطعة تطلع من الشريط؟ */
+  function t1l9F(hard) {
+    var den = pick(hard ? [4, 6, 8] : [2, 3, 4]);
+    var num = pick([3, 5, 7, 9]);
+    if (num === den) num = num + 2;
+    var pieceDen = den * 2;
+    var total = (num / den) / (1 / pieceDen);
+    var ok = String(total);
+    return {
+      idea: 't1l9-pieces',
+      q: 'A ribbon is <b>' + num + '/' + den + ' m</b> long. It is cut into pieces of <b>1/' + pieceDen + ' m</b> each.<br><b>How many pieces are there?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(num * pieceDen), d: 'That multiplies by the wrong number. Divide the length by the piece size: ' + num + '/' + den + ' ÷ 1/' + pieceDen + ' = ' + num + '/' + den + ' × ' + pieceDen + '.' },
+        { t: String(num + pieceDen), d: 'Adding the numbers does not count the pieces. Divide the length by the piece size.' },
+        { t: String(total / 2), d: 'Each piece is 1/' + pieceDen + ' m, so multiply by ' + pieceDen + ': ' + num + '/' + den + ' × ' + pieceDen + ' = ' + total + '.' }
+      ], function () { return { t: String(total + 1), d: num + '/' + den + ' × ' + pieceDen + ' = ' + total + '.' }; }),
+      steps: ['Number of pieces = total length ÷ piece length', num + '/' + den + ' ÷ 1/' + pieceDen + ' = ' + num + '/' + den + ' × ' + pieceDen, '= ' + total + ' pieces']
+    };
+  }
+
   addIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l9A, t1l9B, t1l9C, t1l9D]);
+  moreIdeas(T1.lessons[T1.lessons.length - 1].gen, [t1l9E, t1l9F]);
 
   /* ═══════════ 1-10 Solve Problems with Rational Numbers ═══════════ */
   T1.lessons.push({

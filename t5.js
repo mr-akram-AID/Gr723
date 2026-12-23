@@ -1837,7 +1837,47 @@
       steps: ['Collect the like terms: ' + a + 'x − ' + c + 'x = ' + A + 'x', 'Subtract ' + b + ' from both sides: ' + A + 'x > ' + (A * k), 'Divide by the positive ' + A + ' (symbol stays): x > ' + k]
     };
   }
+  /* 5-7 فكرة إضافية: أي متباينة يوضحها الرسم؟ */
+  function t5l7D(hard) {
+    var v = ri(1, hard ? 9 : 6);
+    var closed = Math.random() < 0.5, right = Math.random() < 0.5;
+    var ok = 'x ' + (right ? (closed ? '\u2265 ' : '> ') : (closed ? '\u2264 ' : '< ')) + v;
+    var w1 = 'x ' + (right ? '< ' : '> ') + v;
+    var w2 = 'x ' + (right ? (closed ? '> ' : '\u2265 ') : (closed ? '< ' : '\u2264 ')) + v;
+    var w3 = 'x ' + (right ? '\u2264 ' : '\u2265 ') + v;
+    return {
+      idea: 't5l7-graph',
+      q: 'Which inequality is shown on the number line?',
+      fig: fig({ k: 'ineqLine', a: { min: 0, max: 10, at: v, dir: right ? 'right' : 'left', closed: closed, label: String(v) } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: w1, d: 'The arrow points ' + (right ? 'right, which means greater than' : 'left, which means less than') + '.' },
+        { t: w2, d: 'The circle is ' + (closed ? 'filled, so the value is included (≥ or ≤)' : 'open, so the value is not included (> or <)') + '.' },
+        { t: w3, d: 'Both the direction and the circle matter: ' + ok + '.' }
+      ], function () { return { t: 'x ' + (right ? '< ' : '> ') + v, d: 'Read the arrow: it starts at ' + v + ' and goes ' + (right ? 'right' : 'left') + '.' }; }),
+      steps: ['The circle sits at ' + v, closed ? 'Filled circle → the value ' + v + ' is included' : 'Open circle → the value ' + v + ' is not included',
+        'The arrow goes ' + (right ? 'right → greater than' : 'left → less than'), 'Inequality: ' + ok]
+    };
+  }
+  /* 5-7 فكرة إضافية: أي متباينة حلها x > 3؟ */
+  function t5l7E(hard) {
+    var v = ri(2, hard ? 8 : 5);
+    var ok = '2x \u2212 ' + (v - 1) + ' > ' + (v + 1);
+    return {
+      idea: 't5l7-which-solution',
+      q: 'Which inequality has the solution <b>x > ' + v + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: '2x + ' + (v - 1) + ' > ' + (v + 1), d: 'Solve it: 2x > ' + (v + 1 - (v - 1)) + ' → x > ' + ((v + 1 - (v - 1)) / 2) + '.' },
+        { t: '\u22122x > \u2212' + (2 * v), d: 'Dividing by −2 flips the sign: x < ' + v + '.' },
+        { t: '2x \u2212 ' + (v - 1) + ' > ' + (v + 3), d: 'Solve it: 2x > ' + (2 * v + 2) + ' → x > ' + (v + 1) + '.' }
+      ], function () { return { t: '2x \u2212 ' + (v - 1) + ' > ' + (v + 2), d: 'Solve: 2x > ' + (2 * v + 1) + ' → x > ' + ((2 * v + 1) / 2) + '.' }; }),
+      steps: ['Test ' + ok + ': 2x > ' + (v + 1) + ' + ' + (v - 1) + ' = ' + (2 * v), '2x > ' + (2 * v), 'x > ' + v]
+    };
+  }
+
   addIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l7A, t5l7B, t5l7C]);
+  moreIdeas(T5.lessons[T5.lessons.length - 1].gen, [t5l7D, t5l7E]);
 
 
   /* ═══════════ extra ideas for the thin levels (16 Dec 2026) ═══════════

@@ -48,6 +48,10 @@
     G.easyX = fns.map(function (f) { return function () { return f(0); }; });
     G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
   }
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
 
   function near(ok, d) {
     ok = String(ok);
@@ -897,7 +901,116 @@
       steps: ['Both terms share ' + a, 'Divide: ' + a + 'x ÷ ' + a + ' = x and ' + (a * b) + ' ÷ ' + a + ' = ' + b, 'Answer: ' + ok]
     };
   }
+  /* 4-4 فكرة إضافية: نموذج المساحة — إيه إجمالي المساحة؟ */
+  function t4l4E(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6);
+    var ok = a + 'x + ' + (a * b);
+    return {
+      idea: 't4l4-area',
+      q: 'The area model shows a rectangle split into two parts.<br><b>Which expression gives the total area?</b>',
+      fig: fig({ k: 'areaModel', a: { cols: ['x', String(b)], rows: [{ label: String(a), cells: [a + 'x', String(a * b)] }] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: a + 'x + ' + b, d: 'Multiply ' + a + ' by BOTH parts: ' + a + ' × x = ' + a + 'x and ' + a + ' × ' + b + ' = ' + (a * b) + '.' },
+        { t: (a + b) + 'x', d: 'The two parts are added, not multiplied together: ' + a + 'x + ' + (a * b) + '.' },
+        { t: 'x + ' + (a * b), d: 'The left part is ' + a + ' × x = ' + a + 'x, not x.' }
+      ], function () { return { t: (a + 1) + 'x + ' + (a * b), d: 'The top-left cell is ' + a + ' × x = ' + a + 'x, so the total is ' + ok + '.' }; }),
+      steps: ['Top-left part: ' + a + ' × x = ' + a + 'x', 'Top-right part: ' + a + ' × ' + b + ' = ' + (a * b), 'Total area = ' + ok]
+    };
+  }
+  /* 4-4 فكرة إضافية: المعامل بعد الفك */
+  function t4l4F(hard) {
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 7 : 5), c = ri(2, hard ? 9 : 5);
+    var coef = a * b, constant = a * c;
+    var ok = String(coef);
+    return {
+      idea: 't4l4-coefficient',
+      q: 'Expand <b>' + a + '(' + b + 'x + ' + c + ')</b>.<br><b>What is the coefficient of x?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(b), d: 'The ' + a + ' outside multiplies the ' + b + ' too: ' + a + ' × ' + b + ' = ' + coef + '.' },
+        { t: String(constant), d: 'That is the constant term (' + a + ' × ' + c + '). The x-coefficient is ' + a + ' × ' + b + '.' },
+        { t: String(a), d: 'That is the factor outside. Multiply it by the x-part: ' + a + ' × ' + b + ' = ' + coef + '.' }
+      ], function () { return { t: String(coef + a), d: a + ' × ' + b + ' = ' + coef + ', so the expanded form is ' + coef + 'x + ' + constant + '.' }; }),
+      steps: [a + '(' + b + 'x + ' + c + ') = ' + a + ' × ' + b + 'x + ' + a + ' × ' + c, '= ' + coef + 'x + ' + constant, 'Coefficient of x = ' + coef]
+    };
+  }
+  /* 4-5 فكرة إضافية: العامل المشترك الأكبر */
+  function t4l5D(hard) {
+    var g = pick(hard ? [4, 6, 8, 9, 12] : [2, 3, 4, 5, 6]);
+    var m = ri(2, hard ? 7 : 5), n = m + ri(1, 4);
+    var a = g * m, b = g * n;
+    var ok = String(g);
+    return {
+      idea: 't4l5-gcf',
+      q: 'What is the <b>GCF</b> of <b>' + a + 'x</b> and <b>' + b + '</b>?',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(a), d: a + ' is the coefficient of the first term, not a factor of ' + b + '.' },
+        { t: '1', d: 'Both numbers share ' + g + ': ' + a + ' ÷ ' + g + ' = ' + m + ' and ' + b + ' ÷ ' + g + ' = ' + n + '.' },
+        { t: String(g * 2), d: 'Test it: ' + a + ' ÷ ' + (g * 2) + ' is not a whole number.' }
+      ], function () { return { t: String(g + 1), d: a + ' = ' + g + ' × ' + m + ' and ' + b + ' = ' + g + ' × ' + n + ', so the GCF is ' + g + '.' }; }),
+      steps: ['Both terms share the factor ' + g, a + ' ÷ ' + g + ' = ' + m + ' and ' + b + ' ÷ ' + g + ' = ' + n, 'Greatest shared factor = ' + g]
+    };
+  }
+  /* 4-5 فكرة إضافية: أبعاد مستطيل من مساحته */
+  function t4l5E(hard) {
+    var g = pick([3, 4, 5, 6]), p = ri(2, hard ? 6 : 4), q = p + ri(1, 3);
+    var area = (g * p) + 'x + ' + (g * q);
+    var ok = g + ' and (' + p + 'x + ' + q + ')';
+    return {
+      idea: 't4l5-dimensions',
+      q: 'A rectangle has an area of <b>' + area + '</b>.<br><b>Which pair could be its length and width?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: g + ' and (' + p + 'x + ' + (q + g) + ')', d: 'Multiply back: ' + g + ' × ' + q + ' = ' + (g * q) + ', not ' + (g * (q + g)) + '.' },
+        { t: (g + 1) + ' and (' + p + 'x + ' + q + ')', d: 'Test the factor: ' + (g * p) + ' ÷ ' + (g + 1) + ' is not a whole number.' },
+        { t: 'x and (' + (g * p) + ' + ' + (g * q) + ')', d: 'There is no x in the second part, so x is not a common factor.' }
+      ], function () { return { t: g + ' and (' + p + 'x + ' + (q + 1) + ')', d: 'Factor out ' + g + ': ' + area + ' = ' + g + '(' + p + 'x + ' + q + ').' }; }),
+      steps: ['Find the GCF of ' + (g * p) + ' and ' + (g * q) + ': it is ' + g, 'Divide both terms by ' + g + ': ' + p + 'x + ' + q, 'Area = ' + g + '(' + p + 'x + ' + q + ') → ' + ok]
+    };
+  }
+  /* 4-8 فكرة إضافية: جدول قيم — هل التعبيران متكافئان؟ */
+  function t4l8D(hard) {
+    var a = ri(2, hard ? 7 : 4), b = ri(2, hard ? 8 : 5);
+    var v1 = [], v2 = [], i, diffAt = -1;
+    for (i = 1; i <= 3; i++) {
+      v1.push(a * (i + b));
+      v2.push(a * i + b);
+      if (v1[i - 1] !== v2[i - 1] && diffAt < 0) diffAt = i;
+    }
+    var ok = 'Not equivalent — the values differ at x = ' + diffAt;
+    return {
+      idea: 't4l8-table',
+      q: 'The table compares <b>' + a + '(x + ' + b + ')</b> with <b>' + a + 'x + ' + b + '</b>.<br><b>Are the two expressions equivalent?</b>',
+      fig: fig({ k: 'table', a: { head: ['x', a + '(x + ' + b + ')', a + 'x + ' + b], rows: [['1', String(v1[0]), String(v2[0])], ['2', String(v1[1]), String(v2[1])], ['3', String(v1[2]), String(v2[2])]] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Equivalent — the values in the table match', d: 'Compare the columns: ' + v1[0] + ' and ' + v2[0] + ' are not the same, so they are not equivalent.' },
+        { t: 'Equivalent only when x = 0', d: 'The table already shows they differ at x = 1, so they are not equivalent at all.' },
+        { t: 'You cannot tell from a table', d: 'One different row is enough: at x = ' + diffAt + ' the values are ' + v1[diffAt - 1] + ' and ' + v2[diffAt - 1] + '.' }
+      ], function () { return { t: 'Equivalent — both have ' + a + 'x', d: 'The constant term is different: ' + (a * b) + ' against ' + b + '.' }; }),
+      steps: ['Read row 1: ' + v1[0] + ' against ' + v2[0], 'Read row 2: ' + v1[1] + ' against ' + v2[1], 'The values are different, so the expressions are not equivalent']
+    };
+  }
+  /* 4-8 فكرة إضافية: قيمة واحدة متطابقة لا تكفي */
+  function t4l8E(hard) {
+    var ok = 'They are not equivalent — one matching value is not enough';
+    return {
+      idea: 't4l8-onevalue',
+      q: 'Two expressions give the <b>same</b> value when x = 1, but <b>different</b> values when x = 2.<br><b>What does that tell you?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'They are equivalent', d: 'Equivalent means the same value for EVERY x. They already disagree at x = 2.' },
+        { t: 'They are equivalent for x = 1 only, so they are equivalent', d: 'Matching at one value proves nothing about the others.' },
+        { t: 'One of the expressions must be wrong', d: 'Both can be correct and still not equivalent, e.g. 2x and x + 1.' }
+      ], function () { return { t: 'They are equivalent because the first value matched', d: 'Check a second value: they differ at x = 2, so they are not equivalent.' }; }),
+      steps: ['Equivalent expressions agree for every value of x', 'These agree only at x = 1', 'So they are not equivalent']
+    };
+  }
+
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l4A, t4l4B, t4l4C, t4l4D]);
+  moreIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l4E, t4l4F]);
 
   /* ═══════════ 4-5 Factor Expressions ═══════════ */
   T4.lessons.push({
@@ -1095,6 +1208,7 @@
     };
   }
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l5A, t4l5B, t4l5C]);
+  moreIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l5D, t4l5E]);
 
   /* ═══════════ 4-6 Add Expressions ═══════════ */
   T4.lessons.push({
@@ -1658,6 +1772,7 @@
     };
   }
   addIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l8A, t4l8B, t4l8C]);
+  moreIdeas(T4.lessons[T4.lessons.length - 1].gen, [t4l8D, t4l8E]);
 
 
   hook();

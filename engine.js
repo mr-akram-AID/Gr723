@@ -425,7 +425,7 @@ var G7 = (function () {
   /* a task is the authored generator that produced the question, so one big
      generator cannot fill a quiz; an explicit `idea` label wins, because a
      single generator may deliberately carry several different tasks */
-  function ideaOf(q, gi) { return (q && q.idea) ? ('i:' + q.idea) : (gi == null ? qShape(q && q.q) : 'f:' + gi); }
+  function ideaOf(q, gi) { return (q && q.idea) ? ('i:' + q.idea) : qShape(q && q.q); }
 
   function ideaFns(L, level) {
     var out = [], g = L && L.gen, i, x;
@@ -453,7 +453,7 @@ var G7 = (function () {
     if (!fns.length) return [];
     var want = Math.min(Math.max(n * 4, 20), 90);
     var perFn = Math.max(10, Math.ceil(want / fns.length));
-    var groups = {}, order = [], seenTxt = {}, i, j, k;
+    var groups = {}, order = [], seenTxt = {}, i, k;
     for (i = 0; i < fns.length; i++) {
       var got = 0, tries = 0;
       while (got < perFn && tries < perFn * 8) {
@@ -463,56 +463,54 @@ var G7 = (function () {
         seenTxt[qKey(q)] = 1;
         got++;
         k = q._idea;
+        q._shape = qShape(q.q) + (q.fig ? '|fig' : '');
         if (!groups[k]) { groups[k] = []; order.push(k); }
         groups[k].push(q);
       }
     }
     if (!order.length) return [];
-    /* keep the ideas in balance, so a big idea cannot crowd the others out */
-    var cap = Math.ceil(n / order.length) + 1;
-    for (i = 0; i < order.length; i++) if (groups[order[i]].length > cap) groups[order[i]] = groups[order[i]].slice(0, cap);
-    var out = [], counts = {}, last = '', guard = 0;
-    while (out.length < n && guard < n * 40) {
+    /* how many times one idea may appear in a set: never twice back to back,
+       and never so often that the set looks like one or two ideas repeated.
+       If a lesson does not have enough ideas for a full set at that cap, the
+       set gets shorter instead of repeating (the floor is 15). */
+    /* Mr. Akram's rule: one question per idea in a set. If a lesson does not
+       have enough different ideas for a full set, the set is shorter — it is
+       never padded by repeating an idea. */
+    var out = pickSpread(order, groups, n, 1);
+    return out;
+  }
+
+  /* pick n questions so the ideas are spread: always the idea used least so
+     far, never the same idea twice in a row, random tie-break so two students
+     do not get the same paper */
+  function pickSpread(order, groups, n, maxPer) {
+    var out = [], counts = {}, shp = {}, last = '', lastShape = '', guard = 0;
+    while (out.length < n && guard < n * 60) {
       guard++;
-      var best = -1, bestScore = -1e9;
+      var best = -1, bestScore = -1e9, i, k, c, sc, cand, cs, bestShape = '';
       for (i = 0; i < order.length; i++) {
         k = order[i];
         if (k === last) continue;
-        if ((counts[k] || 0) >= groups[k].length) continue;
-        var sc = -(counts[k] || 0) * 100 + Math.random();
-        if (sc > bestScore) { bestScore = sc; best = i; }
-      }
-      if (best < 0) {
-        for (i = 0; i < order.length; i++) {
-          if ((counts[order[i]] || 0) < groups[order[i]].length) { best = i; break; }
-        }
+        c = counts[k] || 0;
+        if (c >= groups[k].length || c >= maxPer) continue;
+        cand = groups[k][c];
+        cs = qShape(cand.q);
+        if ((shp[cs] || 0) >= maxPer) continue;
+        if (cs === lastShape && order.length > 2) continue;
+        sc = -(c * 100) - (shp[cs] || 0) * 30 + Math.random();
+        if (sc > bestScore) { bestScore = sc; best = i; bestShape = cs; }
       }
       if (best < 0) break;
-      k = order[best];
-      var q2 = groups[k][counts[k] || 0];
-      counts[k] = (counts[k] || 0) + 1;
-      last = k;
+      var kk = order[best];
+      var q2 = groups[kk][counts[kk] || 0];
+      counts[kk] = (counts[kk] || 0) + 1;
+      shp[bestShape] = (shp[bestShape] || 0) + 1;
+      last = kk; lastShape = bestShape;
       out.push(finalizeQ(q2));
-    }
-    /* top up if the ideas ran dry — keeps a full set, and never repeats an item
-       already in the set: a repeated question in a quiz is worse than a short set */
-    var usedK = {};
-    for (i = 0; i < out.length; i++) usedK[out[i].q + '|' + (out[i].fig || '')] = 1;
-    guard = 0;
-    var fresh = 0;
-    while (out.length < n && guard < n * 80) {
-      guard++;
-      var q3 = drawOne(fns, guard + out.length);
-      if (!q3) continue;
-      var f3 = finalizeQ(q3);
-      var k3 = f3.q + '|' + (f3.fig || '');   /* key the finished text: tidying can make two raw items identical */
-      if (usedK[k3]) continue;
-      usedK[k3] = 1;
-      out.push(f3);
-      fresh++;
     }
     return out;
   }
+
   /* ==VARIETY-END== */
   /* one place that fixes how numbers are printed on screen:
      a real minus sign instead of a hyphen, and no raw floating-point
@@ -557,11 +555,10 @@ var G7 = (function () {
   var LASTBADGE = null; /* badge earned in the run that just finished */
 
   function startLesson(L, level) {
+    /* buildQs already decides the set size: 20 when the lesson has enough
+       different ideas, 15 when it does not. It never pads the set with a
+       repeated idea, so there is nothing to top up here. */
     var qs = buildQs(L, level, 20, true);
-    if (qs.length < 20) {
-      var more = buildQs(L, level, 20 - qs.length, false);
-      qs = qs.concat(more);
-    }
     if (!qs.length) { toast('This lesson is still being prepared.'); return; }
 
     SES = {

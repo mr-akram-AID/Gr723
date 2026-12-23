@@ -38,6 +38,10 @@
     G.easyX = fns.map(function (f) { return function () { return f(0); }; });
     G.mediumX = fns.map(function (f) { return function () { return f(1); }; });
   }
+  function moreIdeas(G, fns) {
+    G.easyX = (G.easyX || []).concat(fns.map(function (f) { return function () { return f(0); }; }));
+    G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
+  }
 
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
@@ -278,24 +282,6 @@
       steps: [p1 + '% of ' + w1 + ' = ' + v1, p2 + '% of ' + w2 + ' = ' + v2, 'The greater amount is ' + Math.max(v1, v2)]
     };
   }
-  function t3l1B(hard) {
-    var w = pick(hard ? [400, 600, 800, 1200] : [200, 300, 400, 600]),
-        p = pick(hard ? [26, 32, 38, 42, 49, 51, 58, 63, 68, 74, 87] : [11, 19, 23, 26, 32, 38, 49, 51, 68, 74]);
-    var benches = [10, 25, 50, 75], near = 50, bd = 999, bi;
-    for (bi = 0; bi < benches.length; bi++) { var bdiff = Math.abs(p - benches[bi]); if (bdiff < bd) { bd = bdiff; near = benches[bi]; } }
-    var ok = 'About ' + (near * w / 100);
-    return {
-      idea: 't3l1-estimate',
-      q: 'Estimate <b>' + p + '% of ' + w + '</b> using a benchmark percent.',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'About ' + (p * w / 100), d: 'That is the exact answer. The benchmark ' + near + '% gives about ' + (near * w / 100) + '.' },
-        { t: 'About ' + (w / 100), d: '1% of ' + w + ' is ' + (w / 100) + '. Use ' + near + '% as the benchmark.' },
-        { t: 'About ' + (2 * w), d: 'That is 200% of ' + w + '. ' + p + '% is near ' + near + '%, which is about ' + (near / 100) + ' of ' + w + '.' }
-      ], function () { return { t: 'About ' + (near * w / 100 + 10), d: p + '% is close to ' + near + '%, and ' + near + '% of ' + w + ' = ' + (near * w / 100) + '.' }; }),
-      steps: [p + '% is close to ' + near + '%', near + '% of ' + w + ' = ' + w + ' × ' + near + '/100 = ' + (near * w / 100), 'So ' + p + '% of ' + w + ' is about ' + (near * w / 100)]
-    };
-  }
   function t3l1C(hard) {
     var p = pick([20, 25, 40, 60, 75]), w = pick([200, 240, 300, 400]);
     var ok = String(p * w / 100);
@@ -312,7 +298,50 @@
       steps: ['The whole bar is ' + w, p + '% of ' + w + ' = ' + w + ' × ' + p + '/100', '= ' + ok]
     };
   }
-  addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l1A, t3l1B, t3l1C]);
+  /* 3-1 فكرة إضافية: شبكة المئة — الطالب يقرأ النسبة من الشكل ويحسب المقدار */
+  function t3l1D(hard) {
+    var p = pick(hard ? [7, 13, 18, 22, 27, 34, 46, 58, 63, 71] : [10, 20, 25, 30, 40, 50, 60, 75]);
+    var w = pick(hard ? [200, 300, 400, 500, 800] : [100, 200, 300, 400]);
+    var part = p * w / 100;
+    var ok = String(part);
+    return {
+      idea: 't3l1-grid',
+      q: 'The grid is shaded to show <b>' + p + '%</b> of the whole.<br>The whole is <b>' + w + '</b>. <b>How much is shaded?</b>',
+      fig: fig({ k: 'hundredGrid', a: { pct: p, label: p + ' squares out of 100' } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: String(w), d: 'That is the whole grid. Only ' + p + ' squares out of 100 are shaded.' },
+        { t: String(p), d: 'That is the percent, not the amount. ' + p + '% of ' + w + ' = ' + (p / 100) + ' × ' + w + '.' },
+        { t: String(w - part), d: 'That is the UNSHADED part. The shaded part is ' + p + '% of ' + w + '.' }
+      ], function () { return { t: String(part + 10), d: p + '% = ' + (p / 100) + ', so ' + (p / 100) + ' × ' + w + ' = ' + part + '.' }; }),
+      steps: ['The grid is out of 100, so ' + p + ' squares = ' + p + '%', p + '% = ' + (p / 100), (p / 100) + ' × ' + w + ' = ' + part]
+    };
+  }
+  /* 3-1 فكرة إضافية: النسبة نفسها من الجهتين (40% من 60 = 60% من 40) */
+  function t3l1E(hard) {
+    var a = pick(hard ? [25, 35, 45, 65] : [20, 25, 30, 40, 50]);
+    var b = pick([30, 40, 50, 60, 80]);
+    while (b === a) b = pick([30, 40, 50, 60, 80]);
+    var v = a * b / 100;
+    if (v !== Math.round(v)) { a = 40; b = 50; v = 20; }
+    var ok = 'They are equal — both give ' + v;
+    return {
+      idea: 't3l1-swap',
+      q: 'Shop A takes <b>' + a + '%</b> off an item priced <b>' + b + '</b>.<br>Shop B takes <b>' + b + '%</b> off an item priced <b>' + a + '</b>.<br><b>Which discount is bigger?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'Shop A — its discount is bigger', d: 'Work both out: ' + a + '% of ' + b + ' = ' + v + ' and ' + b + '% of ' + a + ' = ' + v + '. Multiplying works either way round.' },
+        { t: 'Shop B — its discount is bigger', d: 'Work both out: ' + b + '% of ' + a + ' = ' + v + ' and ' + a + '% of ' + b + ' = ' + v + '. They match.' },
+        { t: 'You cannot tell without knowing the prices', d: 'Both prices are given, and both discounts come to ' + v + '.' }
+      ], function () { return { t: 'Shop A by EGP 5', d: a + '% of ' + b + ' = ' + v + ' and ' + b + '% of ' + a + ' = ' + v + '.' }; }),
+      steps: ['Shop A: ' + a + '% of ' + b + ' = ' + (a / 100) + ' × ' + b + ' = ' + v,
+        'Shop B: ' + b + '% of ' + a + ' = ' + (b / 100) + ' × ' + a + ' = ' + v,
+        'Both discounts are ' + v + ', so neither is bigger']
+    };
+  }
+
+  /* 3-5 فكرة إضافية: جدول صنفين — أي صنف نسبة الربح فيه أكبر؟ */
+  addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l1A, t3l1C, t3l1D, t3l1E]);
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
@@ -1293,7 +1322,53 @@
       steps: ['Markup = percent × cost', '= ' + p + '% × ' + cost, '= ' + ok]
     };
   }
+  function t3l5D(hard) {
+    var c1, c2, m1, m2, p1, p2, guard = 0;
+    do {
+      c1 = pick([40, 50, 80, 100, 120]); m1 = pick([10, 20, 25, 40, 50, 60, 75]);
+      c2 = pick([40, 50, 80, 100, 120]); m2 = pick([10, 20, 25, 40, 50, 60, 75]);
+      p1 = m1 / c1 * 100; p2 = m2 / c2 * 100;
+      guard++;
+    } while (guard < 300 && (c1 === c2 || p1 !== Math.round(p1) || p2 !== Math.round(p2) || Math.abs(p1 - p2) < 10));
+    if (p1 !== Math.round(p1) || p2 !== Math.round(p2) || Math.abs(p1 - p2) < 10) { c1 = 40; m1 = 20; c2 = 100; m2 = 30; p1 = 50; p2 = 30; }
+    var s1 = c1 + m1, s2 = c2 + m2;
+    var first = p1 > p2;
+    var ok = first ? 'Item A — ' + p1 + '% against ' + p2 + '%' : 'Item B — ' + p2 + '% against ' + p1 + '%';
+    return {
+      idea: 't3l5-table',
+      q: 'The table shows what a shop pays and what it charges.<br><b>Which item has the greater percent markup?</b>',
+      fig: fig({ k: 'table', a: { head: ['Item', 'Cost', 'Selling price'], rows: [['A', 'EGP ' + c1, 'EGP ' + s1], ['B', 'EGP ' + c2, 'EGP ' + s2]] } }),
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: first ? 'Item B — ' + p2 + '% against ' + p1 + '%' : 'Item A — ' + p1 + '% against ' + p2 + '%', d: 'Markup % = markup ÷ cost. A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '%, B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%.' },
+        { t: 'They are the same — the markups are equal', d: p1 + '% is not ' + p2 + '%. Divide each markup by its own cost.' },
+        { t: 'The item with the bigger markup amount', d: 'A bigger amount on a bigger cost can be a smaller percent. Compare markup ÷ cost.' }
+      ], function () { return { t: 'Item A — ' + (p1 + 5) + '%', d: 'A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '%, B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%.' }; }),
+      steps: ['Item A markup = ' + s1 + ' − ' + c1 + ' = ' + m1, 'Item B markup = ' + s2 + ' − ' + c2 + ' = ' + m2,
+        'A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '% · B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%']
+    };
+  }
+  function t3l5E(hard) {
+    var p = pick(hard ? [30, 40, 60, 75] : [20, 25, 50]);
+    var cost = pick([40, 60, 80, 100, 120, 200]);
+    var sell = cost + cost * p / 100;
+    if (sell !== Math.round(sell)) { cost = 100; sell = cost + cost * p / 100; }
+    var ok = 'EGP ' + cost;
+    return {
+      idea: 't3l5-reverse',
+      q: 'A shop marks an item up by <b>' + p + '%</b> and sells it for <b>EGP ' + sell + '</b>.<br><b>What did the item cost the shop?</b>',
+      ok: ok,
+      wrong: fill3(ok, [
+        { t: 'EGP ' + Math.round(sell - sell * p / 100), d: 'You took ' + p + '% of the SELLING price. The markup was ' + p + '% of the COST, so divide the selling price by ' + (1 + p / 100) + '.' },
+        { t: 'EGP ' + Math.round(sell - p), d: 'The markup is ' + p + '% of the cost, not ' + p + ' pounds. Divide: ' + sell + ' ÷ ' + (1 + p / 100) + '.' },
+        { t: 'EGP ' + Math.round(sell), d: 'That is the selling price, which already includes the markup.' }
+      ], function () { return { t: 'EGP ' + (cost + 10), d: 'Cost × ' + (1 + p / 100) + ' = ' + sell + ', so cost = ' + sell + ' ÷ ' + (1 + p / 100) + ' = ' + cost + '.' }; }),
+      steps: ['Selling price = cost × (1 + ' + (p / 100) + ')', sell + ' ÷ ' + (1 + p / 100) + ' = ' + cost, 'Cost = EGP ' + cost + ' (markup = EGP ' + (sell - cost) + ')']
+    };
+  }
+
   addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5A, t3l5B, t3l5C]);
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5D, t3l5E]);
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
