@@ -23,23 +23,47 @@
     return (n < 0 ? '−' : '') + Math.abs(n).toFixed(1).replace(/\.0$/, '');
   }
   /* يضمن 3 اختيارات غلط مختلفة عن الصحيح — ولها حد أقصى ضد أي تكرار لا نهائي */
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
       if (!ws[i]) continue;
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[t = String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -95,7 +119,7 @@
 
   /* ═══════════ 5-1 Write Two-Step Equations ═══════════ */
   T5.lessons.push({
-    id: 't5l1', code: '5-1', video: 'arGN8Hobie0', title: 'Write Two-Step Equations',
+    id: 't5l1', code: '5-1', video: 'rM1pYL53IuM', title: 'Write Two-Step Equations',
     sub: 'Rate · Fixed amount · Total',
     calc: false,
     hintA: '🧭 Name the letter first. Find the rate (each, per: it multiplies the letter) and the fixed amount (fee, spent). Then set them equal to the total.',
@@ -249,7 +273,9 @@
         var val = a * testN + Fx;
         var isSol = val === TT;
         var yes = 'Yes — ' + a + '(' + testN + ') + ' + Fx + ' = ' + val + ' = ' + TT + ' ✓';
-        var no = 'No — ' + a + '(' + testN + ') + ' + Fx + ' = ' + val + ' ≠ ' + TT;
+        var no = isSol
+          ? 'No — ' + a + ' + ' + testN + ' + ' + Fx + ' = ' + (a + testN + Fx) + ' ≠ ' + TT
+          : 'No — ' + a + '(' + testN + ') + ' + Fx + ' = ' + val + ' ≠ ' + TT;
         return {
           q: 'A school trip costs EGP ' + a + ' per student plus EGP ' + Fx + ' for the bus: ' + a + 's + ' + Fx + ' = ' + TT + '.<br>Is s = ' + testN + ' a solution of this equation?',
           fig: fig({k:'balance', a:{left: a + 's + ' + Fx, right: String(TT), op: '='}}),
@@ -322,7 +348,7 @@
 
   /* ═══════════ 5-2 Solve Two-Step Equations ═══════════ */
   T5.lessons.push({
-    id: 't5l2', code: '5-2', video: 'dVHXy1ZrgL4', title: 'Solve Two-Step Equations',
+    id: 't5l2', code: '5-2', video: 'gFgklFXUDHE', title: 'Solve Two-Step Equations',
     sub: 'Inverse operations · Keeping the equation balanced',
     calc: false,
     hintA: '🧭 Undo in the reverse order: undo the + or − first, then undo the × or ÷. Do the same to both sides.',
@@ -553,7 +579,7 @@
 
   /* ═══════════ 5-3 Solve Equations Using the Distributive Property ═══════════ */
   T5.lessons.push({
-    id: 't5l3', code: '5-3', video: 'tprByif_6ss', title: 'Solve Equations Using the Distributive Property',
+    id: 't5l3', code: '5-3', video: 'MDZujPiYzRo', title: 'Solve Equations Using the Distributive Property',
     sub: 'Distribute first or divide first',
     calc: false,
     hintA: '🧭 With brackets you have two ways: multiply the outside number by every term inside, or divide both sides by it first, then finish.',
@@ -717,7 +743,7 @@
           q: 'Salma solved ' + a5 + '(x + ' + b5 + ') = ' + R5 + ' like this:<br>' + a5 + 'x + ' + b5 + ' = ' + R5 + ' , ' + a5 + 'x = ' + (R5 - b5) + '<br>What was her mistake?',
           fig: fig({k:'balance', a:{left: a5 + '(x + ' + b5 + ')', right: String(R5), op: '='}}),
             fig: fig({ k: 'areaModel', a: { cols: ['x', String(b5)], rows: [{ label: String(a5), cells: ['?', '?'] }], unknown: ['0,0', '0,1'], caption: 'the ' + a5 + ' multiplies BOTH parts' } }),
-          ok: 'She forgot to distribute the ' + a5 + ' to the +' + b5,
+          ok: 'The student forgot to distribute the ' + a5 + ' to the +' + b5,
           wrong: [
             { t: 'She should have divided by ' + b5 + ' first', d: 'Dividing first is allowed — but by ' + a5 + ' (the outside number), and she never divided: she kept ' + a5 + 'x + ' + b5 + '.' },
             { t: 'She moved the ' + b5 + ' to the wrong side', d: 'The ' + b5 + ' never moved — the real problem is that it was never multiplied by ' + a5 + '. The correct line is ' + a5 + 'x + ' + (a5 * b5) + ' = ' + R5 + '.' },
@@ -758,7 +784,7 @@
       q: 'FIND THE MISTAKE — Salma solved <b>' + a + '(x + ' + b + ') = ' + rhs + '</b> as <b>' + a + 'x + ' + b + ' = ' + rhs + '</b>.<br><b>What is the correct solution?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'x = ' + ((rhs - b) / a), d: 'That comes from the wrong line. Distribute: ' + a + 'x + ' + (a * b) + ' = ' + rhs + '.' },
+        { t: 'x = ' + (rhs - b) + '/' + a, d: 'That comes from the wrong line. Distribute: ' + a + 'x + ' + (a * b) + ' = ' + rhs + '.' },
         { t: 'x = ' + (x + 2), d: 'Expand correctly: ' + a + 'x + ' + (a * b) + ' = ' + rhs + ' → x = ' + x + '.' },
         { t: 'x = ' + (rhs / a), d: 'The ' + b + ' inside the bracket must be multiplied by ' + a + ' first.' }
       ], function () { return { t: 'x = ' + (x + 1), d: a + 'x + ' + (a * b) + ' = ' + rhs + ', so ' + a + 'x = ' + (rhs - a * b) + ' and x = ' + x + '.' }; }),
@@ -784,7 +810,7 @@
 
   /* ═══════════ 5-4 Solve Inequalities Using Addition or Subtraction ═══════════ */
   T5.lessons.push({
-    id: 't5l4', code: '5-4', video: 'XXdYu7Gnt8c', title: 'Solve Inequalities Using Addition or Subtraction',
+    id: 't5l4', code: '5-4', video: 'EHg_JUhwxC0', title: 'Solve Inequalities Using Addition or Subtraction',
     sub: 'Symbols · Open and closed circles · Graphing',
     calc: false,
     hintA: '🧭 Solve it like an equation: add or subtract the same number on both sides. The sign stays the same.',
@@ -1030,7 +1056,7 @@
 
   /* ═══════════ 5-5 Solve Inequalities Using Multiplication or Division ═══════════ */
   T5.lessons.push({
-    id: 't5l5', code: '5-5', video: 'u7h_sNGcD1w', title: 'Solve Inequalities Using Multiplication or Division',
+    id: 't5l5', code: '5-5', video: 'AgMOaRh98-k', title: 'Solve Inequalities Using Multiplication or Division',
     sub: 'Flip the sign when you multiply or divide by a negative',
     calc: false,
     hintA: '🧭 Multiply or divide both sides by the same number. If that number is negative, the inequality sign turns around.',
@@ -1341,7 +1367,7 @@
 
   /* ═══════════ 5-6 Solve Two-Step Inequalities ═══════════ */
   T5.lessons.push({
-    id: 't5l6', code: '5-6', video: 'lqb73uMLpZw', title: 'Solve Two-Step Inequalities',
+    id: 't5l6', code: '5-6', video: '8VJsVi07d0U', title: 'Solve Two-Step Inequalities',
     sub: 'Undo + / − first, then × / ÷',
     calc: false,
     hintA: '🧭 Solve it like a two-step equation: undo the + or − first, then the × or ÷. If you multiply or divide by a negative, turn the sign.',
@@ -1584,7 +1610,7 @@
 
   /* ═══════════ 5-7 Solve Multi-Step Inequalities ═══════════ */
   T5.lessons.push({
-    id: 't5l7', code: '5-7', video: 'wN-CQQ_AImw', title: 'Solve Multi-Step Inequalities',
+    id: 't5l7', code: '5-7', video: '3nH70dDGvIk', title: 'Solve Multi-Step Inequalities',
     sub: 'Distribute · Combine like terms · Solve',
     calc: false,
     hintA: '🧭 Simplify first: multiply out the brackets and combine like terms. Then solve like a two-step inequality, turning the sign for a negative.',
@@ -1735,11 +1761,11 @@
           return {
             q: name + ' solved ' + a3 + '(x − ' + b3 + ') > ' + d3 + ' like this:<br>' + a3 + 'x − ' + b3 + ' > ' + d3 + ' , ' + a3 + 'x > ' + (d3 + b3) + ' , x > ' + herTxt + '<br>What was the mistake?',
             fig: fig({k:'balance', a:{left: a3 + '(x − ' + b3 + ')', right: String(d3), op: '>'}}),
-            ok: 'She forgot to distribute the ' + a3 + ' to the −' + b3,
+            ok: 'The student forgot to distribute the ' + a3 + ' to the −' + b3,
             wrong: [
-              { t: 'She should have turned the sign at the end', d: 'No negative division happens here — the error is earlier: ' + a3 + ' × (−' + b3 + ') = −' + (a3 * b3) + ' was never done.' },
-              { t: 'She added ' + b3 + ' on the wrong side', d: 'The real issue is the distribution. Correct line: ' + a3 + 'x − ' + (a3 * b3) + ' > ' + d3 + ' → ' + a3 + 'x > ' + (d3 + a3 * b3) + ' → x > ' + x3 + '.' },
-              { t: 'Nothing — her solution is correct', d: 'Test her boundary: ' + a3 + '(' + herTxt + ' − ' + b3 + ') = ' + herVal + ' which is NOT > ' + d3 + ' — her answer fails the original inequality.' }
+              { t: 'The student should have turned the sign at the end', d: 'No negative division happens here — the error is earlier: ' + a3 + ' × (−' + b3 + ') = −' + (a3 * b3) + ' was never done.' },
+              { t: 'The student added ' + b3 + ' on the wrong side', d: 'The real issue is the distribution. Correct line: ' + a3 + 'x − ' + (a3 * b3) + ' > ' + d3 + ' → ' + a3 + 'x > ' + (d3 + a3 * b3) + ' → x > ' + x3 + '.' },
+              { t: 'Nothing — the solution is correct', d: 'Test the boundary: ' + a3 + '(' + herTxt + ' − ' + b3 + ') = ' + herVal + ' which is NOT > ' + d3 + ' — her answer fails the original inequality.' }
             ],
             steps: [
               'Distribute to BOTH terms: ' + a3 + '(x − ' + b3 + ') = ' + a3 + 'x − ' + (a3 * b3),
@@ -1835,8 +1861,9 @@
     };
   }
   function t5l7C(hard) {
-    var a = ri(5, 9), c = ri(1, 3), b = ri(2, 9), k = ri(2, 6);
+    var a = ri(5, 9), c = ri(1, 3), k = ri(2, 6);
     var A = a - c;
+    var b = A * ri(1, 3);
     var d = A * k + b;
     var ok = 'x > ' + k;
     return {
@@ -2007,7 +2034,7 @@
       ok: okTxt,
       wrong: wrongPick(okTxt, [
         { t: 'They multiplied both parts by ' + a + ' twice', d: 'The right side has ' + a + 'x + ' + b + '; the ' + b + ' was never multiplied.' },
-        { t: 'Nothing — the two sides are equal', d: 'Try x = 1: the left side is ' + (a * (1 + b)) + ' and the right side is ' + (a + b) + '.' },
+        { t: 'Nothing — the two sides are equal to each other', d: 'Try x = 1: the left side is ' + (a * (1 + b)) + ' and the right side is ' + (a + b) + '.' },
         { t: 'They added ' + a + ' instead of multiplying', d: 'The ' + a + ' was multiplied onto the x, but not onto the ' + b + '.' },
         { t: 'They should have divided by ' + a + ' first', d: 'The error is in the distributing itself, not in the order of steps.' }
       ]),
@@ -2348,9 +2375,9 @@
       q: 'When do you turn an inequality sign around?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'When you add or subtract a negative number', d: 'Adding or subtracting does not change the sign. Only multiplying or dividing by a negative does.' },
-        { t: 'Every time you solve an inequality', d: 'Only when you multiply or divide by a negative: −2x > 6 gives x < −3.' },
-        { t: 'When the answer is negative', d: 'The answer can be negative without turning the sign: x + 5 < 2 gives x < −3.' }
+        { t: 'When you add or subtract a negative number anywhere', d: 'Adding or subtracting does not change the sign. Only multiplying or dividing by a negative does.' },
+        { t: 'Every time you solve an inequality, whatever it is', d: 'Only when you multiply or divide by a negative: −2x > 6 gives x < −3.' },
+        { t: 'When the answer turns out to be negative', d: 'The answer can be negative without turning the sign: x + 5 < 2 gives x < −3.' }
       ], function () { return { t: 'When the inequality has a minus sign in it', d: 'Only multiplying or dividing by a negative number turns the sign.' }; }),
       steps: ['Adding or subtracting a number keeps the inequality true', 'Multiplying or dividing by a negative turns the order around', 'So the sign turns only then']
     };
@@ -2504,8 +2531,8 @@
     };
   }
   function t5n2D(hard) {
-    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
-    var c = x + a * b;
+    var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), k = ri(2, hard ? 9 : 6);
+    var x = a * k, c = k + b;
     var ok = String(x);
     return {
       idea: 't5n2-fraction',
@@ -2673,7 +2700,7 @@
     };
   }
   function t5n2F(hard) {
-    var a = ri(2, hard ? 9 : 6), b = ri(1, hard ? 9 : 6), x = ri(2, hard ? 9 : 6);
+    var a = ri(2, hard ? 9 : 6), b = ri(1, hard ? 9 : 6), x = a * ri(1, hard ? 9 : 6);
     var c = x / a + b;
     var ok = String(x);
     return {
@@ -2742,7 +2769,8 @@
 
   /* ---- 5-7 (تكملة) ---- */
   function t5n7E(hard) {
-    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), x = ri(3, hard ? 9 : 6);
+    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), x = ri(3, hard ? 9 : 6);
+    var c = pick([2, 3, 4, 5].filter(function (v) { return v !== a; }));
     var d = a * (x + b) - c * x;
     var ok = 'x < ' + x;
     return {
@@ -2784,19 +2812,22 @@
       q: 'How many solutions does <b>' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '</b> have?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'One solution', d: 'Expand the left side: ' + a + 'x + ' + (a * b) + '. Both sides are identical, so every x works.' },
-        { t: 'No solution', d: 'Both sides are the same: ' + a + 'x + ' + (a * b) + ', so every x is a solution.' },
-        { t: 'Two solutions', d: 'A linear equation cannot have exactly two. Here every x works.' }
+        { t: 'Exactly one solution, at x = 0', d: 'Expand the left side: ' + a + 'x + ' + (a * b) + '. Both sides are identical, so every x works.' },
+        { t: 'No solution at all for this equation, ever', d: 'Both sides are the same: ' + a + 'x + ' + (a * b) + ', so every x is a solution.' },
+        { t: 'Exactly two solutions for x', d: 'A linear equation cannot have exactly two. Here every x works.' }
       ], function () { return { t: 'Exactly ' + a + ' solutions', d: 'Both sides are identical, so every x works.' }; }),
       steps: ['Expand: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b), 'Both sides are identical', 'So every value of x is a solution']
     };
   }
   function t5n3F(hard) {
-    var a = ri(2, hard ? 6 : 4), b = ri(2, hard ? 9 : 6), c = ri(2, hard ? 6 : 4), d = ri(2, hard ? 9 : 6);
+    var a = ri(2, hard ? 6 : 4), c = ri(2, hard ? 6 : 4);
     if (a === c) { c = c + 1; }
-    var x = (c * d - a * b) / (a - c);
-    if (Math.round(x) !== x || x <= 0) { x = 3; b = 1; d = 2; }
-    var ok = String(Math.round(x));
+    var x = ri(2, hard ? 9 : 6);
+    var kk = 1;
+    if (a < c) kk = Math.ceil(((c - a) * x) / (a * c)) + 1;
+    var b = c * kk;
+    var d = ((a - c) * x + a * b) / c;
+    var ok = String(x);
     return {
       idea: 't5n3-both-sides',
       q: 'Solve <b>' + a + '(x + ' + b + ') = ' + c + '(x + ' + d + ')</b>',

@@ -26,23 +26,47 @@
   function frac(n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
   function fig(o) { return (window.G7Fig && G7Fig[o.k]) ? G7Fig[o.k](o.a) : ''; }
 
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     /* آخر حل: نفس أرقام الإجابة مزاحة — عشان السؤال يفضل بأربع اختيارات */
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -57,7 +81,7 @@
 
   /* ─────────── 7-1 Understand Likelihood and Probability ─────────── */
   T7.lessons.push({
-    id: 't7l1', code: '7-1', video: 'o3_JcG_AQls', title: 'Understand Likelihood and Probability',
+    id: 't7l1', code: '7-1', video: 'S9AAlLtU5ek', title: 'Understand Likelihood and Probability',
     sub: 'Impossible → certain · the 0 to 1 scale · complements',
     calc: false,
     hintA: '🧭 Probability is a number from 0 to 1. 0 means impossible, 1 means certain, and 0.5 is an even chance.',
@@ -209,7 +233,7 @@
 
   /* ─────────── 7-2 Understand Theoretical Probability ─────────── */
   T7.lessons.push({
-    id: 't7l2', code: '7-2', video: 'p4LbywaWh2I', title: 'Understand Theoretical Probability',
+    id: 't7l2', code: '7-2', video: 'XxS3ZWXGnJw', title: 'Understand Theoretical Probability',
     sub: 'Favourable outcomes ÷ total outcomes · sample space',
     calc: false,
     hintA: '🧭 Theoretical probability = the outcomes you want ÷ all possible outcomes.',
@@ -344,7 +368,7 @@
 
   /* ─────────── 7-3 Understand Experimental Probability ─────────── */
   T7.lessons.push({
-    id: 't7l3', code: '7-3', video: 'Yc6jRt7Syrs', title: 'Understand Experimental Probability',
+    id: 't7l3', code: '7-3', video: 'BqrA1Vsxa6U', title: 'Understand Experimental Probability',
     sub: 'Relative frequency · comparing with theoretical probability',
     calc: true,
     hintA: '🧭 Experimental probability comes from what actually happened: successes ÷ trials.',
@@ -482,7 +506,7 @@
 
   /* ─────────── 7-4 Use Probability Models ─────────── */
   T7.lessons.push({
-    id: 't7l4', code: '7-4', video: 'idX0UcF8Rk4', title: 'Use Probability Models',
+    id: 't7l4', code: '7-4', video: 'mVZLa07fu3I', title: 'Use Probability Models',
     sub: 'Fair models · predicting counts · choosing a model',
     calc: true,
     hintA: '🧭 A probability model lists the outcomes and their probabilities. A fair model gives every outcome the same probability.',
@@ -587,16 +611,16 @@
           };
         }
         if (kind === 2) {
-          var okTxt = 'The model closest to the data';
+          var okTxt = 'A model with P(gold) = 0.25';
           return {
             q: 'In 200 spins, a spinner landed on gold 50 times.<br><b>Which probability model fits this data best?</b>',
             ok: okTxt,
             wrong: [
               { t: 'A model with P(gold) = 0.5', d: '0.5 × 200 = 100 golds expected, but only 50 happened. Too high.' },
               { t: 'A model with P(gold) = 0.1', d: '0.1 × 200 = 20 golds expected, but 50 happened. Too low.' },
-              { t: 'Any model, because probability is random', d: 'A model is judged by how well it predicts the data. 50/200 = 0.25 fits.' }
+              { t: 'Any model, because probability is random', d: 'A model is judged by how well it predicts the data: 50 ÷ 200 = 0.25.' }
             ],
-            steps: ['Experimental probability = 50/200 = 0.25', 'The best model has P(gold) near 0.25', 'Choose the model closest to the data']
+            steps: ['Experimental probability = 50/200 = 0.25', 'The model whose P(gold) is nearest 0.25 fits best', 'Answer: P(gold) = 0.25']
           };
         }
         var n = pick([4, 5, 6]);
@@ -621,7 +645,7 @@
 
   /* ─────────── 7-5 Determine Outcomes of Compound Events ─────────── */
   T7.lessons.push({
-    id: 't7l5', code: '7-5', video: 'otfjau84aiU', title: 'Determine Outcomes of Compound Events',
+    id: 't7l5', code: '7-5', video: '1UhaJe5DtEo', title: 'Determine Outcomes of Compound Events',
     sub: 'Sample spaces · tree diagrams · tables · counting principle',
     calc: false,
     hintA: '🧭 A compound event uses two or more things at once (a coin and a cube, two spinners, an outfit).',
@@ -759,7 +783,7 @@ fig: fig({ k: 'table', a: { head: ['Bread', 'Filling'], rows: [['1', '1'], ['2',
 
   /* ─────────── 7-6 Find Probabilities of Compound Events ─────────── */
   T7.lessons.push({
-    id: 't7l6', code: '7-6', video: '1CgivbHJOWU', title: 'Find Probabilities of Compound Events',
+    id: 't7l6', code: '7-6', video: 'S_QhBUpWKlY', title: 'Find Probabilities of Compound Events',
     sub: 'Independent events · multiply probabilities · sums of two cubes',
     calc: false,
     hintA: '🧭 For independent events, multiply: P(A and B) = P(A) × P(B).',
@@ -827,7 +851,7 @@ idea: 't7l6-multiply',
             wrong: [
               { t: '1/2', d: 'That is one coin. Two heads needs both: 1/2 × 1/2.' },
               { t: '1/3', d: 'The outcomes are HH, HT, TH, TT — four, not three.' },
-              { t: '2/4', d: '2/4 simplifies to 1/2, which is too big. Only HH is favourable out of 4.' }
+              { t: '1/8', d: '1/8 would need three coins. Two coins give four outcomes, and only HH works.' }
             ],
             steps: ['Sample space: HH, HT, TH, TT', 'Favourable: HH → 1 outcome', 'P = 1/4'],
             fig: fig({ k: 'table', a: { head: ['Coin 2 →', 'H', 'T'], rows: [['H', 'HH', 'HT'], ['T', 'TH', 'TT']] } })
@@ -910,7 +934,7 @@ idea: 't7l6-multiply',
 
   /* ─────────── 7-7 Simulate Compound Events ─────────── */
   T7.lessons.push({
-    id: 't7l7', code: '7-7', video: 'DylAUIiDSgw', title: 'Simulate Compound Events',
+    id: 't7l7', code: '7-7', video: 'RvcppzOCswE', title: 'Simulate Compound Events',
     sub: 'Designing simulations · random digits · estimating probability',
     calc: false,
     hintA: '🧭 A simulation uses something easy to repeat (coins, digits, a cube) to model a real situation.',
@@ -957,7 +981,7 @@ idea: 't7l6-multiply',
       easy: function () {
         var kind = ri(1, 3);
         if (kind === 1) {
-          var okTxt = 'Flip a coin';
+          var okTxt = 'Flip a coin once for every single marble in the bag';
           return {
             q: 'A player makes about half her free throws.<br><b>Best simulation for the next shot?</b>',
             ok: okTxt,
@@ -1006,7 +1030,7 @@ idea: 't7l6-multiply',
             q: 'Bag: 1 gold, 5 silver. Draw and replace, 30 times.<br><b>Which simulation fits one draw?</b>',
             ok: okTxt,
             wrong: [
-              { t: 'Flip a coin', d: 'A coin gives 50%. Gold is 1 of 6, about 17%.' },
+              { t: 'Flip a coin once for every single marble in the bag', d: 'A coin gives 50%. Gold is 1 of 6, about 17%.' },
               { t: 'Use random digits and call 0 a success', d: 'One digit out of ten is 10%, not 1 out of 6.' },
               { t: 'Spin a spinner with 4 equal sections', d: 'Four sections give 25% each, not 1/6.' }
             ],
@@ -1246,15 +1270,15 @@ idea: 't7l6-multiply',
   function t7l3C(hard) {
     var n1 = pick([10, 15, 20, 25, 30]), h1 = ri(2, 6);
     var n2 = pick([300, 400, 600, 900]);
-    var ok = 'Experimental probability gets closer to the theoretical probability';
+    var ok = 'It gets closer to the theoretical probability';
     return {
       idea: 't7l3-moreTrials',
       q: 'You roll a number cube <b>' + n1 + ' times</b> and get a 6 <b>' + h1 + ' times</b>. Then you roll it <b>' + n2 + ' times</b>.<br><b>What happens to the experimental probability of rolling a 6 as the number of trials increases?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'It stays exactly the same', d: 'With more trials the result settles near the theoretical value, so it changes and then settles.' },
-        { t: 'It always goes up', d: 'It can move either way. It settles near the theoretical probability.' },
-        { t: 'It becomes 0', d: 'A 6 keeps appearing, so its experimental probability does not fall to 0.' }
+        { t: 'It stays exactly the same, however many times you roll', d: 'With more trials the result settles near the theoretical value, so it changes and then settles.' },
+        { t: 'It always goes up, and never comes down again', d: 'It can move either way. It settles near the theoretical probability.' },
+        { t: 'It becomes 0 once you have rolled enough times', d: 'A 6 keeps appearing, so its experimental probability does not fall to 0.' }
       ], function () { return { t: 'It moves further from the theoretical probability', d: 'More trials pull the experimental probability TOWARDS the theoretical one.' }; }),
       steps: ['Theoretical probability of a 6 is 1/6', n1 + ' rolls gave ' + h1 + ' sixes, which can be far from 1/6', 'With ' + n2 + ' rolls the experimental probability settles near 1/6']
     };
@@ -1281,15 +1305,15 @@ idea: 't7l6-multiply',
     var tr = pick([100, 150, 200, 300]);
     var pred = Math.round(tr * k / 10);
     var got = Math.round(pred * pick([0.25, 0.3, 0.4]));
-    var ok = 'The model is not a good fit, because the results are far from the predicted ones';
+    var ok = 'Not a good fit — the results are far from the prediction';
     return {
       idea: 't7l4-fit',
       q: 'A model says a spinner lands on blue with probability <b>' + frac(k, 10) + '</b>. In <b>' + tr + ' spins</b> blue came up <b>' + got + '</b> times.<br><b>What does this tell you about the model?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The model is a good fit', d: 'The model predicts about ' + pred + ' blues. Getting ' + got + ' is far from that.' },
-        { t: 'The spinner must be fair', d: 'A spinner matching the model would give about ' + pred + ' blues in ' + tr + ' spins.' },
-        { t: 'You need more spins before the model can be checked', d: tr + ' spins is already many trials, and the gap is large.' }
+        { t: 'The model is a good fit, because both are possible', d: 'The model predicts about ' + pred + ' blues. Getting ' + got + ' is far from that.' },
+        { t: 'The spinner must be a fair one, with equal parts', d: 'A spinner matching the model would give about ' + pred + ' blues in ' + tr + ' spins.' },
+        { t: 'You need many more spins before the model can be checked at all', d: tr + ' spins is already many trials, and the gap is large.' }
       ], function () { return { t: 'The model is wrong because ' + got + ' is not exactly ' + pred, d: 'Compare ' + got + ' with the predicted ' + pred + ' out of ' + tr + '.' }; }),
       steps: ['Predicted blues = ' + frac(k, 10) + ' × ' + tr + ' = ' + pred, 'Observed blues = ' + got, got + ' is far from ' + pred + ', so the model does not fit']
     };
@@ -1343,9 +1367,9 @@ idea: 't7l6-multiply',
     /* write out a whole sample space: a different task from counting the combinations */
     var S = [
       { q: 'A coin is flipped and a number cube is rolled.', ok: 'H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6',
-        w: [['H1, H2, H3, T1, T2, T3', 'That leaves out the results 4, 5 and 6 on the cube.'],
-            ['H, T, 1, 2, 3, 4, 5, 6', 'These are the separate results, not the pairs. The sample space lists the PAIRS.'],
-            ['H1, T6', 'That lists only two of the twelve pairs.']],
+        w: [['H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6, T7', 'That leaves out the results 4, 5 and 6 on the cube.'],
+            ['H, T, 1, 2, 3, 4, 5, 6, and every pair of them', 'These are the separate results, not the pairs. The sample space lists the PAIRS.'],
+            ['H1, T6, and nothing else at all', 'That lists only two of the twelve pairs.']],
         steps: ['Each outcome is a pair: coin result then cube result', '2 coin results × 6 cube results = 12 pairs', 'List all 12 pairs'] },
       { q: 'Two coins are flipped.', ok: 'HH, HT, TH, TT',
         w: [['HH, TT', 'HT and TH are also possible, so the list needs all four.'],
@@ -1358,13 +1382,13 @@ idea: 't7l6-multiply',
             ['1H, 2T, 3H', 'Every section can land with either side of the coin, so there are 6 pairs.']],
         steps: ['Each outcome is a pair: section then coin side', '3 sections × 2 sides = 6 pairs', 'List all 6 pairs'] },
       { q: 'A spinner with 2 equal sections numbered 1 and 2 is spun twice.', ok: '11, 12, 21, 22',
-        w: [['11, 22', '12 and 21 are also possible, so the list needs all four.'],
-            ['1, 2', 'That is one spin. Two spins give pairs.'],
-            ['11, 12, 22', '21 is missing: the first spin can be 2 while the second is 1.']],
+        w: [['11, 12, 22, 23', '12 and 21 are also possible, so the list needs all four.'],
+            ['1, 2, 11, 22', 'That is one spin. Two spins give pairs.'],
+            ['11, 12, 21, 11', '21 is missing: the first spin can be 2 while the second is 1.']],
         steps: ['Each outcome is a pair of spins', '2 × 2 = 4 pairs', 'List all 4 pairs'] },
       { q: 'A number cube is rolled and a coin is flipped.', ok: '1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T',
         w: [['1H, 2H, 3H, 4H, 5H, 6H', 'That leaves out every tails result.'],
-            ['H, T, 1, 2, 3, 4, 5, 6', 'Those are the separate results, not the pairs.'],
+            ['H, T, 1, 2, 3, 4, 5, 6, and every pair of them', 'Those are the separate results, not the pairs.'],
             ['1H, 6T', 'That lists only two of the twelve pairs.']],
         steps: ['Each outcome is a pair: cube result then coin side', '6 cube results × 2 sides = 12 pairs', 'List all 12 pairs'] },
       { q: 'A bag holds one red and one blue marble, and one is drawn and put back, then another is drawn.', ok: 'RR, RB, BR, BB',
@@ -1384,16 +1408,17 @@ idea: 't7l6-multiply',
     };
   }
   function t7l5C(hard) {
-    var ok = '8';
+    var breads = ri(2, hard ? 6 : 4), fills = ri(3, hard ? 6 : 5);
+    var ok = String(breads * fills);
     return {
       idea: 't7l5-count',
-      q: 'A sandwich shop offers <b>2 breads</b> and <b>4 fillings</b>.<br><b>How many different sandwiches can you make, using one bread and one filling?</b>',
+      q: 'A sandwich shop offers <b>' + breads + ' breads</b> and <b>' + fills + ' fillings</b>.<br><b>How many different sandwiches can you make, using one bread and one filling?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '6', d: 'Multiply the choices instead of adding them.' },
-        { t: '4', d: 'Each of the 4 fillings can go with EITHER bread, so the count is larger.' },
-        { t: '2', d: 'That counts only the breads.' }
-      ], function () { return { t: '24', d: 'Count one bread with one filling: 2 × 4.' }; }),
+        { t: String(breads + fills), d: 'Multiply the choices instead of adding them: ' + breads + ' × ' + fills + '.' },
+        { t: String(fills), d: 'Each of the ' + fills + ' fillings can go with EITHER bread, so the count is larger.' },
+        { t: String(breads), d: 'That counts only the breads.' }
+      ], function () { return { t: String(breads * fills + breads), d: 'Count one bread with one filling: ' + breads + ' × ' + fills + '.' }; }),
       steps: ['Each bread can be paired with each of the 4 fillings', '2 × 4 = 8 sandwiches']
     };
   }
@@ -1497,10 +1522,10 @@ idea: 't7l6-multiply',
         w: ['Flip a coin once', 'Roll a number cube twice', 'Roll one number cube once'],
         d: ['One flip models one child only.', 'A cube has six faces, not two equally likely results.', 'That models one child with six possible results.'] },
       { want: 'picking a red marble from a bag of 3 red and 7 blue, with replacement', ok: 'Use a spinner with 3 red and 7 blue equal sections',
-        w: ['Use a spinner with 1 red and 1 blue section', 'Flip a coin', 'Roll a number cube once'],
+        w: ['Use a spinner with 1 red and 1 blue equal section', 'Flip a coin once for every single marble in the bag', 'Roll a number cube once and count how many sixes'],
         d: ['That gives 1 in 2, not 3 in 10.', 'A coin gives two equally likely results, not 3 in 10.', 'A cube has six faces, not ten outcomes.'] },
       { want: 'a number cube landing on a number greater than 4', ok: 'Use a spinner with 2 winning and 4 losing equal sections',
-        w: ['Use a spinner with 1 winning and 5 losing sections', 'Flip two coins', 'Roll two number cubes and add them'],
+        w: ['Use a spinner with 1 winning and 5 losing equal sections', 'Flip two coins and count the heads', 'Roll two number cubes and add the two numbers'],
         d: ['That gives 1 in 6, not 2 in 6.', 'Two coins give four outcomes, not six equally likely ones.', 'That models a sum, not a single roll.'] },
       { want: 'a basketball player scoring 3 times in a row if she scores 40% of the time', ok: 'Use a spinner that lands on score 40% of the time, and spin it three times',
         w: ['Spin a spinner that lands on score 40% of the time once', 'Flip three coins', 'Roll a number cube three times'],
@@ -1512,7 +1537,7 @@ idea: 't7l6-multiply',
       q: 'You want to simulate the probability of <b>' + row.want + '</b>.<br><b>Which simulation fits?</b>',
       ok: row.ok,
       wrong: fill3(row.ok, row.w.map(function (t, i) { return { t: t, d: row.d[i] }; }),
-        function () { return { t: 'Roll a number cube once', d: 'The model must have the same number of equally likely results as the real situation.' }; }),
+        function () { return { t: 'Roll a number cube once and count how many sixes', d: 'The model must have the same number of equally likely results as the real situation.' }; }),
       steps: ['Write down the real situation and its equally likely results', 'Choose a model with the same results, in the same proportion',
               'Answer: ' + row.ok]
     };
@@ -1896,44 +1921,61 @@ idea: 't7l6-multiply',
     };
   }
   function t7n1B(hard) {
-    var ok = 'Rolling a 7 on a normal die';
+    var S = pick([
+      { ok: 'Rolling a 7 on a normal die', w: ['Rolling a number less than 7 on a normal die', 'Rolling an even number on a normal die, any time', 'Rolling a 3 on a normal die'], why: 'A normal die only has the faces 1 to 6, so a 7 can never come up.' },
+      { ok: 'Getting a 3 when one coin is flipped', w: ['Getting heads when one coin is flipped', 'Getting tails when one coin is flipped', 'Getting heads or tails when one coin is flipped'], why: 'A coin only has two sides, heads and tails, so a 3 can never come up.' },
+      { ok: 'Spinning a 5 on a spinner numbered 1 to 4', w: ['Spinning a 2 on a spinner numbered 1 to 4', 'Spinning an even number on a spinner numbered 1 to 4', 'Spinning a 1 on a spinner numbered 1 to 4'], why: 'The spinner only has the numbers 1 to 4, so a 5 can never come up.' },
+      { ok: 'Picking a green marble from a bag of red and blue marbles', w: ['Picking a red marble from a bag of red and blue marbles', 'Picking a blue marble from a bag of red and blue marbles', 'Picking a marble from a bag of red and blue marbles'], why: 'There are only red and blue marbles in the bag, so green is impossible.' }
+    ]);
+    var ok = S.ok;
     return {
       idea: 't7n1-impossible',
       q: 'Which event is <b>impossible</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Rolling a number less than 7 on a normal die', d: 'Every face (1 to 6) is less than 7, so it is certain.' },
-        { t: 'Rolling an even number on a normal die', d: '2, 4 and 6 are even, so it can happen.' },
-        { t: 'Rolling a 3 on a normal die', d: 'A die has a face with 3, so it can happen.' }
-      ], function () { return { t: 'Rolling a 6 on a normal die', d: 'A die has a 6, so that can happen.' }; }),
-      steps: ['A normal die has the faces 1, 2, 3, 4, 5, 6', 'There is no face with 7', 'So rolling a 7 is impossible']
+        { t: S.w[0], d: S.why },
+        { t: S.w[1], d: S.why },
+        { t: S.w[2], d: S.why }
+      ], function () { return { t: S.w[0], d: S.why }; }),
+      steps: ['Look at what is actually in the situation', S.why, 'So that event can never happen: impossible']
     };
   }
   function t7n1C(hard) {
-    var ok = 'Rolling a number less than 7 on a normal die';
+    var S = pick([
+      { ok: 'Rolling a number less than 7 on a normal die', w: ['Rolling a 6 on a normal die, first time', 'Rolling an even number on a normal die, any time', 'Rolling a 1 on the very first roll of a die'], why: 'A die always shows 1 to 6, and every one of those is less than 7.' },
+      { ok: 'Getting heads or tails when one coin is flipped', w: ['Getting heads when one coin is flipped', 'Getting tails when one coin is flipped', 'Getting heads twice when one coin is flipped'], why: 'Every flip of a coin is either heads or tails, so one of them must happen.' },
+      { ok: 'Spinning a number less than 5 on a spinner numbered 1 to 4', w: ['Spinning a 4 on a spinner numbered 1 to 4', 'Spinning an even number on a spinner numbered 1 to 4', 'Spinning a 1 on a spinner numbered 1 to 4'], why: 'The spinner only shows 1 to 4, and all of those are less than 5.' },
+      { ok: 'Picking a red or a blue marble from a bag of red and blue marbles', w: ['Picking a red marble from a bag of red and blue marbles', 'Picking a blue marble from a bag of red and blue marbles', 'Picking two marbles from a bag of red and blue marbles'], why: 'The bag holds only red and blue marbles, so the pick must be one of them.' }
+    ]);
+    var ok = S.ok;
     return {
       idea: 't7n1-certain',
       q: 'Which event is <b>certain</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Rolling a 6 on a normal die', d: 'A 6 is one face out of six, so it is unlikely, not certain.' },
-        { t: 'Rolling an even number on a normal die', d: '3 of the 6 faces are even, so it is not certain.' },
-        { t: 'Rolling a 1 on a normal die', d: 'That is one face out of six, so it is unlikely.' }
-      ], function () { return { t: 'Rolling a number bigger than 6', d: 'That is impossible, not certain.' }; }),
-      steps: ['A die shows 1 to 6', 'Every one of those is less than 7', 'So the event always happens: certain']
+        { t: S.w[0], d: 'That is only one of the possible results, so it is not certain.' },
+        { t: S.w[1], d: 'That is only some of the possible results, so it is not certain.' },
+        { t: S.w[2], d: 'That is only one of the possible results, so it is not certain.' }
+      ], function () { return { t: S.w[0], d: 'A certain event must cover every possible result.' }; }),
+      steps: ['List every possible result', S.why, 'So that event always happens: certain']
     };
   }
   function t7n1D(hard) {
-    var ok = '0, then 1/2, then 1';
+    var pool = ['0', '0.1', '1/4', '0.3', '1/2', '0.6', '3/4', '0.9', '1'];
+    var vals = { '0': 0, '0.1': 0.1, '1/4': 0.25, '0.3': 0.3, '1/2': 0.5, '0.6': 0.6, '3/4': 0.75, '0.9': 0.9, '1': 1 };
+    var a1 = pick(pool), a2 = pick(pool), a3 = pick(pool);
+    if (a1 === a2 || a2 === a3 || a1 === a3) { a1 = '0'; a2 = '1/2'; a3 = '1'; }
+    var sorted = [a1, a2, a3].sort(function (x, y) { return vals[x] - vals[y]; });
+    var ok = sorted.join(', then ');
     return {
       idea: 't7n1-order-likelihood',
-      q: 'Order these probabilities from <b>least likely to most likely</b>: <b>1/2</b>, <b>0</b>, <b>1</b>',
+      q: 'Order these probabilities from <b>least likely to most likely</b>: <b>' + a1 + '</b>, <b>' + a2 + '</b>, <b>' + a3 + '</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '1, then 1/2, then 0', d: 'That is most likely first. 0 means impossible.' },
-        { t: '1/2, then 0, then 1', d: '0 is impossible, so it comes first.' },
-        { t: '0, then 1, then 1/2', d: '1 is certain, so it comes last.' }
-      ], function () { return { t: '1/2, then 1, then 0', d: '0 = impossible, 1/2 = even chance, 1 = certain.' }; }),
+        { t: [a3, a2, a1].join(', then '), d: 'That is most likely first. 0 means impossible.' },
+        { t: [a2, a1, a3].join(', then '), d: '0 is impossible, so it comes first.' },
+        { t: [a1, a3, a2].join(', then '), d: '1 is certain, so it comes last.' }
+      ], function () { return { t: [a2, a3, a1].join(', then '), d: '0 = impossible, 1/2 = even chance, 1 = certain.' }; }),
       steps: ['0 means impossible', '1/2 means an even chance', '1 means certain']
     };
   }
@@ -1959,9 +2001,9 @@ idea: 't7l6-multiply',
       q: 'Can the probability of an event be <b>1.5</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — if the event is very likely', d: 'The biggest possible probability is 1. 1.5 is impossible.' },
-        { t: 'Yes — it means 150%', d: 'A probability cannot be more than 1, so not 150%.' },
-        { t: 'Only for impossible events', d: 'Impossible is 0. 1.5 is not allowed at all.' }
+        { t: 'Yes — if the event is very likely to happen', d: 'The biggest possible probability is 1. 1.5 is impossible.' },
+        { t: 'Yes — it just means the same as 150 percent', d: 'A probability cannot be more than 1, so not 150%.' },
+        { t: 'Only when the event is quite impossible', d: 'Impossible is 0. 1.5 is not allowed at all.' }
       ], function () { return { t: 'Yes — for a certain event', d: 'A certain event has probability 1, not 1.5.' }; }),
       steps: ['Probability runs from 0 (impossible) to 1 (certain)', '1.5 is bigger than 1', 'So it is not a probability']
     };
@@ -1987,16 +2029,21 @@ idea: 't7l6-multiply',
     };
   }
   function t7n2B(hard) {
-    var ok = '3/6 = 1/2';
+    var kind = pick(['an even number', 'an odd number', 'a prime number', 'a number greater than 4', 'a number less than 3']);
+    var half = (kind === 'an even number' || kind === 'an odd number' || kind === 'a prime number');
+    var ok = half ? '1/2' : '1/3';
+    var ws = half
+      ? [{ t: '1/6', d: 'Count the faces that work: three of the six faces, so 3/6 = 1/2.' },
+         { t: '3/3', d: '3/3 would be certain. Only half the faces work.' },
+         { t: '2/6', d: 'Three faces work, not two: 3/6 = 1/2.' }]
+      : [{ t: '1/6', d: 'Two faces work, so 2/6 = 1/3.' },
+         { t: '2/3', d: 'Two faces out of six, not four: 2/6 = 1/3.' },
+         { t: '3/6', d: 'That is 1/2. Count again: two faces work out of six.' }];
     return {
       idea: 't7n2-even-die',
-      q: 'A normal die is rolled once.<br><b>What is the probability of an even number?</b>',
+      q: 'A normal die is rolled once.<br><b>What is the probability of ' + kind + '?</b>',
       ok: ok,
-      wrong: fill3(ok, [
-        { t: '1/6', d: 'There are three even faces: 2, 4 and 6, so 3 out of 6.' },
-        { t: '3/3', d: '3/3 would be certain. Only half the faces are even.' },
-        { t: '2/6', d: 'The even faces are 2, 4 and 6 — that is 3 faces, not 2.' }
-      ], function () { return { t: '1/2 = 2/6', d: 'Three even faces out of six: 3/6 = 1/2.' }; }),
+      wrong: fill3(ok, ws, function () { return { t: half ? '2/6' : '1/4', d: 'Count the faces that work out of six.' }; }),
       steps: ['Even faces: 2, 4, 6 → 3 faces', 'All faces: 6', 'Probability = 3/6 = 1/2']
     };
   }
@@ -2035,17 +2082,24 @@ idea: 't7l6-multiply',
     };
   }
   function t7n2E(hard) {
-    var ok = '12';
+    var P = pick([
+      { a: 'roll a die', na: 6, b: 'flip a coin', nb: 2 },
+      { a: 'spin a spinner with 4 equal parts', na: 4, b: 'flip a coin', nb: 2 },
+      { a: 'roll a die', na: 6, b: 'spin a spinner with 5 equal parts', nb: 5 },
+      { a: 'flip two coins', na: 4, b: 'roll a die', nb: 6 },
+      { a: 'spin a spinner with 8 equal parts', na: 8, b: 'flip a coin', nb: 2 }
+    ]);
+    var ok = String(P.na * P.nb);
     return {
       idea: 't7n2-count-outcomes',
-      q: 'You roll a die and flip a coin.<br><b>How many different outcomes are possible?</b>',
+      q: 'You ' + P.a + ' and ' + P.b + '.<br><b>How many different outcomes are possible?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '8', d: 'Multiply the choices: 6 faces × 2 sides = 12.' },
-        { t: '6', d: 'That is the die alone. Each face can come with heads or tails: 6 × 2 = 12.' },
-        { t: '2', d: 'That is the coin alone. 6 × 2 = 12.' }
-      ], function () { return { t: '9', d: '6 × 2 = 12 outcomes.' }; }),
-      steps: ['Die: 6 outcomes', 'Coin: 2 outcomes', 'Multiply: 6 × 2 = 12']
+        { t: String(P.na + P.nb), d: 'Multiply the choices, do not add: ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' },
+        { t: String(P.na), d: 'That is the first one alone. Both count: ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' },
+        { t: String(P.nb), d: 'That is the second one alone. ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' }
+      ], function () { return { t: String(P.na * P.nb + P.nb), d: P.na + ' × ' + P.nb + ' = ' + ok + ' outcomes.' }; }),
+      steps: ['First: ' + P.na + ' outcomes', 'Second: ' + P.nb + ' outcomes', 'Multiply: ' + P.na + ' × ' + P.nb + ' = ' + ok]
     };
   }
   function t7n2F(hard) {
@@ -2090,21 +2144,21 @@ idea: 't7l6-multiply',
       wrong: fill3(ok, [
         { t: String(hits), d: 'Divide by the number of spins: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
         { t: String(Math.round((trials / hits) * 100) / 100), d: 'Divide red by the total spins: ' + hits + ' ÷ ' + trials + ' = ' + ok + '.' },
-        { t: String(Math.round((hits / trials) * 100)) + '% of ' + trials, d: 'The probability is a number from 0 to 1: ' + ok + '.' }
+        { t: String(Math.round((hits / trials) * 100)), d: 'That is the percent. A probability is written as a number from 0 to 1: ' + ok + '.' }
       ], function () { return { t: String(Math.round((hits / trials) * 100) / 100 + 0.05), d: hits + ' ÷ ' + trials + ' = ' + ok + '.' }; }),
       steps: ['Red: ' + hits + ' times', 'Spins: ' + trials, 'Probability = ' + hits + ' ÷ ' + trials + ' = ' + ok]
     };
   }
   function t7n3C(hard) {
-    var ok = 'More trials — the estimate gets closer to the real probability';
+    var ok = 'More trials — the estimate gets closer to the truth';
     return {
       idea: 't7n3-more-trials',
       q: 'A student wants a better estimate of the probability of getting a 6 on a die.<br><b>What should the student do?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Roll the die 10 times', d: 'Fewer trials give a wilder estimate. Use many more.' },
-        { t: 'Use a different die', d: 'Changing the die changes the question. Run more trials with the same die.' },
-        { t: 'Stop after the first 6', d: 'Stopping when you like the result is biased. Keep a full count.' }
+        { t: 'Roll the die only 10 times and use that answer', d: 'Fewer trials give a wilder estimate. Use many more.' },
+        { t: 'Use a different die, even one you have not checked', d: 'Changing the die changes the question. Run more trials with the same die.' },
+        { t: 'Stop as soon as you roll the first 6 and use that', d: 'Stopping when you like the result is biased. Keep a full count.' }
       ], function () { return { t: 'Count only the 6s', d: 'Count all trials too: successes ÷ trials.' }; }),
       steps: ['Experimental probability = successes ÷ trials', 'With few trials the answer changes a lot', 'More trials bring it closer to the true probability']
     };
@@ -2125,31 +2179,34 @@ idea: 't7l6-multiply',
     };
   }
   function t7n3E(hard) {
+    var n = pick([5, 10, 20, 50]);
     var ok = 'No — a small number of trials can miss the event';
     return {
       idea: 't7n3-zero-trials',
-      q: 'An event has probability 0 in <b>10 trials</b>.<br><b>Does that prove the event is impossible?</b>',
+      q: 'An event has probability 0 in <b>' + n + ' trials</b>.<br><b>Does that prove the event is impossible?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — it never happened', d: '10 trials is very few. More trials could produce the event.' },
-        { t: 'Yes — probability 0 means impossible', d: 'Experimental probability 0 after 10 trials is just an estimate.' },
-        { t: 'Only if the trials were fair', d: 'Even fair trials can miss a rare event in only 10 tries.' }
-      ], function () { return { t: 'Yes — after 10 trials', d: '10 trials is too few to prove anything is impossible.' }; }),
-      steps: ['Experimental probability = successes ÷ trials', '0 successes in 10 trials gives 0', 'But 10 trials is a small sample, so it is not proof']
+        { t: 'Yes — it never happened in those ' + n + ' trials', d: n + ' trials is very few. More trials could produce the event.' },
+        { t: 'Yes — a probability of 0 always means impossible', d: 'An experimental probability of 0 after ' + n + ' trials is only an estimate.' },
+        { t: 'Only if all ' + n + ' trials were completely fair', d: 'Even fair trials can miss a rare event in only ' + n + ' tries.' }
+      ], function () { return { t: 'Yes — after ' + n + ' trials', d: n + ' trials is too few to prove anything is impossible.' }; }),
+      steps: ['Experimental probability = successes ÷ trials', '0 successes in ' + n + ' trials gives 0', 'But ' + n + ' trials is a small sample, so it is not proof']
     };
   }
   function t7n3F(hard) {
+    var n = pick([20, 30, 50, 100]);
+    var a = ri(2, 9), b = Math.max(1, a - pick([2, 3, 4]));
     var ok = 'Random variation — each set of trials can differ';
     return {
       idea: 't7n3-different-results',
-      q: 'Two students each roll a die 30 times. One gets 7 sixes and the other gets 3.<br><b>Why are the results different?</b>',
+      q: 'Two students each roll a die <b>' + n + ' times</b>. One gets <b>' + a + ' sixes</b> and the other gets <b>' + b + '</b>.<br><b>Why are the results different?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'One of them made a mistake', d: 'Both can be right. Random results differ from one set of trials to another.' },
-        { t: 'The die is loaded', d: 'There is no evidence of that. Small samples vary a lot.' },
-        { t: 'The probability changed', d: 'The real probability stays 1/6. The estimates differ because of chance.' }
-      ], function () { return { t: 'One student counted wrong', d: 'Random variation explains it: 7 and 3 can both happen in 30 rolls.' }; }),
-      steps: ['Each set of 30 rolls is a small sample', 'Small samples vary', 'So different counts are expected']
+        { t: 'One of them must have made a counting mistake', d: 'Both can be right. Random results differ from one set of trials to another.' },
+        { t: 'The die must be loaded towards sixes', d: 'There is no evidence of that. Small samples vary a lot.' },
+        { t: 'The probability itself changed between the two', d: 'The real probability stays 1/6. The estimates differ because of chance.' }
+      ], function () { return { t: 'One student counted wrong', d: 'Random variation explains it: ' + a + ' and ' + b + ' can both happen in ' + n + ' rolls.' }; }),
+      steps: ['Each set of ' + n + ' rolls is a sample', 'Samples vary', 'So different counts are expected']
     };
   }
   moreIdeas(LbyCode(T7, '7-3').gen, [t7n3A, t7n3B, t7n3C, t7n3D, t7n3E, t7n3F]);
@@ -2179,16 +2236,16 @@ idea: 't7l6-multiply',
       q: 'A model gives P(A) = <b>' + a + '</b>, P(B) = <b>' + b + '</b>, P(C) = <b>' + c + '</b>.<br><b>Is the model fair?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — they add to 1', d: 'They do add to 1, but a fair model needs equal probabilities: ' + a + ', ' + b + ' and ' + c + ' are not equal.' },
-        { t: 'Yes — there are three outcomes', d: 'Fair means equal chances. Here the chances are different.' },
-        { t: 'No — they do not add to 1', d: 'They do add to 1: ' + a + ' + ' + b + ' + ' + c + ' = 1. The problem is that they are not equal.' }
+        { t: 'Yes — because the three probabilities add to 1', d: 'They do add to 1, but a fair model needs equal probabilities: ' + a + ', ' + b + ' and ' + c + ' are not equal.' },
+        { t: 'Yes — there are three outcomes, so it is fair', d: 'Fair means equal chances. Here the chances are different.' },
+        { t: 'No — the three probabilities do not add to 1', d: 'They do add to 1: ' + a + ' + ' + b + ' + ' + c + ' = 1. The problem is that they are not equal.' }
       ], function () { return { t: 'Yes — every probability is positive', d: 'Fair needs equal probabilities, and these are not equal.' }; }),
       steps: ['Add them: ' + a + ' + ' + b + ' + ' + c + ' = 1', 'A fair model has equal probabilities', a + ', ' + b + ' and ' + c + ' are not equal, so it is not fair']
     };
   }
   function t7n4C(hard) {
     var n = pick([4, 5, 10, 8]);
-    var ok = String(Math.round((1 / n) * 100) / 100);
+    var ok = '1/' + n;
     return {
       idea: 't7n4-equal-outcomes',
       q: 'A model has <b>' + n + ' equally likely outcomes</b>.<br><b>What is the probability of each outcome?</b>',
@@ -2196,27 +2253,30 @@ idea: 't7l6-multiply',
       wrong: fill3(ok, [
         { t: String(n), d: 'A probability cannot be bigger than 1. It is 1 ÷ ' + n + ' = ' + ok + '.' },
         { t: '1', d: '1 is certain. Each outcome is one of ' + n + ': ' + ok + '.' },
-        { t: String(Math.round((1 / (n + 1)) * 100) / 100), d: 'There are ' + n + ' outcomes: 1 ÷ ' + n + ' = ' + ok + '.' }
-      ], function () { return { t: String(Math.round((1 / n) * 100) / 100 + 0.05), d: '1 ÷ ' + n + ' = ' + ok + '.' }; }),
+        { t: '1/' + (n + 1), d: 'There are ' + n + ' outcomes: 1 ÷ ' + n + ' = ' + ok + '.' }
+      ], function () { return { t: '1/' + (n - 1), d: '1 ÷ ' + n + ' = ' + ok + '.' }; }),
       steps: ['Equally likely means they share the probability equally', '1 ÷ ' + n + ' = ' + ok, 'Answer: ' + ok]
     };
   }
   function t7n4D(hard) {
+    var tri = pick([[0.2, 0.3, 0.6], [0.5, 0.4, 0.3], [0.6, 0.5, 0.1], [0.4, 0.4, 0.4]]);
+    var tot = Math.round((tri[0] + tri[1] + tri[2]) * 10) / 10;
     var ok = 'No — they add to more than 1';
     return {
       idea: 't7n4-sum-not-one',
-      q: 'A model gives the probabilities <b>0.2</b>, <b>0.3</b> and <b>0.6</b>.<br><b>Is it a valid probability model?</b>',
+      q: 'A model gives the probabilities <b>' + tri[0] + '</b>, <b>' + tri[1] + '</b> and <b>' + tri[2] + '</b>.<br><b>Is it a valid probability model?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — every number is between 0 and 1', d: 'Each one is fine, but together they add to 1.1, not 1.' },
-        { t: 'Yes — there are three outcomes', d: 'The number of outcomes does not matter. The total must be 1.' },
-        { t: 'No — one of them is too big', d: 'No single value is too big. The total 1.1 is the problem.' }
-      ], function () { return { t: 'Yes — they add to 1', d: '0.2 + 0.3 + 0.6 = 1.1, which is more than 1.' }; }),
-      steps: ['Add them: 0.2 + 0.3 + 0.6 = 1.1', 'A model must add to 1', '1.1 > 1, so it is not valid']
+        { t: 'Yes — every number is between 0 and 1', d: 'Each one is fine, but together they add to ' + tot + ', not 1.' },
+        { t: 'Yes — there are three outcomes, so it is fair', d: 'The number of outcomes does not matter. The total must be 1.' },
+        { t: 'No — one of them is too big', d: 'No single value is too big. The total ' + tot + ' is the problem.' }
+      ], function () { return { t: 'Yes — because the three probabilities add to 1', d: tri.join(' + ') + ' = ' + tot + ', which is more than 1.' }; }),
+      steps: ['Add them: ' + tri.join(' + ') + ' = ' + tot, 'A model must add to 1', tot + ' > 1, so it is not valid']
     };
   }
   function t7n4E(hard) {
-    var ok = '0.5, 0.25, 0.25 — they add to 1';
+    var good = pick([[0.5, 0.25, 0.25], [0.4, 0.3, 0.3], [0.2, 0.5, 0.3], [0.6, 0.2, 0.2], [0.1, 0.4, 0.5], [0.7, 0.2, 0.1]]);
+    var ok = good.join(', ') + ' — they add to 1';
     return {
       idea: 't7n4-which-valid',
       q: 'Which set of probabilities is a <b>valid model</b>?',
@@ -2226,7 +2286,7 @@ idea: 't7l6-multiply',
         { t: '0.6, 0.5, 0.1 — they are all less than 1', d: 'They add to 1.2, which is more than 1.' },
         { t: '1.2, 0.1, 0.1 — the total is 1.4', d: 'A probability cannot be bigger than 1, and the total must be 1.' }
       ], function () { return { t: '0.7, 0.2, 0.2 — they are all positive', d: '0.7 + 0.2 + 0.2 = 1.1, not 1.' }; }),
-      steps: ['Each probability must be from 0 to 1', 'All of them together must add to 1', '0.5 + 0.25 + 0.25 = 1, so that set is valid']
+      steps: ['Each probability must be from 0 to 1', 'All of them together must add to 1', good.join(' + ') + ' = 1, so that set is valid']
     };
   }
   function t7n4F(hard) {
@@ -2249,31 +2309,40 @@ idea: 't7l6-multiply',
 
   /* ---- 7-5 ---- */
   function t7n5A(hard) {
-    var ok = '36';
+    var P = pick([
+      { a: 'a coin', na: 2, b: 'a normal die', nb: 6 },
+      { a: 'a normal die', na: 6, b: 'a second normal die', nb: 6 },
+      { a: 'a coin', na: 2, b: 'a spinner with 8 equal parts', nb: 8 },
+      { a: 'a spinner with 4 equal parts', na: 4, b: 'a normal die', nb: 6 },
+      { a: 'a spinner with 5 equal parts', na: 5, b: 'a normal die', nb: 6 }
+    ]);
+    var ok = String(P.na * P.nb);
     return {
       idea: 't7n5-two-dice',
-      q: 'Two dice are rolled.<br><b>How many outcomes are in the sample space?</b>',
+      q: 'You use <b>' + P.a + '</b> and <b>' + P.b + '</b>.<br><b>How many outcomes are in the sample space?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '12', d: 'Adding does not count combinations. Multiply: 6 × 6 = 36.' },
-        { t: '6', d: 'That is one die. Both dice count: 6 × 6 = 36.' },
-        { t: '18', d: 'Multiply, do not double: 6 × 6 = 36.' }
-      ], function () { return { t: '24', d: '6 × 6 = 36 outcomes.' }; }),
-      steps: ['First die: 6 outcomes', 'Second die: 6 outcomes', '6 × 6 = 36']
+        { t: String(P.na + P.nb), d: 'Adding does not count combinations. Multiply: ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' },
+        { t: String(P.na), d: 'That is only the first one. Both count: ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' },
+        { t: String(2 * (P.na + P.nb)), d: 'Multiply the outcomes, do not add and double: ' + P.na + ' × ' + P.nb + ' = ' + ok + '.' }
+      ], function () { return { t: String(P.na * P.nb + P.na), d: P.na + ' × ' + P.nb + ' = ' + ok + ' outcomes.' }; }),
+      steps: ['First: ' + P.na + ' outcomes', 'Second: ' + P.nb + ' outcomes', P.na + ' × ' + P.nb + ' = ' + ok]
     };
   }
   function t7n5B(hard) {
-    var ok = '4';
+    var n = pick([2, 3, 4]);
+    var ok = n === 2 ? '4' : (n === 3 ? '8' : '16');
+    var W = { 2: 'Two', 3: 'Three', 4: 'Four' }[n];
     return {
       idea: 't7n5-two-coins',
-      q: 'Two coins are flipped.<br><b>How many outcomes are possible?</b>',
+      q: W + ' coins are flipped.<br><b>How many outcomes are possible?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '2', d: 'That is one coin. Each coin doubles the outcomes: 2 × 2 = 4.' },
-        { t: '3', d: 'The outcomes are HH, HT, TH, TT — that is 4.' },
-        { t: '8', d: 'Two coins give 2 × 2 = 4 outcomes.' }
-      ], function () { return { t: '6', d: '2 × 2 = 4 outcomes.' }; }),
-      steps: ['First coin: 2 outcomes', 'Second coin: 2 outcomes', '2 × 2 = 4']
+        { t: '2', d: 'That is one coin. Each extra coin doubles the outcomes: 2^' + n + ' = ' + ok + '.' },
+        { t: String(n + 1), d: 'Count every order, not just how many heads: ' + ok + ' outcomes.' },
+        { t: String(n === 4 ? 8 : 6), d: 'Double each time, do not add: 2^' + n + ' = ' + ok + '.' }
+      ], function () { return { t: String(n * n), d: '2^' + n + ' = ' + ok + ' outcomes.' }; }),
+      steps: ['Each coin: 2 outcomes', n + ' coins: 2 × 2' + (n >= 3 ? ' × 2' : '') + (n === 4 ? ' × 2' : ''), '2^' + n + ' = ' + ok]
     };
   }
   function t7n5C(hard) {
@@ -2307,31 +2376,35 @@ idea: 't7l6-multiply',
     };
   }
   function t7n5E(hard) {
-    var ok = '6';
+    var k = pick([4, 5, 6, 7, 8, 9, 10]);
+    var cnt = { 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3 }[k];
+    var ok = String(cnt);
     return {
       idea: 't7n5-sum-seven',
-      q: 'Two dice are rolled.<br><b>How many outcomes give a total of 7?</b>',
+      q: 'Two dice are rolled.<br><b>How many outcomes give a total of ' + k + '?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '7', d: 'The pairs are 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 — that is 6.' },
-        { t: '3', d: 'Both orders count: 1+6 and 6+1 are different outcomes. There are 6 in total.' },
-        { t: '12', d: 'There are 36 outcomes in total, and 6 of them give 7.' }
-      ], function () { return { t: '5', d: 'List them: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 = 6 outcomes.' }; }),
-      steps: ['List the pairs: 1+6, 2+5, 3+4', 'And the reverse: 4+3, 5+2, 6+1', 'That is 6 outcomes']
+        { t: String(k), d: 'The total is not the count. List the pairs that add to ' + k + ' — there are ' + cnt + '.' },
+        { t: String(cnt + 1), d: 'Count the pairs again, including both orders — there are ' + cnt + '.' },
+        { t: String(36 - cnt), d: 'That is how many do NOT give ' + k + '. There are 36 outcomes in all.' }
+      ], function () { return { t: String(cnt - 1), d: 'List every pair that adds to ' + k + ': there are ' + cnt + ' of them.' }; }),
+      steps: ['List every pair that adds to ' + k, 'Count them, and count both orders', 'That is ' + cnt + ' outcomes']
     };
   }
   function t7n5F(hard) {
-    var ok = '3';
+    var side = pick(['heads', 'tails']);
+    var cond = pick([{ n: 'an even number', list: [2, 4, 6] }, { n: 'an odd number', list: [1, 3, 5] }, { n: 'a number greater than 4', list: [5, 6] }]);
+    var ok = String(cond.list.length);
     return {
       idea: 't7n5-coin-die',
-      q: 'You flip a coin and roll a die.<br><b>How many outcomes have heads AND an even number?</b>',
+      q: 'You flip a coin and roll a die.<br><b>How many outcomes have ' + side + ' AND ' + cond.n + '?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '6', d: 'Even numbers on a die are 2, 4, 6 — that is 3, and heads is fixed.' },
-        { t: '12', d: 'That is all the outcomes (2 × 6). Only 3 have heads and an even number.' },
-        { t: '2', d: 'The even faces are 2, 4 and 6 — three of them.' }
-      ], function () { return { t: '4', d: 'H2, H4, H6 — that is 3 outcomes.' }; }),
-      steps: ['Heads is fixed', 'Even faces: 2, 4, 6 → 3 faces', 'So 3 outcomes: H2, H4, H6']
+        { t: '6', d: 'That is every face of the die. ' + side + ' is fixed, so only the faces that are ' + cond.n + ' count.' },
+        { t: '12', d: 'That is all the outcomes (2 × 6). Only ' + ok + ' have ' + side + ' and ' + cond.n + '.' },
+        { t: '2', d: 'The faces that are ' + cond.n + ' are ' + cond.list.join(', ') + ' — that is ' + ok + '.' }
+      ], function () { return { t: String(cond.list.length + 1), d: cond.list.join(', ') + ' — that is ' + ok + ' outcomes.' }; }),
+      steps: [side + ' is fixed', 'Faces that are ' + cond.n + ': ' + cond.list.join(', '), 'So ' + ok + ' outcomes']
     };
   }
   moreIdeas(LbyCode(T7, '7-5').gen, [t7n5A, t7n5B, t7n5C, t7n5D, t7n5E, t7n5F]);
@@ -2353,24 +2426,29 @@ idea: 't7l6-multiply',
     };
   }
   function t7n6B(hard) {
-    var ok = '1/4';
+    var n = pick([2, 3]), face = pick(['heads', 'tails']);
+    var ok = n === 2 ? '1/4' : '1/8';
+    var ws = n === 2
+      ? [{ t: '1/2', d: 'That is one coin. Multiply both: 1/2 × 1/2 = 1/4.' },
+         { t: '1/3', d: 'The outcomes are HH, HT, TH, TT, so 1 out of 4.' },
+         { t: '2/4', d: 'Only HH works: 1/2 × 1/2 = 1/4.' }]
+      : [{ t: '1/4', d: 'Three coins, not two: 1/2 × 1/2 × 1/2 = 1/8.' },
+         { t: '1/6', d: 'There are 8 outcomes, not 6: 1/2 × 1/2 × 1/2 = 1/8.' },
+         { t: '3/8', d: 'Only one of the 8 outcomes is all ' + face + '.' }];
     return {
       idea: 't7n6-two-coins',
-      q: 'Two fair coins are flipped.<br><b>What is the probability of two heads?</b>',
+      q: (n === 2 ? 'Two' : 'Three') + ' fair coins are flipped.<br><b>What is the probability of ' + (n === 2 ? 'two ' : 'three ') + face + '?</b>',
       ok: ok,
-      wrong: fill3(ok, [
-        { t: '1/2', d: 'That is one coin. Multiply both: 1/2 × 1/2 = 1/4.' },
-        { t: '1/3', d: 'The outcomes are HH, HT, TH, TT, so 1 out of 4.' },
-        { t: '2/4', d: 'Only HH works: 1/2 × 1/2 = 1/4.' }
-      ], function () { return { t: '1/8', d: '1/2 × 1/2 = 1/4.' }; }),
-      steps: ['P(heads) on one coin = 1/2', '1/2 × 1/2 = 1/4', 'Answer: 1/4']
+      wrong: fill3(ok, ws, function () { return { t: n === 2 ? '1/8' : '1/4', d: 'Multiply 1/2 once for each coin.' }; }),
+      steps: ['P(' + face + ') on one coin = 1/2', (n === 2 ? '1/2 × 1/2 = 1/4' : '1/2 × 1/2 × 1/2 = 1/8'), 'Answer: ' + ok]
     };
   }
   function t7n6C(hard) {
+    var f = pick([1, 2, 3, 4, 5, 6]);
     var ok = '1/36';
     return {
       idea: 't7n6-double-six',
-      q: 'A die is rolled twice.<br><b>What is the probability of a 6 and then another 6?</b>',
+      q: 'A die is rolled twice.<br><b>What is the probability of a ' + f + ' and then another ' + f + '?</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: '1/6', d: 'That is one roll. Both rolls count: 1/6 × 1/6 = 1/36.' },
@@ -2381,17 +2459,23 @@ idea: 't7l6-multiply',
     };
   }
   function t7n6D(hard) {
-    var ok = '1/6';
+    var C = pick([
+      { a: '1/2', b: '1/3', ok: '1/6', sum: '5/6', w1: '2/5', w2: '1/5' },
+      { a: '1/2', b: '1/4', ok: '1/8', sum: '3/4', w1: '2/6', w2: '1/6' },
+      { a: '1/3', b: '1/3', ok: '1/9', sum: '2/3', w1: '2/6', w2: '1/6' },
+      { a: '1/4', b: '1/2', ok: '1/8', sum: '3/4', w1: '1/6', w2: '2/8' },
+      { a: '1/2', b: '1/5', ok: '1/10', sum: '7/10', w1: '2/7', w2: '1/7' }
+    ]);
     return {
       idea: 't7n6-fractions',
-      q: 'A and B are independent. P(A) = <b>1/2</b> and P(B) = <b>1/3</b>.<br><b>What is P(A and B)?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: '2/5', d: 'Multiply, do not add: 1/2 × 1/3 = 1/6.' },
-        { t: '1/5', d: 'Multiply the fractions: 1/2 × 1/3 = 1/6.' },
-        { t: '1/3', d: 'Both must happen: 1/2 × 1/3 = 1/6.' }
-      ], function () { return { t: '1/2', d: '1/2 × 1/3 = 1/6.' }; }),
-      steps: ['Multiply: 1/2 × 1/3', '1 × 1 = 1 and 2 × 3 = 6', 'Answer: 1/6']
+      q: 'A and B are independent. P(A) = <b>' + C.a + '</b> and P(B) = <b>' + C.b + '</b>.<br><b>What is P(A and B)?</b>',
+      ok: C.ok,
+      wrong: fill3(C.ok, [
+        { t: C.sum, d: 'Multiply, do not add: ' + C.a + ' × ' + C.b + ' = ' + C.ok + '.' },
+        { t: C.w1, d: 'Multiply the fractions: ' + C.a + ' × ' + C.b + ' = ' + C.ok + '.' },
+        { t: C.w2, d: 'Both must happen, so multiply: ' + C.a + ' × ' + C.b + ' = ' + C.ok + '.' }
+      ], function () { return { t: C.a, d: C.a + ' × ' + C.b + ' = ' + C.ok + '.' }; }),
+      steps: ['Multiply: ' + C.a + ' × ' + C.b, 'Multiply the tops, then the bottoms', 'Answer: ' + C.ok]
     };
   }
   function t7n6E(hard) {
@@ -2427,17 +2511,18 @@ idea: 't7l6-multiply',
     };
   }
   function t7n7B(hard) {
-    var ok = 'A random whole number from 1 to 100, success if it is 30 or less';
+    var p = pick([20, 25, 30, 40, 60, 75]);
+    var ok = 'A whole number from 1 to 100, success if it is ' + p + ' or less';
     return {
       idea: 't7n7-choose-model',
-      q: 'Which simulation models an event with probability <b>30%</b>?',
+      q: 'Which simulation models an event with probability <b>' + p + '%</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'A random whole number from 1 to 30', d: 'That makes every trial a success. Use 1 to 100 and count 30 of them.' },
-        { t: 'A coin flip', d: 'A coin gives 50%, not 30%.' },
-        { t: 'A die showing a 6', d: 'That is 1/6 ≈ 17%, not 30%.' }
-      ], function () { return { t: 'A random number from 1 to 6', d: '1 to 6 gives 1/6. Use 1 to 100 with 30 successes.' }; }),
-      steps: ['30% means 30 out of 100', 'Use a random number from 1 to 100', 'Success if the number is 30 or less']
+        { t: 'A random whole number from 1 to ' + p + ', success on every one', d: 'That makes every trial a success. Use 1 to 100 and count ' + p + ' of them.' },
+        { t: 'A coin flip, with heads counted as success and nothing else', d: 'A coin gives 50%, not ' + p + '%.' },
+        { t: 'A die showing a 6, which happens about one time in six', d: 'That is 1/6 ≈ 17%, not ' + p + '%.' }
+      ], function () { return { t: 'A random number from 1 to 6', d: '1 to 6 gives 1/6. Use 1 to 100 with ' + p + ' successes.' }; }),
+      steps: [p + '% means ' + p + ' out of 100', 'Use a random number from 1 to 100', 'Success if the number is ' + p + ' or less']
     };
   }
   function t7n7C(hard) {
@@ -2462,25 +2547,30 @@ idea: 't7l6-multiply',
       q: 'Why should a simulation use <b>many trials</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'It makes the simulation faster', d: 'More trials take longer. They are used because the estimate gets closer to the truth.' },
-        { t: 'It changes the real probability', d: 'The real probability never changes. More trials give a better estimate of it.' },
-        { t: 'It removes the need for a model', d: 'A model is still needed. More trials only improve the estimate.' }
+        { t: 'It makes the simulation run much faster', d: 'More trials take longer. They are used because the estimate gets closer to the truth.' },
+        { t: 'It slowly changes the real probability itself', d: 'The real probability never changes. More trials give a better estimate of it.' },
+        { t: 'It removes any need for a model at all', d: 'A model is still needed. More trials only improve the estimate.' }
       ], function () { return { t: 'It makes the answer exact', d: 'More trials make the estimate closer, not exact.' }; }),
       steps: ['Each trial is random', 'With few trials the estimate changes a lot', 'Many trials bring it close to the real probability']
     };
   }
   function t7n7E(hard) {
-    var ok = 'A random whole number 1 or 2, success on 1';
+    var T = pick([
+      { p: '1/2', ok: 'A random whole number 1 or 2, success on 1', w: ['A random whole number from 1 to 6', 'A random whole number from 1 to 3', 'A random whole number from 1 to 100, success on 50'], fb: 'A random number from 1 to 10' },
+      { p: '1/4', ok: 'A random whole number from 1 to 4, success on 1', w: ['A random whole number from 1 to 6', 'A random whole number from 1 to 3', 'A random whole number from 1 to 100, success on 50'], fb: 'A random number from 1 to 2' },
+      { p: '1/5', ok: 'A random whole number from 1 to 5, success on 1', w: ['A random whole number from 1 to 6', 'A random whole number from 1 to 3', 'A random whole number from 1 to 100, success on 50'], fb: 'A random number from 1 to 10' },
+      { p: '1/10', ok: 'A random whole number from 1 to 10, success on 1', w: ['A random whole number from 1 to 6', 'A random whole number from 1 to 3', 'A random whole number from 1 to 100, success on 50'], fb: 'A random number from 1 to 5' }
+    ]);
     return {
       idea: 't7n7-coin-model',
-      q: 'Which simulation models a <b>fair coin</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'A random whole number from 1 to 6', d: 'That gives 1/6, not 1/2.' },
-        { t: 'A random whole number from 1 to 3', d: 'That gives 1/3, not 1/2.' },
-        { t: 'A random whole number from 1 to 100, success on 50', d: 'That gives 1/100, not 1/2.' }
-      ], function () { return { t: 'A random number from 1 to 10', d: 'Two equally likely outcomes are needed: 1 or 2.' }; }),
-      steps: ['A fair coin has 2 equally likely outcomes', 'Each has probability 1/2', 'So use 1 or 2 and count one of them']
+      q: 'Which simulation models an event with probability <b>' + T.p + '</b>?',
+      ok: T.ok,
+      wrong: fill3(T.ok, [
+        { t: T.w[0], d: 'That gives 1/6, not ' + T.p + '.' },
+        { t: T.w[1], d: 'That gives 1/3, not ' + T.p + '.' },
+        { t: T.w[2], d: 'That gives 1/100, not ' + T.p + '.' }
+      ], function () { return { t: T.fb, d: 'You need ' + T.p + ' of the outcomes to count as success.' }; }),
+      steps: ['The simulation must give the same probability', 'Model: ' + T.ok, 'So the chance matches ' + T.p]
     };
   }
   moreIdeas(LbyCode(T7, '7-7').gen, [t7n7A, t7n7B, t7n7C, t7n7D, t7n7E]);

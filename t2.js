@@ -45,22 +45,46 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   }
 
   /* 3 distinct wrong choices, never equal to ok */
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -75,7 +99,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-1 Connect Ratios, Rates, and Unit Rates ═══════════ */
   T2.lessons.push({
-    id: 't2l1', code: '2-1', video: '16r-xQP23_M', title: 'Connect Ratios, Rates, and Unit Rates',
+    id: 't2l1', code: '2-1', video: 'ubYopKwlzqQ', title: 'Connect Ratios, Rates, and Unit Rates',
     sub: 'Ratios · Rates · Unit rates · Better buys',
     calc: true,
     hintA: '🧭 A unit rate is the value of ONE unit. Divide the top number by the bottom number.',
@@ -273,7 +297,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-2 Identify Unit Rates from Ratios of Fractions ═══════════ */
   T2.lessons.push({
-    id: 't2l2', code: '2-2', video: 'XJn2q7yd09A', title: 'Identify Unit Rates from Ratios of Fractions',
+    id: 't2l2', code: '2-2', video: 'otTyWgkEJMU', title: 'Identify Unit Rates from Ratios of Fractions',
     sub: 'Complex fractions · Keep–Change–Flip · Reciprocals',
     calc: false,
     hintA: '🧭 The fraction bar means division. A fraction over a fraction is just top ÷ bottom.',
@@ -363,6 +387,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         var d1 = ri(2, 9), n1 = ri(1, 7);
         var g0 = gcd(n1, d1);
         n1 /= g0; d1 /= g0;
+        if (n1 === d1) d1 = d1 + 1;          /* a fraction is never written 1/1 */
         var Q = pick([2, 3, 4, 5, 6, 8, 9, 12]);
         /* second fraction = first / Q = n1 / (d1*Q) */
         var n2 = n1, d2 = d1 * Q;
@@ -499,7 +524,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-3 Understand Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l3', code: '2-3', video: 'vkMvgS6-CZQ', title: 'Understand Proportional Relationships',
+    id: 't2l3', code: '2-3', video: '3bNxOcrQAWg', title: 'Understand Proportional Relationships',
     sub: 'Equivalent ratios · Proportions · Cross products',
     calc: true,
     hintA: '🧭 Equivalent ratios: multiply or divide BOTH numbers by the same number.',
@@ -734,7 +759,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-4 Describe Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l4', code: '2-4', video: 'Vif883GgYYI', title: 'Describe Proportional Relationships',
+    id: 't2l4', code: '2-4', video: 'tulNeO6BsJ4', title: 'Describe Proportional Relationships',
     sub: 'Constant of proportionality · The equation y = kx · Tables',
     calc: true,
     hintA: '🧭 In y = kx, take any row and divide y ÷ x to find k (the constant of proportionality).',
@@ -877,9 +902,9 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
             fig: fig({ k: 'table', a: { head: ['x', 'y'], rows: [[String(xa), String(ya)], [String(xb), String(yb)], [String(xc), String(yc)]], hi: ['0,1', '1,1', '2,1'] } }),
             ok: okP,
             wrong: fill3(okP, [
-              { t: prop ? 'Proportional — y is always bigger' : 'Proportional — y grows with x', d: 'Growing together is not enough — y ÷ x must be the SAME in every row: ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100) + ' but ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100) + '.' },
-              { t: 'Proportional — every table is', d: 'Only tables where y ÷ x never changes are proportional.' },
-              { t: 'Not proportional — x and y in a table', d: 'Test the rows: divide y ÷ x in every row and compare.' }
+              { t: prop ? 'Not proportional — y − x is not constant' : 'Proportional — y grows as x grows', d: 'Growing together is not enough — y ÷ x must be the SAME in every row: ' + ya + ' ÷ ' + xa + ' = ' + (Math.round(ya / xa * 100) / 100) + ' but ' + yb + ' ÷ ' + xb + ' = ' + (Math.round(yb / xb * 100) / 100) + '.' },
+              { t: prop ? 'Not proportional — the rows go up' : 'Proportional — the rows are in order', d: 'A proportional table can go up too; what matters is that y ÷ x never changes.' },
+              { t: prop ? 'Not proportional — x starts above 0' : 'Proportional — y is bigger than x', d: 'Test the rows: divide y ÷ x in every row and compare.' }
             ], function () { return prop ? { t: 'Not proportional', d: 'All rows give k = ' + kk + ' — that is the definition of proportional.' } : { t: 'Proportional', d: ya + ' ÷ ' + xa + ' ≠ ' + yb + ' ÷ ' + xb + ' — k changes.' }; }),
             steps: ['Row (' + xa + ', ' + ya + '): ' + ya + ' ÷ ' + xa + ' ' + eqs(ya / xa), 'Row (' + xb + ', ' + yb + '): ' + yb + ' ÷ ' + xb + ' ' + eqs(yb / xb), (prop ? 'Same k every row → proportional (y = ' + kk + 'x)' : 'k changes → not proportional')]
           };
@@ -963,7 +988,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-5 Graph Proportional Relationships ═══════════ */
   T2.lessons.push({
-    id: 't2l5', code: '2-5', video: 'qsPF13JbvgM', title: 'Graph Proportional Relationships',
+    id: 't2l5', code: '2-5', video: 'LauS-1NB9eo', title: 'Graph Proportional Relationships',
     sub: 'Straight lines through the origin · Constant of proportionality · Comparing graphs',
     calc: true,
     hintA: '🧭 The graph of y = kx is a straight line through the origin (0, 0), and k is the constant of proportionality.',
@@ -1132,7 +1157,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
         var X4 = ri(2, 9), k4 = ri(2, 8), Y4 = k4 * X4;
         var ok4 = String(k4);
         return {
-          q: 'The point (' + X4 + ', ' + Y4 + ') is on the line y = kx. Find k, then check whether (' + (X4 * 2) + ', ' + (Y4 * 2) + ') is also on the line.',
+          q: 'The point (' + X4 + ', ' + Y4 + ') is on the line y = kx.<br><b>What is k?</b>',
           ok: ok4,
           wrong: fill3(ok4, [
             { t: String(X4), d: 'k = y ÷ x = ' + Y4 + ' ÷ ' + X4 + ' = ' + k4 + '.' },
@@ -1202,7 +1227,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
 
   /* ═══════════ 2-6 Apply Proportional Reasoning to Solve Problems ═══════════ */
   T2.lessons.push({
-    id: 't2l6', code: '2-6', video: 'A5QXujtMsic', title: 'Apply Proportional Reasoning to Solve Problems',
+    id: 't2l6', code: '2-6', video: 'Yk2Q0S4Ow7w', title: 'Apply Proportional Reasoning to Solve Problems',
     sub: 'Scale up and down · unit rate first · multi-step proportional problems',
     calc: true,
     hintA: '🧭 Find the multiplier first: how many times bigger is the new amount than the old one?',
@@ -1513,7 +1538,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   /* ---- 2-2 ---- */
   function t2n2A(hard) {
     var a = ri(1, 3), b = ri(2, 4), c = ri(1, 3), d = ri(2, 4);
-    var ok = fstr(a * d, b * c) + ' pages per minute';
+    var ok = fstr(a * d, b * c) + ((a * d) === (b * c) ? ' page per minute' : ' pages per minute');
     return {
       idea: 't2n2-frac-rate',
       q: 'A printer prints <b>' + fstr(a, b) + ' page</b> in <b>' + fstr(c, d) + ' minute</b>.<br><b>What is the rate in pages per minute?</b>',
@@ -1595,7 +1620,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
   }
   function t2n2F(hard) {
     var den = pick([4, 3, 2]), num = ri(1, den - 1), den2 = pick([8, 6, 4]);
-    var ok = fstr(num * den2, den * 1);
+    var ok = fstr(num * den, den2);
     return {
       idea: 't2n2-servings-frac',
       q: 'How many <b>1/' + den + '-cup</b> servings are in <b>' + fstr(num, den2) + ' cup</b>?',
@@ -1627,7 +1652,7 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
     };
   }
   function t2n2H(hard) {
-    var a = ri(1, 4), b = ri(2, 5), c = ri(1, 3), d = ri(2, 5);
+    var a = ri(1, 4), b = ri(2, 5), d = ri(2, 5), c = ri(1, d - 1);
     var ok = 'It is bigger than ' + fstr(a, b);
     return {
       idea: 't2n2-divide-small',
@@ -1853,9 +1878,9 @@ function g7mi(v) { return Number(v) <= 1 ? ' mile per hour' : ' miles per hour';
       q: 'A proportional graph passes through <b>(' + x + ', ' + (k * x) + ')</b>.<br><b>Does it pass through (0, 0)?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'No — it only passes through the marked point', d: 'The line is y = ' + k + 'x. When x = 0, y = ' + k + ' × 0 = 0.' },
+        { t: 'No — it passes only through the one point that is marked', d: 'The line is y = ' + k + 'x. When x = 0, y = ' + k + ' × 0 = 0.' },
         { t: 'No — it passes through (0, ' + (k * x) + ')', d: 'That is the marked point. At x = 0, y = 0.' },
-        { t: 'Only if k is 1', d: 'k is ' + k + ' here, and still y = ' + k + ' × 0 = 0.' }
+        { t: 'Only if the constant k happens to be exactly 1', d: 'k is ' + k + ' here, and still y = ' + k + ' × 0 = 0.' }
       ], function () { return { t: 'No — it passes through (' + x + ', 0)', d: 'At x = 0, y = ' + k + ' × 0 = 0, so the point is (0, 0).' }; }),
       steps: ['The line is y = kx with k = ' + (k * x) + ' ÷ ' + x + ' = ' + k, 'Put x = 0: y = ' + k + ' × 0 = 0', 'So the graph passes through (0, 0)']
     };

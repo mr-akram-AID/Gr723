@@ -515,21 +515,42 @@ var G7 = (function () {
   /* one place that fixes how numbers are printed on screen:
      a real minus sign instead of a hyphen, and no raw floating-point
      tails such as 1.3333333333333333 or -23.333333333333332 */
+  /* a "<" that is a maths sign, not the start of a tag: < 6, <3, (< or >).
+     Without this the browser swallows everything up to the next ">" and the
+     comparison disappears from the question. */
+  function escLt(s) {
+    return String(s).replace(/<(?!\/?[a-zA-Z])/g, '&lt;');
+  }
   function tidyTxt(s) {
     var t = String(s);
     t = t.replace(/(^|[^0-9A-Za-z])-(\d)/g, '$1\u2212$2');
     t = t.replace(/(\d+\.\d{4,})/g, function (m) {
       return String(Math.round(parseFloat(m) * 1000) / 1000);
     });
+    /* a coefficient of 1 is not written: 1x -> x, −1x -> −x */
+    t = t.replace(/(^|[^0-9.\u2212\-])1([a-zA-Z])\b/g, '$1$2');
+    t = t.replace(/\u22121([a-zA-Z])\b/g, '\u2212$1');
     return t;
   }
 
+  /* the correct answer often carries words the wrong choices do not
+     ("EGP 12 in the account" vs "-EGP 12"), which hands the answer to a student
+     who just picks the longest line. Give bare-number choices the same
+     trailing words so the choice is about the maths. */
+  var NUMISH = /^[\u2212\-]?\s*(EGP|USD|\$)?\s*[\d.,]+(\s*\/\s*\d+)?\s*(%|\u00b0C|\u00b0|cm|mm|km|m|kg|g|ml|l|cups?|servings?|hours?|minutes?|seconds?|students?|people|pages?|points|items|tickets?|marbles?|beads?|eggs?|parts?|turns?)?$/i;
+  function okTail(okTxt) {
+    var m = String(okTxt).match(/^(\S+)\s+(.{8,})$/);
+    if (!m) return '';
+    return NUMISH.test(m[1]) ? m[2] : '';
+  }
   function finalizeQ(q) {
     var okTxt = tidyTxt(q.ok);
+    var tail = okTail(okTxt);
     var texts = [okTxt], diag = {}, seen = {};
     seen[okTxt] = 1;
     (q.wrong || []).forEach(function (w) {
       var raw = String(w.t), t = tidyTxt(raw);
+      if (tail && NUMISH.test(t.trim())) t = t + ' ' + tail;
       if (seen[t]) t = raw;      /* tidying must never collapse two options into one */
       if (seen[t]) return;
       seen[t] = 1;
@@ -549,7 +570,7 @@ var G7 = (function () {
     } else if (steps.join(' ').toLowerCase().replace(/\s+/g, '').indexOf(flat(okTxt)) < 0) {
       steps.push('Answer: ' + okTxt);
     }
-    return { q: tidyTxt(q.q), choices: arr, a: a, diag: diag, steps: steps, ok: okTxt,
+    return { q: escLt(tidyTxt(q.q)), choices: arr.map(escLt), a: a, diag: diag, steps: steps.map(escLt), ok: okTxt,
              fig: q.fig || '', inter: q.inter || null, help: q.help || '' };
   }
 

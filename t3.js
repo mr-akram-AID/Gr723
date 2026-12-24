@@ -43,22 +43,46 @@
     G.mediumX = (G.mediumX || []).concat(fns.map(function (f) { return function () { return f(1); }; }));
   }
 
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -73,7 +97,7 @@
 
   /* ═══════════ 3-1 Analyze Percents of Numbers ═══════════ */
   T3.lessons.push({
-    id: 't3l1', code: '3-1', video: 'OsHsX36aVa4', title: 'Analyze Percents of Numbers',
+    id: 't3l1', code: '3-1', video: 'f543P76D1Xk', title: 'Analyze Percents of Numbers',
     sub: 'Benchmarks · Mental math moves · Percent of a whole',
     calc: true,
     hintA: '🧭 Percent means "out of 100". To find a percent of a number, multiply: part = percent × whole.',
@@ -165,7 +189,7 @@
         var p, W, part, guard = 0;
         do {
           p = pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90]);
-          W = ri(2, 60);
+          W = ri(20, 90);
           guard++;
         } while ((p * W) % 100 !== 0 && guard < 200);
         if ((p * W) % 100 !== 0) { p = 50; W = 2 * Math.ceil(W / 2); }
@@ -350,11 +374,11 @@
     return {
       idea: 't3l1-fraction',
       q: 'Which fraction is the same as <b>' + p + '%</b>?',
-      ok: ok + (simp ? ' = ' + simp : ''),
+      ok: simp || ok,
       wrong: fill3(ok + (simp ? ' = ' + simp : ''), [
         { t: p + '/10', d: 'Percent means out of 100, not out of 10: ' + p + '% = ' + p + '/100.' },
         { t: '100/' + p, d: 'That is the fraction upside down. ' + p + '% = ' + p + '/100.' },
-        { t: '1/' + p, d: p + '% is ' + p + ' parts out of 100, not 1 out of ' + p + '.' }
+        { t: (2 * p) + '/100', d: p + '% is ' + p + ' parts out of 100, not ' + (2 * p) + ' parts.' }
       ], function () { return { t: p + '/1000', d: p + '% = ' + p + '/100' + (simp ? ' = ' + simp : '') + '.' }; }),
       steps: ['Percent means out of 100', p + '% = ' + p + '/100', simp ? 'Simplify: ' + p + '/100 = ' + simp : 'That is already in simplest form']
     };
@@ -398,7 +422,7 @@
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
-    id: 't3l2', code: '3-2', video: 'HDM96ZFwyzI', title: 'Connect Percent and Proportion',
+    id: 't3l2', code: '3-2', video: '5LVglxPsSG4', title: 'Connect Percent and Proportion',
     sub: 'part/whole = n/100 · Cross products · Three question types',
     calc: true,
     hintA: '🧭 Every percent sentence is a proportion: part/whole = percent/100. The percent always goes over 100.',
@@ -726,7 +750,7 @@
 
   /* ═══════════ 3-3 Represent and Use the Percent Equation ═══════════ */
   T3.lessons.push({
-    id: 't3l3', code: '3-3', video: 'vN7zLWXnCLw', title: 'Represent and Use the Percent Equation',
+    id: 't3l3', code: '3-3', video: 'CIe7nkKGPh0', title: 'Represent and Use the Percent Equation',
     sub: 'Part = Percent × Whole · Finding any missing value',
     calc: true,
     hintA: '🧭 One equation does it all: A = r × W. A is the part, r is the percent as a decimal, W is the whole.',
@@ -1084,7 +1108,7 @@
 
   /* ═══════════ 3-4 Solve Percent Change and Percent Error Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l4', code: '3-4', video: 'SL1eXAOOnkM', title: 'Solve Percent Change and Percent Error Problems',
+    id: 't3l4', code: '3-4', video: 'knzz5br1gjk', title: 'Solve Percent Change and Percent Error Problems',
     sub: 'New − old · Divide by the base · Accuracy',
     calc: true,
     hintA: '🧭 Percent change = change ÷ original × 100. The change is new − old.',
@@ -1256,22 +1280,24 @@
         }
         if (r < 0.8) {
           /* find-the-mistake: divided by new */
-          var O4 = pick([40, 60, 80, 100, 120, 200]);
+          var O4 = pick([40, 60, 80, 120, 160, 200]);
           var pct4 = pick([10, 20, 25, 50]);
           while ((O4 * pct4) % 100 !== 0) { pct4 = pick([10, 20, 25, 50]); }
           var diff4 = (O4 * pct4) / 100;
           var N4 = O4 + diff4;
           var hisPct = Math.round(diff4 * 100 / N4);
+          var w3pct = pct4 + 10;
+          while (w3pct === diff4 || w3pct === hisPct || w3pct === pct4) { w3pct += 5; }
           var ok4 = pct4 + '% — divide by the original ' + O4;
           return {
             q: 'FIND THE MISTAKE — A price changed from EGP ' + O4 + ' to EGP ' + N4 + '. Karim said: change = ' + diff4 + ', so the percent of change = ' + diff4 + ' ÷ ' + N4 + ' = ' + hisPct + '%. What is the correct percent of change?',
             fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O4, N4], h: 168 } }),
             ok: ok4,
             wrong: fill3(ok4, [
-              { t: hisPct + '% — Karim is right', d: 'He divided by the NEW price. The base is the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100) + '.' },
-              { t: diff4 + '% — just report the change', d: 'The change is ' + diff4 + ' EGP — a percent needs ÷ original × 100.' },
-              { t: (pct4 + 10) + '% — add 10%', d: diff4 + ' ÷ ' + O4 + ' × 100 = ' + pct4 + '.' }
-            ], function () { return { t: (pct4 + ri(5, 15)) + '% — recheck', d: 'Check: ' + O4 + ' × ' + (1 + pct4 / 100) + ' = ' + N4 + '.' }; }),
+              { t: hisPct + '%', d: 'He divided by the NEW price. The base is the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100) + '.' },
+              { t: diff4 + '%', d: 'The change is ' + diff4 + ' EGP — a percent needs ÷ original × 100.' },
+              { t: w3pct + '%', d: 'Divide the change by the original: ' + diff4 + ' ÷ ' + O4 + ' × 100 = ' + pct4 + '.' }
+            ], function () { return { t: (pct4 + ri(5, 15)) + '%', d: 'Check: ' + O4 + ' × ' + (1 + pct4 / 100) + ' = ' + N4 + '.' }; }),
             steps: ['Change: ' + N4 + ' − ' + O4 + ' = ' + diff4, 'Divide by the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100), '× 100 → ' + pct4 + '% increase']
           };
         }
@@ -1432,7 +1458,7 @@
 
   /* ═══════════ 3-5 Solve Markup and Markdown Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l5', code: '3-5', video: 'mzsyoMWz15g', title: 'Solve Markup and Markdown Problems',
+    id: 't3l5', code: '3-5', video: 'DFX4jENF__Q', title: 'Solve Markup and Markdown Problems',
     sub: 'Cost → selling price · Regular → sale price · Profit',
     calc: true,
     hintA: '🧭 A markup percent acts on the cost. A discount percent acts on the regular price. Always ask: percent of what?',
@@ -1768,7 +1794,7 @@
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l6', code: '3-6', video: 'xbD1kP0R8pg', title: 'Solve Simple Interest Problems',
+    id: 't3l6', code: '3-6', video: 'FUcs392uZ18', title: 'Solve Simple Interest Problems',
     sub: 'I = Prt · Principal, rate and time · Total amount',
     calc: true,
     hintA: '🧭 Simple interest is the same every year: I = P × r × t. P is the money you start with, r the yearly rate as a decimal, t the time in years.',

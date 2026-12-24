@@ -34,23 +34,47 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function dec2(n) { return (n < 0 ? '−' : '') + Math.abs(n).toFixed(2).replace(/0$/, ''); }
   function dec1(n) { return (n < 0 ? '−' : '') + Math.abs(n).toFixed(1); }
 
-  /* يضمن 3 اختيارات غلط مختلفة عن الصحيح — ولها حد أقصى ضد أي تكرار لا نهائي */
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
+  /* يضمن 3 اختيارات غلط مختلفة عن الصحيح — بالشكل وبالقيمة — ولها حد أقصى ضد أي تكرار لا نهائي */
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -80,7 +104,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-1 Relate Integers and Their Opposites ═══════════ */
   T1.lessons.push({
-    id: 't1la', code: '1-1', video: 'dzHne1aDISw', title: 'Relate Integers and Their Opposites',
+    id: 't1la', code: '1-1', video: '00ZbaGqUo0w', title: 'Relate Integers and Their Opposites',
     sub: 'Opposites · absolute value · comparing and ordering integers',
     calc: false,
     hintA: '🧭 Opposites are two numbers the same distance from 0, on different sides: 5 and −5.',
@@ -271,7 +295,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-2 Understand Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1lb', code: '1-2', video: 'FbkZ0hI_QIs', title: 'Understand Rational Numbers',
+    id: 't1lb', code: '1-2', video: 'q5y77O6AKko', title: 'Understand Rational Numbers',
     sub: 'Fractions and decimals · terminating or repeating · ordering rational numbers',
     calc: true,
     hintA: '🧭 A rational number is any number you can write as a fraction of two integers, like 3/4 or −0.5.',
@@ -323,13 +347,13 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
         if (kind === 1) {
           var d = pick([2, 4, 5, 8, 10]), n = ri(1, d - 1), sg = sgn();
           var val = n / d;
-          var ok = n2s(n1(sg * val));
+          var ok = (sg < 0 ? '−' : '') + String(Math.round(val * 1000) / 1000);
           return {
             q: 'Write <b>' + n2s(sg * n) + '/' + d + '</b> as a decimal.',
             ok: ok,
             wrong: fill3(ok, [
               { t: n2s(n1(-sg * val)), d: 'The fraction is ' + (sg < 0 ? 'negative' : 'positive') + ', so the decimal is too.' },
-              { t: (sg < 0 ? '−' : '') + d / n, d: 'Divide the numerator by the denominator: ' + n + ' ÷ ' + d + '.' },
+              { t: (sg < 0 ? '−' : '') + String(Math.round(d / n * 1000) / 1000), d: 'Divide the numerator by the denominator: ' + n + ' ÷ ' + d + '.' },
               { t: (sg < 0 ? '−' : '') + n + '.' + d, d: 'Do not just put the two numbers side by side — divide.' }
             ], function () { return { t: n2s(n1(sg * (val + 0.1))), d: 'Divide the numerator by the denominator: ' + n + ' ÷ ' + d + ' = ' + val + '.' }; }),
             steps: ['Divide the numerator by the denominator', n + ' ÷ ' + d + ' = ' + val, 'Keep the sign: ' + ok]
@@ -507,7 +531,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-3 Add Integers ═══════════ */
   T1.lessons.push({
-    id: 't1lc', code: '1-3', video: 'w84vzVRBvko', title: 'Add Integers',
+    id: 't1lc', code: '1-3', video: 'sK-vGUQ2ZZU', title: 'Add Integers',
     sub: 'Same and different signs · additive inverses · number-line model',
     calc: false,
     hintA: '🧭 Same signs: add and keep the sign. Different signs: subtract the smaller size from the bigger, then keep the sign of the bigger.',
@@ -753,7 +777,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-4 Subtract Integers ═══════════ */
   T1.lessons.push({
-    id: 't1ld', code: '1-4', video: 'QQnCrMloxGU', title: 'Subtract Integers',
+    id: 't1ld', code: '1-4', video: 'hsjQnySXugk', title: 'Subtract Integers',
     sub: 'Subtracting is adding the opposite · distance on the number line',
     calc: false,
     hintA: '🧭 Subtracting a number is the same as adding its opposite: 8 − 3 = 8 + (−3).',
@@ -945,7 +969,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-5 Add and Subtract Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1le', code: '1-5', video: '0pxUcKilFes', title: 'Add and Subtract Rational Numbers',
+    id: 't1le', code: '1-5', video: 'rebDQaOd2cU', title: 'Add and Subtract Rational Numbers',
     sub: 'Fractions and decimals with signs · common denominators',
     calc: true,
     hintA: '🧭 Same signs: add and keep the sign. Different signs: subtract and keep the sign of the bigger size. The same rule works for fractions.',
@@ -1108,7 +1132,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   function t1l5B(hard) {
     var dec = pick(hard ? [0.75, 0.4, 0.6] : [0.5, 0.25, 0.75]);
     var fr = pick(hard ? [[1, 4], [3, 8], [1, 8]] : [[1, 4], [1, 2], [3, 4]]);
-    var val = n1(dec + fr[0] / fr[1]);
+    var val = Math.round((dec + fr[0] / fr[1]) * 1000) / 1000;
     var ok = String(val);
     return {
       idea: 't1l5-mixed-forms',
@@ -1142,7 +1166,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-6 Multiply Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l1', code: '1-6', video: '4Jx-9-3RPnE', title: 'Multiply Integers',
+    id: 't1l1', code: '1-6', video: '2cCduBUYMFw', title: 'Multiply Integers',
     sub: 'Sign rules · Multiplying positive and negative integers',
     calc: false,
     hintA: '🧭 Multiply the two numbers first, then decide the sign at the end.',
@@ -1308,7 +1332,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-7 Multiply Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l2', code: '1-7', video: 'X8XvZ9f2fDs', title: 'Multiply Rational Numbers',
+    id: 't1l2', code: '1-7', video: 'xidstvmf--Y', title: 'Multiply Rational Numbers',
     sub: 'Fractions, mixed numbers and decimals',
     calc: false,
     hintA: '🧭 Change every number to a fraction first, then multiply top × top and bottom × bottom.',
@@ -1461,15 +1485,15 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     var parts = [];
     if (g1 > 1) parts.push('divide ' + a + ' and ' + d + ' by ' + g1);
     if (g2 > 1) parts.push('divide ' + c + ' and ' + b + ' by ' + g2);
-    var ok = parts.length ? 'Divide a top and a bottom by the same number first: ' + parts.join(', and ') : 'Multiply straight across — nothing cancels';
+    var ok = parts.length ? 'Divide a top and a bottom by the same number first' : 'Multiply straight across — nothing cancels';
     return {
       idea: 't1l7-simplify-first',
       q: 'What is the <b>best first step</b> for <b>(' + a + '/' + b + ') × (' + c + '/' + d + ')</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Multiply the numerators and the denominators first', d: 'You can, but the numbers get big. Divide a top and a bottom by the same number first: ' + a + ' with ' + d + ', and ' + c + ' with ' + b + '.' },
-        { t: 'Find a common denominator', d: 'Common denominators are for adding. Multiplying fractions needs no common denominator.' },
-        { t: 'Turn the second fraction upside down', d: 'Turning a fraction upside down belongs to division. This is multiplication.' }
+        { t: 'Multiply the numerators and the denominators first, then simplify', d: 'You can, but the numbers get big. Divide a top and a bottom by the same number first: ' + a + ' with ' + d + ', and ' + c + ' with ' + b + '.' },
+        { t: 'Find a common denominator for the two fractions first', d: 'Common denominators are for adding. Multiplying fractions needs no common denominator.' },
+        { t: 'Turn the second fraction upside down and then multiply', d: 'Turning a fraction upside down belongs to division. This is multiplication.' }
       ], function () { return { t: 'Add the numerators and keep the denominator', d: 'Multiplication, not addition — simplify diagonally first.' }; }),
       steps: ['Divide first: ' + a + ' with ' + d + ' (GCF ' + g1 + '), ' + c + ' with ' + b + ' (GCF ' + g2 + ')', 'Then multiply straight across', 'Answer: ' + frac(a * c, b * d)]
     };
@@ -1549,7 +1573,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-8 Divide Integers ═══════════ */
   T1.lessons.push({
-    id: 't1l3', code: '1-8', video: 'ONj9kfHXfHc', title: 'Divide Integers',
+    id: 't1l3', code: '1-8', video: 'Nzn-ALsFtkw', title: 'Divide Integers',
     sub: 'Sign rules · Fact families · Division with zero',
     calc: false,
     hintA: '🧭 Division uses the same sign rules as multiplication.',
@@ -1720,7 +1744,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-9 Divide Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l4', code: '1-9', video: '0V22f8j89pg', title: 'Divide Rational Numbers',
+    id: 't1l4', code: '1-9', video: 'sYyZ8LKGoMU', title: 'Divide Rational Numbers',
     sub: 'Keep – Change – Flip · Reciprocals',
     calc: false,
     hintA: '🧭 Dividing by a fraction is the same as multiplying by its reciprocal (the fraction turned upside down).',
@@ -1953,7 +1977,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ═══════════ 1-10 Solve Problems with Rational Numbers ═══════════ */
   T1.lessons.push({
-    id: 't1l5', code: '1-10', video: 'OK6hlXfKs3k', title: 'Solve Problems Involving Rational Numbers',
+    id: 't1l5', code: '1-10', video: 'n4XzpuZdAQM', title: 'Solve Problems Involving Rational Numbers',
     sub: 'Real-life word problems · Read, Plan, Solve, Check',
     calc: true,
     hintA: '🧭 Read the story and decide: multiply or divide? "each ... for ..." means multiply. "shared equally" means divide.',
@@ -2125,7 +2149,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l10C(hard) {
-    var debt = ri(2, hard ? 25 : 9) * 10, fr = ri(2, hard ? 8 : 5);
+    var debt = ri(2, hard ? 25 : 9) * 10, fr = pick(hard ? [2, 4, 5, 8] : [2, 4, 5]);
     var ok = '−' + debt + ' ÷ ' + fr;
     return {
       idea: 't1l10-choose-expression',
@@ -2396,7 +2420,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1x8C() {
-    var a = ri(2, 9), b = ri(2, 9), c = pick([2, 3, 4, 5, 6]);
+    var c = pick([2, 3, 4, 5, 6]), a = ri(2, 9), b = c * ri(1, 3);
     var okTxt = sn((a * b) / c);
     return {
       idea: 't1x8-twoStep',
@@ -2502,22 +2526,46 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
       ok: ok,
       wrong: fill3(ok, [
         { t: String(n * d), d: 'Multiplying does not give a decimal. Divide: ' + n + ' ÷ ' + d + ' = ' + ok + '.' },
-        { t: '0.' + n + d, d: 'Divide the top by the bottom: ' + n + ' ÷ ' + d + ' = ' + ok + '.' },
-        { t: String(Math.round(val * 10) / 10), d: 'Divide exactly: ' + n + ' ÷ ' + d + ' = ' + ok + '.' }
-      ], function () { return { t: String(Math.round(val * 100) / 100 + 0.01), d: n + ' ÷ ' + d + ' = ' + ok + '.' }; }),
+        { t: String(Math.round((val + 0.1) * 1000) / 1000), d: 'Divide the top by the bottom: ' + n + ' ÷ ' + d + ' = ' + ok + '.' },
+        { t: String(Math.round((val - 0.02) * 1000) / 1000), d: 'Divide exactly: ' + n + ' ÷ ' + d + ' = ' + ok + '.' }
+      ], function () { return { t: String(Math.round((val + 0.05) * 1000) / 1000), d: n + ' ÷ ' + d + ' = ' + ok + '.' }; }),
       steps: ['Divide the top by the bottom: ' + n + ' ÷ ' + d, n + ' ÷ ' + d + ' = ' + ok, 'Answer: ' + ok]
     };
   }
   function t1l2E(hard) {
-    var set = hard
-      ? [{ f: '5/9', rep: true, why: '5 ÷ 9 = 0.555… and it keeps going' },
-         { f: '7/20', rep: false, why: '7 ÷ 20 = 0.35 and it stops' },
-         { f: '9/25', rep: false, why: '9 ÷ 25 = 0.36 and it stops' },
-         { f: '3/8', rep: false, why: '3 ÷ 8 = 0.375 and it stops' }]
-      : [{ f: '1/3', rep: true, why: '1 ÷ 3 = 0.333… and it keeps going' },
-         { f: '3/4', rep: false, why: '3 ÷ 4 = 0.75 and it stops' },
-         { f: '1/5', rep: false, why: '1 ÷ 5 = 0.2 and it stops' },
-         { f: '7/10', rep: false, why: '7 ÷ 10 = 0.7 and it stops' }];
+    var hardSets = [
+      [{ f: '5/9', rep: true, why: '5 ÷ 9 = 0.555… and it keeps going' },
+       { f: '7/20', rep: false, why: '7 ÷ 20 = 0.35 and it stops' },
+       { f: '9/25', rep: false, why: '9 ÷ 25 = 0.36 and it stops' },
+       { f: '3/8', rep: false, why: '3 ÷ 8 = 0.375 and it stops' }],
+      [{ f: '4/11', rep: true, why: '4 ÷ 11 = 0.3636… and it keeps going' },
+       { f: '5/8', rep: false, why: '5 ÷ 8 = 0.625 and it stops' },
+       { f: '3/20', rep: false, why: '3 ÷ 20 = 0.15 and it stops' },
+       { f: '7/25', rep: false, why: '7 ÷ 25 = 0.28 and it stops' }],
+      [{ f: '7/12', rep: true, why: '7 ÷ 12 = 0.58333… and it keeps going' },
+       { f: '9/40', rep: false, why: '9 ÷ 40 = 0.225 and it stops' },
+       { f: '11/20', rep: false, why: '11 ÷ 20 = 0.55 and it stops' },
+       { f: '13/25', rep: false, why: '13 ÷ 25 = 0.52 and it stops' }]
+    ];
+    var easySets = [
+      [{ f: '1/3', rep: true, why: '1 ÷ 3 = 0.333… and it keeps going' },
+       { f: '3/4', rep: false, why: '3 ÷ 4 = 0.75 and it stops' },
+       { f: '1/5', rep: false, why: '1 ÷ 5 = 0.2 and it stops' },
+       { f: '7/10', rep: false, why: '7 ÷ 10 = 0.7 and it stops' }],
+      [{ f: '2/3', rep: true, why: '2 ÷ 3 = 0.666… and it keeps going' },
+       { f: '1/8', rep: false, why: '1 ÷ 8 = 0.125 and it stops' },
+       { f: '1/4', rep: false, why: '1 ÷ 4 = 0.25 and it stops' },
+       { f: '3/5', rep: false, why: '3 ÷ 5 = 0.6 and it stops' }],
+      [{ f: '5/6', rep: true, why: '5 ÷ 6 = 0.8333… and it keeps going' },
+       { f: '2/5', rep: false, why: '2 ÷ 5 = 0.4 and it stops' },
+       { f: '3/8', rep: false, why: '3 ÷ 8 = 0.375 and it stops' },
+       { f: '1/2', rep: false, why: '1 ÷ 2 = 0.5 and it stops' }],
+      [{ f: '1/9', rep: true, why: '1 ÷ 9 = 0.111… and it keeps going' },
+       { f: '1/4', rep: false, why: '1 ÷ 4 = 0.25 and it stops' },
+       { f: '7/10', rep: false, why: '7 ÷ 10 = 0.7 and it stops' },
+       { f: '3/4', rep: false, why: '3 ÷ 4 = 0.75 and it stops' }]
+    ];
+    var set = pick(hard ? hardSets : easySets);
     var okItem = set.filter(function (x) { return x.rep; })[0];
     var ws = set.filter(function (x) { return !x.rep; }).map(function (x) { return { t: x.f, d: x.why + '. A decimal that stops is not repeating.' }; });
     return {
@@ -2667,8 +2715,8 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   }
   function t1l5E(hard) {
     var opts = hard
-      ? [[-0.75, 0.5, '1/2'], [-0.4, 0.75, '3/4'], [-1.25, 0.5, '1/2']]
-      : [[-0.25, 0.5, '1/2'], [-0.5, 0.25, '1/4'], [-0.6, 0.5, '1/2']];
+      ? [[-0.75, 0.5, '1/2'], [-0.4, 0.75, '3/4'], [-1.25, 0.5, '1/2'], [-2.5, 0.75, '3/4'], [-1.6, 0.25, '1/4'], [-0.9, 0.5, '1/2'], [-3.25, 0.5, '1/2'], [-0.35, 0.25, '1/4']]
+      : [[-0.25, 0.5, '1/2'], [-0.5, 0.25, '1/4'], [-0.6, 0.5, '1/2'], [-0.75, 0.25, '1/4'], [-1.25, 0.5, '1/2'], [-0.4, 0.75, '3/4'], [-2.5, 0.25, '1/4'], [-0.8, 0.5, '1/2']];
     var o = pick(opts), a = o[0], f = o[1], fs = o[2];
     var v = Math.round((a + f) * 100) / 100, ok = dec2(v);
     return {
@@ -2684,18 +2732,18 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l5F(hard) {
-    var t0 = -(ri(2, hard ? 8 : 4) + 0.5), ch = 0.75;
+    var t0 = -(ri(2, hard ? 12 : 6) + pick([0.5, 0.25, 0.75])), ch = pick([0.25, 0.5, 0.75, 1.25, 1.5]);
     var end = Math.round((t0 + ch) * 100) / 100, ok = dec2(end) + '°C';
     return {
       idea: 't1l5-freezer',
-      q: 'A freezer was at <b>' + dec2(t0) + '°C</b>. The door was left open and the temperature rose <b>0.75°C</b>.<br><b>What is the new temperature?</b>',
+      q: 'A freezer was at <b>' + dec2(t0) + '°C</b>. The door was left open and the temperature rose <b>' + ch + '°C</b>.<br><b>What is the new temperature?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: dec2(Math.round((t0 - ch) * 100) / 100) + '°C', d: 'Rising means add: ' + dec2(t0) + ' + 0.75 = ' + dec2(end) + '.' },
-        { t: dec2(Math.round((t0 + ch + 0.5) * 100) / 100) + '°C', d: 'Add exactly 0.75: ' + dec2(t0) + ' + 0.75 = ' + dec2(end) + '.' },
-        { t: dec2(t0) + '°C', d: 'The temperature changed. Add 0.75: ' + dec2(t0) + ' + 0.75 = ' + dec2(end) + '.' }
-      ], function () { return { t: dec2(Math.round((end + 0.25) * 100) / 100) + '°C', d: dec2(t0) + ' + 0.75 = ' + dec2(end) + '.' }; }),
-      steps: ['Start at ' + dec2(t0), 'Add 0.75: ' + dec2(t0) + ' + 0.75 = ' + dec2(end), 'Answer: ' + ok]
+        { t: dec2(Math.round((t0 - ch) * 100) / 100) + '°C', d: 'Rising means add: ' + dec2(t0) + ' + ' + ch + ' = ' + dec2(end) + '.' },
+        { t: dec2(Math.round((t0 + ch + 0.5) * 100) / 100) + '°C', d: 'Add exactly ' + ch + ': ' + dec2(t0) + ' + ' + ch + ' = ' + dec2(end) + '.' },
+        { t: dec2(t0) + '°C', d: 'The temperature changed. Add ' + ch + ': ' + dec2(t0) + ' + ' + ch + ' = ' + dec2(end) + '.' }
+      ], function () { return { t: dec2(Math.round((end + 0.25) * 100) / 100) + '°C', d: dec2(t0) + ' + ' + ch + ' = ' + dec2(end) + '.' }; }),
+      steps: ['Start at ' + dec2(t0), 'Add ' + ch + ': ' + dec2(t0) + ' + ' + ch + ' = ' + dec2(end), 'Answer: ' + ok]
     };
   }
   moreIdeas(LbyCode(T1, '1-5').gen, [t1l5D, t1l5E, t1l5F]);
@@ -2804,8 +2852,9 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
 
   /* ---- 1-8 (الجولة الثانية) ---- */
   function t1x8D(hard) {
-    var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 6 : 4), c = ri(2, hard ? 6 : 4);
-    var s = (-a * b) / c; if (Math.round(s) !== s) { c = 2; s = (-a * b) / c; }
+    var b = ri(2, hard ? 6 : 4), c = pick([2, 3, 4, 5, 6]);
+    var a = c * ri(1, hard ? 4 : 3);          /* a ÷ c is a whole number, so the chain lands exactly */
+    var s = a / c;                             /* (−ab) ÷ b = −a, then −a ÷ (−c) = a/c */
     var ok = sn(s);
     return {
       idea: 't1x8-chain',
@@ -2851,21 +2900,20 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
   }
   function t1x8G(hard) {
     var a = ri(2, hard ? 12 : 8), b = ri(2, hard ? 9 : 6);
-    var v = -a * b;
     var opts = [
       { t: sn(-(a * b)) + ' ÷ ' + b, v: -a },
       { t: sn(-(a * b)) + ' ÷ (−' + b + ')', v: a },
-      { t: (a * b) + ' ÷ (−' + b + ')', v: -a },
+      { t: (a * b) + ' ÷ ' + b, v: a },
       { t: sn(-a * b - a) + ' ÷ ' + b, v: -a - 1 }
     ];
     var ok = opts[0].t;
     var ws = opts.slice(1).map(function (o) { return { t: o.t, d: 'That one equals ' + sn(o.v) + '. ' + opts[0].t + ' = ' + sn(-a) + '.' }; });
     return {
       idea: 't1x8-same-quotient',
-      q: 'Which expression has the <b>same value</b> as <b>' + sn(v) + ' ÷ ' + b + '</b>?',
+      q: 'Which expression has the <b>same value</b> as <b>' + sn(-a) + '</b>?',
       ok: ok,
       wrong: ws,
-      steps: [sn(v) + ' ÷ ' + b + ' = ' + sn(-a), 'Same signs → positive, different signs → negative', 'Answer: ' + ok + ' = ' + sn(-a)]
+      steps: [sn(-(a * b)) + ' ÷ ' + b + ' = ' + sn(-a), 'Same signs → positive, different signs → negative', 'Answer: ' + ok + ' = ' + sn(-a)]
     };
   }
   moreIdeas(LbyCode(T1, '1-8').gen, [t1x8D, t1x8E, t1x8F, t1x8G]);
@@ -2902,7 +2950,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l9F(hard) {
-    var whole = ri(2, hard ? 6 : 4), den = pick([4, 2, 3]);
+    var whole = ri(2, hard ? 6 : 4), den = pick([4, 2]);
     var total = whole + 0.5;
     var ok = String(Math.round(total / (1 / den)));
     var unit = '1/' + den;
@@ -3142,7 +3190,7 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l7H(hard) {
-    var b = ri(2, 6), a = ri(1, b - 1), c = ri(1, 3), d = ri(2, 5);
+    var b = ri(2, 6), a = ri(1, b - 1), d = ri(2, 5), c = ri(1, d - 1);
     var ok = fr(a * c, b * d) + ' cup';
     return {
       idea: 't1l7-recipe',
@@ -3225,7 +3273,8 @@ function cupWord(v) { return String(v) === '1' ? ' cup' : ' cups'; }
     };
   }
   function t1l9J(hard) {
-    var a = 2, b = 3, c = 4, d = 9;
+    var P = pick([[2, 3, 4, 9], [3, 4, 2, 9], [2, 5, 3, 10], [1, 2, 3, 8], [4, 5, 2, 5], [3, 8, 1, 4]]);
+    var a = P[0], b = P[1], c = P[2], d = P[3];
     var ok = fr(a * d, b * c);
     return {
       idea: 't1l9-fill-div',

@@ -71,23 +71,47 @@
     return F[o.k] ? F[o.k](a) : '';
   }
 
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     /* آخر حل: نفس أرقام الإجابة مزاحة — عشان السؤال يفضل بأربع اختيارات */
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -102,7 +126,7 @@
 
   /* ─────────── 8-1 Solve Problems Involving Scale Drawings ─────────── */
   T8.lessons.push({
-    id: 't8l1', code: '8-1', video: 'nMH_WJ0UA9E', title: 'Solve Problems Involving Scale Drawings',
+    id: 't8l1', code: '8-1', video: 'WHLGm-Za0hQ', title: 'Solve Problems Involving Scale Drawings',
     sub: 'Scale factor · finding actual lengths · choosing a scale',
     calc: true,
     hintA: '🧭 A scale drawing keeps every length in the same ratio. The scale tells you what 1 unit on the drawing stands for.',
@@ -242,7 +266,7 @@
 
   /* ─────────── 8-2 Draw Geometric Figures ─────────── */
   T8.lessons.push({
-    id: 't8l2', code: '8-2', video: 'P2AyAT7upxE', title: 'Draw Geometric Figures',
+    id: 't8l2', code: '8-2', video: 'zr_KKd9aSpk', title: 'Draw Geometric Figures',
     sub: 'Triangles and quadrilaterals from given conditions',
     calc: false,
     hintA: '🧭 A figure is described by its sides and angles. Follow the conditions one at a time.',
@@ -385,7 +409,7 @@
 
   /* ─────────── 8-3 Draw Triangles with Given Conditions ─────────── */
   T8.lessons.push({
-    id: 't8l3', code: '8-3', video: 'jcDD-p2Xakg', title: 'Draw Triangles with Given Conditions',
+    id: 't8l3', code: '8-3', video: '5zH1ClbU-EU', title: 'Draw Triangles with Given Conditions',
     sub: 'SSS · SAS · ASA · the triangle inequality',
     calc: false,
     hintA: '🧭 Any two sides of a triangle together must be longer than the third side.',
@@ -453,11 +477,11 @@
           return {
             idea: 't8l3-sas-count',
             q: 'Two sides <b>' + s1 + ' cm</b> and <b>' + s2 + ' cm</b>, with <b>' + ang + '°</b> between them.<br><b>How many different triangles fit?</b>',
-            ok: 'Exactly one',
+            ok: 'Exactly one triangle',
             wrong: [
-              { t: 'Two', d: 'Two sides and the INCLUDED angle (SAS) fix one triangle.' },
-              { t: 'None', d: s1 + ' + ' + s2 + ' is greater than any third side these two can close, so a triangle exists.' },
-              { t: 'Infinitely many', d: 'The included angle is fixed, so the third side is fixed too.' }
+              { t: 'Exactly two triangles', d: 'Two sides and the INCLUDED angle (SAS) fix one triangle.' },
+              { t: 'No triangle at all', d: s1 + ' + ' + s2 + ' is greater than any third side these two can close, so a triangle exists.' },
+              { t: 'Infinitely many triangles', d: 'The included angle is fixed, so the third side is fixed too.' }
             ],
             steps: ['Two sides and the angle between them is SAS', 'SAS fixes exactly one triangle', 'Answer: exactly one'],
             fig: fig({ k: 'shape2d', a: { shape: 'triangle', labels: [s1 + ' cm', s2 + ' cm', ang + '°'] } })
@@ -488,7 +512,7 @@
             q: 'A student tries to draw a triangle with sides <b>' + a + ' cm, ' + b + ' cm and ' + c + ' cm</b>.<br><b>What happens?</b>',
             ok: ok,
             wrong: fill3(ok, [
-              { t: 'Yes — one triangle', d: a + ' + ' + b + ' = ' + c + ' exactly. The sides lie flat, so no triangle forms.' },
+              { t: 'Yes — exactly one triangle fits', d: a + ' + ' + b + ' = ' + c + ' exactly. The sides lie flat, so no triangle forms.' },
               { t: 'Yes — but only a right triangle', d: 'The sides do not even meet to make a triangle.' },
               { t: 'No — because all sides must be equal', d: 'Unequal sides are fine; the problem is the sum.' }
             ], function () { return { t: 'Yes — two triangles', d: 'The two shorter sides add to exactly ' + c + ', so no triangle can form.' }; }),
@@ -515,12 +539,12 @@
             idea: 't8l3-identify',
             q: qtxt + '<br><b>Which condition is given?</b>',
             ok: cond,
-            wrong: [
+            wrong: fill3(cond, [
               { t: 'SSS — three sides', d: 'SSS needs all three sides given.' },
               { t: 'SAS — two sides and the included angle', d: 'SAS needs two sides and the angle between them.' },
               { t: 'ASA — two angles and the side between them', d: 'ASA needs two angles and the side joining them.' },
               { t: 'SSA — two sides and a non-included angle', d: 'In SSA the angle is not between the two given sides.' }
-            ],
+            ], function () { return { t: 'AAA — three angles', d: 'Three angles fix the shape but not the size. The parts given here are ' + cond + '.' }; }),
             steps: ['The parts given are ' + cond, 'The name of a condition lists the parts that are given', 'Answer: ' + cond]
           };
         }
@@ -543,7 +567,7 @@
 
   /* ─────────── 8-4 Solve Problems Using Angle Relationships ─────────── */
   T8.lessons.push({
-    id: 't8l4', code: '8-4', video: 'fmSzJdLkMK4', title: 'Solve Problems Using Angle Relationships',
+    id: 't8l4', code: '8-4', video: 'KrZ75mASqtg', title: 'Solve Problems Using Angle Relationships',
     sub: 'Complementary · supplementary · vertical · adjacent angles',
     calc: false,
     hintA: '🧭 Complementary angles add to 90°. Supplementary angles add to 180°.',
@@ -610,10 +634,10 @@
             q: 'Two angles are <b>supplementary</b>. One angle measures <b>' + b + '°</b>.<br><b>What is the other angle?</b>',
             ok: ok2,
             wrong: fill3(ok2, [
-              { t: (90 - b) + '°', d: 'That would be negative. Supplementary angles add to 180°.' },
+              { t: (b - 90) + '°', d: 'Supplementary angles add to 180°, not 90°: 180 − ' + b + ' = ' + (180 - b) + '°.' },
               { t: b + '°', d: 'That would make the sum ' + (2 * b) + '°, not 180°.' },
-              { t: (b - 90) + '°', d: 'Subtract from 180: 180 − ' + b + '.' }
-            ], function () { return { t: (180 - b + 5) + '°', d: '180 − ' + b + ' = ' + (180 - b) + '.' }; }),
+              { t: (180 - b + 10) + '°', d: 'Subtract from 180: 180 − ' + b + ' = ' + (180 - b) + '°.' }
+            ], function () { return { t: (180 - b - 5) + '°', d: '180 − ' + b + ' = ' + (180 - b) + '.' }; }),
             steps: ['Supplementary angles add to 180°', 'x = 180 − ' + b, 'x = ' + (180 - b) + '°'],
             fig: fig({ k: 'angles', a: { a: b, b: 180 - b, mode: 'supplement' } })
           };
@@ -650,18 +674,19 @@
           };
         }
         if (kind === 2) {
-          var m = ri(3, 9), base = ri(10, 40);
-          var other = 90 - base;
+          var m = pick([2, 3, 4, 5, 6, 8]);
+          var kk = ri(Math.ceil(30 / m), Math.floor(80 / m));
+          var other = m * kk, base = 90 - other;
           var val = other;
           return {
             q: 'Two complementary angles measure <b>' + m + 'x</b> and <b>' + base + '°</b>.<br><b>What is x?</b>',
-            ok: s(Math.round(other / m * 100) / 100),
-            wrong: fill3(s(Math.round(other / m * 100) / 100), [
-              { t: s(Math.round((90 - base) / m * 100) / 100), d: 'The ' + m + 'x is an angle too, so it is part of the 90°. Divide the whole remainder by ' + m + '.' },
+            ok: s(kk),
+            wrong: fill3(s(kk), [
+              { t: s(kk + 1), d: 'The ' + m + 'x is an angle too, so it is part of the 90°. Divide the whole remainder by ' + m + '.' },
               { t: s(90 - base), d: 'That is the size of the ' + m + 'x angle, not x.' },
               { t: s(Math.round(other * m)), d: 'Divide by ' + m + ' instead of multiplying.' }
             ], function () { return { t: s(Math.round(other / m * 100) / 100 + 5), d: m + 'x + ' + base + ' = 90, so x = ' + (other / m) + '.' }; }),
-            steps: [m + 'x + ' + base + ' = 90', m + 'x = ' + other, 'x = ' + Math.round(other / m * 100) / 100],
+            steps: [m + 'x + ' + base + ' = 90', m + 'x = ' + other, 'x = ' + kk],
             fig: fig({ k: 'angles', a: { a: val, b: base, mode: 'complement' } })
           };
         }
@@ -683,7 +708,7 @@
 
   /* ─────────── 8-5 Solve Problems Involving Circumference ─────────── */
   T8.lessons.push({
-    id: 't8l5', code: '8-5', video: 'VUaSuCy9VvQ', title: 'Solve Problems Involving Circumference',
+    id: 't8l5', code: '8-5', video: 'a9P7WG38oi8', title: 'Solve Problems Involving Circumference',
     sub: 'C = πd = 2πr · using 3.14',
     calc: true,
     hintA: '🧭 Circumference = π × diameter, or 2 × π × radius.',
@@ -827,7 +852,7 @@
 
   /* ─────────── 8-6 Solve Problems Involving Area of a Circle ─────────── */
   T8.lessons.push({
-    id: 't8l6', code: '8-6', video: 't0gfmQwHvMs', title: 'Solve Problems Involving Area of a Circle',
+    id: 't8l6', code: '8-6', video: 'M4S2KLs-sEM', title: 'Solve Problems Involving Area of a Circle',
     sub: 'A = πr² · radius from diameter · half circles',
     calc: true,
     hintA: '🧭 Area of a circle = π × radius × radius, written A = π × r × r (π ≈ 3.14).',
@@ -973,7 +998,7 @@
 
   /* ─────────── 8-7 Describe Cross Sections ─────────── */
   T8.lessons.push({
-    id: 't8l7', code: '8-7', video: 'IcDdPzXEYz8', title: 'Describe Cross Sections',
+    id: 't8l7', code: '8-7', video: '8QDeuw6Lzas', title: 'Describe Cross Sections',
     sub: 'Slicing prisms, pyramids and cylinders',
     calc: false,
     hintA: '🧭 A cross section is the flat shape you see when a solid is sliced by a plane.',
@@ -1098,7 +1123,7 @@
 
   /* ─────────── 8-8 Solve Problems Involving Surface Area ─────────── */
   T8.lessons.push({
-    id: 't8l8', code: '8-8', video: 'hAROWsKZHjA', title: 'Solve Problems Involving Surface Area',
+    id: 't8l8', code: '8-8', video: 'WAlfHIEXHX4', title: 'Solve Problems Involving Surface Area',
     sub: 'Nets · prisms · pyramids',
     calc: true,
     hintA: '🧭 Surface area is the total area of every face. Unfold the solid flat (a net) and add the faces.',
@@ -1239,7 +1264,7 @@
 
   /* ─────────── 8-9 Solve Problems Involving Volume ─────────── */
   T8.lessons.push({
-    id: 't8l9', code: '8-9', video: 'iLx7Sj1Kz8U', title: 'Solve Problems Involving Volume',
+    id: 't8l9', code: '8-9', video: 'IqUKzbzOPBE', title: 'Solve Problems Involving Volume',
     sub: 'V = Bh · prisms and pyramids',
     calc: true,
     hintA: '🧭 Volume of a prism = base area × height: V = B × h.',
@@ -1324,7 +1349,7 @@
           ok: v3 + ' cm³',
           wrong: fill3(v3 + ' cm³', [
             { t: (b + h) + ' cm³', d: 'Add the base and the height? Volume multiplies base area by height.' },
-            { t: (b * h / 3) + ' cm³', d: 'Dividing by 3 is for a pyramid. A prism uses V = Bh.' },
+            { t: n1(b * h / 3) + ' cm³', d: 'Dividing by 3 is for a pyramid. A prism uses V = Bh.' },
             { t: b + ' cm³', d: 'That is the base area. Multiply by the height.' }
           ], function () { return { t: (v3 + h) + ' cm³', d: 'V = Bh = ' + b + ' × ' + h + ' = ' + v3 + ' cm³.' }; }),
           steps: ['V = Bh', 'V = ' + b + ' × ' + h, '= ' + v3 + ' cm³']
@@ -1543,9 +1568,9 @@
          (hard ? 'How many triangles fit these three side lengths, and what happens to the angles?' : 'How many different triangles can you draw?') + '</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: hard ? 'Two triangles, with different angles' : 'Two triangles', d: 'Three side lengths fix the shape, so there is only one.' },
-        { t: hard ? 'No triangle, because the angles are not given' : 'No triangle', d: sides[0] + ' + ' + sides[1] + ' = ' + (sides[0] + sides[1]) + ', which is greater than ' + sides[2] + ', so a triangle exists.' },
-        { t: hard ? 'Infinitely many, with angles you can choose' : 'Infinitely many', d: 'Once the three sides are fixed, every angle is forced.' }
+        { t: hard ? 'Two triangles, with two different sets of angles' : 'Exactly two triangles', d: 'Three side lengths fix the shape, so there is only one.' },
+        { t: hard ? 'No triangle, because the angles are not given' : 'No triangle at all', d: sides[0] + ' + ' + sides[1] + ' = ' + (sides[0] + sides[1]) + ', which is greater than ' + sides[2] + ', so a triangle exists.' },
+        { t: hard ? 'Infinitely many, with angles you can choose' : 'Infinitely many triangles', d: 'Once the three sides are fixed, every angle is forced.' }
       ], function () { return { t: 'It depends on the angles', d: 'With all three sides given, the angles are forced, so the triangle is unique.' }; }),
       steps: ['Three side lengths that close up fix the triangle completely', 'Every angle is forced by those sides',
               'So there is ' + (hard ? 'exactly one triangle and its angles are fixed' : 'exactly one triangle')]
@@ -1614,8 +1639,8 @@
         q: 'You are given two angles of a triangle: <b>' + a1 + '°</b> and <b>' + a2 + '°</b>.<br><b>How many different triangles can you draw?</b>',
         ok: ok,
         wrong: fill3(ok, [
-          { t: 'Exactly one triangle', d: 'Angles fix the shape but not the size. Any size works.' },
-          { t: 'No triangle', d: a1 + ' + ' + a2 + ' = ' + (a1 + a2) + '°, so a third angle of ' + a3 + '° is possible.' },
+          { t: 'Exactly one triangle, of one fixed size', d: 'Angles fix the shape but not the size. Any size works.' },
+          { t: 'No triangle at all', d: a1 + ' + ' + a2 + ' = ' + (a1 + a2) + '°, so a third angle of ' + a3 + '° is possible.' },
           { t: 'Exactly two triangles', d: 'You can draw the same shape larger or smaller as many times as you like.' }
         ], function () { return { t: 'Three triangles', d: 'The angles fix the shape, and any side length gives a bigger or smaller copy.' }; }),
         steps: ['The third angle is 180 − ' + a1 + ' − ' + a2 + ' = ' + a3 + '°',
@@ -1628,8 +1653,8 @@
       q: 'You are given one angle of <b>' + ang + '°</b> and one side of <b>' + sd + ' cm</b>.<br><b>How many different triangles can you draw?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Exactly one triangle', d: 'One angle and one side leave the other two sides free.' },
-        { t: 'No triangle', d: 'A triangle with a ' + ang + '° angle and a ' + sd + ' cm side can be drawn.' },
+        { t: 'Exactly one triangle, of one fixed size', d: 'One angle and one side leave the other two sides free.' },
+        { t: 'No triangle at all', d: 'A triangle with a ' + ang + '° angle and a ' + sd + ' cm side can be drawn.' },
         { t: 'Exactly two triangles', d: 'Nothing limits the other two sides to one or two lengths.' }
       ], function () { return { t: 'None, a side is missing', d: 'Nothing stops a triangle: only one side and one angle are fixed.' }; }),
       steps: ['One angle and one side do not fix the other two sides',
@@ -1641,16 +1666,16 @@
        beside the angle, so it cuts in two places and two triangles fit */
     var tb = pick([[30, 6, 4], [30, 8, 5], [30, 10, 6], [45, 6, 5], [45, 8, 6], [45, 10, 8]]);
     var ang = tb[0], beside = tb[1], opposite = tb[2];
-    var ok = 'Two triangles';
+    var ok = 'Two triangles, in two positions';
     return {
       idea: 't8l3-ssa',
       q: 'A triangle has an angle of <b>' + ang + '°</b>. The side next to that angle is <b>' + beside +
          ' cm</b> and the side opposite it is <b>' + opposite + ' cm</b>.<br><b>How many triangles fit these conditions?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Exactly one triangle', d: 'The angle is not between the two sides, so the far side can swing to two places.' },
-        { t: 'No triangle', d: 'The ' + opposite + ' cm side is long enough to reach the ' + beside + ' cm side.' },
-        { t: 'Infinitely many triangles', d: 'Only two positions of the far side work, not infinitely many.' }
+        { t: 'Exactly one triangle, of one fixed size', d: 'The angle is not between the two sides, so the far side can swing to two places.' },
+        { t: 'No triangle at all', d: 'The ' + opposite + ' cm side is long enough to reach the ' + beside + ' cm side.' },
+        { t: 'Infinitely many triangles, of every size', d: 'Only two positions of the far side work, not infinitely many.' }
       ], function () { return { t: 'Three triangles', d: 'Draw the ' + ang + '° angle and the ' + beside + ' cm side, then swing the ' + opposite + ' cm side: it meets in two places.' }; }),
       steps: ['The ' + ang + '° angle is not between the two given sides, so this is SSA',
               'The ' + opposite + ' cm side is longer than the height and shorter than the ' + beside + ' cm side',
@@ -2104,9 +2129,9 @@
       q: 'FIND THE ERROR — Ali worked out the volume of a <b>cone</b> with radius <b>' + r + ' cm</b> and height <b>' + h + ' cm</b> and wrote <b>' + cyl + ' cm³</b>.<br><b>What went wrong, and what is the correct volume?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Nothing — that is the volume of the cone', d: 'A cone is one third of the cylinder with the same base and height.' },
-        { t: 'He used the wrong value of π', d: 'π ≈ 3.14 is fine here. The missing step is the one third.' },
-        { t: 'He used the diameter instead of the radius', d: 'The radius ' + r + ' cm is used correctly. The one third is missing.' }
+        { t: 'Nothing — that is the correct volume of the cone', d: 'A cone is one third of the cylinder with the same base and height.' },
+        { t: 'He used the wrong value of π, not 3.14', d: 'π ≈ 3.14 is fine here. The missing step is the one third.' },
+        { t: 'He used the diameter in place of the radius', d: 'The radius ' + r + ' cm is used correctly. The one third is missing.' }
       ], function () { return { t: 'He divided by 2 — the volume is ' + (Math.round(3.14 * r * r * h / 2 * 100) / 100) + ' cm³', d: 'A cone is one third of the cylinder: ' + cyl + ' ÷ 3 = ' + cone + ' cm³.' }; }),
       steps: ['Cylinder with the same base and height: ' + cyl + ' cm³', 'A cone is one third of that cylinder', 'V = ' + cyl + ' ÷ 3 = ' + cone + ' cm³']
     };
@@ -2212,7 +2237,7 @@
   }
   function t8n1B(hard) {
     var cm = ri(2, hard ? 9 : 6), real = ri(2, hard ? 12 : 8);
-    var ok = String(real * 100) + ' cm';
+    var ok = String(cm * real * 100) + ' cm';
     return {
       idea: 't8n1-ratio-scale',
       q: 'A map has the scale <b>1 : ' + (real * 100) + '</b>. A wall is <b>' + cm + ' cm</b> on the map.<br><b>What is the real length?</b>',
@@ -2297,9 +2322,9 @@
       q: 'A triangle has sides <b>' + a + ' cm</b>, <b>' + b + ' cm</b> and <b>' + c + ' cm</b>.<br><b>How many different triangles can you draw?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'None', d: 'Check the triangle rule: ' + a + ' + ' + b + ' = ' + (a + b) + ' > ' + c + ', so a triangle exists.' },
-        { t: 'More than one', d: 'Three side lengths fix the triangle, so there is exactly one.' },
-        { t: 'Two', d: 'Three sides give exactly one triangle.' }
+        { t: 'No triangle at all', d: 'Check the triangle rule: ' + a + ' + ' + b + ' = ' + (a + b) + ' > ' + c + ', so a triangle exists.' },
+        { t: 'More than one triangle', d: 'Three side lengths fix the triangle, so there is exactly one.' },
+        { t: 'Exactly two triangles', d: 'Three sides give exactly one triangle.' }
       ], function () { return { t: 'It depends on the angles', d: 'Three sides always give exactly one triangle.' }; }),
       steps: ['Check: ' + a + ' + ' + b + ' = ' + (a + b) + ' > ' + c, 'Three sides fix the shape', 'Exactly one triangle']
     };
@@ -2312,9 +2337,9 @@
       q: 'Can you draw a triangle with sides <b>' + a + ' cm</b>, <b>' + b + ' cm</b> and <b>' + c + ' cm</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — three sides are enough', d: 'The two shorter sides must add to more than the longest: ' + a + ' + ' + b + ' = ' + (a + b) + ' < ' + c + '.' },
-        { t: 'Yes — if the angles are right', d: 'Angles cannot fix it. The sides ' + a + ', ' + b + ' and ' + c + ' cannot close up.' },
-        { t: 'Yes — one triangle', d: 'The two shorter sides do not reach: ' + (a + b) + ' < ' + c + '.' }
+        { t: 'Yes — any three sides make a triangle', d: 'The two shorter sides must add to more than the longest: ' + a + ' + ' + b + ' = ' + (a + b) + ' < ' + c + '.' },
+        { t: 'Yes — if the two angles are right', d: 'Angles cannot fix it. The sides ' + a + ', ' + b + ' and ' + c + ' cannot close up.' },
+        { t: 'Yes — exactly one triangle fits', d: 'The two shorter sides do not reach: ' + (a + b) + ' < ' + c + '.' }
       ], function () { return { t: 'Yes — ' + a + ' + ' + b + ' = ' + (a + b), d: a + ' + ' + b + ' = ' + (a + b) + ' is less than ' + c + ', so no triangle.' }; }),
       steps: ['Add the two shorter sides: ' + a + ' + ' + b + ' = ' + (a + b), 'Compare with the longest: ' + (a + b) + ' < ' + c, 'So no triangle can be drawn']
     };
@@ -2326,37 +2351,38 @@
       q: 'You are given two sides and the angle between them.<br><b>How many triangles can you draw?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'More than one', d: 'Two sides and the included angle fix the triangle: that is SAS.' },
-        { t: 'None', d: 'SAS conditions always give one triangle.' },
+        { t: 'More than one triangle', d: 'Two sides and the included angle fix the triangle: that is SAS.' },
+        { t: 'No triangle at all', d: 'SAS conditions always give one triangle.' },
         { t: 'It depends on the side lengths', d: 'SAS gives exactly one triangle whatever the lengths.' }
-      ], function () { return { t: 'Two', d: 'SAS gives exactly one triangle.' }; }),
+      ], function () { return { t: 'Exactly two triangles', d: 'SAS gives exactly one triangle.' }; }),
       steps: ['Two sides and the angle between them are given', 'That fixes the third side', 'So exactly one triangle']
     };
   }
   function t8n2D(hard) {
+    var tri = pick([[60, 60, 60], [50, 60, 70], [45, 45, 90], [30, 60, 90], [40, 50, 90], [55, 65, 60]]);
     var ok = 'Many triangles — the size is not fixed';
     return {
       idea: 't8n2-angles-only',
-      q: 'You are given only the three angles of a triangle: <b>60°, 60°, 60°</b>.<br><b>How many triangles can you draw?</b>',
+      q: 'You are given only the three angles of a triangle: <b>' + tri[0] + '°, ' + tri[1] + '°, ' + tri[2] + '°</b>.<br><b>How many triangles can you draw?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Exactly one', d: 'Angles fix the shape, not the size. You can draw a small or a large triangle.' },
-        { t: 'None', d: 'Angles 60°, 60°, 60° add to 180°, so triangles exist.' },
-        { t: 'Two', d: 'Any size works, so there are many triangles.' }
-      ], function () { return { t: 'Only equilateral triangles', d: 'Many sizes are equilateral: the angles do not fix the size.' }; }),
-      steps: ['60 + 60 + 60 = 180, so the angles fit a triangle', 'But no side length is given', 'So many sizes are possible']
+        { t: 'Exactly one triangle, whatever its size', d: 'Angles fix the shape, not the size. You can draw a small or a large triangle.' },
+        { t: 'No triangle at all with those three angles', d: 'These angles add to ' + (tri[0] + tri[1] + tri[2]) + '°, so triangles exist.' },
+        { t: 'Exactly two triangles', d: 'Any size works, so there are many triangles.' }
+      ], function () { return { t: 'Only one shape of that triangle', d: 'The shape is fixed, but many sizes are possible.' }; }),
+      steps: [tri[0] + ' + ' + tri[1] + ' + ' + tri[2] + ' = ' + (tri[0] + tri[1] + tri[2]) + ', so the angles fit a triangle', 'But no side length is given', 'So many sizes are possible']
     };
   }
   function t8n2E(hard) {
-    var ok = 'No — four sides alone do not fix the shape';
+    var ok = 'No — four sides do not fix the shape';
     return {
       idea: 't8n2-quadrilateral',
       q: 'You are given the four side lengths of a quadrilateral.<br><b>Does that fix one shape?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — four sides fix the shape', d: 'A quadrilateral with four fixed sides can still bend, like a gate.' },
-        { t: 'Yes — if the sides are equal', d: 'Even with equal sides the angles can change.' },
-        { t: 'No — you need only three sides', d: 'Four sides are given, but they do not fix the angles.' }
+        { t: 'Yes — four sides always fix one shape', d: 'A quadrilateral with four fixed sides can still bend, like a gate.' },
+        { t: 'Yes — if all four sides are equal', d: 'Even with equal sides the angles can change.' },
+        { t: 'No — you need only three sides, not four', d: 'Four sides are given, but they do not fix the angles.' }
       ], function () { return { t: 'Yes — one quadrilateral', d: 'The shape can bend, so the sides alone do not fix it.' }; }),
       steps: ['A triangle is fixed by three sides', 'A quadrilateral can bend at its corners', 'So the four sides do not fix one shape']
     };
@@ -2369,10 +2395,10 @@
       q: 'Can a triangle have sides <b>' + a + ' cm</b>, <b>' + a + ' cm</b> and <b>' + (2 * a) + ' cm</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — two sides are equal', d: 'The two shorter sides must add to MORE than the longest: ' + a + ' + ' + a + ' = ' + (2 * a) + ', not more.' },
-        { t: 'Yes — it is isosceles', d: 'Isosceles or not, ' + a + ' + ' + a + ' = ' + (2 * a) + ' just makes a flat line.' },
-        { t: 'Yes — if the angle is 180°', d: 'An angle of 180° is a straight line, not a triangle.' }
-      ], function () { return { t: 'Yes — one triangle', d: a + ' + ' + a + ' = ' + (2 * a) + ' exactly, so the sides lie flat.' }; }),
+        { t: 'Yes — two equal sides are always enough', d: 'The two shorter sides must add to MORE than the longest: ' + a + ' + ' + a + ' = ' + (2 * a) + ', not more.' },
+        { t: 'Yes — it is isosceles, so it works', d: 'Isosceles or not, ' + a + ' + ' + a + ' = ' + (2 * a) + ' just makes a flat line.' },
+        { t: 'Yes — if the angle between them is 180°', d: 'An angle of 180° is a straight line, not a triangle.' }
+      ], function () { return { t: 'Yes — exactly one triangle fits', d: a + ' + ' + a + ' = ' + (2 * a) + ' exactly, so the sides lie flat.' }; }),
       steps: ['Add the two shorter sides: ' + a + ' + ' + a + ' = ' + (2 * a), 'The longest side is also ' + (2 * a), 'They lie flat, so no triangle']
     };
   }
@@ -2401,7 +2427,7 @@
       q: 'Can the sides <b>' + a + '</b>, <b>' + a + '</b> and <b>' + (2 * a + 1) + '</b> form a triangle?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — two sides are equal', d: 'Check the rule: ' + a + ' + ' + a + ' = ' + (2 * a) + ' < ' + (2 * a + 1) + '.' },
+        { t: 'Yes — two equal sides are always enough', d: 'Check the rule: ' + a + ' + ' + a + ' = ' + (2 * a) + ' < ' + (2 * a + 1) + '.' },
         { t: 'Yes — the longest side is only 1 more', d: 'Being close is not enough: ' + (2 * a) + ' < ' + (2 * a + 1) + '.' },
         { t: 'Yes — all sides are positive', d: 'Positive sides are not enough. The two shorter must beat the longest.' }
       ], function () { return { t: 'Yes — it is a triangle', d: a + ' + ' + a + ' = ' + (2 * a) + ', which is less than ' + (2 * a + 1) + '.' }; }),
@@ -2415,8 +2441,8 @@
       q: 'A triangle has angles <b>30°</b>, <b>60°</b> and <b>90°</b>.<br><b>Does that fix the size of the triangle?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — the angles fix everything', d: 'Angles fix the shape. A small and a large 30-60-90 triangle both exist.' },
-        { t: 'Yes — because 30 + 60 + 90 = 180', d: 'Adding to 180 only shows a triangle is possible, not its size.' },
+        { t: 'Yes — the angles fix everything about it', d: 'Angles fix the shape. A small and a large 30-60-90 triangle both exist.' },
+        { t: 'Yes — because 30 + 60 + 90 = 180 degrees', d: 'Adding to 180 only shows a triangle is possible, not its size.' },
         { t: 'No — the angles do not even fit a triangle', d: '30 + 60 + 90 = 180, so they do fit.' }
       ], function () { return { t: 'Yes — if one side is given', d: 'No side is given here, so the size is not fixed.' }; }),
       steps: ['30 + 60 + 90 = 180, so a triangle is possible', 'No side length is given', 'So the size is not fixed']
@@ -2424,14 +2450,14 @@
   }
   function t8n3D(hard) {
     var a = ri(3, 8), b = a + ri(1, 4), ang = pick([30, 40, 50, 60]);
-    var ok = 'Yes — two sides and the angle between them (SAS)';
+    var ok = 'Yes — two sides and the angle between them';
     return {
       idea: 't8n3-sas',
       q: 'You know sides <b>' + a + ' cm</b> and <b>' + b + ' cm</b> and the angle between them is <b>' + ang + '°</b>.<br><b>Is the triangle fixed?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'No — you need all three sides', d: 'Two sides and the angle between them (SAS) already fix the third side.' },
-        { t: 'No — you need all three angles', d: 'Angles alone do not fix the size. SAS does fix the triangle.' },
+        { t: 'No — you need all three sides to fix it', d: 'Two sides and the angle between them (SAS) already fix the third side.' },
+        { t: 'No — you need all three angles to fix it', d: 'Angles alone do not fix the size. SAS does fix the triangle.' },
         { t: 'Only if the angle is 90°', d: 'SAS works for any angle: ' + ang + '° is enough.' }
       ], function () { return { t: 'Yes — because the angle is between the sides', d: 'Two sides with the angle between them fix the triangle.' }; }),
       steps: ['Two sides are given', 'The angle between them is given', 'That is SAS, so the triangle is fixed']
@@ -2454,16 +2480,16 @@
   }
   function t8n3F(hard) {
     var a = ri(3, 6), b = a + 1, c = b + 1;
-    var ok = 'Exactly one';
+    var ok = 'Exactly one triangle';
     return {
       idea: 't8n3-how-many',
       q: 'Sides <b>' + a + '</b>, <b>' + b + '</b> and <b>' + c + '</b> are given.<br><b>How many triangles can be drawn?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'None', d: a + ' + ' + b + ' = ' + (a + b) + ' > ' + c + ', so a triangle exists.' },
-        { t: 'Two', d: 'Three fixed sides give exactly one triangle.' },
-        { t: 'Infinitely many', d: 'The sides are fixed, so only one triangle fits.' }
-      ], function () { return { t: 'More than one', d: 'Three sides give exactly one triangle.' }; }),
+        { t: 'No triangle at all', d: a + ' + ' + b + ' = ' + (a + b) + ' > ' + c + ', so a triangle exists.' },
+        { t: 'Exactly two triangles', d: 'Three fixed sides give exactly one triangle.' },
+        { t: 'Infinitely many triangles', d: 'The sides are fixed, so only one triangle fits.' }
+      ], function () { return { t: 'More than one triangle', d: 'Three sides give exactly one triangle.' }; }),
       steps: ['Check the rule: ' + a + ' + ' + b + ' = ' + (a + b) + ' > ' + c, 'Three sides fix the triangle', 'So exactly one']
     };
   }
@@ -2493,7 +2519,7 @@
       q: 'Two angles are <b>supplementary</b> (they add to 180°). One angle is <b>' + a + '°</b>.<br><b>What is the other angle?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: (90 - a) + '°', d: 'Supplementary adds to 180°, not 90: 180 − ' + a + ' = ' + (180 - a) + '.' },
+        { t: (a - 90) + '°', d: 'Supplementary adds to 180°, not 90: 180 − ' + a + ' = ' + (180 - a) + '.' },
         { t: a + '°', d: 'Subtract from 180: 180 − ' + a + ' = ' + (180 - a) + '.' },
         { t: (180 + a) + '°', d: 'Subtract from 180: ' + (180 - a) + '°.' }
       ], function () { return { t: (180 - a + 5) + '°', d: '180 − ' + a + ' = ' + (180 - a) + '.' }; }),
@@ -2624,17 +2650,19 @@
     };
   }
   function t8n5E(hard) {
-    var ok = '22 cm';
+    var d = pick([7, 14, 21, 28, 35, 42]);
+    var c = 22 / 7 * d, area = 22 / 7 * d * d, twice = 2 * d, half = 11 / 7 * d;
+    var ok = c + ' cm';
     return {
       idea: 't8n5-pi-22-7',
-      q: 'A circle has diameter <b>7 cm</b>. Use π = 22/7.<br><b>What is the circumference?</b>',
+      q: 'A circle has diameter <b>' + d + ' cm</b>. Use π = 22/7.<br><b>What is the circumference?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: '154 cm', d: 'That is 22/7 × 7 × 7, which is the area. Circumference = 22/7 × 7 = 22.' },
-        { t: '14 cm', d: 'That is 2 × 7. Multiply by π: 22/7 × 7 = 22.' },
-        { t: '11 cm', d: 'Use the full diameter: 22/7 × 7 = 22.' }
-      ], function () { return { t: '44 cm', d: '22/7 × 7 = 22 cm.' }; }),
-      steps: ['C = π × d', '22/7 × 7 = 22', 'Answer: 22 cm']
+        { t: area + ' cm', d: 'That is 22/7 × ' + d + ' × ' + d + ', which is the area. Circumference = 22/7 × ' + d + ' = ' + c + '.' },
+        { t: twice + ' cm', d: 'That is 2 × ' + d + '. Multiply by π: 22/7 × ' + d + ' = ' + c + '.' },
+        { t: (Math.round(half * 100) / 100) + ' cm', d: 'Use the full diameter, not half of it: 22/7 × ' + d + ' = ' + c + '.' }
+      ], function () { return { t: (c * 2) + ' cm', d: '22/7 × ' + d + ' = ' + c + ' cm.' }; }),
+      steps: ['C = π × d', '22/7 × ' + d + ' = ' + c, 'Answer: ' + ok]
     };
   }
   function t8n5F(hard) {
@@ -2881,7 +2909,7 @@
     };
   }
   function t8n8D(hard) {
-    var e = ri(2, hard ? 6 : 4);
+    var e = ri(2, hard ? 9 : 6);
     var sa = 6 * e * e;
     var ok = e + ' cm';
     return {

@@ -48,17 +48,41 @@
   }
   function two(a, b) { return '<div class="figrow">' + a + b + '</div>'; }
 
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     /* last resort: a question must never render with three choices */
     var spare = ['Cannot be worked out from the information given',
@@ -82,7 +106,7 @@
 
   /* ─────────── 6-1 Populations and Samples ─────────── */
   T6.lessons.push({
-    id: 't6l1', code: '6-1', video: 'WYJA_y-hdD4', title: 'Populations and Samples',
+    id: 't6l1', code: '6-1', video: 'BfkOGOSqZe0', title: 'Populations and Samples',
     sub: 'Population · sample · random and biased samples',
     calc: false,
     hintA: '🧭 Ask: who is the whole group the question is about? That is the population. Who was actually asked? That is the sample.',
@@ -292,7 +316,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l1A, t6l1B, t6l1C]);
 
   T6.lessons.push({
-    id: 't6l2', code: '6-2', video: 'xvClNIz1ot8', title: 'Draw Inferences from Data',
+    id: 't6l2', code: '6-2', video: 'KiIXQAqAV0g', title: 'Draw Inferences from Data',
     sub: 'Dot plots · mean, median, mode, range · estimates from samples',
     calc: true,
     hintA: '🧭 Put the data in order first. The mean uses every value, the median is the middle, the mode is the most frequent, the range is biggest − smallest.',
@@ -532,9 +556,9 @@
       q: 'FIND THE ERROR — Ali found the mean of <b>' + d.join(', ') + '</b>: he added them to get <b>' + tot + '</b>, then divided by <b>' + badDiv + '</b>.<br><b>What went wrong, and what is the correct mean?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'He added them wrong — the total is ' + (tot + 1), d: 'The total is right: ' + d.join(' + ') + ' = ' + tot + '. The divisor is the mistake.' },
-        { t: 'Nothing — that is the correct mean', d: 'There are ' + d.length + ' values, so divide by ' + d.length + ', not ' + badDiv + '.' },
-        { t: 'He should not divide at all', d: 'A mean is the total divided by how many values there are.' }
+        { t: 'He added them wrong — the total should be ' + (tot + 1), d: 'The total is right: ' + d.join(' + ') + ' = ' + tot + '. The divisor is the mistake.' },
+        { t: 'Nothing — that is the correct mean for this data', d: 'There are ' + d.length + ' values, so divide by ' + d.length + ', not ' + badDiv + '.' },
+        { t: 'He should not divide at all, only add them up', d: 'A mean is the total divided by how many values there are.' }
       ], function () { return { t: 'He should have divided by ' + d.length + ' and got ' + Math.round(tot / badDiv * 100) / 100, d: 'Divide the total by the number of values: ' + tot + ' ÷ ' + d.length + ' = ' + real + '.' }; }),
       steps: ['Total = ' + d.join(' + ') + ' = ' + tot, 'There are ' + d.length + ' values, not ' + badDiv, 'Mean = ' + tot + ' ÷ ' + d.length + ' = ' + real]
     };
@@ -569,7 +593,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l2A, t6l2B, t6l2C, t6l2D, t6l2E]);
 
   T6.lessons.push({
-    id: 't6l3', code: '6-3', video: 'vlHkaWLXK1Y', title: 'Make Comparative Inferences About Populations',
+    id: 't6l3', code: '6-3', video: '1Vj0xU1C-70', title: 'Make Comparative Inferences About Populations',
     sub: 'Compare two populations with dot plots and box plots',
     calc: true,
     hintA: '🧭 Compare the same statistic in both sets: mean, median or range.',
@@ -626,7 +650,7 @@
               { t: 'Nothing at all can be inferred from samples', d: 'Random samples support inferences about the population — that is what they are for.' }
             ], function () { return { t: 'Population A likely has the greater mean', d: 'Compare the sample means: ' + mB + ' is larger than ' + mA + '.' }; }),
             steps: ['Sample means: A = ' + mA + ', B = ' + mB, 'The larger sample mean suggests the larger population mean', okA],
-            fig: fig({ k: 'bars', a: { labels: ['Sample A', 'Sample B'], values: [mA, mB] } })
+            fig: fig({ k: 'bars', a: { labels: ['Sample A — it is the tighter of the two', 'Sample B'], values: [mA, mB] } })
           };
         }
         if (r63 < 0.7) {
@@ -726,9 +750,9 @@
       q: 'Class A: median <b>' + mA + '</b>, range <b>' + rA + '</b>.<br>Class B: median <b>' + mA + '</b>, range <b>' + rB + '</b>.<br>A student says: "Class A is better because its range is bigger."<br><b>What is wrong with that reasoning?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Nothing — a bigger range means better scores', d: 'A bigger range means the scores are spread further apart, so the results are less steady.' },
-        { t: 'The medians are different, so the ranges do not matter', d: 'The medians are both ' + mA + ' — they are equal.' },
-        { t: 'Ranges from two classes cannot be compared', d: 'Ranges measure the same thing in both classes, so they compare directly: ' + rA + ' vs ' + rB + '.' }
+        { t: 'Nothing — a bigger range means the scores are better', d: 'A bigger range means the scores are spread further apart, so the results are less steady.' },
+        { t: 'The medians are nearly the same, so the ranges do not matter at all', d: 'The medians are both ' + mA + ' — they are equal.' },
+        { t: 'Ranges from two different classes cannot really be compared', d: 'Ranges measure the same thing in both classes, so they compare directly: ' + rA + ' vs ' + rB + '.' }
       ], function () { return { t: 'Class A is better because ' + rA + ' > ' + rB, d: 'A larger range is more spread out, not a better typical score.' }; }),
       steps: ['Both classes have median ' + mA, 'Class A range ' + rA + ', Class B range ' + rB, 'The smaller range is the steadier class, so the reasoning is backwards']
     };
@@ -778,9 +802,9 @@
       q: 'Class A: median <b>' + row.a[0] + '</b>, range <b>' + row.a[1] + '</b>.<br>Class B: median <b>' + row.b[0] + '</b>, range <b>' + row.b[1] + '</b>.<br><b>Which class would you rather be in for a high, steady score?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Class ' + loser + ' - its median is higher', d: 'Compare the two medians: ' + row.a[0] + ' and ' + row.b[0] + '.' },
-        { t: 'Class ' + loser + ' - a wider range helps', d: 'A wide range means more low scores too. Compare the ranges: ' + row.a[1] + ' and ' + row.b[1] + '.' },
-        { t: 'It makes no difference', d: row.kind === 'same' ? 'Look again: both are identical here.' : 'The two classes differ on the median or the range, or on both.' }
+        { t: 'Class ' + loser + ' - its median is the higher of the two', d: 'Compare the two medians: ' + row.a[0] + ' and ' + row.b[0] + '.' },
+        { t: 'Class ' + loser + ' - a wider range is better for a class', d: 'A wide range means more low scores too. Compare the ranges: ' + row.a[1] + ' and ' + row.b[1] + '.' },
+        { t: 'It makes no difference which of the two you join', d: row.kind === 'same' ? 'Look again: both are identical here.' : 'The two classes differ on the median or the range, or on both.' }
       ], function () { return { t: 'You cannot tell from a median and a range', d: 'Both measures are given, so you can compare them.' }; }),
       steps: ['Median A = ' + row.a[0] + ', median B = ' + row.b[0],
               'Range A = ' + row.a[1] + ', range B = ' + row.b[1], why, 'Answer: ' + ok]
@@ -789,7 +813,7 @@
   addIdeas(T6.lessons[T6.lessons.length - 1].gen, [t6l3A, t6l3B, t6l3C]);
 
   T6.lessons.push({
-    id: 't6l4', code: '6-4', video: 'KctMMqkJt-I', title: 'Make More Comparative Inferences About Populations',
+    id: 't6l4', code: '6-4', video: 'DvfFvDvuThw', title: 'Make More Comparative Inferences About Populations',
     sub: 'Line plots · mean absolute deviation · judging an inference',
     calc: true,
     hintA: '🧭 Mean absolute deviation (MAD) means spread: find the mean, then the distance of every value from the mean, then average those distances.',
@@ -854,7 +878,7 @@
           var a = [5, 6, 7], b = [1, 6, 11];
           var ma = n1(mad(a)), mb = n1(mad(b));
           return {
-            q: 'Two data sets have the same mean of 6:<br>Set A: ' + a.join(', ') + '<br>Set B: ' + b.join(', '),
+            q: 'Two data sets have the same mean of 6:<br>Set A: ' + a.join(', ') + '<br>Set B: ' + b.join(', ') + '<br><b>Which set has the greater mean absolute deviation (MAD)?</b>',
             ok: 'Set B — its MAD is greater',
             wrong: [
               { t: 'Set A — its MAD is greater', d: 'Find the distances from 6. Set A: 1, 0, 1 → MAD ≈ 0.67. Set B: 5, 0, 5 → MAD ≈ 3.33.' },
@@ -960,9 +984,9 @@
       q: 'Two samples of ' + k + ' ' + who + ' each have mean sleep <b>' + n1(m1) + ' h</b> and <b>' + m2 + ' h</b>, and the values overlap a lot.<br><b>What is the safest conclusion?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The second group definitely sleeps more', d: 'A small difference with overlapping samples is not reliable.' },
-        { t: 'The two groups are exactly the same', d: 'The means differ slightly — you cannot say they are identical either.' },
-        { t: 'The sample size does not matter', d: 'Bigger samples make an estimate more reliable.' }
+        { t: 'The second group definitely sleeps more than the first', d: 'A small difference with overlapping samples is not reliable.' },
+        { t: 'The two groups are exactly the same in every way', d: 'The means differ slightly — you cannot say they are identical either.' },
+        { t: 'The sample size does not matter when the means are close', d: 'Bigger samples make an estimate more reliable.' }
       ], function () { return { t: 'You should double the means', d: 'Overlapping data means the small difference may be chance.' }; }),
       steps: ['Difference in means: ' + diff + ' h — small', 'The sets overlap heavily', 'So you cannot claim a real difference']
     };
@@ -978,9 +1002,9 @@
       q: 'A student asks <b>' + n + ' friends at his ' + grp + '</b> and claims most of the town plays football.<br><b>What should change?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Ask the same ' + n + ' friends again', d: 'Repeating a biased sample keeps the bias.' },
-        { t: 'Ask more friends at the same club', d: 'More people from one club is still one group.' },
-        { t: 'Nothing — ' + n + ' people is enough', d: 'A small biased group cannot represent a town.' }
+        { t: 'Ask the same ' + n + ' friends at the club again', d: 'Repeating a biased sample keeps the bias.' },
+        { t: 'Ask more friends at the same club, about 50 of them', d: 'More people from one club is still one group.' },
+        { t: 'Nothing — ' + n + ' people is already enough to be sure', d: 'A small biased group cannot represent a town.' }
       ], function () { return { t: 'Ask only football players', d: 'Use a random sample from the whole town, not one club.' }; }),
       steps: ['The sample is small and from one group', 'That makes it biased', 'Use a random sample from the whole population']
     };
@@ -1013,17 +1037,23 @@
     };
   }
   function t6n1B(hard) {
-    var ok = 'No — the team is biased towards that sport';
+    var sc = pick([
+      { topic: 'favourite sport', who: 'the members of the school football team', why: 'They all play football, so their answers do not stand for the school.' },
+      { topic: 'favourite book', who: 'the students sitting in the school library', why: 'Only readers are in the library, so their answers do not stand for the school.' },
+      { topic: 'favourite subject', who: 'the members of the maths club', why: 'The maths club likes maths, so their answers do not stand for the school.' },
+      { topic: 'favourite food', who: 'the students first in the canteen queue', why: 'The first in the queue are not a fair mix of the school.' }
+    ]);
+    var ok = 'No — that group is not random';
     return {
       idea: 't6n1-biased',
-      q: 'To find the favourite sport of the school, a student asks the members of the school football team.<br><b>Is this a good sample?</b>',
+      q: 'To find the ' + sc.topic + ' of the school, a student asks <b>' + sc.who + '</b>.<br><b>Is this a good sample?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — they are students too', d: 'They all chose football, so the result would be biased.' },
-        { t: 'Yes — if the team is large', d: 'Size does not fix bias. The team is not a random sample.' },
-        { t: 'Yes — they know about sports', d: 'Knowing about sports is not the point. The sample must be random.' }
-      ], function () { return { t: 'Yes — the team is easy to ask', d: 'Being easy does not make a sample random.' }; }),
-      steps: ['The team all play football', 'So their answers do not represent the school', 'The sample is biased']
+        { t: 'Yes — they are students of the same school', d: sc.why },
+        { t: 'Yes — but only if the group is large enough', d: 'Size does not fix bias. ' + sc.why },
+        { t: 'Yes — they know more about it than most', d: 'Knowing about the topic is not the point. The sample must be random.' }
+      ], function () { return { t: 'Yes — the group is quick and easy to ask', d: 'Being easy to ask does not make a sample random.' }; }),
+      steps: ['The group was not chosen at random', sc.why, 'The sample is biased']
     };
   }
   function t6n1C(hard) {
@@ -1034,38 +1064,39 @@
       q: 'A shop asks <b>' + n + ' customers</b> chosen at random which drink to stock.<br><b>What is the population?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The ' + n + ' customers they asked', d: 'That is the sample. The population is everyone the shop cares about.' },
-        { t: 'The drinks in the shop', d: 'The population is people, not drinks.' },
-        { t: 'The shop workers', d: 'The question is about customers, so they are the population.' }
+        { t: 'Only the ' + n + ' customers they asked', d: 'That is the sample. The population is everyone the shop cares about.' },
+        { t: 'All the drinks the shop sells', d: 'The population is people, not drinks.' },
+        { t: 'The people who work in the shop', d: 'The question is about customers, so they are the population.' }
       ], function () { return { t: 'The people who buy that drink', d: 'The population is all the customers of the shop.' }; }),
       steps: ['The population is the whole group we want to know about', 'The shop wants to know about all its customers', 'Answer: ' + ok]
     };
   }
   function t6n1D(hard) {
-    var ok = 'Choosing 30 names from a box holding every student name';
+    var n = ri(2, 5) * 10;
+    var ok = 'Picking ' + n + ' names from a box of all student names';
     return {
       idea: 't6n1-random',
-      q: 'Which way of choosing students gives a <b>random sample</b>?',
+      q: 'Which way of choosing <b>' + n + ' students</b> gives a <b>random sample</b>?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Asking the students in the library', d: 'That leaves out everyone not in the library, so it is biased.' },
-        { t: 'Asking the first 30 students in the queue', d: 'The first in the queue are not a random group.' },
-        { t: 'Asking the tallest 30 students', d: 'Height is not random: the sample would not represent everyone.' }
-      ], function () { return { t: 'Asking 30 volunteers', d: 'Volunteers choose themselves, so the sample is not random.' }; }),
+        { t: 'Asking the students who are in the library today', d: 'That leaves out everyone not in the library, so it is biased.' },
+        { t: 'Asking the first ' + n + ' students in the queue', d: 'The first in the queue are not a random group.' },
+        { t: 'Asking the tallest ' + n + ' students in the school', d: 'Height is not random: the sample would not represent everyone.' }
+      ], function () { return { t: 'Asking ' + n + ' students who volunteer', d: 'Volunteers choose themselves, so the sample is not random.' }; }),
       steps: ['Random means every member has the same chance', 'Picking names from a box gives every student the same chance', 'Answer: ' + ok]
     };
   }
   function t6n1E(hard) {
     var a = ri(10, hard ? 60 : 30), b = ri(80, hard ? 400 : 200);
-    var ok = 'The sample of ' + b + ' is more likely to match the population';
+    var ok = 'The sample of ' + b + ' is the better estimate';
     return {
       idea: 't6n1-bigger-sample',
       q: 'Two random samples are taken: <b>' + a + ' students</b> and <b>' + b + ' students</b>.<br><b>Which sample gives a better estimate?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The sample of ' + a, d: 'A bigger random sample gives a closer estimate: ' + b + ' > ' + a + '.' },
-        { t: 'They are equally good', d: 'More data means a better estimate: ' + b + ' students is more than ' + a + '.' },
-        { t: 'It does not matter how many', d: 'The number in the sample matters: more students, better estimate.' }
+        { t: 'The sample of ' + a + ', because it is quicker to collect', d: 'A bigger random sample gives a closer estimate: ' + b + ' > ' + a + '.' },
+        { t: 'They are equally good, because both are random', d: 'More data means a better estimate: ' + b + ' students is more than ' + a + '.' },
+        { t: 'It does not matter how many are in the sample', d: 'The number in the sample matters: more students, better estimate.' }
       ], function () { return { t: 'The sample taken last', d: 'Size matters, not order: ' + b + ' > ' + a + '.' }; }),
       steps: ['Both are random', 'A bigger sample is closer to the population', b + ' > ' + a + ', so the sample of ' + b + ' is better']
     };
@@ -1078,9 +1109,9 @@
       q: 'A student asks <b>20 friends in his class</b> about homework time.<br><b>What population does he want to describe?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'The 20 friends', d: 'That is the sample. He wants to describe the whole school.' },
-        { t: 'His class only', d: 'The question is about the school, so the population is all ' + n + ' students.' },
-        { t: 'All students in the city', d: 'The study is about this school: ' + n + ' students.' }
+        { t: 'Just the 20 friends he asked', d: 'That is the sample. He wants to describe the whole school.' },
+        { t: 'Only his own class, and no one else', d: 'The question is about the school, so the population is all ' + n + ' students.' },
+        { t: 'All the students in the whole city', d: 'The study is about this school: ' + n + ' students.' }
       ], function () { return { t: 'The teachers', d: 'The population is the students: ' + n + ' of them.' }; }),
       steps: ['The sample is the 20 friends', 'The group he wants to describe is the school', 'Answer: ' + ok]
     };
@@ -1193,7 +1224,7 @@
       q: 'Sample A has mean <b>' + a + '</b>. Sample B has mean <b>' + b + '</b>.<br><b>Which sample has the higher values on average?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Sample A', d: 'Compare the means: ' + b + ' > ' + a + '.' },
+        { t: 'Sample A — it is the tighter of the two', d: 'Compare the means: ' + b + ' > ' + a + '.' },
         { t: 'They are the same', d: 'The means are different: ' + a + ' and ' + b + '.' },
         { t: 'You cannot tell from the means', d: 'The mean is exactly what tells you the average: ' + b + ' > ' + a + '.' }
       ], function () { return { t: 'Sample B — it has more values', d: 'Compare the means: ' + b + ' > ' + a + '.' }; }),
@@ -1208,7 +1239,7 @@
       q: 'Both samples have mean <b>' + m + '</b>. Sample A has MAD <b>' + a + '</b> and sample B has MAD <b>' + b + '</b>.<br><b>Which sample is more spread out?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Sample A', d: 'A bigger MAD means more spread: ' + b + ' > ' + a + '.' },
+        { t: 'Sample A — it is the tighter of the two', d: 'A bigger MAD means more spread: ' + b + ' > ' + a + '.' },
         { t: 'They are equally spread', d: 'The MADs are different: ' + a + ' and ' + b + '.' },
         { t: 'You cannot compare spread with the MAD', d: 'The MAD (mean absolute deviation) measures spread: ' + b + ' > ' + a + '.' }
       ], function () { return { t: 'Sample B — it has the higher mean', d: 'The means are equal (' + m + '). Only the MADs differ: ' + b + ' > ' + a + '.' }; }),
@@ -1286,9 +1317,9 @@
       q: 'Sample A has median <b>' + m + '</b> and sample B has median <b>' + (m + 1) + '</b>, and their ranges overlap a lot.<br><b>Is the difference meaningful?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — B is better', d: 'A difference of 1 with overlapping ranges is too small to rely on.' },
-        { t: 'Yes — the medians are different', d: 'They are different, but only by 1: ' + (m + 1) + ' − ' + m + ' = 1.' },
-        { t: 'No — medians can never be compared', d: 'They can be compared, but here the difference is only 1.' }
+        { t: 'Yes — B is better, its median is a bit higher', d: 'A difference of 1 with overlapping ranges is too small to rely on.' },
+        { t: 'Yes — the two medians are different numbers', d: 'They are different, but only by 1: ' + (m + 1) + ' − ' + m + ' = 1.' },
+        { t: 'No — medians from two samples can never be compared', d: 'They can be compared, but here the difference is only 1.' }
       ], function () { return { t: 'Yes — because ' + (m + 1) + ' is bigger', d: 'The difference is only 1, and the ranges overlap.' }; }),
       steps: ['Difference of medians: ' + (m + 1) + ' − ' + m + ' = 1', 'The ranges overlap a lot', 'So the difference is not convincing']
     };
@@ -1301,9 +1332,9 @@
       q: 'Samples A and B both have median <b>' + m + '</b>. Sample A has range <b>' + a + '</b> and sample B has range <b>' + b + '</b>.<br><b>Which sample varies more?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Sample A', d: 'A bigger range means more variation: ' + b + ' > ' + a + '.' },
-        { t: 'They vary the same', d: 'The medians match but the ranges differ: ' + a + ' and ' + b + '.' },
-        { t: 'You cannot compare them', d: 'Compare the ranges: ' + b + ' > ' + a + '.' }
+        { t: 'Sample A — it is the tighter of the two', d: 'A bigger range means more variation: ' + b + ' > ' + a + '.' },
+        { t: 'They vary by the same amount', d: 'The medians match but the ranges differ: ' + a + ' and ' + b + '.' },
+        { t: 'You cannot compare the two samples', d: 'Compare the ranges: ' + b + ' > ' + a + '.' }
       ], function () { return { t: 'Sample B — because the median is the same', d: 'The ranges differ: ' + b + ' > ' + a + '.' }; }),
       steps: ['Same median: ' + m, 'Ranges: ' + a + ' and ' + b, b + ' > ' + a + ', so sample B varies more']
     };

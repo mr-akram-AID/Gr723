@@ -20,22 +20,46 @@
   function n2s(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
   /* يضمن 3 اختيارات غلط مختلفة عن الصحيح — ولها حد أقصى ضد أي تكرار لا نهائي */
+
+  /* مفتاح رقمي للاختيار: يمنع اختيارين بنفس القيمة (1/2 و 2/4، أو 0.71 و 0.710) */
+  var UNIT_RE = /^(cm|mm|m|km|in|ft|yd|mi|miles?|feet|foot|inch(?:es)?|meters?|centimet(?:er|re)s?|kilomet(?:er|re)s?|kg|g|mg|lb|oz|l|ml|lit(?:er|re)s?|units?|square units|cubic units|degrees?|\u00b0|dollars?|EGP|USD|hours?|hrs?|minutes?|min|seconds?|sec|days?|weeks?|months?|years?|times|points|items|marbles?|beads?|tickets?|pages?|cups?|servings?|students?|people|persons?|each|per|a|an|of)$/i;
+  function vkey(t) {
+    var s = String(t).replace(/\u2212/g, '-').replace(/,/g, '').trim();
+    var v = null, rest = '', mm;
+    mm = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)(.*)$/);
+    if (mm) { v = (Number(mm[1]) < 0 ? -1 : 1) * (Math.abs(Number(mm[1])) + Number(mm[2]) / Number(mm[3])); rest = mm[4]; }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]) / Number(mm[2]); rest = mm[3]; }
+    }
+    if (v === null) {
+      mm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+      if (mm) { v = Number(mm[1]); rest = mm[2]; }
+    }
+    if (v === null || !isFinite(v)) return 't:' + s.toLowerCase();
+    rest = rest.trim();
+    if (rest.charAt(0) === '%') v = v / 100;
+    var w = rest.replace(/^%\s*/, '').trim();
+    if (/\d/.test(w)) return 't:' + s.toLowerCase();
+    if (w && !UNIT_RE.test(w.split(/\s+/)[0])) return 't:' + s.toLowerCase();
+    return 'v:' + (Math.round(v * 1e6) / 1e6);
+  }
   function fill3(ok, ws, fallback) {
     var seen = {}, out = [], i, tries = 0;
-    seen[String(ok)] = 1;
+    seen[String(ok)] = 1; seen[vkey(ok)] = 1;
     for (i = 0; i < ws.length && out.length < 3; i++) {
-      var t = String(ws[i].t);
-      if (!seen[t]) { seen[t] = 1; out.push(ws[i]); }
+      var t = String(ws[i].t), vk = vkey(t);
+      if (!seen[t] && !seen[vk]) { seen[t] = 1; seen[vk] = 1; out.push(ws[i]); }
     }
     while (out.length < 3 && tries < 40) {
       tries++;
       var f = fallback();
-      if (f && !seen[String(f.t)]) { seen[String(f.t)] = 1; out.push(f); }
+      if (f && !seen[String(f.t)] && !seen[vkey(f.t)]) { seen[String(f.t)] = 1; seen[vkey(f.t)] = 1; out.push(f); }
     }
     var bump = 2;
     while (out.length < 3 && bump < 12) {
       var alt = String(ok).replace(/[0-9]+/g, function (n) { return String(parseInt(n, 10) + bump); });
-      if (!seen[alt]) { seen[alt] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
+      if (!seen[alt] && !seen[vkey(alt)]) { seen[alt] = 1; seen[vkey(alt)] = 1; out.push({ t: alt, d: 'The answer is ' + ok + '. Read the steps again.' }); }
       bump++;
     }
     return out;
@@ -90,7 +114,7 @@
 
   /* ═══════════ 4-1 Write and Evaluate Algebraic Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l1', code: '4-1', video: 'VyTPfg69xjI', title: 'Write and Evaluate Algebraic Expressions',
+    id: 't4l1', code: '4-1', video: '82rFP7LXEQU', title: 'Write and Evaluate Algebraic Expressions',
     sub: 'Words to expressions · Substituting values',
     calc: false,
     hintA: '🧭 Turn the words into math step by step, or put the number in place of the letter and calculate.',
@@ -307,7 +331,7 @@
 
   /* ═══════════ 4-2 Generate Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l2', code: '4-2', video: 'MRfNIAVXec8', title: 'Generate Equivalent Expressions',
+    id: 't4l2', code: '4-2', video: 'FR3DKU0UGmQ', title: 'Generate Equivalent Expressions',
     sub: 'Properties of operations · Testing equivalence',
     calc: false,
     hintA: '🧭 Two expressions are equivalent when they give the same value for every value of the letter.',
@@ -528,7 +552,7 @@
 
   /* ═══════════ 4-3 Simplify Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l3', code: '4-3', video: 'Ua9KvHaOePw', title: 'Simplify Expressions',
+    id: 't4l3', code: '4-3', video: '62LyhfrbZ00', title: 'Simplify Expressions',
     sub: 'Like terms · Combining coefficients',
     calc: false,
     hintA: '🧭 Only like terms combine: terms with the same letter, or plain numbers.',
@@ -743,7 +767,7 @@
 
   /* ═══════════ 4-4 Expand Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l4', code: '4-4', video: '3Jkn97QW2zY', title: 'Expand Expressions',
+    id: 't4l4', code: '4-4', video: 'OKPvRprRWSo', title: 'Expand Expressions',
     sub: 'The distributive property',
     calc: false,
     hintA: '🧭 Multiply the number outside by EVERY term inside the brackets.',
@@ -1022,7 +1046,7 @@
 
   /* ═══════════ 4-5 Factor Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l5', code: '4-5', video: 'sDUPu-aGhkc', title: 'Factor Expressions',
+    id: 't4l5', code: '4-5', video: 'HwmtB1lckSM', title: 'Factor Expressions',
     sub: 'Greatest common factor · Reverse of expanding',
     calc: false,
     hintA: '🧭 Factoring is expanding in reverse: find the greatest common factor (GCF) of all the terms and put it outside.',
@@ -1221,7 +1245,7 @@
 
   /* ═══════════ 4-6 Add Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l6', code: '4-6', video: 'xlN1AeTP5Bo', title: 'Add Expressions',
+    id: 't4l6', code: '4-6', video: 'mGWJjASknjs', title: 'Add Expressions',
     sub: 'Group like terms · Signs stay the same',
     calc: false,
     hintA: '🧭 To add expressions, just remove the brackets. Adding changes no signs.',
@@ -1415,7 +1439,7 @@
 
   /* ═══════════ 4-7 Subtract Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l7', code: '4-7', video: 'MBjcXHc336w', title: 'Subtract Expressions',
+    id: 't4l7', code: '4-7', video: 'sxy7ZKoqlDM', title: 'Subtract Expressions',
     sub: 'Add the opposite · Change every sign',
     calc: false,
     hintA: '🧭 Subtracting is adding the opposite: change the sign of every term in the second expression.',
@@ -1606,7 +1630,7 @@
 
   /* ═══════════ 4-8 Analyze Equivalent Expressions ═══════════ */
   T4.lessons.push({
-    id: 't4l8', code: '4-8', video: 'GEf-J6PCrOw', title: 'Analyze Equivalent Expressions',
+    id: 't4l8', code: '4-8', video: 'z30ft9GjuDw', title: 'Analyze Equivalent Expressions',
     sub: 'Simplify · Test values · Compare forms',
     calc: false,
     hintA: '🧭 Same value for every x → equivalent. Different for any x → not equivalent.',
@@ -1951,9 +1975,9 @@
       q: 'Are <b>' + a + '(x + ' + b + ')</b> and <b>' + a + 'x + ' + (a * b) + '</b> equivalent?',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'No — one has brackets', d: 'Brackets do not change the value: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' },
-        { t: 'No — the second one is bigger', d: 'Try x = 1: ' + a + '(1 + ' + b + ') = ' + (a * (1 + b)) + ' and ' + a + ' × 1 + ' + (a * b) + ' = ' + (a + a * b) + '.' },
-        { t: 'Only when x is positive', d: 'It works for every x: ' + a + ' × x + ' + a + ' × ' + b + ' = ' + a + 'x + ' + (a * b) + '.' }
+        { t: 'No — one of them still has brackets in it', d: 'Brackets do not change the value: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + '.' },
+        { t: 'No — the second expression is the bigger one', d: 'Try x = 1: ' + a + '(1 + ' + b + ') = ' + (a * (1 + b)) + ' and ' + a + ' × 1 + ' + (a * b) + ' = ' + (a + a * b) + '.' },
+        { t: 'Only when x is a positive number at least', d: 'It works for every x: ' + a + ' × x + ' + a + ' × ' + b + ' = ' + a + 'x + ' + (a * b) + '.' }
       ], function () { return { t: 'No — they are equal only when x = 0', d: 'Multiply out: ' + a + '(x + ' + b + ') = ' + a + 'x + ' + (a * b) + ' for every x.' }; }),
       steps: ['Multiply out the bracket: ' + a + ' × x + ' + a + ' × ' + b, '= ' + a + 'x + ' + (a * b), 'They are the same, so they are equivalent']
     };
@@ -2011,7 +2035,7 @@
     var ok = (a - b) + 'x + ' + c;
     return {
       idea: 't4n3-minus',
-      q: 'Simplify: <b>' + a + 'x − ' + b + 'x + ' + c + '</b>',
+      q: 'Simplify: <b>' + a + 'x − ' + co(b, 'x') + ' + ' + c + '</b>',
       ok: ok,
       wrong: fill3(ok, [
         { t: (a + b) + 'x + ' + c, d: 'The second term is subtracted: ' + a + ' − ' + b + ' = ' + (a - b) + '.' },
@@ -2137,7 +2161,7 @@
     };
   }
   function t4n3H(hard) {
-    var a = ri(2, hard ? 15 : 9), b = ri(1, hard ? 9 : 5), c = ri(1, hard ? 5 : 3);
+    var a = ri(2, hard ? 15 : 9), b = ri(2, hard ? 9 : 5), c = ri(1, b - 1);
     var ok = a + ' − ' + (b - c) + 'x';
     return {
       idea: 't4n3-number-first',
@@ -2153,7 +2177,7 @@
   }
   function t4n3I(hard) {
     var a = ri(2, hard ? 9 : 6), b = ri(2, hard ? 9 : 6), c = ri(1, a - 1), d = ri(1, hard ? 9 : 6);
-    var ok = (a - c) + 'x + ' + (b + d) + 'y';
+    var ok = co(a - c, 'x') + ' + ' + (b + d) + 'y';
     return {
       idea: 't4n3-mixed-signs',
       q: 'Simplify: <b>' + a + 'x + ' + b + 'y − ' + c + 'x + ' + d + 'y</b>',
@@ -2589,9 +2613,9 @@
       q: 'Two expressions give the same value at x = 2 but different values at x = 5.<br><b>Are they equivalent?</b>',
       ok: ok,
       wrong: fill3(ok, [
-        { t: 'Yes — they matched at x = 2', d: 'Equivalent means equal for EVERY x. They differ at x = 5.' },
-        { t: 'Yes — one match is enough', d: 'One match is not enough. Equivalent expressions match for every value.' },
-        { t: 'No — they are never equal', d: 'They are equal at x = 2, but not at every x.' }
+        { t: 'Yes — they matched at x = 2, so that is enough', d: 'Equivalent means equal for EVERY x. They differ at x = 5.' },
+        { t: 'Yes — one match is enough to prove it', d: 'One match is not enough. Equivalent expressions match for every value.' },
+        { t: 'No — the two are never equal at all', d: 'They are equal at x = 2, but not at every x.' }
       ], function () { return { t: 'It depends on the expressions', d: 'A difference at x = 5 proves they are not equivalent.' }; }),
       steps: ['Equivalent means the same value for every x', 'They differ at x = 5', 'So they are not equivalent']
     };
