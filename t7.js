@@ -645,7 +645,7 @@
 
   /* ─────────── 7-5 Determine Outcomes of Compound Events ─────────── */
   T7.lessons.push({
-    id: 't7l5', code: '7-5', video: '1UhaJe5DtEo', title: 'Determine Outcomes of Compound Events',
+    id: 't7l5', code: '7-5', video: 'eqhYxlQQLAU', title: 'Determine Outcomes of Compound Events',
     sub: 'Sample spaces · tree diagrams · tables · counting principle',
     calc: false,
     hintA: '🧭 A compound event uses two or more things at once (a coin and a cube, two spinners, an outfit).',

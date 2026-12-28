@@ -1690,7 +1690,7 @@
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
-    id: 't3l6', code: '3-6', video: 'FUcs392uZ18', title: 'Solve Simple Interest Problems',
+    id: 't3l6', code: '3-6', video: 'vPuau-BfMeo', title: 'Solve Simple Interest Problems',
     sub: 'I = Prt · Principal, rate and time · Total amount',
     calc: true,
     hintA: '🧭 Simple interest is the same every year: I = P × r × t. P is the money you start with, r the yearly rate as a decimal, t the time in years.',
