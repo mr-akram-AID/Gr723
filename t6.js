@@ -106,7 +106,7 @@
 
   /* ─────────── 6-1 Populations and Samples ─────────── */
   T6.lessons.push({
-    id: 't6l1', code: '6-1', video: 'BfkOGOSqZe0', title: 'Populations and Samples',
+    id: 't6l1', code: '6-1', video: 'WYJA_y-hdD4', title: 'Populations and Samples',
     sub: 'Population · sample · random and biased samples',
     calc: false,
     hintA: '🧭 Ask: who is the whole group the question is about? That is the population. Who was actually asked? That is the sample.',

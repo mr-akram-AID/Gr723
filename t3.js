@@ -422,7 +422,7 @@
 
   /* ═══════════ 3-2 Connect Percent and Proportion ═══════════ */
   T3.lessons.push({
-    id: 't3l2', code: '3-2', video: '5LVglxPsSG4', title: 'Connect Percent and Proportion',
+    id: 't3l2', code: '3-2', video: 'HDM96ZFwyzI', title: 'Connect Percent and Proportion',
     sub: 'part/whole = n/100 · Cross products · Three question types',
     calc: true,
     hintA: '🧭 Every percent sentence is a proportion: part/whole = percent/100. The percent always goes over 100.',
@@ -799,312 +799,274 @@
       tryAns: ['26', '85%', '80']
     },
     gen: {
-      easy: function () {
-        var r = Math.random();
-        if (r < 0.34) {
-          /* find A */
-          var p = pick([10, 15, 20, 24, 25, 30, 40, 50, 60, 70, 75, 80]);
-          var W = pick([40, 50, 60, 80, 100, 120, 150, 200, 240, 320]);
-          while ((p * W) % 100 !== 0) { p = pick([10, 20, 25, 50]); }
-          var A = (p * W) / 100;
-          var ok = String(A);
-          return {
-            q: 'Use the percent equation A = r × W.  Find A: ' + p + '% of ' + W + '.',
-            fig: fig({ k: 'pctBar', a: { pct: p, whole: W } }),
-            ok: ok,
-            wrong: fill3(ok, [
-              { t: String(A / 10), d: 'r = ' + (p / 100) + ' (two places left!). A = ' + (p / 100) + ' × ' + W + ' = ' + A + '.' },
-              { t: String(W - A), d: 'That is the remaining part. A = ' + (p / 100) + ' × ' + W + ' = ' + A + '.' },
-              { t: String(A + p), d: 'A = r × W = ' + (p / 100) + ' × ' + W + ' = ' + A + '.' }
-            ], function () { return { t: String(A + ri(3, 15)), d: (p / 100) + ' × ' + W + ' = ' + A + '.' }; }),
-            steps: ['r = ' + p + '% = ' + (p / 100) + ', W = ' + W, 'A = r × W = ' + (p / 100) + ' × ' + W, 'A = ' + A]
-          };
-        }
-        if (r < 0.67) {
-          /* find r */
-          var W2 = pick([40, 50, 56, 60, 64, 80, 88, 100, 120, 150]);
-          var p2 = pick([10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 75, 85]);
-          while ((p2 * W2) % 100 !== 0) { p2 = pick([10, 20, 25, 50]); }
-          var A2 = (p2 * W2) / 100;
-          var ok2 = p2 + '%';
-          return {
-            q: 'Use r = A ÷ W.  ' + A2 + ' is what percent of ' + W2 + '?',
-            fig: fig({ k: 'doubleLine', a: { whole: W2, value: A2 } }),
-            ok: ok2,
-            wrong: fill3(ok2, [
-              { t: (100 - p2) + '%', d: 'r = ' + A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100) + ' → ' + p2 + '%.' },
-              { t: (p2 + 10) + '%', d: 'r = ' + A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100) + ' → × 100 = ' + p2 + '%.' },
-              { t: (p2 - 5) + '%', d: 'Divide first: ' + A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100) + ', then × 100.' }
-            ], function () { return { t: (p2 + ri(5, 15)) + '%', d: A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100) + '.' }; }),
-            steps: ['A = ' + A2 + ', W = ' + W2, 'r = A ÷ W = ' + A2 + ' ÷ ' + W2 + ' = ' + (p2 / 100), '× 100 → r = ' + p2 + '%']
-          };
-        }
-        /* find W */
-        var p3 = pick([10, 15, 20, 25, 30, 40, 50, 60, 75]);
-        var W3 = pick([40, 50, 60, 80, 100, 120, 150, 200]);
-        while ((p3 * W3) % 100 !== 0) { p3 = pick([10, 20, 25, 50]); }
-        var A3 = (p3 * W3) / 100;
-        var ok3 = String(W3);
-        return {
-          q: 'Use W = A ÷ r.  ' + A3 + ' is ' + p3 + '% of what number?',
-            fig: fig({ k: 'pctBar', a: { pct: p3, pctLabel: String(A3), wholeLabel: 'whole = ?' } }),
-          ok: ok3,
-          wrong: fill3(ok3, [
-            { t: String(A3 * p3), d: 'W = A ÷ r = ' + A3 + ' ÷ ' + (p3 / 100) + ' = ' + W3 + '.' },
-            { t: String(A3 + p3), d: 'Divide by the DECIMAL percent: ' + A3 + ' ÷ ' + (p3 / 100) + ' = ' + W3 + '.' },
-            { t: String(A3 / (p3 * 10)), d: 'r = ' + (p3 / 100) + ' (two places left). W = ' + A3 + ' ÷ ' + (p3 / 100) + ' = ' + W3 + '.' }
-          ], function () { return { t: String(W3 + ri(5, 20)), d: 'Check: ' + (p3 / 100) + ' × ' + W3 + ' = ' + A3 + '.' }; }),
-          steps: ['A = ' + A3 + ', r = ' + (p3 / 100), 'W = A ÷ r = ' + A3 + ' ÷ ' + (p3 / 100) + ' = ' + W3]
-        };
-      },
-      medium: function () {
-        var r = Math.random();
-        if (r < 0.25) {
-          /* decimal percent */
-          var p10 = pick([125, 375, 625, 875]) / 10; /* 12.5, 37.5 ... */
-          var W = pick([64, 160, 240, 320, 400, 480]);
-          var A = (p10 * 10 * W) / 1000;
-          var ok = String(A);
-          return {
-            q: 'Use the equation A = r × W.  Find ' + p10 + '% of ' + W + '.',
-            fig: fig({ k: 'pctBar', a: { pct: p10, whole: W } }),
-            ok: ok,
-            wrong: fill3(ok, [
-              { t: String(A * 10), d: p10 + '% = ' + (p10 / 100) + ' — two places left, not one: ' + (p10 / 100) + ' × ' + W + ' = ' + A + '.' },
-              { t: String(W - A), d: 'That subtracts the part. A = ' + (p10 / 100) + ' × ' + W + ' = ' + A + '.' },
-              { t: String(A + 10), d: (p10 / 100) + ' × ' + W + ' = ' + A + '.' }
-            ], function () { return { t: String(A + ri(5, 20)), d: (p10 / 100) + ' × ' + W + ' = ' + A + '.' }; }),
-            steps: [p10 + '% = ' + (p10 / 100), 'A = ' + (p10 / 100) + ' × ' + W, 'A = ' + A]
-          };
-        }
-        if (r < 0.5) {
-          /* tiny percent */
-          var p2 = pick([0.5, 1.5, 2.5]);
-          var W2 = pick([200, 400, 600, 800, 1000]);
-          var A2 = (p2 * 10 * W2) / 1000;
-          var ok2 = String(A2);
-          return {
-            q: 'Find ' + p2 + '% of ' + W2 + '.  (Watch the decimal!)',
-            fig: fig({ k: 'pctBar', a: { pct: p2, whole: W2, note: 'a small percent is a thin slice of the whole' } }),
-            ok: ok2,
-            wrong: fill3(ok2, [
-              { t: String(A2 * 10), d: p2 + '% = ' + (p2 / 100) + ' — move the point TWO places left. ' + (p2 / 100) + ' × ' + W2 + ' = ' + A2 + '.' },
-              { t: String(A2 * 100), d: p2 + '% = ' + (p2 / 100) + ' → ' + (p2 / 100) + ' × ' + W2 + ' = ' + A2 + '.' },
-              { t: String(A2 + 2), d: (p2 / 100) + ' × ' + W2 + ' = ' + A2 + ' exactly.' }
-            ], function () { return { t: String(A2 + ri(2, 8)), d: (p2 / 100) + ' × ' + W2 + ' = ' + A2 + '.' }; }),
-            steps: [p2 + '% = ' + p2 + '/100 = ' + (p2 / 100), 'A = ' + (p2 / 100) + ' × ' + W2, 'A = ' + A2]
-          };
-        }
-        if (r < 0.75) {
-          /* reverse percent: number increased by p% gives N */
-          var p3 = pick([10, 20, 25, 50]);
-          var mult = { 10: 10, 20: 5, 25: 4, 50: 2 }[p3];
-          var x3 = mult * ri(2, 15);
-          var N3 = x3 + (p3 * x3) / 100;
-          var ok3 = String(x3);
-          return {
-            q: 'A number increased by ' + p3 + '% gives ' + N3 + '. Find the number.',
-            fig: fig({ k: 'tape', a: { parts: [{ label: 'the number' }, { label: '+' + p3 + '%' }], total: String(N3) } }),
-            ok: ok3,
-            wrong: fill3(ok3, [
-              { t: String(N3 - (p3 * N3) / 100), d: 'You removed ' + p3 + '% of the NEW number — the percent acts on the ORIGINAL: x × ' + (1 + p3 / 100) + ' = ' + N3 + '.' },
-              { t: String(N3 - p3), d: 'The increase is a percent of x, not ' + p3 + ' units: x × ' + (1 + p3 / 100) + ' = ' + N3 + '.' },
-              { t: String(N3), d: 'That is the number AFTER the increase — divide by ' + (1 + p3 / 100) + ' to go back.' }
-            ], function () { return { t: String(x3 + ri(2, 10)), d: 'x = ' + N3 + ' ÷ ' + (1 + p3 / 100) + ' = ' + x3 + '.' }; }),
-            steps: ['x × (1 + ' + p3 / 100 + ') = ' + N3, 'x = ' + N3 + ' ÷ ' + (1 + p3 / 100), 'x = ' + x3]
-          };
-        }
-        /* find-the-mistake: multiply instead of divide */
-        var p4 = pick([15, 18, 24, 30, 45, 60]);
-        var W4 = pick([40, 50, 60, 80, 100, 120, 150, 200]);
-        while ((p4 * W4) % 100 !== 0) { p4 = pick([15, 30, 60]); }
-        var A4 = (p4 * W4) / 100;
-        var hisProd = Math.round(A4 * (p4 / 100) * 10) / 10;
-        var ok4 = W4 + ' — divide: W = ' + A4 + ' ÷ ' + (p4 / 100);
-        return {
-          q: 'FIND THE MISTAKE — For "' + A4 + ' is ' + p4 + '% of what number?", Nour wrote ' + A4 + ' × ' + (p4 / 100) + ' = ' + hisProd + '. What is the correct answer?',
-            fig: fig({ k: 'pctBar', a: { pct: p4, pctLabel: String(A4), wholeLabel: 'whole = ?' } }),
-          ok: ok4,
-          wrong: fill3(ok4, [
-            { t: hisProd + ' — Nour is right', d: 'Multiplying finds ' + p4 + '% OF ' + A4 + ' — but the whole is MISSING, so divide: ' + A4 + ' ÷ ' + (p4 / 100) + '.' },
-            { t: (W4 + p4) + ' — add the percent', d: 'W = A ÷ r = ' + A4 + ' ÷ ' + (p4 / 100) + ' = ' + W4 + '.' },
-            { t: (A4 + W4) + ' — add part and whole', d: 'W = ' + A4 + ' ÷ ' + (p4 / 100) + ' = ' + W4 + '.' }
-          ], function () { return { t: (W4 + ri(5, 20)) + ' — divide', d: 'Check: ' + p4 + '% of ' + W4 + ' = ' + A4 + '.' }; }),
-          steps: ['The whole is missing → use W = A ÷ r', 'W = ' + A4 + ' ÷ ' + (p4 / 100), 'W = ' + W4 + '. Check: ' + p4 + '% of ' + W4 + ' = ' + A4]
-        };
-      }
+      easy: function () { return T33IDEAS[ri(0, T33IDEAS.length - 1)](0); },
+      medium: function () { return T33IDEAS[ri(0, T33IDEAS.length - 1)](1); }
     }
   });
 
-  /* ─── 3-3 أفكار إضافية ─── */
-  function t3l3A(hard) {
-    /* which form of the percent equation, depending on which quantity is missing */
-    var S = [
-      { q: 'You know the <b>part A</b> and the <b>whole W</b> and need the <b>percent r</b>.', ok: 'r = A \u00f7 W',
-        w: [['A = r \u00d7 W', 'That form finds the PART. To find r, divide: r = A \u00f7 W.'],
-            ['W = A \u00f7 r', 'That form finds the WHOLE. Here the whole is known.'],
-            ['r = W \u00f7 A', 'Divide the part by the whole, not the other way round.']] },
-      { q: 'You know the <b>percent r</b> and the <b>whole W</b> and need the <b>part A</b>.', ok: 'A = r \u00d7 W',
-        w: [['r = A \u00f7 W', 'That form finds the PERCENT. The percent is already known.'],
-            ['W = A \u00f7 r', 'That form finds the WHOLE. Here the whole is known.'],
-            ['A = W \u00f7 r', 'The part is the percent TIMES the whole, not the whole divided by it.']] },
-      { q: 'You know the <b>part A</b> and the <b>percent r</b> and need the <b>whole W</b>.', ok: 'W = A \u00f7 r',
-        w: [['A = r \u00d7 W', 'That form finds the PART. The part is already known.'],
-            ['r = A \u00f7 W', 'That form finds the PERCENT. The percent is already known.'],
-            ['W = A \u00d7 r', 'Divide the part by the percent, do not multiply.']] },
-      { q: 'You know the <b>whole W</b> and the <b>percent r</b> and want the <b>amount of the increase</b>.', ok: 'increase = r \u00d7 W',
-        w: [['increase = W \u00f7 r', 'The increase is the percent times the whole, not the whole divided by the percent.'],
-            ['increase = W \u2212 r', 'You cannot subtract a percent from an amount.'],
-            ['increase = r \u00f7 W', 'Multiply the percent by the whole to get the increase.']] }
-    ];
-    var row = pick(S);
-    return {
-      idea: 't3l3-which-equation',
-      q: row.q + '<br><b>Which form of the percent equation do you use?</b>',
-      ok: row.ok,
-      wrong: fill3(row.ok, row.w.map(function (w) { return { t: w[0], d: w[1] }; }),
-        function () { return { t: 'W = A \u00d7 r', d: 'Match the form to the quantity that is missing.' }; }),
-      steps: ['The percent equation is A = r \u00d7 W', 'Solve it for the quantity you need', 'Answer: ' + row.ok]
-    };
+  /* ═══════════ 3-3 exam-style question bank ═══════════ */
+  /* ═══════════ 3-3 exam-style question bank: part, whole, percent in real situations ═══════════
+     Every question is one real situation and one unknown: the part (A = r × W),
+     the whole (W = A ÷ r) or the percent (r = A ÷ W × 100). */
+  var T33W = [160, 200, 240, 260, 300, 400, 500];
+
+  /* find the PART */
+  function t33a(hard) {
+    var W = pick(hard ? [240, 300, 400, 500] : [160, 200, 240]);
+    var r = pick([15, 20, 25, 35, 45]), A = W * r / 100, ok = String(A);
+    return t35q('t3l3-part-students',
+      'In a school of <b>' + W + ' students</b>, <b>' + r + '%</b> chose football.<br><b>How many students chose football?</b>',
+      ok,
+      [{ t: String(W - A), d: 'That is how many did NOT choose football. The part is ' + r + '% of ' + W + ' = ' + A + '.' },
+       { t: String(Math.round(W / (r / 100))), d: 'Percent of a number means multiply: ' + (r / 100) + ' × ' + W + ' = ' + A + '.' },
+       { t: String(W + A), d: 'A part of the school cannot be more than the whole. Multiply: ' + (r / 100) + ' × ' + W + ' = ' + A + '.' }],
+      ['The part is missing, so multiply: A = r × W',
+       'r = ' + r + '% = ' + (r / 100),
+       'A = ' + (r / 100) + ' × ' + W + ' = ' + A,
+       'Check: ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ' = ' + r + '%']);
   }
-  function t3l3B(hard) {
-    var p = pick(hard ? [3.5, 6, 7.5, 8.4, 12.5, 17.5, 22.4, 33.3] : [5, 6, 12, 15, 20, 25, 30, 40, 75, 90]);
-    var ok = String(p / 100);
-    return {
-      idea: 't3l3-decimal',
-      q: 'In the percent equation <b>A = r × W</b>, what decimal do you use for <b>' + p + '%</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: String(p), d: 'A percent must be divided by 100 before multiplying.' },
-        { t: String(p / 10), d: 'Divide by 100, not 10: ' + p + ' ÷ 100 = ' + (p / 100) + '.' },
-        { t: String(p / 1000), d: 'Divide by 100: ' + p + '% = ' + (p / 100) + '.' }
-      ], function () { return { t: String(p / 100 + 0.01), d: p + '% = ' + p + '/100 = ' + (p / 100) + '.' }; }),
-      steps: ['Percent means "out of 100"', p + '% = ' + p + '/100', '= ' + ok]
-    };
+  function t33b(hard) {
+    var W = pick(hard ? [260, 300, 400] : [160, 200, 240]);
+    var r = pick([20, 25, 40, 45, 60]), A = W * r / 100, ok = String(A);
+    return t35q('t3l3-part-tickets',
+      'A cinema sold <b>' + r + '%</b> of its <b>' + W + ' tickets</b> online.<br><b>How many tickets were sold online?</b>',
+      ok,
+      [{ t: String(W - A), d: 'That is the number sold at the door. Online sales are ' + r + '% of ' + W + ' = ' + A + '.' },
+       { t: String(W + A), d: 'A part cannot be bigger than the whole ' + W + '. Multiply: ' + (r / 100) + ' × ' + W + '.' },
+       { t: String(Math.round(W / (r / 100))), d: 'Multiply the decimal percent by the whole: ' + (r / 100) + ' × ' + W + ' = ' + A + '.' }],
+      ['A = r × W with r = ' + (r / 100),
+       'A = ' + (r / 100) + ' × ' + W + ' = ' + A,
+       A + ' tickets were sold online']);
   }
-  function t3l3C(hard) {
-    var w = pick([40, 60, 80, 120]), p = pick([10, 15, 20, 25]);
-    var ok = w + ' × ' + (1 + p / 100);
-    return {
-      idea: 't3l3-increase',
-      q: 'A price of <b>EGP ' + w + '</b> increases by <b>' + p + '%</b>.<br><b>Which expression gives the new price?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: w + ' × ' + (p / 100), d: 'That is only the increase. Add it to the original: ' + w + ' × ' + (1 + p / 100) + '.' },
-        { t: w + ' + ' + p, d: 'You added the percent as money. ' + p + '% of ' + w + ' is ' + (w * p / 100) + '.' },
-        { t: w + ' − ' + (w * p / 100), d: 'An increase ADDS the percent, so use 1 + ' + (p / 100) + '.' }
-      ], function () { return { t: w + ' × ' + (1 - p / 100), d: 'Increase → multiply by 1 + ' + (p / 100) + '.' }; }),
-      steps: ['New price = 100% + ' + p + '% = ' + (100 + p) + '%', '= ' + w + ' × ' + (1 + p / 100), '= EGP ' + r2(w * (1 + p / 100))]
-    };
+  function t33c(hard) {
+    var W = pick(hard ? [250, 400] : [200, 240]);
+    var r = pick([15, 20, 25, 30, 60]), A = W * r / 100, ok = String(A);
+    return t35q('t3l3-part-water',
+      'A tank holds <b>' + W + ' litres</b> and is <b>' + r + '%</b> full.<br><b>How many litres of water are in it?</b>',
+      ok,
+      [{ t: String(W - A), d: 'That is the empty space. The water is ' + r + '% of ' + W + ' = ' + A + ' litres.' },
+       { t: String(W + A), d: 'The water cannot be more than the tank. Multiply: ' + (r / 100) + ' × ' + W + '.' },
+       { t: String(Math.round(W / (r / 100))), d: 'Use A = r × W: ' + (r / 100) + ' × ' + W + ' = ' + A + '.' }],
+      ['A = ' + (r / 100) + ' × ' + W,
+       'A = ' + A + ' litres',
+       'Check: ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ' = ' + r + '%']);
   }
-  /* 3-3 فكرة إضافية: أي معادلة تمثل السؤال؟ */
-  function t3l3D(hard) {
-    var p = pick([15, 20, 25, 35, 40, 60]), W = pick([40, 60, 80, 100, 120, 200]);
-    var A = W * p / 100;
-    if (A !== Math.round(A)) { W = 100; p = 25; A = 25; }
-    var ok = (p / 100) + ' × W = ' + A;
-    return {
-      idea: 't3l3-which-equation',
-      q: '<b>' + A + '</b> is <b>' + p + '%</b> of what number?<br><b>Which equation models the question?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: (p / 100) + ' × ' + A + ' = W', d: 'The unknown is the whole W, so it must be multiplied by the percent: ' + (p / 100) + ' × W = ' + A + '.' },
-        { t: p + ' × W = ' + A, d: p + '% is ' + (p / 100) + ', not ' + p + '. Use the decimal.' },
-        { t: 'W ÷ ' + (p / 100) + ' = ' + A, d: 'The whole times the percent gives the part: ' + (p / 100) + ' × W = ' + A + '.' }
-      ], function () { return { t: (p / 100) + ' + W = ' + A, d: 'Percent of a number is multiplication: ' + (p / 100) + ' × W = ' + A + '.' }; }),
-      steps: ['The part is ' + A + ' and the percent is ' + p + '% = ' + (p / 100), 'Percent equation: part = percent × whole', 'So ' + (p / 100) + ' × W = ' + A + ', and W = ' + W]
-    };
+  function t33d(hard) {
+    var W = pick([400, 800]), r = pick([5, 15, 25]), A = W * r / 100, ok = String(A);
+    return t35q('t3l3-part-savings',
+      'A boy spent <b>' + r + '%</b> of his <b>EGP ' + W + '</b> savings.<br><b>How much did he spend?</b>',
+      ok,
+      [{ t: 'EGP ' + (W - A), d: 'That is what he has left. He spent ' + r + '% of ' + W + ' = EGP ' + A + '.' },
+       { t: 'EGP ' + (W + A), d: 'He cannot spend more than he had. Multiply: ' + (r / 100) + ' × ' + W + '.' },
+       { t: 'EGP ' + r, d: 'The percent is not money. ' + r + '% of ' + W + ' = EGP ' + A + '.' }],
+      ['A = ' + (r / 100) + ' × ' + W,
+       'A = EGP ' + A,
+       'Check: ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ' = ' + r + '%']);
   }
-  /* 3-3 فكرة إضافية: اكمل المعادلة */
-  function t3l3E(hard) {
-    var r = pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.75]), W = pick([30, 40, 50, 60, 80, 90]);
-    var A = r * W;
-    if (A !== Math.round(A)) { r = 0.5; W = 60; A = 30; }
-    var ok = String(W);
-    return {
-      idea: 't3l3-fill-equation',
-      q: 'Fill the blank:<br><b>' + r + ' × ___ = ' + A + '</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: String(A), d: 'That is the part. The blank is the whole: ' + A + ' ÷ ' + r + ' = ' + W + '.' },
-        { t: String(Math.round(A * r)), d: 'Multiply is the wrong move here. Divide the part by the percent: ' + A + ' ÷ ' + r + '.' },
-        { t: String(A + W), d: 'Check it: ' + r + ' × ' + (A + W) + ' is much bigger than ' + A + '.' }
-      ], function () { return { t: String(W + 10), d: A + ' ÷ ' + r + ' = ' + W + '.' }; }),
-      steps: ['The equation is part = percent × whole', A + ' = ' + r + ' × W', 'W = ' + A + ' ÷ ' + r + ' = ' + W]
-    };
+  function t33e(hard) {
+    var W = pick([200, 400]), r = pick([15, 20, 30]), charge = W * r / 100, ok = 'EGP ' + charge;
+    return t35q('t3l3-part-charge',
+      'A meal costs <b>EGP ' + W + '</b> and the restaurant adds a <b>' + r + '% service charge</b>.<br><b>How much is the service charge?</b>',
+      ok,
+      [{ t: 'EGP ' + (W + charge), d: 'That is the whole bill. The charge alone is ' + r + '% of ' + W + ' = EGP ' + charge + '.' },
+       { t: 'EGP ' + r, d: 'A percent is not money. ' + r + '% of ' + W + ' = EGP ' + charge + '.' },
+       { t: 'EGP ' + (W - charge), d: 'A charge is added, so it is ' + r + '% of ' + W + ' = EGP ' + charge + '.' }],
+      ['Charge = ' + (r / 100) + ' × ' + W,
+       'Charge = EGP ' + charge,
+       'The bill becomes ' + W + ' + ' + charge + ' = EGP ' + (W + charge)]);
   }
-  /* 3-3 فكرة إضافية: أي عدد عشري للنسبة؟ */
-  function t3l3F(hard) {
-    var p = pick([3, 7, 9, 12, 45, 60, 125]);
-    var ok = String(p / 100);
-    return {
-      idea: 't3l3-decimal',
-      q: 'In the percent equation <b>A = r × W</b>, what decimal do you use for <b>' + p + '%</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: String(p / 10), d: 'The point moves TWO places left, not one: ' + p + '% = ' + (p / 100) + '.' },
-        { t: String(p), d: 'That is the percent as a whole number. Divide by 100: ' + p + ' ÷ 100 = ' + (p / 100) + '.' },
-        { t: String(p / 1000), d: 'Three places is too many: ' + p + '% = ' + (p / 100) + '.' }
-      ], function () { return { t: String(p / 100 + 0.1), d: p + '% means ' + p + ' out of 100, so r = ' + (p / 100) + '.' }; }),
-      steps: ['Percent means out of 100', p + '% = ' + p + '/100', '= ' + (p / 100)]
-    };
+  function t33f(hard) {
+    var W = pick([200, 400]), r = pick([110, 120, 130, 150]), price = W * r / 100, ok = 'EGP ' + price;
+    return t35q('t3l3-part-above100',
+      'A shop prices an item at <b>' + r + '% of what it paid</b>. The shop paid <b>EGP ' + W + '</b>.<br><b>What is the price on the label?</b>',
+      ok,
+      [{ t: 'EGP ' + (price - W), d: 'That is only the part above the cost. The price is ' + r + '% of ' + W + ' = EGP ' + price + '.' },
+       { t: 'EGP ' + W, d: 'The price is ' + r + '% of the cost, so it is not the same as the cost.' },
+       { t: 'EGP ' + (W - price), d: 'A percent above 100 makes a bigger number, not a smaller one: ' + (r / 100) + ' × ' + W + '.' }],
+      ['A = r × W with r = ' + (r / 100),
+       'A = ' + (r / 100) + ' × ' + W + ' = EGP ' + price,
+       'A percent above 100 gives a part bigger than the whole']);
   }
-  /* 3-3 فكرة إضافية: أي عملية تطلع الكل؟ */
-  function t3l3G(hard) {
-    var r = pick([0.2, 0.25, 0.4, 0.5, 0.6]), A = pick([8, 12, 15, 20, 30, 45]);
-    var W = A / r;
-    if (W !== Math.round(W)) { r = 0.5; A = 20; W = 40; }
-    var ok = 'W = ' + A + ' ÷ ' + r;
-    return {
-      idea: 't3l3-operation',
-      q: 'You know the <b>part A = ' + A + '</b> and the <b>percent r = ' + r + '</b>.<br><b>Which operation gives the whole W?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'W = ' + A + ' × ' + r, d: 'That makes the whole smaller than the part. Undo the multiplication by dividing.' },
-        { t: 'W = ' + r + ' ÷ ' + A, d: 'Divide the part by the percent, not the other way round.' },
-        { t: 'W = ' + A + ' + ' + r, d: 'Adding the percent to the part is not undoing a multiplication.' }
-      ], function () { return { t: 'W = ' + A + ' − ' + r, d: 'W = A ÷ r = ' + A + ' ÷ ' + r + ' = ' + W + '.' }; }),
-      steps: ['A = r × W, so W = A ÷ r', 'W = ' + A + ' ÷ ' + r, 'W = ' + W]
-    };
+  function t33g(hard) {
+    var W = 8000, r = pick([0.5, 1.5, 2.5]), A = W * r / 100, ok = String(A);
+    return t35q('t3l3-part-small',
+      'A lab has <b>' + W + ' bacteria</b> and <b>' + r + '%</b> of them are resistant.<br><b>How many are resistant?</b>',
+      ok,
+      [{ t: String(W * r), d: 'Convert first: ' + r + '% = ' + (r / 100) + '. Then multiply by ' + W + ' = ' + A + '.' },
+       { t: String(W), d: 'Only ' + r + '% are resistant, not all of them. ' + (r / 100) + ' × ' + W + ' = ' + A + '.' },
+       { t: String(Math.round(W / (r / 100))), d: 'A percent of a number is smaller than the number here. ' + (r / 100) + ' × ' + W + ' = ' + A + '.' }],
+      ['Write the percent as a decimal: ' + r + '% = ' + (r / 100),
+       'A = ' + (r / 100) + ' × ' + W + ' = ' + A,
+       A + ' bacteria are resistant']);
   }
 
-  addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l3A, t3l3B, t3l3C]);
-  /* 3-3 فكرة إضافية: مين الكل في الجملة؟ */
-  function t3l3H(hard) {
-    var W = pick([40, 60, 80, 100, 120]), p = pick([15, 20, 25, 40, 50]), A = W * p / 100;
-    if (A !== Math.round(A)) { W = 40; p = 25; A = 10; }
-    var ok = String(W);
-    return {
-      idea: 't3l3-which-whole',
-      q: 'In the sentence <b>"' + A + ' is ' + p + '% of ' + W + '"</b>, which number is the <b>whole W</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: String(A), d: 'That is the part. The whole is the number after "of".' },
-        { t: String(p), d: 'That is the percent, not the whole.' },
-        { t: String(A + p), d: 'Adding the part and the percent has no meaning here.' }
-      ], function () { return { t: String(W + 10), d: 'The whole is the number the percent is taken of: ' + W + '.' }; }),
-      steps: ['"A is p% of W" means A = p% × W', 'The part is ' + A + ' and the percent is ' + p + '%', 'The whole is ' + W]
-    };
+  /* find the WHOLE */
+  function t33h(hard) {
+    var W = pick(hard ? [240, 300, 400] : [120, 160, 200]);
+    var r = pick([10, 15, 20, 25, 40]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-class',
+      '<b>' + A + ' students</b> in a class play chess, which is <b>' + r + '%</b> of the class.<br><b>How many students are in the class?</b>',
+      ok,
+      [{ t: String(Math.round(A * r / 100)), d: 'The whole is missing, so divide: W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(A + Math.round(A * r / 100)), d: 'W = A ÷ r: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(A), d: A + ' is only the part who play chess. The class is the whole: ' + A + ' ÷ ' + (r / 100) + '.' }],
+      ['The whole is missing, so W = A ÷ r',
+       'r = ' + r + '% = ' + (r / 100),
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A]);
   }
-  /* 3-3 فكرة إضافية: الزيادة كمضاعف */
-  function t3l3I(hard) {
-    var p = pick([10, 15, 20, 25, 30, 40]);
-    var ok = '1.' + (p < 100 ? (p < 10 ? '0' + p : p) : p) + ' × W';
-    ok = (1 + p / 100) + ' × W';
-    return {
-      idea: 't3l3-multiplier',
-      q: 'A price of <b>W</b> rises by <b>' + p + '%</b>.<br><b>Which expression gives the new price in one step?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: (p / 100) + ' × W', d: 'That is only the increase. The new price is the old price plus the increase.' },
-        { t: '1 − ' + (p / 100) + ' × W', d: 'A rise adds to the price, so the multiplier is bigger than 1.' },
-        { t: (p / 100) + ' + W', d: 'The percent must multiply the price, not be added to it.' }
-      ], function () { return { t: (1 - p / 100) + ' × W', d: 'New price = W + ' + (p / 100) + 'W = ' + ok + '.' }; }),
-      steps: ['The increase is ' + (p / 100) + ' × W', 'New price = W + ' + (p / 100) + 'W', '= ' + ok + ' (one multiplication)']
-    };
+  function t33i(hard) {
+    var W = pick([35, 40, 45, 60]), r = pick([20, 40, 60]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-games',
+      'A team won <b>' + A + ' games</b>, which is <b>' + r + '%</b> of the games it played.<br><b>How many games did it play?</b>',
+      ok,
+      [{ t: String(Math.round(A / (r / 100)) + 5), d: 'Divide the part by the decimal percent: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(A), d: A + ' is the games won, not the games played.' },
+       { t: String(Math.round(A * (r / 100))), d: 'The whole is bigger than the part, so divide: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' }],
+      ['W = A ÷ r',
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A + ' games']);
+  }
+  function t33j(hard) {
+    var W = pick([300, 400, 500]), r = pick([60, 70, 75]), A = W * r / 100, ok = 'EGP ' + W;
+    return t35q('t3l3-whole-sale',
+      'In a sale a jacket costs <b>EGP ' + A + '</b>, which is <b>' + r + '%</b> of the regular price.<br><b>What is the regular price?</b>',
+      ok,
+      [{ t: 'EGP ' + (A + Math.round(W * (100 - r) / 100)), d: 'Divide instead: ' + A + ' ÷ ' + (r / 100) + ' = EGP ' + W + '.' },
+       { t: 'EGP ' + A, d: 'EGP ' + A + ' is the sale price. The regular price is the whole: ' + A + ' ÷ ' + (r / 100) + '.' },
+       { t: 'EGP ' + Math.round(A * (r / 100)), d: 'W = A ÷ r: ' + A + ' ÷ ' + (r / 100) + ' = EGP ' + W + '.' }],
+      ['W = A ÷ r',
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = EGP ' + W,
+       'Check: ' + r + '% of ' + W + ' = EGP ' + A]);
+  }
+  function t33k(hard) {
+    var W = pick([1200, 1500, 2000]), r = pick([60, 75, 80]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-stock',
+      'A school used <b>' + A + ' sheets of paper</b>, which is <b>' + r + '%</b> of its stock.<br><b>How many sheets were in the stock?</b>',
+      ok,
+      [{ t: String(A), d: A + ' is what was used. The stock is the whole: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(Math.round(A * (r / 100))), d: 'W = A ÷ r: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(W - A), d: 'That is what is left. The stock was the whole: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' }],
+      ['W = A ÷ r',
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A]);
+  }
+  function t33l(hard) {
+    var W = 600, r = pick([2.5, 5]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-decimal-percent',
+      '<b>' + A + '</b> is <b>' + r + '%</b> of what number?',
+      ok,
+      [{ t: String(A * (r / 100)), d: 'Divide the part by the decimal percent: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(A), d: A + ' is the part. The whole is ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(Math.round(A / (r / 100)) + 10), d: 'W = A ÷ r = ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' }],
+      [r + '% = ' + (r / 100),
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A]);
+  }
+  function t33m(hard) {
+    var W = pick([320, 400, 500]), r = pick([60, 75, 80]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-seats',
+      '<b>' + A + ' people</b> came to the show, which is <b>' + r + '%</b> of the seats.<br><b>How many seats are there?</b>',
+      ok,
+      [{ t: String(A), d: A + ' is the people who came. The seats are the whole: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(W - A), d: 'That is the empty seats. The whole is ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(Math.round(A * (r / 100))), d: 'W = A ÷ r: ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' }],
+      ['W = A ÷ r',
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A]);
+  }
+  function t33n(hard) {
+    var W = pick([48, 64, 80]), r = pick([50, 75]), A = W * r / 100, ok = String(W);
+    return t35q('t3l3-whole-marks',
+      'A student scored <b>' + A + ' marks</b>, which is <b>' + r + '%</b> of the total.<br><b>What is the total number of marks?</b>',
+      ok,
+      [{ t: String(A), d: A + ' is the marks scored. The total is ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(Math.round(A / (r / 100)) + 4), d: 'W = A ÷ r = ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' },
+       { t: String(W - A), d: 'That is the marks lost. The total is ' + A + ' ÷ ' + (r / 100) + ' = ' + W + '.' }],
+      ['W = A ÷ r',
+       'W = ' + A + ' ÷ ' + (r / 100) + ' = ' + W,
+       'Check: ' + r + '% of ' + W + ' = ' + A]);
   }
 
-  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l3D, t3l3E, t3l3F, t3l3G, t3l3H, t3l3I]);
+  /* find the PERCENT */
+  function t33o(hard) {
+    var W = pick([80, 100, 120, 200]), r = pick([20, 25, 40, 50, 75]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-seats',
+      '<b>' + A + ' of the ' + W + ' seats</b> in a hall are taken.<br><b>What percent of the seats are taken?</b>',
+      ok,
+      [{ t: Math.round(A / W * 100) + '% of the seats left', d: 'Divide the part by the whole: ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ' = ' + r + '%.' },
+       { t: A + '%', d: A + ' is the number of seats, not a percent. ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: (r + 10) + '%', d: 'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ', so the percent is ' + r + '%.' }],
+      ['The percent is missing, so r = A ÷ W',
+       'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%']);
+  }
+  function t33p(hard) {
+    var W = pick([180, 200, 400]), r = pick([15, 25, 35, 45]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-phones',
+      'A shop sold <b>' + A + ' of its ' + W + ' phones</b>.<br><b>What percent of the phones did it sell?</b>',
+      ok,
+      [{ t: Math.round(W / A * 100) + '%', d: 'Divide the part by the whole, not the other way: ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: A + '%', d: A + ' is a number of phones. The percent is ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: (r + 10) + '%', d: 'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ', so the percent is ' + r + '%.' }],
+      ['r = A ÷ W',
+       'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%']);
+  }
+  function t33q_(hard) {
+    var W = pick([200, 250, 400]), r = pick([20, 40, 60, 70]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-survey',
+      'In a survey of <b>' + W + ' people</b>, <b>' + A + '</b> said yes.<br><b>What percent said yes?</b>',
+      ok,
+      [{ t: Math.round(W / A * 100) + '%', d: 'Part ÷ whole: ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: A + '%', d: A + ' is how many people, not a percent. ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: (r + 10) + '%', d: 'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ', so the percent is ' + r + '%.' }],
+      ['r = A ÷ W',
+       'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%']);
+  }
+  function t33r(hard) {
+    var W = pick([160, 240, 400]), r = pick([10, 15, 20, 25]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-profit',
+      'A shop made a profit of <b>EGP ' + A + '</b> on an item that cost it <b>EGP ' + W + '</b>.<br><b>What percent of the cost is the profit?</b>',
+      ok,
+      [{ t: Math.round(W / A * 100) + '%', d: 'Divide the profit by the cost: ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: 'EGP ' + A, d: 'EGP ' + A + ' is the profit in money. As a percent of the cost it is ' + r + '%.' },
+       { t: (r + 5) + '%', d: 'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ', so the profit is ' + r + '% of the cost.' }],
+      ['r = profit ÷ cost',
+       'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%']);
+  }
+  function t33s(hard) {
+    var W = pick([80, 100, 120, 200]), r = pick([110, 125, 150]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-above100',
+      'Last year a club had <b>' + W + ' members</b>. This year it has <b>' + A + '</b>.<br><b>This year\'s members are what percent of last year\'s?</b>',
+      ok,
+      [{ t: Math.round((A - W) / W * 100) + '%', d: 'The question asks for this year as a percent of last year, not the increase: ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: r - 100 + '%', d: 'That is only the increase. This year is ' + A + ' ÷ ' + W + ' × 100 = ' + r + '% of last year.' },
+       { t: Math.round(W / A * 100) + '%', d: 'Part ÷ whole = ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' }],
+      ['r = A ÷ W = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%',
+       'A percent above 100 means this year is bigger than last year']);
+  }
+  function t33t(hard) {
+    var W = pick([200, 300, 400, 500]), r = pick([20, 30, 45]), A = W * r / 100, ok = r + '%';
+    return t35q('t3l3-percent-attendance',
+      '<b>' + A + ' of the ' + W + ' people</b> invited came to the party.<br><b>What percent of the invited people came?</b>',
+      ok,
+      [{ t: Math.round(W / A * 100) + '%', d: 'Part ÷ whole: ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: A + '%', d: A + ' is a number of people. The percent is ' + A + ' ÷ ' + W + ' × 100 = ' + r + '%.' },
+       { t: (r + 10) + '%', d: 'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100) + ', so the percent is ' + r + '%.' }],
+      ['r = A ÷ W',
+       'r = ' + A + ' ÷ ' + W + ' = ' + (r / 100),
+       '× 100 → ' + r + '%']);
+  }
+
+  var T33IDEAS = [t33a, t33b, t33c, t33d, t33e, t33f, t33g, t33h, t33i, t33j,
+                  t33k, t33l, t33m, t33n, t33o, t33p, t33q_, t33r, t33s, t33t].map(t35safe);
+
+  addIdeas(T3.lessons[T3.lessons.length - 1].gen, T33IDEAS.slice(0, 10));
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, T33IDEAS.slice(10));
 
   /* ═══════════ 3-4 Solve Percent Change and Percent Error Problems ═══════════ */
   T3.lessons.push({
@@ -1162,299 +1124,139 @@
       tryAns: ['30% increase', '25% decrease', '5% error']
     },
     gen: {
-      easy: function () {
-        var rc = Math.random();
-        if (rc < 0.35) {
-          /* find the original amount from a percent decrease */
-          var p2 = pick([10, 20, 25, 50]), W2, gd2 = 0;
-          do { W2 = ri(4, 40); gd2++; } while ((p2 * W2) % 100 !== 0 && gd2 < 200);
-          if ((p2 * W2) % 100 !== 0) { p2 = 50; W2 = 20; }
-          var drop = (p2 * W2) / 100;
-          var after = W2 - drop;
-          var ok2 = String(W2);
-          return {
-            q: 'A price falls by <b>' + p2 + '%</b> to <b>EGP ' + after + '</b>.<br><b>What was the price before the fall?</b>',
-            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - p2, label: 'price now', value: money(after) }, { pct: p2, label: 'the fall' }] } }),
-            ok: 'EGP ' + ok2,
-            wrong: fill3('EGP ' + ok2, [
-              { t: 'EGP ' + after, d: 'That is the price AFTER the fall. The original was larger.' },
-              { t: 'EGP ' + (after + drop), d: 'You added the drop amount instead of dividing by the remaining percent. The original is ' + W2 + '.' },
-              { t: 'EGP ' + (after - drop), d: 'The original must be larger than the new price, not smaller.' }
-            ], function () { return { t: 'EGP ' + (W2 + 5), d: 'The new price is ' + (100 - p2) + '% of the original: ' + after + ' ÷ ' + ((100 - p2) / 100) + ' = ' + W2 + '.' }; }),
-            steps: ['After a ' + p2 + '% fall the new price is ' + (100 - p2) + '% of the original', after + ' ÷ ' + ((100 - p2) / 100) + ' = ' + W2, 'Original price: EGP ' + W2]
-          };
-        }
-        if (rc < 0.65) {
-          /* percent error */
-          var actual = ri(20, 90), err = ri(2, 15);
-          var guess = actual + (Math.random() < 0.5 ? err : -err);
-          var ok3 = (Math.round(err / actual * 1000) / 10) + '%';
-          return {
-            q: 'A student estimated <b>' + guess + '</b>. The actual value is <b>' + actual + '</b>.<br><b>What is the percent error?</b>',
-            fig: fig({ k: 'bars', a: { labels: ['estimate', 'actual'], values: [guess, actual], h: 168 } }),
-            ok: ok3,
-            wrong: fill3(ok3, [
-              { t: (Math.round(err / guess * 1000) / 10) + '%', d: 'Divide by the ACTUAL value (' + actual + '), not by the estimate.' },
-              { t: err + '%', d: 'That is the size of the error, not the percent. Divide ' + err + ' by ' + actual + '.' },
-              { t: (Math.round((actual - err) / actual * 1000) / 10) + '%', d: 'Use the error (' + err + ') ÷ the actual value (' + actual + ').' }
-            ], function () { return { t: (Math.round(err / actual * 1000) / 10 + 2) + '%', d: 'Percent error = |error| ÷ actual = ' + err + ' ÷ ' + actual + ' ≈ ' + ok3 + '.' }; }),
-            steps: ['Error: |' + guess + ' − ' + actual + '| = ' + err, 'Percent error = ' + err + ' ÷ ' + actual, '≈ ' + ok3]
-          };
-        }
-        /* clean percent change: O → N */
-        var O, pct, N, guard = 0, inc;
-        do {
-          O = pick([20, 25, 40, 50, 60, 80, 100, 120, 160, 200, 250]);
-          pct = pick([5, 10, 15, 20, 25, 30, 40, 50]);
-          guard++;
-        } while ((O * pct) % 100 !== 0 && guard < 200);
-        if ((O * pct) % 100 !== 0) { O = 100; pct = 20; }
-        inc = Math.random() < 0.55;
-        var diff = (O * pct) / 100;
-        N = inc ? O + diff : O - diff;
-        var ok = pct + '% ' + (inc ? 'increase' : 'decrease');
-        return {
-          q: 'Find the percent of change: ' + O + ' → ' + N + '.',
-            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O, N], h: 168 } }),
-          ok: ok,
-          wrong: fill3(ok, [
-            { t: Math.round(diff * 100 / N) + '% ' + (inc ? 'increase' : 'decrease'), d: 'You divided by the NEW value. The base is the ORIGINAL: ' + diff + ' ÷ ' + O + '.' },
-            { t: diff + '% ' + (inc ? 'increase' : 'decrease'), d: diff + ' is the CHANGE, not the percent. Divide it by the original ' + O + '.' },
-            { t: (100 - pct) + '% ' + (inc ? 'decrease' : 'increase'), d: 'The value went ' + (inc ? 'UP' : 'DOWN') + ' — and the percent is ' + diff + ' ÷ ' + O + ' × 100.' }
-          ], function () { return { t: (pct + ri(5, 20)) + '% ' + (inc ? 'increase' : 'decrease'), d: diff + ' ÷ ' + O + ' = ' + (pct / 100) + '.' }; }),
-          steps: ['Change: ' + N + ' − ' + O + ' = ' + (inc ? '' : '−') + diff + ' (' + (inc ? 'increase' : 'decrease') + ')', 'Divide by the ORIGINAL: ' + diff + ' ÷ ' + O + ' = ' + (pct / 100), '× 100 and label: ' + pct + '% ' + (inc ? 'increase' : 'decrease')]
-        };
-      },
-      medium: function () {
-        var r = Math.random();
-        if (r < 0.3) {
-          /* word: price/temperature/population */
-          var ctxs = [
-            { make: function (O, N) { return 'A price rises from EGP ' + O + ' to EGP ' + N + '. Find the percent of increase.'; }, inc: true },
-            { make: function (O, N) { return 'The temperature falls from ' + O + '°C to ' + N + '°C. Find the percent of decrease.'; }, inc: false },
-            { make: function (O, N) { return 'A town\'s population grows from ' + (O * 100) + ' to ' + (N * 100) + '. Find the percent of increase.'; }, inc: true }
-          ];
-          var ctx = pick(ctxs);
-          var O2, pct2, N2, guard2 = 0;
-          do {
-            O2 = pick([20, 40, 50, 80, 100, 120, 160, 200, 250]);
-            pct2 = pick([5, 10, 20, 25, 40, 50]);
-            guard2++;
-          } while ((O2 * pct2) % 100 !== 0 && guard2 < 200);
-          if ((O2 * pct2) % 100 !== 0) { O2 = 100; pct2 = 25; }
-          var diff2 = (O2 * pct2) / 100;
-          N2 = ctx.inc ? O2 + diff2 : O2 - diff2;
-          var ok2 = pct2 + '% ' + (ctx.inc ? 'increase' : 'decrease');
-          return {
-            q: ctx.make(O2, N2),
-            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O2, N2], h: 168 } }),
-            ok: ok2,
-            wrong: fill3(ok2, [
-              { t: Math.round(diff2 * 100 / N2) + '% ' + (ctx.inc ? 'increase' : 'decrease'), d: 'New on top is the classic trap — divide by the ORIGINAL ' + O2 + ': ' + diff2 + ' ÷ ' + O2 + '.' },
-              { t: diff2 + '% ' + (ctx.inc ? 'increase' : 'decrease'), d: 'The change is ' + diff2 + ' units — turn it into a percent by dividing by ' + O2 + ' and × 100.' },
-              { t: (pct2 + 10) + '% ' + (ctx.inc ? 'increase' : 'decrease'), d: diff2 + ' ÷ ' + O2 + ' = ' + (pct2 / 100) + ' → ' + pct2 + '%.' }
-            ], function () { return { t: (pct2 + ri(5, 15)) + '% ' + (ctx.inc ? 'increase' : 'decrease'), d: diff2 + ' ÷ ' + O2 + ' × 100 = ' + pct2 + '.' }; }),
-            steps: ['Change: ' + N2 + ' − ' + O2 + ' = ' + (ctx.inc ? '' : '−') + diff2, 'Divide by the original: ' + diff2 + ' ÷ ' + O2 + ' = ' + (pct2 / 100), '× 100 → ' + pct2 + '% ' + (ctx.inc ? 'increase' : 'decrease')]
-          };
-        }
-        if (r < 0.58) {
-          /* percent error */
-          var E = pick([25, 40, 50, 80, 100, 200, 250, 48]);
-          var pe = pick([2, 4, 5, 10, 20, 25]);
-          while ((E * pe) % 100 !== 0) { pe = pick([5, 10, 20, 25, 50]); }
-          var err = (E * pe) / 100;
-          var up = Math.random() < 0.5;
-          var M = up ? E + err : E - err;
-          var ok3 = pe + '% error';
-          return {
-            q: 'A bottle\'s exact capacity is ' + E + ' L, but a scale shows ' + M + ' L. Find the percent error.',
-            fig: fig({ k: 'bars', a: { labels: ['exact', 'measured'], values: [E, M], h: 168 } }),
-            ok: ok3,
-            wrong: fill3(ok3, [
-              { t: Math.round(err * 100 / M) + '% error', d: 'The base is the EXACT value ' + E + ', not the measurement: ' + err + ' ÷ ' + E + '.' },
-              { t: err + '% error', d: err + ' is the size of the error — divide by the exact value ' + E + ' and × 100.' },
-              { t: (pe + 5) + '% error', d: '|' + M + ' − ' + E + '| = ' + err + ', then ' + err + ' ÷ ' + E + ' × 100 = ' + pe + '.' }
-            ], function () { return { t: (pe + ri(3, 12)) + '% error', d: err + ' ÷ ' + E + ' × 100 = ' + pe + '.' }; }),
-            steps: ['Error: |' + M + ' − ' + E + '| = ' + err, 'Divide by the EXACT value: ' + err + ' ÷ ' + E + ' = ' + (pe / 100), '× 100 → ' + pe + '% error']
-          };
-        }
-        if (r < 0.8) {
-          /* find-the-mistake: divided by new */
-          var O4 = pick([40, 60, 80, 120, 160, 200]);
-          var pct4 = pick([10, 20, 25, 50]);
-          while ((O4 * pct4) % 100 !== 0) { pct4 = pick([10, 20, 25, 50]); }
-          var diff4 = (O4 * pct4) / 100;
-          var N4 = O4 + diff4;
-          var hisPct = Math.round(diff4 * 100 / N4);
-          var w3pct = pct4 + 10;
-          while (w3pct === diff4 || w3pct === hisPct || w3pct === pct4) { w3pct += 5; }
-          var ok4 = pct4 + '% — divide by the original ' + O4;
-          return {
-            q: 'FIND THE MISTAKE — A price changed from EGP ' + O4 + ' to EGP ' + N4 + '. Karim said: change = ' + diff4 + ', so the percent of change = ' + diff4 + ' ÷ ' + N4 + ' = ' + hisPct + '%. What is the correct percent of change?',
-            fig: fig({ k: 'bars', a: { labels: ['before', 'after'], values: [O4, N4], h: 168 } }),
-            ok: ok4,
-            wrong: fill3(ok4, [
-              { t: hisPct + '%', d: 'He divided by the NEW price. The base is the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100) + '.' },
-              { t: diff4 + '%', d: 'The change is ' + diff4 + ' EGP — a percent needs ÷ original × 100.' },
-              { t: w3pct + '%', d: 'Divide the change by the original: ' + diff4 + ' ÷ ' + O4 + ' × 100 = ' + pct4 + '.' }
-            ], function () { return { t: (pct4 + ri(5, 15)) + '%', d: 'Check: ' + O4 + ' × ' + (1 + pct4 / 100) + ' = ' + N4 + '.' }; }),
-            steps: ['Change: ' + N4 + ' − ' + O4 + ' = ' + diff4, 'Divide by the ORIGINAL: ' + diff4 + ' ÷ ' + O4 + ' = ' + (pct4 / 100), '× 100 → ' + pct4 + '% increase']
-          };
-        }
-        /* sequential change */
-        var B = pick([100, 200, 400]);
-        var i5 = pick([10, 20, 25, 50]), d5 = pick([10, 20, 25, 50]);
-        var step1 = B + (B * i5) / 100;
-        var final = step1 - (step1 * d5) / 100;
-        var ok5 = final + ' — different bases';
-        return {
-          q: 'A quantity of ' + B + ' increases by ' + i5 + '%, then the result decreases by ' + d5 + '%. What is the final value?',
-            fig: fig({ k: 'table', a: { head: ['Step', 'Multiply by', 'Value'], rows: [['start', '—', String(B)], ['increase', '× ' + (1 + i5 / 100), '?'], ['decrease', '× ' + (1 - d5 / 100), '?']], hi: ['1,2', '2,2'] } }),
-          ok: ok5,
-          wrong: fill3(ok5, [
-            { t: B + ' — the percents cancel out', d: 'They only cancel when the base is the SAME. Here the second percent acts on ' + step1 + ', not on ' + B + '.' },
-            { t: (B + i5 - d5) + ' — add and subtract the percents', d: 'Percents are not plain numbers: ' + B + ' × ' + (1 + i5 / 100) + ' = ' + step1 + ', then × ' + (1 - d5 / 100) + '.' },
-            { t: step1 + ' — only the increase happened', d: 'Now apply the ' + d5 + '% decrease: ' + step1 + ' × ' + (1 - d5 / 100) + ' = ' + final + '.' }
-          ], function () { return { t: (final + ri(5, 25)) + ' — recheck', d: B + ' × ' + (1 + i5 / 100) + ' × ' + (1 - d5 / 100) + '.' }; }),
-          steps: ['Increase: ' + B + ' × ' + (1 + i5 / 100) + ' = ' + step1, 'Decrease: ' + step1 + ' × ' + (1 - d5 / 100) + ' = ' + final, 'Final value: ' + final]
-        };
-      }
+      easy: function () { return T34IDEAS[ri(0, T34IDEAS.length - 1)](0); },
+      medium: function () { return T34IDEAS[ri(0, T34IDEAS.length - 1)](1); }
     }
   });
 
-  /* ─── 3-4 أفكار إضافية ─── */
-  function t3l4A(hard) {
-    var oldv = pick([40, 50, 60, 80]), newv = oldv + pick([8, 12, 15, 20]);
-    var ok = String(oldv);
-    return {
-      idea: 't3l4-original',
-      q: 'A price changes from <b>EGP ' + oldv + '</b> to <b>EGP ' + newv + '</b>.<br><b>Which number do you divide by to find the percent of change?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: String(newv), d: 'Always divide by the ORIGINAL amount, which is ' + oldv + '.' },
-        { t: String(newv - oldv), d: 'That is the amount of change. It goes on top: ' + (newv - oldv) + ' ÷ ' + oldv + '.' },
-        { t: String(oldv + newv), d: 'Do not add them. Percent of change = change ÷ original.' }
-      ], function () { return { t: String(oldv - 10), d: 'The original amount is ' + oldv + '.' }; }),
-      steps: ['Change = ' + newv + ' − ' + oldv + ' = ' + (newv - oldv), 'Percent of change = change ÷ original', 'Divide by ' + oldv + ' → ' + r2((newv - oldv) / oldv * 100) + '%']
-    };
+  /* ═══════════ 3-4 exam-style question bank ═══════════ */
+  /* ═══════════ 3-4 exam-style question bank: percent change and percent error ═══════════
+     Every question is a real situation with real numbers: an increase, a decrease,
+     a measurement error, or "did it go up or down, and by what percent". */
+  function t34inc(say, oldv, p, unit) {
+    var ch = oldv * p / 100, now = oldv + ch, ok = p + '% increase';
+    return t35q('t34-inc-' + say, 'The <b>' + say.replace(/-/g, ' ') + '</b> went from <b>' + unit(oldv) + '</b> to <b>' + unit(now) + '</b>.<br><b>What is the percent increase?</b>', ok,
+      [{ t: p + '% decrease', d: 'The value went UP, from ' + oldv + ' to ' + now + '.' },
+       { t: Math.round(ch / now * 100) + '% increase', d: 'Divide by the ORIGINAL value: ' + ch + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+       { t: unit(ch), d: 'That is the increase itself. As a percent it is ' + ch + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' }],
+      ['Increase = ' + now + ' − ' + oldv + ' = ' + ch,
+       'Divide by the original: ' + ch + ' ÷ ' + oldv + ' = ' + (p / 100),
+       '× 100 → ' + p + '% increase']);
   }
-  function t3l4B(hard) {
-    var oldv = pick([80, 120, 200]), newv = oldv - pick([10, 20, 25]);
-    var ok = 'Subtract: ' + oldv + ' − ' + newv + ' = ' + (oldv - newv);
-    return {
-      idea: 't3l4-first-step',
-      q: 'To find the percent of change from <b>' + oldv + '</b> to <b>' + newv + '</b>, what is the <b>first step</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Divide ' + newv + ' by ' + oldv, d: 'First find the amount of change, then divide by the original.' },
-        { t: 'Add the two numbers', d: 'Percent of change uses the DIFFERENCE, not the sum.' },
-        { t: 'Multiply ' + oldv + ' by 100', d: 'Find the change first: ' + oldv + ' − ' + newv + ' = ' + (oldv - newv) + '.' }
-      ], function () { return { t: 'Divide ' + oldv + ' by ' + newv, d: 'Step 1 is the change: ' + (oldv - newv) + '.' }; }),
-      steps: ['Step 1: change = ' + oldv + ' − ' + newv + ' = ' + (oldv - newv), 'Step 2: divide by the original ' + oldv, '= ' + r2((oldv - newv) / oldv * 100) + '% decrease']
-    };
+  function t34dec(say, oldv, p, unit) {
+    var ch = oldv * p / 100, now = oldv - ch, ok = p + '% decrease';
+    return t35q('t34-dec-' + say, 'The <b>' + say.replace(/-/g, ' ') + '</b> fell from <b>' + unit(oldv) + '</b> to <b>' + unit(now) + '</b>.<br><b>What is the percent decrease?</b>', ok,
+      [{ t: p + '% increase', d: 'The value went DOWN, from ' + oldv + ' to ' + now + '.' },
+       { t: Math.round(ch / now * 100) + '% decrease', d: 'Divide by the ORIGINAL value: ' + ch + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+       { t: unit(ch), d: 'That is the fall itself. As a percent it is ' + ch + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' }],
+      ['Decrease = ' + oldv + ' − ' + now + ' = ' + ch,
+       'Divide by the original: ' + ch + ' ÷ ' + oldv + ' = ' + (p / 100),
+       '× 100 → ' + p + '% decrease']);
   }
-  function t3l4C(hard) {
-    var oldv = pick([40, 50, 80, 120]), newv = oldv - pick([5, 10, 12, 20]);
-    var pct = r2((newv - oldv) / oldv * 100);
-    var ok = 'Decrease of ' + Math.abs(pct) + '%';
-    return {
-      idea: 't3l4-classify',
-      q: 'The number of students went from <b>' + oldv + '</b> to <b>' + newv + '</b>.<br><b>Is that an increase or a decrease, and by what percent?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Increase of ' + Math.abs(pct) + '%', d: 'The number went DOWN (' + oldv + ' → ' + newv + '), so it is a decrease.' },
-        { t: 'Decrease of ' + Math.abs(r2((newv - oldv) / newv * 100)) + '%', d: 'Divide by the ORIGINAL amount ' + oldv + ', not the new one.' },
-        { t: 'Decrease of ' + Math.abs(newv - oldv) + '%', d: 'That is the amount of change. Divide it by ' + oldv + ' and multiply by 100.' }
-      ], function () { return { t: 'Decrease of ' + (Math.abs(pct) + 5) + '%', d: 'Change = ' + (newv - oldv) + ', ÷ ' + oldv + ' × 100 = ' + Math.abs(pct) + '%.' }; }),
-      steps: ['Change = ' + newv + ' − ' + oldv + ' = ' + (newv - oldv), 'It went down → decrease', Math.abs(newv - oldv) + ' ÷ ' + oldv + ' × 100 ' + eqs(Math.abs(newv - oldv) / oldv * 100) + '%']
-    };
+  function t34err(say, exact, p, unit) {
+    var err = exact * p / 100, meas = exact + err, ok = p + '% error';
+    return t35q('t34-err-' + say, 'The exact ' + say.replace(/-/g, ' ') + ' is <b>' + unit(exact) + '</b>, but the measurement gives <b>' + unit(meas) + '</b>.<br><b>What is the percent error?</b>', ok,
+      [{ t: Math.round(err / meas * 100) + '% error', d: 'Divide by the EXACT value: ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%.' },
+       { t: unit(err), d: 'That is the size of the error. As a percent it is ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%.' },
+       { t: (p + 5) + '% error', d: 'Error = ' + meas + ' − ' + exact + ' = ' + err + ', then ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%.' }],
+      ['Error = ' + meas + ' − ' + exact + ' = ' + err,
+       'Divide by the exact value: ' + err + ' ÷ ' + exact + ' = ' + (p / 100),
+       '× 100 → ' + p + '% error']);
   }
-  /* 3-4 فكرة إضافية: أي واحد انخفاض؟ */
-  function t3l4D(hard) {
-    var a = ri(20, 90), up = a + pick([5, 10, 15, 20]);
-    var c = ri(20, 90), up2 = c + pick([6, 12, 18]);
-    var e = ri(20, 90), up3 = e + pick([4, 8, 14]);
-    var b = ri(30, 90), down = b - pick([5, 10, 15, 20]);
-    var ok = 'From ' + b + ' to ' + down;
-    return {
-      idea: 't3l4-decrease',
-      q: 'Which change is a <b>decrease</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'From ' + a + ' to ' + up, d: up + ' is bigger than ' + a + ', so that is an increase.' },
-        { t: 'From ' + c + ' to ' + up2, d: up2 + ' is bigger than ' + c + ', so that is an increase.' },
-        { t: 'From ' + e + ' to ' + up3, d: up3 + ' is bigger than ' + e + ', so that is an increase.' }
-      ], function () { return { t: 'From ' + (a + 3) + ' to ' + (a + 9), d: 'A decrease ends smaller than it started: ' + ok + ' goes down.' }; }),
-      steps: ['A decrease means the new value is smaller than the old one', ok + ': ' + b + ' → ' + down + ' goes down', 'The other three go up']
-    };
-  }
-  /* 3-4 فكرة إضافية: أي نسبة تغير أكبر؟ */
-  function t3l4E(hard) {
-    var o1 = pick([40, 50, 60, 80]), c1 = o1 + pick([5, 10, 15, 20]);
-    var o2 = pick([100, 120, 150, 200]), c2 = o2 + pick([10, 15, 20, 30]);
-    var p1 = (c1 - o1) / o1 * 100, p2 = (c2 - o2) / o2 * 100, guard = 0;
-    while (guard < 200 && Math.abs(p1 - p2) < 3) {
-      o1 = pick([40, 50, 60, 80]); c1 = o1 + pick([5, 10, 15, 20]);
-      o2 = pick([100, 120, 150, 200]); c2 = o2 + pick([10, 15, 20, 30]);
-      p1 = (c1 - o1) / o1 * 100; p2 = (c2 - o2) / o2 * 100; guard++;
-    }
-    if (Math.abs(p1 - p2) < 3) { o1 = 50; c1 = 60; o2 = 200; c2 = 210; p1 = 20; p2 = 5; }
-    var first = p1 > p2;
-    var ok = first ? 'A — about ' + Math.round(p1) + '%' : 'B — about ' + Math.round(p2) + '%';
-    return {
-      idea: 't3l4-which-bigger',
-      q: '<b>A:</b> from ' + o1 + ' to ' + c1 + '<br><b>B:</b> from ' + o2 + ' to ' + c2 + '<br><b>Which has the bigger percent change?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: first ? 'B — about ' + Math.round(p2) + '%' : 'A — about ' + Math.round(p1) + '%', d: 'Divide each change by its own starting value: A ≈ ' + Math.round(p1) + '%, B ≈ ' + Math.round(p2) + '%.' },
-        { t: 'They are the same', d: Math.round(p1) + '% is not ' + Math.round(p2) + '%.' },
-        { t: 'The one that changed by more', d: 'A bigger change on a bigger start can be a smaller percent.' }
-      ], function () { return { t: 'A — about ' + (Math.round(p1) + 4) + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + Math.round(p1) + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + Math.round(p2) + '%.' }; }),
-      steps: ['A: change ' + (c1 - o1) + ', percent = ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + Math.round(p1) + '%', 'B: change ' + (c2 - o2) + ', percent = ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + Math.round(p2) + '%', 'Bigger: ' + ok]
-    };
-  }
-  /* 3-4 فكرة إضافية: اكمل النسبة */
-  function t3l4F(hard) {
-    var oldV = pick([20, 25, 40, 50, 80, 100]), p = pick([10, 15, 20, 25, 40, 50]);
-    var newV = oldV + oldV * p / 100;
-    if (newV !== Math.round(newV)) { oldV = 40; p = 25; newV = 50; }
-    var ok = p + '%';
-    return {
-      idea: 't3l4-fill-percent',
-      q: 'A price goes from <b>' + oldV + '</b> to <b>' + newV + '</b>.<br><b>What is the percent increase?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: (newV - oldV) + '%', d: 'That is the change in pounds, not a percent. Divide it by ' + oldV + ' and multiply by 100.' },
-        { t: Math.round((newV - oldV) / newV * 100) + '%', d: 'Divide by the ORIGINAL value ' + oldV + ', not the new one.' },
-        { t: (100 - p) + '%', d: 'Check it: ' + oldV + ' + ' + p + '% of ' + oldV + ' = ' + newV + '.' }
-      ], function () { return { t: (p + 5) + '%', d: '(' + newV + ' − ' + oldV + ') ÷ ' + oldV + ' = ' + (p / 100) + ' = ' + p + '%.' }; }),
-      steps: ['Change = ' + newV + ' − ' + oldV + ' = ' + (newV - oldV), 'Divide by the original: ' + (newV - oldV) + ' ÷ ' + oldV + ' = ' + (p / 100), 'Percent increase = ' + p + '%']
-    };
-  }
-  /* 3-4 فكرة إضافية: جدول — أي صنف تغير أكتر؟ */
-  function t3l4G(hard) {
-    var o1 = pick([40, 50, 80]), c1 = o1 + pick([10, 20, 30]);
-    var o2 = pick([100, 150, 200]), c2 = o2 + pick([20, 30, 40]);
-    var p1 = Math.round((c1 - o1) / o1 * 100), p2 = Math.round((c2 - o2) / o2 * 100), guard = 0;
-    while (guard < 100 && p1 === p2) { c1 = o1 + pick([10, 20, 30]); p1 = Math.round((c1 - o1) / o1 * 100); guard++; }
-    var first = p1 > p2;
-    var ok = first ? 'Item A — ' + p1 + '%' : 'Item B — ' + p2 + '%';
-    return {
-      idea: 't3l4-table',
-      q: 'The table shows last year\'s price and this year\'s price.<br><b>Which item had the bigger percent increase?</b>',
-      fig: fig({ k: 'table', a: { head: ['Item', 'Last year', 'This year'], rows: [['A', 'EGP ' + o1, 'EGP ' + c1], ['B', 'EGP ' + o2, 'EGP ' + c2]] } }),
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: first ? 'Item B — ' + p2 + '%' : 'Item A — ' + p1 + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%.' },
-        { t: 'They are the same', d: p1 + '% is not ' + p2 + '%.' },
-        { t: 'The item that went up by more pounds', d: 'Compare the percent, not the pounds.' }
-      ], function () { return { t: 'Item A — ' + (p1 + 3) + '%', d: 'A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%, B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%.' }; }),
-      steps: ['Item A: ' + (c1 - o1) + ' ÷ ' + o1 + ' ≈ ' + p1 + '%', 'Item B: ' + (c2 - o2) + ' ÷ ' + o2 + ' ≈ ' + p2 + '%', 'Bigger increase: ' + ok]
-    };
-  }
+  function t34num(n) { return String(n); }
+  function t34egp(n) { return 'EGP ' + n; }
 
-  addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l4A, t3l4B, t3l4C]);
-  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l4D, t3l4E, t3l4F, t3l4G]);
+  var T34IDEAS = [
+    function (hard) { return t34inc('school-population', pick(hard ? [2500, 4000, 5000] : [200, 400, 500]), pick([10, 20, 25, 50]), t34num); },
+    function (hard) { return t34inc('number-of-visitors', pick(hard ? [800, 1200, 2000] : [200, 400, 500]), pick([15, 20, 40]), t34num); },
+    function (hard) { return t34inc('monthly-salary', pick([1200, 1600, 2000]), pick([10, 25, 50]), t34egp); },
+    function (hard) { return t34inc('test-score', pick([40, 60, 80]), pick([25, 50]), t34num); },
+    function (hard) { return t34inc('shop-sales', pick([400, 800, 1000]), pick([15, 20, 30]), t34egp); },
+    function (hard) { return t34dec('price-of-a-phone', pick([400, 600, 800]), pick([10, 20, 25]), t34egp); },
+    function (hard) { return t34dec('weight', pick([80, 100, 120]), pick([10, 20, 25]), t34num); },
+    function (hard) { return t34dec('number-of-members', pick([200, 300, 400]), pick([15, 25, 50]), t34num); },
+    function (hard) { return t34dec('fuel-in-a-tank', pick([300, 400, 600]), pick([10, 20, 40]), t34num); },
+    function (hard) { return t34dec('value-of-a-car', pick([2000, 4000, 8000]), pick([15, 20, 25]), t34egp); },
+    function (hard) { return t34err('weight-of-a-bag', pick([200, 400, 500]), pick([2, 4, 5, 10]), function (n) { return n + ' g'; }); },
+    function (hard) { return t34err('length-of-a-table', pick([300, 400, 500]), pick([2, 4, 5]), function (n) { return n + ' cm'; }); },
+    function (hard) { return t34err('volume-of-a-bottle', pick([800, 1000, 2000]), pick([5, 10, 20]), function (n) { return n + ' ml'; }); },
+    function (hard) { return t34err('number-of-people', pick([200, 400, 600]), pick([5, 10, 25]), t34num); },
+    function (hard) { return t34err('cost-of-a-trip', pick([1200, 2000, 4000]), pick([5, 10, 25]), t34egp); },
+    /* did it go up or down, and by what percent */
+    function (hard) {
+      var oldv = pick([60, 80, 100, 200]), p = pick([10, 20, 25, 50]);
+      var up = Math.random() < 0.5, now = up ? oldv + oldv * p / 100 : oldv - oldv * p / 100;
+      var ok = p + '% ' + (up ? 'increase' : 'decrease');
+      return t35q('t34-direction',
+        'A shop\'s weekly profit went from <b>EGP ' + oldv + '</b> to <b>EGP ' + now + '</b>.<br><b>Did it go up or down, and by what percent?</b>',
+        ok,
+        [{ t: p + '% ' + (up ? 'decrease' : 'increase'), d: 'It went ' + (up ? 'UP' : 'DOWN') + ': ' + oldv + ' → ' + now + '.' },
+         { t: 'EGP ' + Math.abs(now - oldv), d: 'That is the change in pounds. As a percent it is ' + Math.abs(now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+         { t: (p + 10) + '% ' + (up ? 'increase' : 'decrease'), d: Math.abs(now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' }],
+        ['Change = ' + Math.abs(now - oldv) + ' ÷ ' + oldv + ' = ' + (p / 100),
+         '× 100 → ' + p + '%',
+         'The value went ' + (up ? 'up, so it is an increase' : 'down, so it is a decrease')]);
+    },
+    /* which of two changes is bigger */
+    function (hard) {
+      var o1 = pick([200, 300, 400]), p1 = pick([10, 20, 25]);
+      var o2 = pick([400, 500, 800]), p2 = p1 + pick([10, 15, 20]);
+      if (p2 > 60) { p2 = p1 - 10; }
+      var n1 = o1 + o1 * p1 / 100, n2 = o2 + o2 * p2 / 100;
+      var ok = 'Item B — ' + p2 + '% against ' + p1 + '%';
+      return t35q('t34-compare',
+        'Two prices rose this week.<br><b>Item A:</b> EGP ' + o1 + ' → EGP ' + n1 + ' · <b>Item B:</b> EGP ' + o2 + ' → EGP ' + n2 + '<br><b>Which had the bigger percent increase?</b>',
+        ok,
+        [{ t: 'Item A — ' + p1 + '% against ' + p2 + '%', d: 'A: ' + (n1 - o1) + ' ÷ ' + o1 + ' × 100 = ' + p1 + '% · B: ' + (n2 - o2) + ' ÷ ' + o2 + ' × 100 = ' + p2 + '%.' },
+         { t: 'Item A — it rose by more pounds', d: 'More pounds on a bigger price can be a smaller percent. Compare increase ÷ original.' },
+         { t: 'Item B — it is the bigger price', d: 'A bigger price does not mean a bigger percent. B: ' + p2 + '%, A: ' + p1 + '%.' }],
+        ['A: ' + (n1 - o1) + ' ÷ ' + o1 + ' × 100 = ' + p1 + '%',
+         'B: ' + (n2 - o2) + ' ÷ ' + o2 + ' × 100 = ' + p2 + '%',
+         'Item B has the bigger percent increase']);
+    },
+    /* a small percent change */
+    function (hard) {
+      var oldv = pick([500, 800, 1000]), p = pick([1, 2, 5]), now = oldv + oldv * p / 100, ok = p + '% increase';
+      return t35q('t34-small-change',
+        'A shop sold <b>' + oldv + ' items</b> last month and <b>' + now + '</b> this month.<br><b>What is the percent increase?</b>',
+        ok,
+        [{ t: (now - oldv) + '% increase', d: (now - oldv) + ' is the number of extra items. The percent is ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+         { t: Math.round((now - oldv) / now * 100) + '% increase', d: 'Divide by the ORIGINAL month: ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+         { t: (p + 10) + '% increase', d: 'Increase = ' + (now - oldv) + ', then ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' }],
+        ['Increase = ' + now + ' − ' + oldv + ' = ' + (now - oldv),
+         'Divide by the original: ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%',
+         'A small percent change is still a percent change']);
+    },
+    /* a big percent change */
+    function (hard) {
+      var oldv = pick([20, 40, 50]), p = pick([100, 150, 200]), now = oldv + oldv * p / 100, ok = p + '% increase';
+      return t35q('t34-big-change',
+        'A village had <b>' + oldv + ' shops</b> five years ago and has <b>' + now + '</b> now.<br><b>What is the percent increase?</b>',
+        ok,
+        [{ t: Math.round((now - oldv) / now * 100) + '% increase', d: 'Divide by the original number: ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' },
+         { t: (now - oldv) + '% increase', d: (now - oldv) + ' is how many more shops. As a percent of the original it is ' + p + '%.' },
+         { t: (p + 50) + '% increase', d: 'Increase = ' + (now - oldv) + ', then ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%.' }],
+        ['Increase = ' + now + ' − ' + oldv + ' = ' + (now - oldv),
+         'Divide by the original: ' + (now - oldv) + ' ÷ ' + oldv + ' × 100 = ' + p + '%',
+         'A percent can be more than 100 when the value more than doubles']);
+    },
+    /* percent error where the measurement comes out low */
+    function (hard) {
+      var exact = pick([100, 200, 400]), p = pick([5, 10, 20]), err = exact * p / 100, meas = exact - err, ok = p + '% error';
+      return t35q('t34-err-low',
+        'A box should hold exactly <b>' + exact + ' pens</b>, but the count gives <b>' + meas + '</b>.<br><b>What is the percent error?</b>',
+        ok,
+        [{ t: Math.round(err / meas * 100) + '% error', d: 'Divide by the EXACT value: ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%.' },
+         { t: err + '% error', d: err + ' is the size of the error. As a percent of the exact value it is ' + p + '%.' },
+         { t: (p + 5) + '% error', d: 'Error = ' + exact + ' − ' + meas + ' = ' + err + ', then ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%.' }],
+        ['Error = ' + exact + ' − ' + meas + ' = ' + err,
+         'Divide by the exact value: ' + err + ' ÷ ' + exact + ' × 100 = ' + p + '%',
+         'Percent error is always about the size of the miss']);
+    }
+  ].map(t35safe);
+
+  addIdeas(T3.lessons[T3.lessons.length - 1].gen, T34IDEAS.slice(0, 10));
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, T34IDEAS.slice(10));
 
   /* ═══════════ 3-5 Solve Markup and Markdown Problems ═══════════ */
   T3.lessons.push({
@@ -1509,288 +1311,382 @@
       tryAns: ['EGP 375', 'EGP 360', '20%']
     },
     gen: {
-      easy: function () {
-        var r = Math.random();
-        if (r < 0.5) {
-          /* markup: selling price */
-          var C, m, guard = 0;
-          do {
-            C = pick([60, 80, 100, 120, 150, 200, 240, 300, 400]);
-            m = pick([10, 15, 20, 25, 30, 40, 50]);
-            guard++;
-          } while ((C * m) % 100 !== 0 && guard < 200);
-          if ((C * m) % 100 !== 0) { C = 100; m = 30; }
-          var mk = (C * m) / 100, SP = C + mk;
-          var ok = 'EGP ' + SP;
-          return {
-            q: 'A shop buys a vase for ' + money(C) + ' and marks it up ' + m + '%. Find the selling price.',
-            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: '+' + m + '%' }], totalLabel: 'selling price = ?' } }),
-            ok: ok,
-            wrong: fill3(ok, [
-              { t: 'EGP ' + mk, d: 'That is the markup AMOUNT — add it to the cost: ' + C + ' + ' + mk + ' = ' + SP + '.' },
-              { t: 'EGP ' + (C + m), d: 'The markup is ' + m + '% of ' + C + ' = ' + mk + ' EGP, not ' + m + ' EGP.' },
-              { t: 'EGP ' + (C - mk), d: 'A markup RAISES the price: ' + C + ' + ' + mk + ' = ' + SP + '.' }
-            ], function () { return { t: 'EGP ' + (SP + ri(10, 40)), d: 'Check: ' + C + ' × ' + (1 + m / 100) + ' = ' + SP + '.' }; }),
-            steps: ['Markup: ' + (m / 100) + ' × ' + C + ' = ' + money(mk), 'Selling price = cost + markup = ' + C + ' + ' + mk, 'Selling price = ' + money(SP) + ' (shortcut: ' + C + ' × ' + (1 + m / 100) + ')']
-          };
-        }
-        /* markdown: sale price */
-        var R, d, guard2 = 0;
-        do {
-          R = pick([90, 100, 150, 200, 250, 300, 350, 400, 480]);
-          d = pick([10, 20, 25, 30, 40, 50]);
-          guard2++;
-        } while ((R * d) % 100 !== 0 && guard2 < 200);
-        if ((R * d) % 100 !== 0) { R = 100; d = 20; }
-        var disc = (R * d) / 100, sale = R - disc;
-        var ok2 = 'EGP ' + sale;
-        return {
-          q: 'A jacket\'s regular price is ' + money(R) + ' with a ' + d + '% discount. Find the sale price.',
-            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - d, label: 'sale price', value: '?' }, { pct: d, label: 'discount' }] } }),
-          ok: ok2,
-          wrong: fill3(ok2, [
-            { t: 'EGP ' + disc, d: 'That is the DISCOUNT amount — subtract it: ' + R + ' − ' + disc + ' = ' + sale + '.' },
-            { t: 'EGP ' + (R - d), d: 'The discount is ' + d + '% of ' + R + ' = ' + money(disc) + ', not ' + d + ' EGP.' },
-            { t: 'EGP ' + (R + disc), d: 'A discount LOWERS the price: ' + R + ' − ' + disc + ' = ' + sale + '.' }
-          ], function () { return { t: 'EGP ' + (sale + ri(10, 40)), d: 'Check: ' + R + ' × ' + (1 - d / 100) + ' = ' + sale + '.' }; }),
-          steps: ['Discount: ' + (d / 100) + ' × ' + R + ' = ' + money(disc), 'Sale price = regular − discount = ' + R + ' − ' + disc, 'Sale price = ' + money(sale) + ' (shortcut: ' + R + ' × ' + (1 - d / 100) + ')']
-        };
-      },
-      medium: function () {
-        var r = Math.random();
-        if (r < 0.28) {
-          /* find the markup percent */
-          var C2 = pick([60, 80, 100, 120, 150, 160, 200, 220, 240, 300]);
-          var m2 = pick([10, 15, 20, 25, 30, 40, 50]);
-          while ((C2 * m2) % 100 !== 0) { m2 = pick([10, 20, 25, 50]); }
-          var mk2 = (C2 * m2) / 100, SP2 = C2 + mk2;
-          var ok = m2 + '% markup';
-          return {
-            q: 'A table costs ' + money(C2) + ' and sells for ' + money(SP2) + '. Find the markup percent.',
-            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: 'markup = ?' }], total: money(SP2) } }),
-            ok: ok,
-            wrong: fill3(ok, [
-              { t: Math.round(mk2 * 100 / SP2) + '% markup', d: 'The base is the COST ' + C2 + ', not the selling price: ' + mk2 + ' ÷ ' + C2 + '.' },
-              { t: mk2 + '% markup', d: mk2 + ' is the markup in EGP — divide by the cost ' + C2 + ' and × 100.' },
-              { t: (m2 + 10) + '% markup', d: 'Markup = ' + SP2 + ' − ' + C2 + ' = ' + mk2 + ', then ' + mk2 + ' ÷ ' + C2 + ' × 100 = ' + m2 + '.' }
-            ], function () { return { t: (m2 + ri(5, 15)) + '% markup', d: 'Check: ' + C2 + ' × ' + (1 + m2 / 100) + ' = ' + SP2 + '.' }; }),
-            steps: ['Markup: ' + SP2 + ' − ' + C2 + ' = ' + money(mk2), 'Divide by the cost: ' + mk2 + ' ÷ ' + C2 + ' = ' + (m2 / 100), '× 100 → ' + m2 + '% markup']
-          };
-        }
-        if (r < 0.5) {
-          /* markup then discount (sequential) */
-          var C3 = pick([100, 200, 240, 400, 500]);
-          var m3 = pick([20, 25, 40, 50]);
-          while ((C3 * m3) % 100 !== 0) { m3 = pick([20, 25, 50]); }
-          var SP3 = C3 + (C3 * m3) / 100;
-          var d3 = pick([10, 20, 25]);
-          while ((SP3 * d3) % 100 !== 0) { d3 = pick([10, 20, 25, 50]); }
-          var final3 = SP3 - (SP3 * d3) / 100;
-          var ok3 = 'EGP ' + final3;
-          return {
-            q: 'A shop buys a vase for ' + money(C3) + ', marks it up ' + m3 + '%, then offers a ' + d3 + '% discount on the selling price. What is the final price?',
-            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: '+' + m3 + '%' }], totalLabel: 'then −' + d3 + '% of that', caption: 'the discount acts on the marked-up price' } }),
-            ok: ok3,
-            wrong: fill3(ok3, [
-              { t: 'EGP ' + C3, d: 'The percents do not cancel — they act on different bases (' + C3 + ' then ' + SP3 + ').' },
-              { t: 'EGP ' + (SP3), d: 'That is after the markup only. Now apply the ' + d3 + '% discount: ' + SP3 + ' × ' + (1 - d3 / 100) + '.' },
-              { t: 'EGP ' + (C3 + m3 - d3), d: 'Use the percents properly: ' + C3 + ' × ' + (1 + m3 / 100) + ' × ' + (1 - d3 / 100) + '.' }
-            ], function () { return { t: 'EGP ' + (final3 + ri(10, 40)), d: C3 + ' × ' + (1 + m3 / 100) + ' × ' + (1 - d3 / 100) + ' = ' + final3 + '.' }; }),
-            steps: ['Markup: ' + C3 + ' × ' + (1 + m3 / 100) + ' = ' + money(SP3), 'Discount: ' + SP3 + ' × ' + (1 - d3 / 100) + ' = ' + money(final3), 'Final price: ' + money(final3)]
-          };
-        }
-        if (r < 0.72) {
-          /* find-the-mistake: discount as sale price */
-          var R4 = pick([300, 400, 600, 450, 900, 750]);
-          var d4 = pick([20, 30, 25, 50]);
-          while ((R4 * d4) % 100 !== 0) { d4 = pick([20, 50]); }
-          var disc4 = (R4 * d4) / 100, sale4 = R4 - disc4;
-          var ok4 = 'EGP ' + sale4 + ' — the sale price';
-          return {
-            q: 'FIND THE MISTAKE — A jacket costs ' + money(R4) + ' with a ' + d4 + '% discount. Mona computed ' + R4 + ' × ' + (d4 / 100) + ' = ' + disc4 + ' and said the sale price is ' + money(disc4) + '. What is the correct sale price?',
-            fig: fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - d4, label: 'sale price', value: '?' }, { pct: d4, label: 'discount', value: money(disc4) }] } }),
-            ok: ok4,
-            wrong: fill3(ok4, [
-              { t: 'EGP ' + disc4 + ' — Mona is right', d: disc4 + ' is the DISCOUNT amount. The sale price is what remains: ' + R4 + ' − ' + disc4 + '.' },
-              { t: 'EGP ' + (R4 + disc4), d: 'A discount LOWERS the price: ' + R4 + ' − ' + disc4 + ' = ' + sale4 + '.' },
-              { t: 'EGP ' + (R4 - d4), d: 'The discount is ' + money(disc4) + ', not ' + d4 + ' EGP.' }
-            ], function () { return { t: 'EGP ' + (sale4 + ri(10, 50)), d: 'Check: ' + R4 + ' × ' + (1 - d4 / 100) + ' = ' + sale4 + '.' }; }),
-            steps: ['Discount: ' + (d4 / 100) + ' × ' + R4 + ' = ' + money(disc4), 'Sale price = regular − discount = ' + R4 + ' − ' + disc4, 'Sale price = ' + money(sale4) + ' (shortcut: ' + R4 + ' × ' + (1 - d4 / 100) + ')']
-          };
-        }
-        /* profit on n items */
-        var C5 = pick([40, 50, 80, 100, 120, 140, 150]);
-        var m5 = pick([20, 25, 30, 40, 50]);
-        while ((C5 * m5) % 100 !== 0) { m5 = pick([20, 25, 50]); }
-        var SP5 = C5 + (C5 * m5) / 100;
-        var n5 = pick([5, 10, 15, 20, 25]);
-        var profitEach = SP5 - C5, total = profitEach * n5;
-        var ok5 = 'EGP ' + total;
-        return {
-          q: 'A shirt costs ' + money(C5) + ' and sells for ' + money(SP5) + '. Find the profit on selling ' + n5 + ' shirts.',
-            fig: fig({ k: 'tape', a: { parts: [{ label: 'cost' }, { label: 'profit = ?' }], total: money(SP5) } }),
-          ok: ok5,
-          wrong: fill3(ok5, [
-            { t: 'EGP ' + (SP5 * n5), d: 'That is the total REVENUE. Profit per shirt = ' + SP5 + ' − ' + C5 + ' = ' + profitEach + '.' },
-            { t: 'EGP ' + (profitEach + n5), d: 'Profit per shirt = ' + profitEach + ' EGP, then × ' + n5 + ' shirts.' },
-            { t: 'EGP ' + (C5 * n5), d: 'That is the total COST. Profit = (' + SP5 + ' − ' + C5 + ') × ' + n5 + '.' }
-          ], function () { return { t: 'EGP ' + (total + ri(20, 90)), d: 'Profit = ' + profitEach + ' × ' + n5 + '.' }; }),
-          steps: ['Profit per shirt: ' + SP5 + ' − ' + C5 + ' = ' + money(profitEach), 'Total profit: ' + profitEach + ' × ' + n5, 'Total profit = ' + money(total)]
-        };
-      }
+      easy: function () { return T35IDEAS[ri(0, T35IDEAS.length - 1)](0); },
+      medium: function () { return T35IDEAS[ri(0, T35IDEAS.length - 1)](1); }
     }
   });
 
-  /* ─── 3-5 أفكار إضافية ─── */
-  function t3l5A(hard) {
-    var cost = pick([60, 80, 120, 200]), sell = cost + pick([20, 40, 60]);
-    var ok = 'EGP ' + cost + ' — the cost';
+  /* ═══════════ 3-5 exam-style question bank ═══════════ */
+  /* ═══════════ 3-5 rewrite: real exam-style markup and markdown problems ═══════════
+     Every idea below is a full exam-style question of one of these shapes:
+       · cost + markup%      → selling price
+       · selling + markup%   → cost            (reverse)
+       · two prices          → the percent, and whether it is a markup or a discount
+       · regular + discount% → sale price
+       · sale + discount%    → regular price   (reverse)
+       · a real situation    → percent increase or percent decrease
+     Numbers are whole pounds, four choices, one correct, no two equal choices. */
+  function t35nudge(ok) {
+    return String(ok).replace(/[0-9]+/, function (n) { return String(parseInt(n, 10) + ri(10, 40)); });
+  }
+  function t35q(idea, q, ok, w, steps, figo) {
+    var ws = fill3(ok, w, function () { return { t: t35nudge(ok), d: 'The answer is ' + ok + '. Read the steps again.' }; });
+    /* every choice prints as a whole number: no decimals in a distractor */
+    ws = ws.map(function (x) {
+      return { t: String(x.t).replace(/(\d+)\.(\d+)/g, function (m, a, b) { return String(Math.round(Number(m))); }), d: x.d };
+    });
     return {
-      idea: 't3l5-cost',
-      q: 'A shop buys an item for <b>EGP ' + cost + '</b> and sells it for <b>EGP ' + sell + '</b>.<br><b>Which number is the COST?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'EGP ' + sell + ' — the selling price', d: 'The cost is what the shop paid: EGP ' + cost + '.' },
-        { t: 'EGP ' + (sell - cost) + ' — the markup', d: 'That is the markup amount. The cost is EGP ' + cost + '.' },
-        { t: 'EGP ' + sell + ' — because it is bigger', d: 'The selling price is the cost plus the markup.' }
-      ], function () { return { t: 'EGP ' + (cost + sell), d: 'The cost is the price the shop paid: EGP ' + cost + '.' }; }),
-      steps: ['Cost = what the shop paid = EGP ' + cost, 'Selling price = EGP ' + sell, 'Markup = ' + sell + ' − ' + cost + ' = EGP ' + (sell - cost)]
+      idea: idea, q: q, ok: ok,
+      wrong: ws,
+      steps: steps, fig: figo || ''
     };
   }
-  function t3l5B(hard) {
-    var off = pick([10, 20, 25, 30, 40]);
-    var ok = (100 - off) + '%';
-    return {
-      idea: 't3l5-percent-paid',
-      q: 'A jacket is <b>' + off + '% off</b>.<br><b>What percent of the regular price do you actually pay?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: off + '%', d: 'That is the discount. You pay the rest: 100% − ' + off + '% = ' + (100 - off) + '%.' },
-        { t: (100 + off) + '%', d: 'A discount takes money OFF, so you pay less than 100%.' },
-        { t: '100%', d: 'You only pay 100% when there is no discount.' }
-      ], function () { return { t: (100 - off + 5) + '%', d: '100% − ' + off + '% = ' + (100 - off) + '%.' }; }),
-      steps: ['The whole price is 100%', 'Discount = ' + off + '%', 'Paid = 100% − ' + off + '% = ' + ok]
-    };
-  }
-  function t3l5C(hard) {
-    var cost = pick([40, 60, 80, 120]), p = pick([20, 25, 30, 50]);
-    var ok = 'EGP ' + (cost * p / 100);
-    return {
-      idea: 't3l5-markup-amount',
-      q: 'A shop marks up a cost of <b>EGP ' + cost + '</b> by <b>' + p + '%</b>.<br><b>What is the markup AMOUNT?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'EGP ' + (cost + cost * p / 100), d: 'That is the selling price. The markup amount is only ' + p + '% of ' + cost + '.' },
-        { t: 'EGP ' + p, d: 'A percent is not money. ' + p + '% of ' + cost + ' = ' + (cost * p / 100) + '.' },
-        { t: 'EGP ' + (cost - cost * p / 100), d: 'A markup ADDS. The amount added is ' + p + '% of ' + cost + '.' }
-      ], function () { return { t: 'EGP ' + (cost * p / 100 + 5), d: p + '% of ' + cost + ' = ' + cost + ' × 0.' + (p < 10 ? '0' + p : p) + ' = ' + (cost * p / 100) + '.' }; }),
-      steps: ['Markup = percent × cost', '= ' + p + '% × ' + cost, '= ' + ok]
-    };
-  }
-  function t3l5D(hard) {
-    var c1, c2, m1, m2, p1, p2, guard = 0;
-    do {
-      c1 = pick([40, 50, 80, 100, 120]); m1 = pick([10, 20, 25, 40, 50, 60, 75]);
-      c2 = pick([40, 50, 80, 100, 120]); m2 = pick([10, 20, 25, 40, 50, 60, 75]);
-      p1 = m1 / c1 * 100; p2 = m2 / c2 * 100;
-      guard++;
-    } while (guard < 300 && (c1 === c2 || p1 !== Math.round(p1) || p2 !== Math.round(p2) || Math.abs(p1 - p2) < 10));
-    if (p1 !== Math.round(p1) || p2 !== Math.round(p2) || Math.abs(p1 - p2) < 10) { c1 = 40; m1 = 20; c2 = 100; m2 = 30; p1 = 50; p2 = 30; }
-    var s1 = c1 + m1, s2 = c2 + m2;
-    var first = p1 > p2;
-    var ok = first ? 'Item A — ' + p1 + '% against ' + p2 + '%' : 'Item B — ' + p2 + '% against ' + p1 + '%';
-    return {
-      idea: 't3l5-table',
-      q: 'The table shows what a shop pays and what it charges.<br><b>Which item has the greater percent markup?</b>',
-      fig: fig({ k: 'table', a: { head: ['Item', 'Cost', 'Selling price'], rows: [['A', 'EGP ' + c1, 'EGP ' + s1], ['B', 'EGP ' + c2, 'EGP ' + s2]] } }),
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: first ? 'Item B — ' + p2 + '% against ' + p1 + '%' : 'Item A — ' + p1 + '% against ' + p2 + '%', d: 'Markup % = markup ÷ cost. A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '%, B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%.' },
-        { t: 'They are the same — the markups are equal', d: p1 + '% is not ' + p2 + '%. Divide each markup by its own cost.' },
-        { t: 'The item with the bigger markup amount', d: 'A bigger amount on a bigger cost can be a smaller percent. Compare markup ÷ cost.' }
-      ], function () { return { t: 'Item A — ' + (p1 + 5) + '%', d: 'A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '%, B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%.' }; }),
-      steps: ['Item A markup = ' + s1 + ' − ' + c1 + ' = ' + m1, 'Item B markup = ' + s2 + ' − ' + c2 + ' = ' + m2,
-        'A: ' + m1 + ' ÷ ' + c1 + ' = ' + p1 + '% · B: ' + m2 + ' ÷ ' + c2 + ' = ' + p2 + '%']
-    };
-  }
-  function t3l5E(hard) {
-    var p = pick(hard ? [30, 40, 60, 75] : [20, 25, 50]);
-    var cost = pick([40, 60, 80, 100, 120, 200]);
-    var sell = cost + cost * p / 100;
-    if (sell !== Math.round(sell)) { cost = 100; sell = cost + cost * p / 100; }
-    var ok = 'EGP ' + cost;
-    return {
-      idea: 't3l5-reverse',
-      q: 'A shop marks an item up by <b>' + p + '%</b> and sells it for <b>EGP ' + sell + '</b>.<br><b>What did the item cost the shop?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'EGP ' + Math.round(sell - sell * p / 100), d: 'You took ' + p + '% of the SELLING price. The markup was ' + p + '% of the COST, so divide the selling price by ' + (1 + p / 100) + '.' },
-        { t: 'EGP ' + Math.round(sell - p), d: 'The markup is ' + p + '% of the cost, not ' + p + ' pounds. Divide: ' + sell + ' ÷ ' + (1 + p / 100) + '.' },
-        { t: 'EGP ' + Math.round(sell), d: 'That is the selling price, which already includes the markup.' }
-      ], function () { return { t: 'EGP ' + (cost + 10), d: 'Cost × ' + (1 + p / 100) + ' = ' + sell + ', so cost = ' + sell + ' ÷ ' + (1 + p / 100) + ' = ' + cost + '.' }; }),
-      steps: ['Selling price = cost × (1 + ' + (p / 100) + ')', sell + ' ÷ ' + (1 + p / 100) + ' = ' + cost, 'Cost = EGP ' + cost + ' (markup = EGP ' + (sell - cost) + ')']
-    };
+  var T35C = [80, 120, 160, 200, 240, 300, 360, 400, 480, 600];
+  var T35M = [10, 15, 20, 25, 30, 40, 50];
+
+  /* 1 · cost + markup% → selling price */
+  function t35a(hard) {
+    var C = pick(hard ? [240, 300, 360, 400, 480, 600] : T35C);
+    var m = pick(hard ? [15, 25, 35, 45] : T35M);
+    var mk = C * m / 100, SP = C + mk, ok = 'EGP ' + SP;
+    return t35q('t3l5-markup-price',
+      'A shop buys a <b>coffee machine for EGP ' + C + '</b> and adds a <b>' + m + '% markup</b>.<br><b>What is the selling price?</b>',
+      ok,
+      [{ t: 'EGP ' + mk, d: 'That is the markup amount only. Add it to the cost: ' + C + ' + ' + mk + ' = ' + SP + '.' },
+       { t: 'EGP ' + (C - mk), d: 'A markup raises the price, so add the markup: ' + C + ' + ' + mk + ' = ' + SP + '.' },
+       { t: 'EGP ' + (C + m), d: 'The markup is ' + m + '% of ' + C + ' = EGP ' + mk + ', not EGP ' + m + '.' }],
+      ['Markup = ' + m + '% of ' + C + ' = ' + (m / 100) + ' × ' + C + ' = EGP ' + mk,
+       'Selling price = cost + markup = ' + C + ' + ' + mk + ' = EGP ' + SP,
+       'Selling price = EGP ' + SP + ' (shortcut: ' + C + ' × ' + (1 + m / 100) + ')'],
+      fig({ k: 'tape', a: { parts: [{ label: 'cost', value: String(C), w: 4 }, { label: 'markup ' + m + '%', value: String(mk), w: 1 }], totalLabel: 'selling price = ' + SP, caption: 'the markup acts on the cost', light: true } }));
   }
 
-  /* 3-5 فكرة إضافية: من التكلفة والربح لسعر البيع */
-  function t3l5F(hard) {
-    var cost = pick([40, 60, 80, 100, 120, 200]), mk = pick([10, 15, 20, 25, 30, 40]);
-    var ok = 'EGP ' + (cost + mk);
-    return {
-      idea: 't3l5-cost-plus-markup',
-      q: 'A shop pays <b>EGP ' + cost + '</b> for an item and adds a markup of <b>EGP ' + mk + '</b>.<br><b>What is the selling price?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'EGP ' + (cost - mk), d: 'A markup is added to the cost, not taken away.' },
-        { t: 'EGP ' + mk, d: 'That is the markup alone. Add it to the cost: ' + cost + ' + ' + mk + '.' },
-        { t: 'EGP ' + Math.round(cost * mk / 100), d: 'The markup is already given in pounds; you do not need a percent.' }
-      ], function () { return { t: 'EGP ' + (cost + mk + 10), d: 'Selling price = cost + markup = ' + cost + ' + ' + mk + ' = ' + (cost + mk) + '.' }; }),
-      steps: ['Selling price = cost + markup', '= ' + cost + ' + ' + mk, '= EGP ' + (cost + mk)]
-    };
-  }
-  /* 3-5 فكرة إضافية: أي واحد تخفيض؟ */
-  function t3l5G(hard) {
-    var a = ri(100, 500), up = a + pick([20, 40, 60]);
-    var c = ri(100, 500), up2 = c + pick([30, 50]);
-    var e = ri(100, 500), up3 = e + pick([25, 45]);
-    var b = ri(150, 500), down = b - pick([20, 40, 60]);
-    var ok = 'A price goes from EGP ' + b + ' to EGP ' + down;
-    return {
-      idea: 't3l5-markdown',
-      q: 'Which one is a <b>markdown</b>?',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'A price goes from EGP ' + a + ' to EGP ' + up, d: 'That price went up, so it is a markup.' },
-        { t: 'A price goes from EGP ' + c + ' to EGP ' + up2, d: 'That price went up, so it is a markup.' },
-        { t: 'A price goes from EGP ' + e + ' to EGP ' + up3, d: 'That price went up, so it is a markup.' }
-      ], function () { return { t: 'A price goes from EGP ' + (a + 50) + ' to EGP ' + (a + 90), d: 'A markdown means the new price is lower: ' + ok + '.' }; }),
-      steps: ['A markdown lowers the price', ok + ' goes down', 'The other three go up (markups)']
-    };
-  }
-  /* 3-5 فكرة إضافية: خصمين ورا بعض */
-  function t3l5H(hard) {
-    var p1 = pick([10, 20, 25]), p2 = pick([10, 20, 25]);
-    var price = 100;
-    var after1 = price * (1 - p1 / 100);
-    var after2 = after1 * (1 - p2 / 100);
-    var total = Math.round((1 - after2 / price) * 100);
-    var ok = 'No — the total markdown is ' + total + '%';
-    return {
-      idea: 't3l5-two-markdowns',
-      q: 'A price of <b>EGP ' + price + '</b> is marked down <b>' + p1 + '%</b>, then the new price is marked down <b>' + p2 + '%</b> more.<br><b>Is the total markdown ' + (p1 + p2) + '%?</b>',
-      ok: ok,
-      wrong: fill3(ok, [
-        { t: 'Yes — ' + (p1 + p2) + '%', d: 'The second percent comes off the LOWER price: ' + after1 + ' × ' + (1 - p2 / 100) + ' = ' + after2 + '.' },
-        { t: 'No — the total markdown is ' + (p1 + p2 + 5) + '%', d: 'Work it out: ' + price + ' → ' + after1 + ' → ' + after2 + ', so ' + total + '% came off.' },
-        { t: 'Yes — the markdowns always add', d: 'Percentages of different amounts do not add. Compute the final price first.' }
-      ], function () { return { t: 'No — the total markdown is ' + (total + 3) + '%', d: price + ' → ' + after1 + ' → ' + after2 + ', so the total markdown is ' + total + '%.' }; }),
-      steps: ['First markdown: ' + price + ' − ' + p1 + '% of ' + price + ' = ' + after1, 'Second: ' + after1 + ' − ' + p2 + '% of ' + after1 + ' = ' + after2, 'Total markdown = (100 − ' + after2 + ') ÷ 100 = ' + total + '%']
-    };
+  /* 2 · selling price + markup% → cost (reverse) */
+  function t35b(hard) {
+    var C = pick(hard ? [240, 320, 400, 480] : [80, 160, 200, 300]);
+    var m = pick([25, 20, 50, 10]);
+    var SP = C + C * m / 100, ok = 'EGP ' + C;
+    return t35q('t3l5-markup-cost',
+      'A shop sells a <b>desk for EGP ' + SP + '</b> after adding a <b>' + m + '% markup</b> to what it paid.<br><b>What did the shop pay for the desk?</b>',
+      ok,
+      [{ t: 'EGP ' + (SP - C * m / 100), d: 'The markup was ' + m + '% of the COST, not of the selling price. Divide: ' + SP + ' ÷ ' + (1 + m / 100) + ' = ' + C + '.' },
+       { t: 'EGP ' + (SP - C * m / 100), d: 'Subtracting the markup percent of the cost is not enough — undo the markup: ' + SP + ' ÷ ' + (1 + m / 100) + ' = ' + C + '.' },
+       { t: 'EGP ' + SP, d: 'EGP ' + SP + ' is the selling price. The cost is the smaller number the markup was added to.' }],
+      ['The selling price is cost + ' + m + '% of cost = cost × ' + (1 + m / 100),
+       'So cost = ' + SP + ' ÷ ' + (1 + m / 100) + ' = EGP ' + C,
+       'Check: ' + C + ' + ' + m + '% of ' + C + ' = ' + C + ' + ' + (C * m / 100) + ' = EGP ' + SP]);
   }
 
-  addIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5A, t3l5B, t3l5C]);
-  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5F, t3l5G, t3l5H]);
-  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, [t3l5D, t3l5E]);
+  /* 3 · cost + selling price → markup percent */
+  function t35c(hard) {
+    var C = pick(hard ? [240, 300, 400, 480] : [80, 120, 200, 300]);
+    var m = pick([10, 20, 25, 50]);
+    var mk = C * m / 100, SP = C + mk, ok = m + '% markup';
+    return t35q('t3l5-markup-percent',
+      'A shop pays <b>EGP ' + C + '</b> for a lamp and sells it for <b>EGP ' + SP + '</b>.<br><b>What is the markup percent?</b>',
+      ok,
+      [{ t: Math.round(mk / SP * 100) + '% markup', d: 'The markup percent is measured on the COST: ' + mk + ' ÷ ' + C + ' × 100 = ' + m + '%.' },
+       { t: 'EGP ' + mk, d: 'EGP ' + mk + ' is the markup in pounds. The question asks for the percent: ' + mk + ' ÷ ' + C + ' × 100.' },
+       { t: (m + 10) + '% markup', d: 'Markup = ' + SP + ' − ' + C + ' = EGP ' + mk + ', then ' + mk + ' ÷ ' + C + ' × 100 = ' + m + '%.' }],
+      ['Markup = ' + SP + ' − ' + C + ' = EGP ' + mk,
+       'Divide by the cost: ' + mk + ' ÷ ' + C + ' = ' + (m / 100),
+       '× 100 → ' + m + '% markup']);
+  }
+
+  /* 4 · regular + sale price → discount percent */
+  function t35d(hard) {
+    var R = pick(hard ? [240, 360, 400, 480, 600] : [80, 120, 200, 300]);
+    var d = pick([10, 20, 25, 50]);
+    var cut = R * d / 100, S = R - cut, ok = d + '% discount';
+    return t35q('t3l5-discount-percent',
+      'A <b>jacket with a regular price of EGP ' + R + '</b> is on sale for <b>EGP ' + S + '</b>.<br><b>What is the discount percent?</b>',
+      ok,
+      [{ t: Math.round(cut / S * 100) + '% discount', d: 'The discount is measured on the REGULAR price: ' + cut + ' ÷ ' + R + ' × 100 = ' + d + '%.' },
+       { t: 'EGP ' + cut, d: 'EGP ' + cut + ' is the money taken off. The percent is ' + cut + ' ÷ ' + R + ' × 100 = ' + d + '%.' },
+       { t: (d + 10) + '% discount', d: 'Discount = ' + R + ' − ' + S + ' = EGP ' + cut + ', then ' + cut + ' ÷ ' + R + ' × 100 = ' + d + '%.' }],
+      ['Discount = ' + R + ' − ' + S + ' = EGP ' + cut,
+       'Divide by the regular price: ' + cut + ' ÷ ' + R + ' = ' + (d / 100),
+       '× 100 → ' + d + '% discount']);
+  }
+
+  /* 5 · two prices → percent, and say whether it is a markup or a discount */
+  function t35e(hard) {
+    var base = pick(hard ? [240, 300, 400, 480] : [80, 120, 200, 300]);
+    var p = pick([10, 20, 25, 50]);
+    var up = Math.random() < 0.5;
+    var now = up ? base + base * p / 100 : base - base * p / 100;
+    var ch = Math.abs(now - base);
+    var ok = p + '% ' + (up ? 'markup' : 'discount');
+    var other = p + '% ' + (up ? 'discount' : 'markup');
+    return t35q('t3l5-markup-or-discount',
+      'A shop\'s price for a <b>bag</b> changed from <b>EGP ' + base + '</b> to <b>EGP ' + now + '</b>.<br><b>What is the percent change, and is it a markup or a discount?</b>',
+      ok,
+      [{ t: other, d: 'The price went ' + (up ? 'UP' : 'DOWN') + ', from ' + base + ' to ' + now + ', so it is a ' + (up ? 'markup' : 'discount') + '.' },
+       { t: 'EGP ' + ch, d: 'EGP ' + ch + ' is the change in pounds. The percent is ' + ch + ' ÷ ' + base + ' × 100 = ' + p + '%.' },
+       { t: (p + 10) + '% ' + (up ? 'markup' : 'discount'), d: 'Change = ' + ch + ', then ' + ch + ' ÷ ' + base + ' × 100 = ' + p + '%.' }],
+      ['Change = ' + Math.max(base, now) + ' − ' + Math.min(base, now) + ' = EGP ' + ch,
+       'Divide by the original price: ' + ch + ' ÷ ' + base + ' = ' + (p / 100),
+       '× 100 → ' + p + '%, and the price went ' + (up ? 'up, so it is a markup' : 'down, so it is a discount')]);
+  }
+
+  /* 6 · regular + discount% → sale price */
+  function t35f(hard) {
+    var R = pick(hard ? [240, 320, 400, 480, 600] : [80, 120, 200, 300]);
+    var d = pick(T35M), cut = R * d / 100, S = R - cut, ok = 'EGP ' + S;
+    return t35q('t3l5-discount-price',
+      'A <b>pair of shoes</b> has a regular price of <b>EGP ' + R + '</b> and is on sale at <b>' + d + '% off</b>.<br><b>What is the sale price?</b>',
+      ok,
+      [{ t: 'EGP ' + cut, d: 'That is the discount amount. Subtract it: ' + R + ' − ' + cut + ' = EGP ' + S + '.' },
+       { t: 'EGP ' + (R + cut), d: 'A discount lowers the price: ' + R + ' − ' + cut + ' = EGP ' + S + '.' },
+       { t: 'EGP ' + (R - d), d: 'The discount is ' + d + '% of ' + R + ' = EGP ' + cut + ', not EGP ' + d + '.' }],
+      ['Discount = ' + d + '% of ' + R + ' = ' + (d / 100) + ' × ' + R + ' = EGP ' + cut,
+       'Sale price = regular − discount = ' + R + ' − ' + cut + ' = EGP ' + S,
+       'Sale price = EGP ' + S + ' (shortcut: ' + R + ' × ' + (1 - d / 100) + ')'],
+      fig({ k: 'pctBar', a: { noPct: true, segs: [{ pct: 100 - d, label: 'sale price', value: '?' }, { pct: d, label: 'discount' }] } }));
+  }
+
+  /* 7 · sale price + discount% → regular price (reverse) */
+  function t35g(hard) {
+    var R = pick(hard ? [240, 320, 400, 480] : [80, 160, 200, 300]);
+    var d = pick([20, 25, 50, 10]), S = R - R * d / 100, ok = 'EGP ' + R;
+    return t35q('t3l5-discount-regular',
+      'In a <b>' + d + '% off sale</b> a <b>table</b> costs <b>EGP ' + S + '</b>.<br><b>What was its regular price?</b>',
+      ok,
+      [{ t: 'EGP ' + (S + Math.round(R * d / 100)), d: 'The discount was ' + d + '% of the REGULAR price, not of the sale price. Divide: ' + S + ' ÷ ' + (1 - d / 100) + ' = ' + R + '.' },
+       { t: 'EGP ' + (S + R * d / 100), d: 'Work backwards with division: ' + S + ' ÷ ' + (1 - d / 100) + ' = EGP ' + R + '.' },
+       { t: 'EGP ' + S, d: 'EGP ' + S + ' is the sale price. The regular price is bigger than the sale price.' }],
+      ['The sale price is the regular price minus ' + d + '% of it: regular × ' + (1 - d / 100) + ' = ' + S,
+       'So regular = ' + S + ' ÷ ' + (1 - d / 100) + ' = EGP ' + R,
+       'Check: ' + R + ' − ' + d + '% of ' + R + ' = ' + R + ' − ' + (R * d / 100) + ' = EGP ' + S]);
+  }
+
+  /* 8 · markup amount + markup% → cost */
+  function t35h(hard) {
+    var C = pick(hard ? [240, 320, 400] : [80, 160, 200, 300]);
+    var m = pick([20, 25, 50, 10]), mk = C * m / 100, ok = 'EGP ' + C;
+    return t35q('t3l5-markup-amount-cost',
+      'A shop adds a <b>' + m + '% markup</b> to a <b>bicycle</b>, and the markup comes to <b>EGP ' + mk + '</b>.<br><b>What did the bicycle cost the shop?</b>',
+      ok,
+      [{ t: 'EGP ' + (mk + mk * m / 100), d: 'The markup is ' + m + '% of the cost, so cost = ' + mk + ' ÷ ' + (m / 100) + ' = ' + C + '.' },
+       { t: 'EGP ' + (mk * m), d: 'Multiply out wrongly there. ' + m + '% of the cost is ' + mk + ', so the cost is ' + mk + ' ÷ ' + (m / 100) + ' = ' + C + '.' },
+       { t: 'EGP ' + mk, d: 'EGP ' + mk + ' is only the markup. The cost is the amount the markup was taken from.' }],
+      ['Markup = ' + m + '% of the cost = EGP ' + mk,
+       'Cost = ' + mk + ' ÷ ' + (m / 100) + ' = EGP ' + C,
+       'Check: ' + m + '% of ' + C + ' = EGP ' + mk]);
+  }
+
+  /* 9 · money saved + discount% → regular price */
+  function t35i(hard) {
+    var R = pick(hard ? [240, 320, 400, 480] : [80, 160, 200, 300]);
+    var d = pick([20, 25, 50, 10]), save = R * d / 100, ok = 'EGP ' + R;
+    return t35q('t3l5-savings-regular',
+      'A customer saves <b>EGP ' + save + '</b> on a <b>phone</b> in a <b>' + d + '% off sale</b>.<br><b>What was the regular price?</b>',
+      ok,
+      [{ t: 'EGP ' + (save + Math.round(R * d / 100)), d: 'The saving is ' + d + '% of the regular price: ' + save + ' ÷ ' + (d / 100) + ' = ' + R + '.' },
+       { t: 'EGP ' + Math.round(save * 1.5), d: 'The saving is only ' + d + '% of the regular price, so the regular price is ' + save + ' ÷ ' + (d / 100) + ' = ' + R + '.' },
+       { t: 'EGP ' + save, d: 'EGP ' + save + ' is what the customer saved, not the regular price.' }],
+      ['Saving = ' + d + '% of the regular price = EGP ' + save,
+       'Regular price = ' + save + ' ÷ ' + (d / 100) + ' = EGP ' + R,
+       'Check: ' + d + '% of ' + R + ' = EGP ' + save]);
+  }
+
+  /* 10 · old and new value → percent increase */
+  function t35j(hard) {
+    var old = pick(hard ? [240, 300, 400, 480] : [80, 120, 200, 300]);
+    var p = pick([10, 20, 25, 50]), now = old + old * p / 100, ok = p + '% increase';
+    return t35q('t3l5-increase-percent',
+      'The number of students in a club went from <b>' + old + '</b> to <b>' + now + '</b>.<br><b>What is the percent increase?</b>',
+      ok,
+      [{ t: Math.round((now - old) / now * 100) + '% increase', d: 'Percent change is measured on the ORIGINAL number: ' + (now - old) + ' ÷ ' + old + ' × 100 = ' + p + '%.' },
+       { t: (now - old) + '% increase', d: '' + (now - old) + ' is the increase in students, not a percent.' },
+       { t: (p + 10) + '% increase', d: 'Increase = ' + now + ' − ' + old + ' = ' + (now - old) + ', then ' + (now - old) + ' ÷ ' + old + ' × 100 = ' + p + '%.' }],
+      ['Increase = ' + now + ' − ' + old + ' = ' + (now - old),
+       'Divide by the original: ' + (now - old) + ' ÷ ' + old + ' = ' + (p / 100),
+       '× 100 → ' + p + '% increase']);
+  }
+
+  /* 11 · old and new value → percent decrease */
+  function t35k(hard) {
+    var old = pick(hard ? [240, 300, 400, 480] : [80, 120, 200, 300]);
+    var p = pick([10, 20, 25, 50]), now = old - old * p / 100, ok = p + '% decrease';
+    return t35q('t3l5-decrease-percent',
+      'The price of a <b>laptop</b> fell from <b>EGP ' + old + '</b> to <b>EGP ' + now + '</b>.<br><b>What is the percent decrease?</b>',
+      ok,
+      [{ t: Math.round((old - now) / now * 100) + '% decrease', d: 'Percent change is measured on the ORIGINAL price: ' + (old - now) + ' ÷ ' + old + ' × 100 = ' + p + '%.' },
+       { t: 'EGP ' + (old - now), d: 'EGP ' + (old - now) + ' is the fall in pounds. The percent is ' + (old - now) + ' ÷ ' + old + ' × 100.' },
+       { t: (p + 10) + '% decrease', d: 'Fall = ' + old + ' − ' + now + ' = ' + (old - now) + ', then ' + (old - now) + ' ÷ ' + old + ' × 100 = ' + p + '%.' }],
+      ['Decrease = ' + old + ' − ' + now + ' = ' + (old - now),
+       'Divide by the original: ' + (old - now) + ' ÷ ' + old + ' = ' + (p / 100),
+       '× 100 → ' + p + '% decrease']);
+  }
+
+  /* 12 · percent increase applied in a real situation */
+  function t35l(hard) {
+    var old = pick(hard ? [240, 320, 400, 480] : [80, 120, 200, 300]);
+    var p = pick(T35M), add = old * p / 100, now = old + add, ok = 'EGP ' + now;
+    return t35q('t3l5-increase-apply',
+      'A <b>monthly bus pass</b> costs <b>EGP ' + old + '</b>. The company raises the price by <b>' + p + '%</b>.<br><b>What is the new price?</b>',
+      ok,
+      [{ t: 'EGP ' + add, d: 'That is only the increase. Add it: ' + old + ' + ' + add + ' = EGP ' + now + '.' },
+       { t: 'EGP ' + (old - add), d: 'The price went UP by ' + p + '%, so add: ' + old + ' + ' + add + ' = EGP ' + now + '.' },
+       { t: 'EGP ' + (old + p), d: 'The increase is ' + p + '% of ' + old + ' = EGP ' + add + ', not EGP ' + p + '.' }],
+      ['Increase = ' + p + '% of ' + old + ' = EGP ' + add,
+       'New price = ' + old + ' + ' + add + ' = EGP ' + now,
+       'Shortcut: ' + old + ' × ' + (1 + p / 100) + ' = ' + now]);
+  }
+
+  /* 13 · percent decrease applied in a real situation */
+  function t35m(hard) {
+    var old = pick(hard ? [240, 320, 400, 480] : [80, 120, 200, 300]);
+    var p = pick(T35M), cut = old * p / 100, now = old - cut, ok = 'EGP ' + now;
+    return t35q('t3l5-decrease-apply',
+      'A <b>television</b> that cost <b>EGP ' + old + '</b> is reduced by <b>' + p + '%</b> in a clearance sale.<br><b>What is the new price?</b>',
+      ok,
+      [{ t: 'EGP ' + cut, d: 'That is only the reduction. Subtract it: ' + old + ' − ' + cut + ' = EGP ' + now + '.' },
+       { t: 'EGP ' + (old + cut), d: 'A reduction lowers the price: ' + old + ' − ' + cut + ' = EGP ' + now + '.' },
+       { t: 'EGP ' + (old - p), d: 'The reduction is ' + p + '% of ' + old + ' = EGP ' + cut + ', not EGP ' + p + '.' }],
+      ['Reduction = ' + p + '% of ' + old + ' = EGP ' + cut,
+       'New price = ' + old + ' − ' + cut + ' = EGP ' + now,
+       'Shortcut: ' + old + ' × ' + (1 - p / 100) + ' = ' + now]);
+  }
+
+  /* 14 · compare two percent changes */
+  function t35n(hard) {
+    var a0 = pick([200, 240, 300, 400]), p1 = pick([10, 20, 25, 50]);
+    var b0 = pick([160, 200, 320, 480]), p2 = p1 + pick([10, 15, 20]);
+    if (p2 > 60) p2 = p1 - 10;
+    var a1 = a0 + a0 * p1 / 100, b1 = b0 + b0 * p2 / 100;
+    var ok = 'Item B — ' + p2 + '% against ' + p1 + '%';
+    return t35q('t3l5-compare-change',
+      'Two items went up in price this week.<br><b>Item A:</b> EGP ' + a0 + ' → EGP ' + a1 + ' · <b>Item B:</b> EGP ' + b0 + ' → EGP ' + b1 + '<br><b>Which item had the greater percent increase?</b>',
+      ok,
+      [{ t: 'Item A — ' + p1 + '% against ' + p2 + '%', d: 'A: ' + (a1 - a0) + ' ÷ ' + a0 + ' = ' + p1 + '% · B: ' + (b1 - b0) + ' ÷ ' + b0 + ' = ' + p2 + '%.' },
+       { t: 'They are the same', d: p1 + '% is not ' + p2 + '%. Divide each increase by its own original price.' },
+       { t: 'Item A — it went up by more pounds', d: 'More pounds on a bigger price can be a smaller percent. Compare increase ÷ original.' }],
+      ['A: increase ' + (a1 - a0) + ' ÷ ' + a0 + ' × 100 = ' + p1 + '%',
+       'B: increase ' + (b1 - b0) + ' ÷ ' + b0 + ' × 100 = ' + p2 + '%',
+       'Item B has the greater percent increase']);
+  }
+
+  /* 15 · markup then discount on the new price */
+  function t35o(hard) {
+    var C = pick([200, 240, 300, 400]);
+    var m = pick([20, 25, 50]), d = pick([10, 20, 25]);
+    var SP = C + C * m / 100, F = SP - SP * d / 100, ok = 'EGP ' + F;
+    return t35q('t3l5-markup-then-discount',
+      'A shop buys a <b>watch for EGP ' + C + '</b> and marks it up <b>' + m + '%</b>. It then offers a <b>' + d + '% discount</b> on that marked price.<br><b>What does the customer pay?</b>',
+      ok,
+      [{ t: 'EGP ' + (C + C * (m - d) / 100), d: 'The percents act on different amounts: ' + C + ' × ' + (1 + m / 100) + ' × ' + (1 - d / 100) + ' = ' + F + '.' },
+       { t: 'EGP ' + SP, d: 'That is the marked price. Apply the ' + d + '% discount to it: ' + SP + ' × ' + (1 - d / 100) + ' = ' + F + '.' },
+       { t: 'EGP ' + C, d: 'The percents do not cancel. Work in order: ' + C + ' → ' + SP + ' → ' + F + '.' }],
+      ['After the markup: ' + C + ' × ' + (1 + m / 100) + ' = EGP ' + SP,
+       'After the discount: ' + SP + ' × ' + (1 - d / 100) + ' = EGP ' + F,
+       'The customer pays EGP ' + F]);
+  }
+
+  /* 16 · two successive discounts — is the total the sum? */
+  function t35p(hard) {
+    var P = pick([200, 240, 300, 400]);
+    var d1 = pick([10, 20]), d2 = pick([10, 20]);
+    var a1 = P - P * d1 / 100, a2 = a1 - a1 * d2 / 100;
+    var tot = Math.round((1 - a2 / P) * 100);
+    var ok = 'No — ' + tot + '%';
+    return t35q('t3l5-two-discounts',
+      'A <b>bag</b> priced at <b>EGP ' + P + '</b> is reduced by <b>' + d1 + '%</b>, then the new price is reduced by <b>' + d2 + '%</b>.<br><b>Is the total discount ' + (d1 + d2) + '%?</b>',
+      ok,
+      [{ t: 'Yes — ' + (d1 + d2) + '%', d: 'The second ' + d2 + '% comes off the LOWER price: ' + a1 + ' × ' + (1 - d2 / 100) + ' = ' + a2 + '.' },
+       { t: 'No — ' + (d1 + d2 + 5) + '%', d: 'Work it out: ' + P + ' → ' + a1 + ' → ' + a2 + ', so ' + tot + '% came off in total.' },
+       { t: 'Yes — ' + (d1 + d2) + '% is right', d: 'Percents of different amounts do not add. The final price is ' + a2 + '.' }],
+      ['First reduction: ' + P + ' − ' + d1 + '% = EGP ' + a1,
+       'Second reduction: ' + a1 + ' − ' + d2 + '% = EGP ' + a2,
+       'Total discount = (' + P + ' − ' + a2 + ') ÷ ' + P + ' × 100 = ' + tot + '%']);
+  }
+
+  /* 17 · quantity at a discount */
+  function t35r(hard) {
+    var R = pick([80, 120, 160, 200]), d = pick([10, 20, 25, 50]), n = pick([4, 5, 6, 10]);
+    var S = R - R * d / 100, total = S * n, ok = 'EGP ' + total;
+    return t35q('t3l5-quantity-discount',
+      'A <b>school</b> buys <b>' + n + ' dictionaries</b> at <b>EGP ' + R + '</b> each with <b>' + d + '% off</b> the whole order.<br><b>What does the school pay?</b>',
+      ok,
+      [{ t: 'EGP ' + (R * n), d: 'That is the full price before the discount. Apply ' + d + '% off: ' + (R * n) + ' × ' + (1 - d / 100) + ' = ' + total + '.' },
+       { t: 'EGP ' + (R - R * d / 100), d: 'That is the price of ONE book. Multiply by ' + n + ': ' + S + ' × ' + n + ' = ' + total + '.' },
+       { t: 'EGP ' + (R * n - d), d: 'The discount is ' + d + '% of the order, not EGP ' + d + ': ' + (R * n) + ' × ' + (1 - d / 100) + ' = ' + total + '.' }],
+      ['Sale price of one: ' + R + ' × ' + (1 - d / 100) + ' = EGP ' + S,
+       'Total for ' + n + ': ' + S + ' × ' + n + ' = EGP ' + total,
+       'Or: ' + (R * n) + ' × ' + (1 - d / 100) + ' = EGP ' + total]);
+  }
+
+  /* 18 · two shops, markup on different costs */
+  function t35s(hard) {
+    var cA = pick([160, 200, 240]), mA = pick([25, 30, 40]);
+    var cB = pick([120, 180, 300]), mB = pick([20, 25, 50]);
+    var sA = cA + cA * mA / 100, sB = cB + cB * mB / 100;
+    if (sA === sB) { cB = 200; mB = 20; sB = cB + cB * mB / 100; }
+    var lower = sA < sB ? 'Shop A' : 'Shop B';
+    var diff = Math.abs(sA - sB);
+    var ok = lower + ' — EGP ' + diff + ' lower';
+    return t35q('t3l5-two-shops',
+      'Two shops sell the <b>same fan</b>. <b>Shop A</b> pays EGP ' + cA + ' and marks it up ' + mA + '%. <b>Shop B</b> pays EGP ' + cB + ' and marks it up ' + mB + '%.<br><b>Whose selling price is lower, and by how much?</b>',
+      ok,
+      [{ t: (sA < sB ? 'Shop B' : 'Shop A') + ' — EGP ' + diff + ' lower', d: 'Shop A sells at ' + sA + ' and Shop B at ' + sB + '.' },
+       { t: lower + ' — EGP ' + Math.round(diff / 2) + ' lower', d: 'The prices are EGP ' + sA + ' and EGP ' + sB + ', so the difference is EGP ' + diff + '.' },
+       { t: lower + ' — it has the smaller markup percent', d: 'A smaller percent on a bigger cost can still be more money. Compare the two selling prices: ' + sA + ' and ' + sB + '.' }],
+      ['Shop A: ' + cA + ' × ' + (1 + mA / 100) + ' = EGP ' + sA,
+       'Shop B: ' + cB + ' × ' + (1 + mB / 100) + ' = EGP ' + sB,
+       lower + ' is lower by EGP ' + diff]);
+  }
+
+  /* 19 · better deal: percent off vs a flat amount off */
+  function t35t(hard) {
+    var R = pick([200, 240, 300, 400]);
+    var d = pick([10, 20, 25]), flat = pick([20, 30, 50, 60]);
+    var withPct = R - R * d / 100, withFlat = R - flat;
+    if (withPct === withFlat) { flat = flat + 10; withFlat = R - flat; }
+    var best = withPct < withFlat ? 'Shop A' : 'Shop B';
+    var diff = Math.abs(withPct - withFlat);
+    var ok = best + ' — EGP ' + diff + ' cheaper';
+    return t35q('t3l5-better-deal',
+      'A <b>backpack</b> has a regular price of <b>EGP ' + R + '</b>. Shop A takes <b>' + d + '% off</b>; Shop B takes <b>EGP ' + flat + ' off</b>.<br><b>Which is the better deal, and by how much?</b>',
+      ok,
+      [{ t: (withPct < withFlat ? 'Shop B' : 'Shop A') + ' — EGP ' + diff + ' cheaper', d: 'Shop A: ' + R + ' − ' + (R * d / 100) + ' = ' + withPct + '. Shop B: ' + R + ' − ' + flat + ' = ' + withFlat + '.' },
+       { t: best + ' — EGP ' + Math.round(diff / 2) + ' cheaper', d: 'The two prices are EGP ' + withPct + ' and EGP ' + withFlat + ', so the gap is EGP ' + diff + '.' },
+       { t: 'Shop A — EGP 0 cheaper', d: 'One gives EGP ' + (R * d / 100) + ' off and the other EGP ' + flat + ' off — not the same.' }],
+      ['Shop A: ' + R + ' − ' + d + '% = EGP ' + withPct,
+       'Shop B: ' + R + ' − EGP ' + flat + ' = EGP ' + withFlat,
+       best + ' is cheaper by EGP ' + diff]);
+  }
+
+  /* 20 · selling price + markup% → the markup in pounds */
+  function t35u(hard) {
+    var C = pick([160, 200, 240, 320]);
+    var m = pick([20, 25, 50]), SP = C + C * m / 100, ok = 'EGP ' + (C * m / 100);
+    return t35q('t3l5-markup-amount-from-price',
+      'A <b>printer</b> sells for <b>EGP ' + SP + '</b>, which includes a <b>' + m + '% markup</b> on the cost.<br><b>How much is the markup in pounds?</b>',
+      ok,
+      [{ t: 'EGP ' + Math.round(SP * m / 100), d: 'The markup is ' + m + '% of the COST, not of the selling price. Cost = ' + SP + ' ÷ ' + (1 + m / 100) + ' = ' + C + '.' },
+       { t: 'EGP ' + SP, d: 'EGP ' + SP + ' is the selling price. The markup is the part added to the cost.' },
+       { t: 'EGP ' + C, d: 'EGP ' + C + ' is the cost. The markup is ' + SP + ' − ' + C + ' = EGP ' + (C * m / 100) + '.' }],
+      ['Cost = ' + SP + ' ÷ ' + (1 + m / 100) + ' = EGP ' + C,
+       'Markup = ' + SP + ' − ' + C + ' = EGP ' + (C * m / 100),
+       'Check: ' + m + '% of ' + C + ' = EGP ' + (C * m / 100)]);
+  }
+
+  function t35safe(f) {
+    return function (hard) {
+      for (var i = 0; i < 40; i++) {
+        var q = f(hard);
+        var all = String(q.ok) + ' ' + (q.wrong || []).map(function (w) { return w.t; }).join(' ');
+        if (!/\d\.\d/.test(all)) return q;
+      }
+      return f(hard);
+    };
+  }
+  var T35IDEAS = [t35a, t35b, t35c, t35d, t35e, t35f, t35g, t35h, t35i, t35j,
+                  t35k, t35l, t35m, t35n, t35o, t35p, t35r, t35s, t35t, t35u].map(t35safe);
+
+  addIdeas(T3.lessons[T3.lessons.length - 1].gen, T35IDEAS.slice(0, 10));
+  moreIdeas(T3.lessons[T3.lessons.length - 1].gen, T35IDEAS.slice(10));
 
   /* ═══════════ 3-6 Solve Simple Interest Problems ═══════════ */
   T3.lessons.push({
